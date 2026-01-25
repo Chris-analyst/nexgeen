@@ -1,27 +1,48 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { createCheckoutSession, createCustomerPortalSession } from './stripe';
+import { createProgramCheckoutSession } from './stripe';
+import { getUser } from '@/lib/db/queries';
 
-// Team-based payment actions removed for NexGeen training platform
-// TODO: Implement program-based payment actions
-
+/**
+ * Initiate checkout for a program purchase
+ * @param formData - Contains programId and priceId
+ */
 export const checkoutAction = async (formData: FormData) => {
+  const programId = formData.get('programId') as string;
   const priceId = formData.get('priceId') as string;
+
+  if (!programId || !priceId) {
+    console.error('Missing programId or priceId');
+    redirect('/programs?error=missing_parameters');
+  }
+
   try {
-    await createCheckoutSession({ team: null, priceId });
+    const user = await getUser();
+    if (!user) {
+      redirect('/sign-in?redirect=' + encodeURIComponent('/programs'));
+    }
+
+    const checkoutUrl = await createProgramCheckoutSession({
+      programId,
+      priceId,
+    });
+
+    if (checkoutUrl) {
+      redirect(checkoutUrl);
+    } else {
+      redirect('/programs?error=checkout_failed');
+    }
   } catch (error) {
-    console.error('Checkout not implemented:', error);
-    redirect('/programs');
+    console.error('Checkout error:', error);
+    redirect('/programs?error=' + encodeURIComponent(error instanceof Error ? error.message : 'Unknown error'));
   }
 };
 
+/**
+ * Customer portal for managing subscriptions (not used for one-time program purchases)
+ * Kept for future compatibility if subscription-based programs are added
+ */
 export const customerPortalAction = async () => {
-  try {
-    const portalSession = await createCustomerPortalSession(null);
-    redirect(portalSession.url);
-  } catch (error) {
-    console.error('Customer portal not implemented:', error);
-    redirect('/dashboard');
-  }
+  redirect('/dashboard?info=customer_portal_not_available');
 };

@@ -5,15 +5,17 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-04-30.basil'
 });
 
-// Team-based payment functions removed for NexGeen training platform
-// The platform uses direct program enrollment instead of team subscriptions
-// TODO: Implement program-based checkout and payment handling
-
-export async function createCheckoutSession({
-  team,
+/**
+ * Create a Stripe checkout session for program purchase
+ * @param programId - The ID of the program being purchased
+ * @param priceId - The Stripe price ID for the program
+ * @returns The checkout session URL
+ */
+export async function createProgramCheckoutSession({
+  programId,
   priceId
 }: {
-  team: any;
+  programId: string;
   priceId: string;
 }) {
   const user = await getUser();
@@ -22,8 +24,28 @@ export async function createCheckoutSession({
     throw new Error('User not authenticated');
   }
 
-  // TODO: Implement program checkout session creation
-  throw new Error('Checkout session not implemented for program-based payments');
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+
+  const session = await stripe.checkout.sessions.create({
+    customer_email: user.email,
+    client_reference_id: user.id,
+    mode: 'payment', // One-time payment for programs
+    payment_method_types: ['card'],
+    line_items: [
+      {
+        price: priceId,
+        quantity: 1,
+      },
+    ],
+    metadata: {
+      programId: programId,
+      userId: user.id,
+    },
+    success_url: `${baseUrl}/api/stripe/checkout?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${baseUrl}/programs?cancelled=true`,
+  });
+
+  return session.url;
 }
 
 export async function createCustomerPortalSession(team: any) {

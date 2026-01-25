@@ -1,8 +1,113 @@
 import Stripe from 'stripe';
-import { handleSubscriptionChange, stripe } from '@/lib/payments/stripe';
+import { stripe } from '@/lib/payments/stripe';
 import { NextRequest, NextResponse } from 'next/server';
+import { eq } from 'drizzle-orm';
+import { db } from '@/lib/db/drizzle';
+import { users, orders, enrollments, programs, activityLogs } from '@/lib/db/schema';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+
+/**
+ * Handle successful checkout session - create enrollment
+ */
+async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
+  console.log('Processing checkout session completed:', session.id);
+
+  const userId = session.client_reference_id;
+  const programId = session.metadata?.programId;
+
+  if (!userId || !programId) {
+    console.error('Missing userId or programId in session metadata');
+    return;
+  }
+
+  try {
+    // 1. Verify user exists
+    const user = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (user.length === 0) {
+      console.error('User not found:', userId);
+      return;
+    }
+
+    // 2. Verify program exists
+    const program = await db
+      .select()
+      .from(programs)
+      .where(eq(programs.id, programId))
+      .limit(1);
+
+    if (program.length === 0) {
+      console.error('Program not found:', programId);
+      return;
+    }
+
+    // 3. Check if enrollment already exists
+    const existingEnrollment = await db
+      .select()
+      .from(enrollments)
+      .where(eq(enrollments.userId, userId))
+      .where(eq(enrollments.programId, programId))
+      .limit(1);
+
+    if (existingEnrollment.length > 0) {
+      console.log('Enrollment already exists for user and program');
+      return;
+    }
+
+    // 4. Create enrollment record
+    const [enrollment] = await db
+      .insert(enrollments)
+      .values({
+        userId: userId,
+        programId: programId,
+        status: 'active',
+        progressPercentage: 0,
+        enrolledAt: new Date(),
+      })
+      .returning();
+
+    console.log('✅ Enrollment created:', enrollment.id);
+
+    // 5. Create order record
+    const paymentIntent = session.payment_intent as string;
+    const amount = session.amount_total ? (session.amount_total / 100).toString() : '0';
+
+    await db.insert(orders).values({
+      userId: userId,
+      programId: programId,
+      amount: amount,
+      currency: session.currency || 'usd',
+      stripePaymentIntentId: paymentIntent,
+      status: 'completed',
+    });
+
+    console.log('✅ Order created');
+
+    // 6. Log activity
+    await db.insert(activityLogs).values({
+      userId: userId,
+      action: 'ENROLLMENT_CREATED',
+      entityType: 'enrollment',
+      entityId: enrollment.id,
+      metadata: {
+        programId: programId,
+        programTitle: program[0].title,
+        paymentAmount: amount,
+        stripeSessionId: session.id,
+      },
+    });
+
+    console.log('✅ Activity logged');
+  } catch (error) {
+    console.error('Error processing checkout session:', error);
+    throw error;
+  }
+}
 
 export async function POST(request: NextRequest) {
   const payload = await request.text();
@@ -20,11 +125,17 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  console.log('Received webhook event:', event.type);
+
   switch (event.type) {
+    case 'checkout.session.completed':
+      const session = event.data.object as Stripe.Checkout.Session;
+      await handleCheckoutSessionCompleted(session);
+      break;
     case 'customer.subscription.updated':
     case 'customer.subscription.deleted':
-      const subscription = event.data.object as Stripe.Subscription;
-      await handleSubscriptionChange(subscription);
+      // Subscription events - not used for one-time program purchases
+      console.log('Subscription event received (not used for programs)');
       break;
     default:
       console.log(`Unhandled event type ${event.type}`);

@@ -304,3 +304,153 @@ Email verification token verification failed: JWSInvalid: Invalid Compact JWS
  POST /sign-in 303 in 297ms
  GET /api/team 200 in 79ms
  GET /api/user 200 in 75ms
+ POST /dashboard/general 200 in 147ms
+ GET / 200 in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 44ms
+ GET /dashboard/general 200 in 84ms
+ GET /dashboard/general 200 in 175ms
+ GET /api/user 200 in 76ms
+ ✓ Compiled middleware in 1ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 0ms
+ GET /dashboard/general 200 in 462ms
+ GET /dashboard/general 200 in 440ms
+ GET /dashboard/general 200 in 428ms
+ GET /dashboard/general 200 in 669ms
+ GET /dashboard/general 200 in 443ms
+ GET /dashboard/general 200 in 415ms
+ GET /dashboard/general 200 in 93ms
+ GET /dashboard/general 200 in 84ms
+ GET /dashboard/general 200 in 87ms
+ GET /dashboard/general 200 in 86ms
+ GET /dashboard/general 200 in 89ms
+ GET /dashboard/general 200 in 88ms
+ GET /dashboard/general 200 in 89ms
+ GET /dashboard/general 200 in 83ms
+ GET /dashboard/general 200 in 87ms
+ GET /dashboard/general 200 in 90ms
+ GET /dashboard/general 200 in 80ms
+ GET /dashboard/general 200 in 89ms
+ GET /dashboard/general 200 in 78ms
+ GET /dashboard/general 200 in 81ms
+ GET /dashboard/general 200 in 81ms
+ GET /dashboard/general 200 in 84ms
+ GET /dashboard/general 200 in 100ms
+ GET /dashboard/general 200 in 100ms
+ GET /dashboard/general 200 in 97ms
+ GET /dashboard/general 200 in 97ms
+ GET /dashboard/general 200 in 102ms
+ GET /dashboard/general 200 in 88ms
+ GET /dashboard/general 200 in 86ms
+ GET /dashboard/general 200 in 87ms
+ GET /dashboard/general 200 in 77ms
+ GET /dashboard/general 200 in 80ms
+ GET /dashboard/general 200 in 82ms
+ GET /dashboard/general 200 in 79ms
+ GET /dashboard/general 200 in 76ms
+ ✓ Compiled /sign-up in 20ms
+ GET /sign-up 200 in 189ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 1ms
+ ✓ Compiled in 69ms
+ GET /sign-up 200 in 107ms
+ GET /sign-up 200 in 38ms
+ GET /sign-up 200 in 34ms
+ GET /sign-up 200 in 26ms
+ GET /sign-up 200 in 28ms
+ GET /sign-up 200 in 26ms
+ GET /sign-up 200 in 15ms
+ GET /sign-up 200 in 20ms
+ GET /sign-up 200 in 22ms
+ GET /sign-up 200 in 59ms
+ GET /sign-up 200 in 17ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 12ms
+ GET /sign-up 200 in 13ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 12ms
+ GET /sign-up 200 in 15ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 11ms
+ GET /sign-up 200 in 9ms
+ GET /sign-up 200 in 13ms
+ GET /sign-up 200 in 10ms
+ GET /sign-up 200 in 9ms
+ GET /sign-up 200 in 8ms
+ GET /sign-up 200 in 9ms
+ GET /dashboard/general 200 in 645ms
+ GET /sign-up 200 in 26ms
+ GET /sign-up 200 in 9ms
+ GET /sign-up 200 in 8ms
+ GET /sign-up 200 in 9ms
+ GET /sign-up 200 in 11ms
+ GET /dashboard/general 200 in 594ms
+ GET /sign-up 200 in 29ms
+ GET /sign-up 200 in 12ms
+ GET /dashboard/general 200 in 558ms
+ GET /dashboard/general 200 in 119ms
+ GET /dashboard/general 200 in 599ms
+ GET /sign-up 200 in 29ms
+ GET /sign-up 200 in 24ms
+ GET /sign-up 200 in 13ms
+ GET /dashboard/general 200 in 157ms
+ GET /dashboard/general 200 in 143ms
+ GET /dashboard/general 200 in 676ms
+ GET /dashboard/general 200 in 647ms
+ GET /dashboard/general 200 in 170ms
+ GET /dashboard/general 200 in 144ms
+ GET /dashboard/general 200 in 107ms
+ GET /dashboard/general 200 in 92ms
+ GET /dashboard/general 200 in 160ms
+ GET /dashboard/general 200 in 110ms
+ GET /dashboard/general 200 in 130ms
+ GET /dashboard/general 200 in 116ms
+ GET /dashboard/general 200 in 132ms
+ GET /dashboard/general 200 in 119ms
+ GET /dashboard/general 200 in 139ms
+ GET /dashboard/general 200 in 137ms
+ GET /dashboard/general 200 in 131ms
+ GET /dashboard/general 200 in 82ms
+ GET /dashboard/general 200 in 104ms
+ GET /dashboard/general 200 in 154ms
+ GET /dashboard/general 200 in 114ms
+ GET /dashboard/general 200 in 144ms
+ GET /dashboard/general 200 in 136ms
+ GET /dashboard/general 200 in 133ms
+ GET /dashboard/general 200 in 119ms
+ GET /dashboard/general 200 in 137ms
+ GET /dashboard/general 200 in 134ms
+ GET /dashboard/general 200 in 123ms
+ GET /dashboard/general 200 in 132ms
+ GET /dashboard/general 200 in 125ms
+ GET /dashboard/general 200 in 113ms
+ GET /dashboard/general 200 in 125ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: regression-test-11@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0xMUBleGFtcGxlLmNvbSIsInVzZXJJZCI6IjJmMDg4N2IxLWRiZjctNDVlOC04OWFmLWExZjBhM2ZiYmY4NyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTY5MjQsImV4cCI6MTc2OTQ0MzMyNH0.XTuPVmtSXH-dZ9Hd25rHyIScTJS_O913KZkkTKSD1iI
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ ✓ Compiled /dashboard in 5ms
+ GET /dashboard 200 in 467ms
+ POST /sign-up 303 in 770ms
+ GET /api/team 200 in 426ms
+ GET /api/user 200 in 415ms
