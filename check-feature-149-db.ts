@@ -1,10 +1,11 @@
-import { DB } from '@/lib/db';
-import { users, eq } from '@/lib/schema';
+import { db } from './lib/db/drizzle';
+import { users } from './lib/db/schema';
+import { eq } from 'drizzle-orm';
 
 async function checkUserCount() {
   const testEmail = 'regression-149-20260125@example.com';
 
-  const allUsers = await DB.select()
+  const allUsers = await db.select()
     .from(users)
     .where(
       eq(users.email, testEmail)
