@@ -2,7 +2,8 @@
 
 import { useCart } from '@/lib/cart/cart-context';
 import { CartItem } from '@/lib/types/cart';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface ProgramCardProps {
   id: string;
@@ -27,13 +28,23 @@ export function ProgramCard({
   whatsIncluded,
   isAuthenticated,
 }: ProgramCardProps) {
+  const router = useRouter();
   const { addToCart, removeFromCart, isInCart } = useCart();
   const [isAdding, setIsAdding] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const navigationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inCart = isInCart(id);
 
   const price = parseFloat(selfPacedPrice);
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent) => {
+    // Prevent action if navigation is in progress
+    if (isNavigating) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+
     setIsAdding(true);
 
     const item: CartItem = {
@@ -52,12 +63,53 @@ export function ProgramCard({
     }, 500);
   };
 
-  const handleRemoveFromCart = () => {
+  const handleRemoveFromCart = (e: React.MouseEvent) => {
+    // Prevent action if navigation is in progress
+    if (isNavigating) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+
     removeFromCart(id);
   };
 
+  const handleCardClick = () => {
+    // Prevent rapid navigation clicks
+    if (isNavigating) {
+      return;
+    }
+
+    setIsNavigating(true);
+
+    // Clear any existing timeout
+    if (navigationTimeoutRef.current) {
+      clearTimeout(navigationTimeoutRef.current);
+    }
+
+    // Navigate to program detail page
+    router.push(`/programs/${id}`);
+
+    // Reset navigation state after 2 seconds (safe timeout for navigation to complete)
+    navigationTimeoutRef.current = setTimeout(() => {
+      setIsNavigating(false);
+    }, 2000);
+  };
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (navigationTimeoutRef.current) {
+        clearTimeout(navigationTimeoutRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+    <div
+      onClick={handleCardClick}
+      className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer ${isNavigating ? 'pointer-events-none opacity-70' : ''}`}
+    >
       {/* Thumbnail */}
       {thumbnailUrl && (
         <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600">
@@ -105,7 +157,7 @@ export function ProgramCard({
             {!inCart ? (
               <button
                 onClick={handleAddToCart}
-                disabled={isAdding}
+                disabled={isAdding || isNavigating}
                 className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isAdding ? 'Adding...' : 'Add to Cart'}
@@ -114,26 +166,35 @@ export function ProgramCard({
               <>
                 <button
                   onClick={handleRemoveFromCart}
-                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                  disabled={isNavigating}
+                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Remove
                 </button>
-                <a
-                  href="/cart"
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 text-center"
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.location.href = '/cart';
+                  }}
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
                 >
                   View Cart
-                </a>
+                </button>
               </>
             )}
           </div>
         ) : (
-          <a
-            href="/sign-in?redirect=/programs"
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              window.location.href = '/sign-in?redirect=/programs';
+            }}
             className="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
           >
             Sign In to Enroll
-          </a>
+          </button>
         )}
       </div>
     </div>
