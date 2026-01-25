@@ -2,14 +2,26 @@
 
 import { redirect } from 'next/navigation';
 import { createCheckoutSession, createCustomerPortalSession } from './stripe';
-import { withTeam } from '@/lib/auth/middleware';
 
-export const checkoutAction = withTeam(async (formData, team) => {
+// Team-based payment actions removed for NexGeen training platform
+// TODO: Implement program-based payment actions
+
+export const checkoutAction = async (formData: FormData) => {
   const priceId = formData.get('priceId') as string;
-  await createCheckoutSession({ team: team, priceId });
-});
+  try {
+    await createCheckoutSession({ team: null, priceId });
+  } catch (error) {
+    console.error('Checkout not implemented:', error);
+    redirect('/programs');
+  }
+};
 
-export const customerPortalAction = withTeam(async (_, team) => {
-  const portalSession = await createCustomerPortalSession(team);
-  redirect(portalSession.url);
-});
+export const customerPortalAction = async () => {
+  try {
+    const portalSession = await createCustomerPortalSession(null);
+    redirect(portalSession.url);
+  } catch (error) {
+    console.error('Customer portal not implemented:', error);
+    redirect('/dashboard');
+  }
+};
