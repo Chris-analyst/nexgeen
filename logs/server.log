@@ -2548,3 +2548,2007 @@ Error creating new session token: TypeError: eq is not a function
  GET /dashboard?t=fixed 200 in 313ms
  GET /api/user 200 in 462ms
  GET /api/debug/session-info 200 in 44ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 32ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 54ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 5ms
+ GET / 200 in 191ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 18ms
+ GET /sign-in 200 in 196ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 462ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 12ms
+ GET /dashboard 200 in 548ms
+ POST /sign-in 303 in 764ms
+ GET /api/user 200 in 72ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604792, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 270ms
+ GET /api/user 200 in 73ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET / 200 in 32ms
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 41ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+ GET / 200 in 57ms
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+ GET / 200 in 60ms
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 46ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 43ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 165ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:27:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard/general in 28ms
+ GET /dashboard 200 in 528ms
+ GET /dashboard 200 in 568ms
+ GET /dashboard 200 in 635ms
+ GET /dashboard 200 in 591ms
+ GET /dashboard 200 in 641ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 21ms
+ POST /dashboard/general 303 in 668ms
+ POST / 200 in 684ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 15ms
+ GET /sign-up 200 in 249ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604758, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:28:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 250ms
+ GET /api/user 200 in 80ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: regression-test-22@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:28:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 160ms
+ POST /sign-up 303 in 929ms
+ GET /api/user 200 in 75ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604745, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:28:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 226ms
+ GET /api/user 200 in 94ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604784, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:28:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /auth/verify-email in 14ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 655ms
+ POST /api/auth/verify-email 200 in 530ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 16ms
+ GET /programs 200 in 636ms
+ ✓ Compiled in 34ms
+ ✓ Compiled middleware in 1ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604705, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604705, threshold: 86400
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[shouldRefreshSession] secondsUntilExpiry: 604753, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:08.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:08.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /_not-found/page in 22ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 438ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 428ms
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 427ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 736ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 650ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /programs 200 in 553ms
+[Middleware] Path: /auth/verify-email Has session: true
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[Middleware] Token verified successfully
+ GET / 200 in 421ms
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+ GET /programs 200 in 474ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+ GET /programs 200 in 457ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 441ms
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:09.000Z
+ GET /programs 200 in 439ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET / 200 in 409ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 355ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 411ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 377ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /programs 200 in 434ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 185ms
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+ GET /programs 200 in 234ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 123ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 204ms
+ GET / 200 in 155ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET /dashboard 200 in 1097ms
+ GET /programs 200 in 149ms
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+ GET /programs 200 in 125ms
+ GET /dashboard 200 in 629ms
+ GET /dashboard 200 in 716ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 125ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 339ms
+ GET /programs 200 in 139ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+ GET /dashboard 200 in 227ms
+ GET /programs 200 in 114ms
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 128ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 112ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 113ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Starting check...
+ GET /programs 200 in 105ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 119ms
+ GET /dashboard 200 in 245ms
+[Middleware] Path: / Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 134ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+ GET /programs 200 in 124ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 139ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 147ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+ GET /dashboard 200 in 261ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+ GET /programs 200 in 114ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 115ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+ GET / 200 in 119ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+ GET /programs 200 in 100ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+ GET /programs 200 in 108ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 97ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /dashboard 200 in 272ms
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+ GET / 200 in 109ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 96ms
+ GET /dashboard 200 in 239ms
+ GET /programs 200 in 120ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 148ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 162ms
+[shouldRefreshSession] Starting check...
+ GET / 200 in 160ms
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+ GET /programs 200 in 174ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /programs 200 in 127ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+ GET /dashboard 200 in 295ms
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604703, threshold: 86400
+ GET /dashboard 200 in 245ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 166ms
+ GET /programs 200 in 168ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+ GET / 200 in 133ms
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 142ms
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 155ms
+ GET /dashboard 200 in 308ms
+ GET /programs 200 in 126ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 125ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /programs 200 in 161ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /programs Has session: false
+ GET / 200 in 183ms
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /programs 200 in 174ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 148ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Starting check...
+ GET /dashboard 200 in 360ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 144ms
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+ GET /programs 200 in 131ms
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 359ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+ GET /programs 200 in 118ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /programs Has session: false
+ GET / 200 in 168ms
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 113ms
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Token verified successfully
+ GET /dashboard 200 in 253ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 295ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /programs 200 in 248ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 219ms
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 259ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+ GET /dashboard 200 in 357ms
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+ GET /programs 200 in 136ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 107ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+ GET / 200 in 119ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+ GET /programs 200 in 134ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 129ms
+ GET /dashboard 200 in 257ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /programs 200 in 139ms
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:11.000Z
+ GET /programs 200 in 130ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 125ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 140ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+ GET /dashboard 200 in 250ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+ GET /programs 200 in 115ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+ GET /programs 200 in 112ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 125ms
+ GET /dashboard 200 in 262ms
+ GET /programs 200 in 114ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+ GET / 200 in 114ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+ GET /programs 200 in 97ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 81ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 220ms
+ GET /programs 200 in 99ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+ GET /programs 200 in 117ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /programs Has session: false
+[Middleware] Token verified successfully
+ GET / 200 in 138ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 140ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+ GET /programs 200 in 125ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 106ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 112ms
+[Middleware] Path: /programs Has session: false
+[shouldRefreshSession] Starting check...
+ GET /programs 200 in 117ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+ GET /dashboard 200 in 265ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+ GET / 200 in 125ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+ GET /programs 200 in 112ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 201ms
+[Middleware] Path: /programs Has session: false
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 172ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+ GET /programs 200 in 162ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+ GET /dashboard 200 in 279ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET / 200 in 148ms
+[shouldRefreshSession] Starting check...
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 149ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 93ms
+ GET /dashboard 200 in 292ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: / Has session: true
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+ GET / 200 in 137ms
+ GET /programs 200 in 262ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 140ms
+ GET /dashboard 200 in 265ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 116ms
+[shouldRefreshSession] Starting check...
+ GET / 200 in 104ms
+ GET /dashboard 200 in 258ms
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 89ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 231ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604701, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 126ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 109ms
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 109ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 111ms
+ GET /dashboard 200 in 237ms
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[Middleware] Path: / Has session: true
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 112ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 139ms
+ GET /dashboard 200 in 242ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 97ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+ GET /dashboard 200 in 208ms
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 203ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+ GET / 200 in 108ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 108ms
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 116ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 135ms
+ GET /dashboard 200 in 240ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 142ms
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+ GET /dashboard 200 in 225ms
+[Middleware] Path: /dashboard Has session: true
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Starting check...
+ GET / 200 in 130ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 147ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 166ms
+ GET / 200 in 131ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+ GET /dashboard 200 in 306ms
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 134ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+ GET / 200 in 113ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 107ms
+[shouldRefreshSession] Starting check...
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 137ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 97ms
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+ GET /dashboard 200 in 316ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 264ms
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET /dashboard 200 in 201ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 111ms
+ GET / 200 in 97ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 91ms
+ GET / 200 in 109ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 110ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /dashboard 200 in 239ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 113ms
+ GET /dashboard 200 in 219ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+ GET /dashboard 200 in 216ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 209ms
+ GET / 200 in 97ms
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 118ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604700, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 229ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET / 200 in 97ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 218ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 199ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 100ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 227ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 99ms
+ GET /dashboard 200 in 174ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 87ms
+ GET /dashboard 200 in 171ms
+[Middleware] Path: / Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 89ms
+ GET /dashboard 200 in 177ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 101ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 207ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+ GET / 200 in 84ms
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ GET / 200 in 89ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 215ms
+ GET /dashboard 200 in 185ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 107ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 94ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 81ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET / 200 in 88ms
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:27:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 93ms
+ GET / 200 in 94ms
+ GET / 200 in 107ms
+ GET / 200 in 78ms
+ GET / 200 in 102ms
+ ✓ Compiled in 53ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 154ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:29:25.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604735, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yMkBleGFtcGxlLmNvbSIsInVzZXJJZCI6ImNiYmQzMjY4LTU0YjEtNDQyOC1hNTM5LTUzYjg2NThjNDFiNyIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTg1MDEsImV4cCI6MTc2OTQ0NDkwMX0.xCELjvFwF22SwJKD_-Tqld5gsGfnXgM2JzsE1l_VBlc 200 in 196ms
+ GET /dashboard 200 in 635ms
+ POST /sign-in 303 in 852ms
+ POST /api/auth/verify-email 200 in 503ms
+ GET /api/user 200 in 459ms
+[Middleware] Path: /auth/verify-email Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604728, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:28:21.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/verify-email?token=invalid-token 200 in 112ms
+Email verification token verification failed: JWSInvalid: Invalid Compact JWS
+    at verifyEmailVerificationToken (lib/auth/email-verification.ts:40:40)
+    at POST (app/api/auth/verify-email/route.ts:28:57)
+  38 | ): Promise<EmailVerificationToken | null> {
+  39 |   try {
+> 40 |     const { payload } = await jwtVerify(token, key, {
+     |                                        ^
+  41 |       algorithms: ['HS256'],
+  42 |     });
+  43 | {
+  code: 'ERR_JWS_INVALID'
+}
+ POST /api/auth/verify-email 400 in 69ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=/programs 200 in 70ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604789, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:29:25.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:29:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 313ms
+ GET /api/user 200 in 83ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=/programs 200 in 132ms
+ ✓ Compiled /api/auth/logout in 52ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 78ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 81ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 83ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 85ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 93ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 97ms
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+[Middleware] Path: / Has session: false
+ GET / 200 in 38ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 45ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=%2Fdashboard 200 in 56ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /dashboard/general Has session: false
+[Middleware] No session on protected route, redirecting to login
+ GET / 200 in 130ms
+ GET / 200 in 75ms
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fdashboard 200 in 86ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:30:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:30:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 157ms
+ POST /sign-in?redirect=/programs 303 in 374ms
+ GET /api/user 200 in 78ms

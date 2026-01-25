@@ -15,6 +15,7 @@ import { signOut } from '@/app/(login)/actions';
 import { useRouter } from 'next/navigation';
 import { User } from '@/lib/db/schema';
 import useSWR, { mutate } from 'swr';
+import { useAuthSync } from '@/lib/hooks/useAuthSync';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -22,8 +23,16 @@ function UserMenu() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { data: user } = useSWR<User>('/api/user', fetcher);
   const router = useRouter();
+  const { broadcastLogout } = useAuthSync();
 
   async function handleSignOut() {
+    // Broadcast logout to all other tabs BEFORE calling server action
+    broadcastLogout();
+
+    // Small delay to ensure broadcast goes through
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    // Then call server action to clear session
     await signOut();
     mutate('/api/user');
     router.push('/');
@@ -97,6 +106,9 @@ function Header() {
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  // Initialize auth sync at layout level to catch events from other tabs
+  useAuthSync();
+
   return (
     <section className="flex flex-col min-h-screen">
       <Header />

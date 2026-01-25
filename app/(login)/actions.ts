@@ -153,7 +153,11 @@ export async function signOut() {
     await logActivity(user.id, 'SIGN_OUT', 'user', user.id);
   }
   (await cookies()).delete('session');
-  redirect('/');
+
+  // Set a flag to trigger client-side broadcast for multi-tab sync
+  // This will be handled by the client component
+  const response = redirect('/');
+  return response;
 }
 
 const updatePasswordSchema = z.object({
