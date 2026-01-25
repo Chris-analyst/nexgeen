@@ -1,0 +1,84 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db/drizzle';
+import { users, candidateProfiles } from '@/lib/db/schema';
+import { eq, and } from 'drizzle-orm';
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+
+    // Fetch candidate by ID
+    const candidate = await db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        phone: candidateProfiles.phone,
+        location: candidateProfiles.location,
+        skills: candidateProfiles.skills,
+        employmentType: candidateProfiles.employmentType,
+        availabilityStatus: candidateProfiles.availabilityStatus,
+        isStudent: candidateProfiles.isStudent,
+        isGraduate: candidateProfiles.isGraduate,
+        about: candidateProfiles.about,
+        experience: candidateProfiles.experience,
+        education: candidateProfiles.education,
+        portfolioUrl: candidateProfiles.portfolioUrl,
+        githubUrl: candidateProfiles.githubUrl,
+        linkedinUrl: candidateProfiles.linkedinUrl,
+      })
+      .from(users)
+      .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))
+      .where(eq(users.id, id))
+      .limit(1);
+
+    if (!candidate || candidate.length === 0) {
+      return NextResponse.json(
+        { error: 'Candidate not found' },
+        { status: 404 }
+      );
+    }
+
+    const candidateData = candidate[0];
+
+    // Anonymize data for public view
+    const nameParts = (candidateData.name || '').split(' ');
+    const firstName = nameParts[0] || '';
+    const lastName = nameParts[nameParts.length - 1] || '';
+    const anonymizedName = `${firstName} ${lastName.charAt(0)}${'*'.repeat(Math.min(lastName.length - 1, 6))}`;
+
+    const emailParts = (candidateData.email || '').split('@');
+    const emailLocal = emailParts[0] || '';
+    const emailDomain = emailParts[1] || '';
+    const anonymizedEmail = `${emailLocal.charAt(0)}***@${emailDomain}`;
+
+    // Anonymize phone: ****-0102 format
+    const anonymizedPhone = candidateData.phone
+      ? `****-${candidateData.phone.slice(-4)}`
+      : null;
+
+    return NextResponse.json({
+      ...candidateData,
+      name: anonymizedName,
+      email: anonymizedEmail,
+      phone: anonymizedPhone,
+    });
+  } catch (error) {
+    console.error('[API] Error fetching candidate:', error);
+    console.error('[API] Error details:', {
+      message: error instanceof Error ? error.message : 'Unknown error',
+      stack: error instanceof Error ? error.stack : undefined,
+      error: error
+    });
+    return NextResponse.json(
+      {
+        error: 'Failed to fetch candidate',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      },
+      { status: 500 }
+    );
+  }
+}
