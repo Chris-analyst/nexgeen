@@ -34,6 +34,10 @@ export const checkoutAction = async (formData: FormData) => {
       redirect('/programs?error=checkout_failed');
     }
   } catch (error) {
+    // Don't catch NEXT_REDIRECT errors - they're part of Next.js's redirect mechanism
+    if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
+      throw error;
+    }
     console.error('Checkout error:', error);
     redirect('/programs?error=' + encodeURIComponent(error instanceof Error ? error.message : 'Unknown error'));
   }
