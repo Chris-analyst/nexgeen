@@ -1,15 +1,15 @@
 import { db } from '@/lib/db/drizzle';
 import { users, programs, enrollments } from '@/lib/db/schema';
-import { hash } from 'bcryptjs';
+import { hashPassword } from '@/lib/auth/session';
 
 async function createTestData() {
   const timestamp = Date.now();
 
   // 1. Create test user
-  const hashedPassword = await hash('Test1234!', 10);
+  const passwordHash = await hashPassword('Test1234!');
   const [user] = await db.insert(users).values({
     email: `feature153_${timestamp}@test.com`,
-    password_hash: hashedPassword,
+    passwordHash: passwordHash,
     name: `Feature 153 Test User`,
     role: 'student',
   }).returning();

@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db/drizzle';
-import { lessons } from '@/lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { lessons, lessonProgress } from '@/lib/db/schema';
+import { eq, and } from 'drizzle-orm';
+import { getUser } from '@/lib/db/queries';
+import { LessonCompleteButton } from '@/components/lesson-complete-button';
 
 interface LessonPageProps {
   params: {
@@ -11,20 +13,125 @@ interface LessonPageProps {
 
 export default async function LessonPage({ params }: LessonPageProps) {
   const lessonId = params.id;
+  const user = await getUser();
 
-  // Try using findFirst
-  const lesson = await db.query.lessons.findFirst({
-    where: eq(lessons.id, lessonId),
-  });
+  // Get lesson details (simple query without nested relations to avoid RSC serialization issues)
+  const lessonResults = await db
+    .select()
+    .from(lessons)
+    .where(eq(lessons.id, lessonId))
+    .limit(1);
 
-  if (!lesson) {
+  if (lessonResults.length === 0) {
     notFound();
   }
 
+  const lesson = lessonResults[0];
+
+  // Check if lesson is already completed by this user
+  let isCompleted = false;
+  if (user) {
+    const progressResults = await db
+      .select()
+      .from(lessonProgress)
+      .where(
+        and(
+          eq(lessonProgress.userId, user.id),
+          eq(lessonProgress.lessonId, lessonId)
+        )
+      )
+      .limit(1);
+
+    // Safely handle empty results to avoid RSC serialization issues
+    if (progressResults.length > 0) {
+      const progress = progressResults[0];
+      isCompleted = progress.isCompleted === true;
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-4xl font-bold">{lesson.title}</h1>
-      <p className="mt-4">This lesson requires enrollment to access.</p>
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-4xl mx-auto p-8">
+        {/* Lesson Header */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <div className="flex items-start justify-between">
+            <div className="flex-1">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                {lesson.title}
+              </h1>
+              <p className="text-sm text-gray-600">
+                Duration: {lesson.durationMinutes} minutes
+              </p>
+            </div>
+            {isCompleted && (
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                ✓ Completed
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Mark as Complete Button */}
+        {user && (
+          <LessonCompleteButton
+            lessonId={lessonId}
+            isCompleted={isCompleted}
+          />
+        )}
+
+        {/* Lesson Content */}
+        <div className="bg-white rounded-lg shadow-sm p-8">
+          {/* Video Embed */}
+          {lesson.videoUrl && (
+            <div className="mb-8">
+              <div className="aspect-video bg-gray-900 rounded-lg overflow-hidden">
+                <iframe
+                  src={lesson.videoUrl.replace('watch?v=', 'embed/')}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Lesson Content */}
+          <div className="prose max-w-none">
+            <div className="whitespace-pre-wrap">{lesson.content}</div>
+          </div>
+
+          {/* Resources */}
+          {lesson.resources && typeof lesson.resources === 'object' && Object.keys(lesson.resources).length > 0 && (
+            <div className="mt-8 p-4 bg-blue-50 rounded-lg">
+              <h3 className="font-semibold text-blue-900 mb-2">Lesson Resources</h3>
+              <ul className="space-y-1 text-sm text-blue-800">
+                {Object.entries(lesson.resources).map(([key, value]) => (
+                  <li key={key}>
+                    <a href={value as string} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                      {key}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* Authentication Notice */}
+        {!user && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mt-6 text-center">
+            <p className="text-yellow-800 mb-4">
+              Please sign in to track your progress and mark lessons as complete.
+            </p>
+            <a
+              href={`/sign-in?returnTo=%2Flessons%2F${lessonId}`}
+              className="inline-block bg-yellow-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-700 transition-colors"
+            >
+              Sign In
+            </a>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

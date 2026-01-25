@@ -4,7 +4,11 @@ import { getUser } from '@/lib/db/queries';
 import { eq } from 'drizzle-orm';
 import { ProgramsList } from '@/components/programs/programs-list';
 
-export default async function ProgramsPage() {
+export default async function ProgramsPage({
+  searchParams,
+}: {
+  searchParams: { error?: string };
+}) {
   const user = await getUser();
   const programList = await db.select().from(programs).where(eq(programs.isPublished, true));
 
@@ -20,5 +24,11 @@ export default async function ProgramsPage() {
     })
   );
 
-  return <ProgramsList programs={programsWithPrices} isAuthenticated={!!user} />;
+  return (
+    <ProgramsList
+      programs={programsWithPrices}
+      isAuthenticated={!!user}
+      error={searchParams.error}
+    />
+  );
 }

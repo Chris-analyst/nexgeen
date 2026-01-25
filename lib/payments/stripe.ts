@@ -1,5 +1,8 @@
 import Stripe from 'stripe';
 import { getUser } from '@/lib/db/queries';
+import { db } from '@/lib/db/drizzle';
+import { enrollments } from '@/lib/db/schema';
+import { eq, and } from 'drizzle-orm';
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-04-30.basil'
@@ -22,6 +25,22 @@ export async function createProgramCheckoutSession({
 
   if (!user) {
     throw new Error('User not authenticated');
+  }
+
+  // Check if user is already enrolled in this program
+  const existingEnrollment = await db
+    .select()
+    .from(enrollments)
+    .where(
+      and(
+        eq(enrollments.userId, user.id),
+        eq(enrollments.programId, programId)
+      )
+    )
+    .limit(1);
+
+  if (existingEnrollment.length > 0) {
+    throw new Error('You are already enrolled in this program');
   }
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
