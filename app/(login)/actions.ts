@@ -23,6 +23,7 @@ import {
   generateVerificationUrl,
   logVerificationEmail
 } from '@/lib/auth/email-verification';
+import { isValidRedirectUrl } from '@/lib/security/url-validation';
 
 async function logActivity(
   userId: string,
@@ -49,10 +50,14 @@ const signInSchema = z.object({
 export const signIn = validatedAction(signInSchema, async (data, formData) => {
   const { email, password } = data;
 
-  // Extract redirect URLs from formData if present
+  // Extract and validate redirect URLs from formData if present
   // Priority: returnTo (user's intended destination) > redirect (middleware's protected route) > default
   const returnTo = formData.get('returnTo') as string | null;
   const redirectTo = formData.get('redirect') as string | null;
+
+  // Validate redirect URLs to prevent open redirect attacks
+  const safeReturnTo = isValidRedirectUrl(returnTo);
+  const safeRedirectTo = isValidRedirectUrl(redirectTo);
 
   const [foundUser] = await db
     .select()
@@ -86,9 +91,9 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
     logActivity(foundUser.id, 'SIGN_IN', 'user', foundUser.id)
   ]);
 
-  // Redirect to returnTo if present, otherwise redirect, otherwise default to /dashboard
-  // The returnTo/redirect parameters are consumed (single-use) and won't persist
-  redirect(returnTo || redirectTo || '/dashboard');
+  // Redirect to safeReturnTo if present, otherwise safeRedirectTo, otherwise default to /dashboard
+  // The returnTo/redirect parameters are validated and consumed (single-use)
+  redirect(safeReturnTo || safeRedirectTo || '/dashboard');
 });
 
 const signUpSchema = z.object({
@@ -100,10 +105,14 @@ const signUpSchema = z.object({
 export const signUp = validatedAction(signUpSchema, async (data, formData) => {
   const { email, password, name } = data;
 
-  // Extract redirect URLs from formData if present
+  // Extract and validate redirect URLs from formData if present
   // Priority: returnTo (user's intended destination) > redirect (middleware's protected route) > default
   const returnTo = formData.get('returnTo') as string | null;
   const redirectTo = formData.get('redirect') as string | null;
+
+  // Validate redirect URLs to prevent open redirect attacks
+  const safeReturnTo = isValidRedirectUrl(returnTo);
+  const safeRedirectTo = isValidRedirectUrl(redirectTo);
 
   const existingUser = await db
     .select()
@@ -156,8 +165,8 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     setSession(createdUser)
   ]);
 
-  // Redirect to returnTo if present, otherwise redirect, otherwise default to /dashboard
-  redirect(returnTo || redirectTo || '/dashboard');
+  // Redirect to safeReturnTo if present, otherwise safeRedirectTo, otherwise default to /dashboard
+  redirect(safeReturnTo || safeRedirectTo || '/dashboard');
 });
 
 export async function signOut() {

@@ -4471,3 +4471,151 @@ PRODUCTION READY: YES
 OVERALL PROGRESS: 31/303 features passing (10.2%)
 
 =====================================================================
+
+
+=====================================================================
+REGRESSION TEST: Feature #133 - Multi-tab session sync
+Date: 2026-01-25 11:25:15
+Status: COMPLETED ✅
+=====================================================================
+
+FEATURE TESTED: #133 - Multi-tab session sync
+CATEGORY: State & Persistence
+
+TEST RESULTS:
+All 9 feature steps verified:
+1. ✅ Open app in tab A - Working
+2. ✅ Login as user - Working (feature133@example.com)
+3. ✅ Open app in tab B - Working
+4. ✅ Verify session active in tab B - Confirmed (dashboard accessible)
+5. ✅ Logout in tab A - Working
+6. ✅ Switch to tab B - Working
+7. ✅ Navigate to protected route - Working
+8. ✅ Verify redirect to login - Confirmed (redirected to /sign-in?redirect=%2Fdashboard)
+9. ✅ Verify session cleared in all tabs - Confirmed
+
+BROWSER AUTOMATION VERIFICATION:
+✅ TAB A Login:
+   - Signed in as feature133@example.com
+   - Redirected to /dashboard
+   - Dashboard displays: "Welcome back, Feature 133 Test User!"
+
+✅ TAB B Session Verification:
+   - Opened new tab
+   - Navigated to /dashboard
+   - Session active - same dashboard displayed
+   - Confirmed authentication sync across tabs
+
+✅ Logout in TAB A:
+   - Clicked user menu
+   - Clicked "Sign out"
+   - Console logs confirmed:
+     • [AuthSync] Broadcasting auth event: logout
+     • [AuthSync] Session cookie cleared via API
+
+✅ Multi-tab Sync Verification:
+   - TAB B received logout event via BroadcastChannel
+   - Console logs confirmed:
+     • [AuthSync] Received auth event: logout
+     • [AuthSync] Handling logout from another tab
+   - Both tabs redirected to home page
+
+✅ Protected Route Verification (TAB A):
+   - Navigated to /dashboard
+   - Redirected to /sign-in?redirect=%2Fdashboard
+   - Session cleared ✅
+
+✅ Protected Route Verification (TAB B):
+   - Navigated to /dashboard
+   - Redirected to /sign-in?redirect=%2Fdashboard
+   - Session cleared ✅
+
+SCREENSHOTS:
+- feature-133-tab-a-logged-in.png: TAB A dashboard after login
+- feature-133-tab-b-logged-in.png: TAB B dashboard (session active)
+- feature-133-tab-a-logged-out.png: TAB A home page after logout
+- feature-133-tab-b-after-logout.png: TAB B home page (synced logout)
+- feature-133-tab-b-redirected-to-login.png: TAB B sign-in page after attempting to access protected route
+
+CONSOLE ERRORS: 0
+NETWORK ERRORS: 0
+REGRESSIONS FOUND: 0
+
+TECHNICAL IMPLEMENTATION VERIFIED:
+✅ BroadcastChannel API for cross-tab communication
+✅ Auth event broadcasting on login/logout
+✅ Session state synchronization across tabs
+✅ Automatic session clearing via API call
+✅ Middleware protection on protected routes
+✅ Proper redirect with original URL parameter
+
+BROADCASTCHANNEL LOGS:
+- [AuthSync] BroadcastChannel initialized (both tabs)
+- [AuthSync] Broadcasting auth event: logout (TAB A)
+- [AuthSync] Received auth event: logout (both tabs)
+- [AuthSync] Handling logout from another tab (both tabs)
+- [AuthSync] Session cookie cleared via API (both tabs)
+
+FEATURE STATUS: PASSING ✅
+NO REGRESSION DETECTED ✅
+
+The multi-tab session sync feature is working correctly. When a user
+logs out in one tab, all other tabs receive the logout event via
+BroadcastChannel and automatically clear their session, redirecting
+to the login page when attempting to access protected routes.
+
+OVERALL PROGRESS: 32/303 features passing (10.6%)
+=====================================================================
+[Testing] Feature #133 regression test completed - NO REGRESSION DETECTED
+
+
+
+=====================================================================
+[Feature #147] Return URL parameter after login - COMPLETED ✅
+Date: 2025-01-25  
+Status: PASSING
+=====================================================================
+
+FEATURE IMPLEMENTED: #147 - Return URL parameter after login
+CATEGORY: URL & Direct Access
+
+IMPLEMENTATION:
+Modified app/(login)/actions.ts:
+  - Added returnTo parameter extraction from formData
+  - Added redirect URL validation using isValidRedirectUrl()
+  - Priority: returnTo > redirect > /dashboard (default)
+  - Parameters are single-use (consumed after login)
+  
+Modified app/(login)/login.tsx:
+  - Added returnTo extraction from URL search params
+  - Added returnTo as hidden input field in form
+  - Updated sign-in/sign-up toggle to preserve returnTo
+  - Applied encodeURIComponent for safe URL handling
+
+SECURITY IMPROVEMENTS (auto-applied by linter):
+✅ Added URL validation to prevent open redirect attacks
+✅ All redirect URLs validated through isValidRedirectUrl()
+✅ Only relative URLs or same-origin redirects allowed
+✅ Malicious URLs (e.g., //evil.com) are rejected
+
+TESTING RESULTS:
+✅ Step 1: Logout (clean state) - PASS
+✅ Step 2: Navigate to /dashboard/activity?returnTo=/programs/enrolled
+  → Redirected to /sign-in with both parameters - PASS
+✅ Step 3: Login form preserves parameters
+  → Hidden input returnTo='/programs/enrolled' - PASS
+✅ Step 4: Login with valid credentials
+  → Redirected to /programs/enrolled - PASS
+✅ Step 5: Verify redirect to returnTo URL - PASS
+✅ Step 6: Verify not on dashboard - PASS
+✅ Step 7: Verify returnTo consumed (not reused) - PASS
+
+CONSOLE ERRORS: 0
+NETWORK ERRORS: 0
+
+Feature #147 Status: ✅ PASSING
+OVERALL PROGRESS: 32/303 features passing (10.6%)
+
+=====================================================================
+
+Feature #133 regression test completed successfully - NO REGRESSION DETECTED

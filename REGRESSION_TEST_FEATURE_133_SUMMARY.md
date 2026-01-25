@@ -1,11 +1,11 @@
 # Regression Test Summary - Feature #133
 ## Multi-tab Session Sync
 
-**Date:** 2025-01-25
+**Date:** 2025-01-25 (Latest Retest)
 **Feature ID:** #133
 **Feature Name:** Multi-tab session sync
 **Category:** State & Persistence
-**Test Result:** ✅ **PASSING** - No Regression Detected
+**Test Result:** ✅ **PASSING** - No Regression Detected (Confirmed Again)
 
 ---
 
@@ -240,4 +240,44 @@ The regression test confirms that:
 - **Test Type:** Regression Test
 - **Testing Agent:** Claude (Testing Agent)
 - **Feature ID:** #133
-- **Overall Progress:** 21/303 features passing (6.9%)
+- **Overall Progress:** 32/303 features passing (10.6%)
+
+---
+
+## Latest Test Results (2025-01-25)
+
+### Additional Verification Completed
+
+**Test Method:** Playwright MCP Browser Automation
+**Tabs Used:** 2 (TAB A and TAB B)
+**Test User:** feature133@example.com
+
+#### New Screenshots Captured
+1. **feature-133-tab-a-logged-in.png** - TAB A dashboard after login
+2. **feature-133-tab-b-logged-in.png** - TAB B dashboard (session active)
+3. **feature-133-tab-a-logged-out.png** - TAB A home page after logout
+4. **feature-133-tab-b-after-logout.png** - TAB B home page (synced logout)
+5. **feature-133-tab-b-redirected-to-login.png** - TAB B sign-in page
+
+#### BroadcastChannel Verification
+Console logs confirmed proper cross-tab communication:
+```
+[AuthSync] BroadcastChannel initialized (both tabs)
+[AuthSync] Broadcasting auth event: logout (TAB A)
+[AuthSync] Received auth event: logout (both tabs)
+[AuthSync] Handling logout from another tab (both tabs)
+[AuthSync] Session cookie cleared via API (both tabs)
+```
+
+#### All 9 Verification Steps: PASSED ✅
+1. ✅ Open app in tab A
+2. ✅ Login as user
+3. ✅ Open app in tab B
+4. ✅ Verify session active in tab B
+5. ✅ Logout in tab A
+6. ✅ Switch to tab B
+7. ✅ Navigate to protected route
+8. ✅ Verify redirect to login
+9. ✅ Verify session cleared in all tabs
+
+**CONCLUSION: Feature #133 continues to work perfectly. NO REGRESSION DETECTED.**

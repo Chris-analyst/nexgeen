@@ -2,28 +2,52 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { users, candidateProfiles } from '@/lib/db/schema';
 import { eq, like, or, and, sql } from 'drizzle-orm';
+import { sanitizeUrlParam } from '@/lib/security/url-validation';
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const skills = searchParams.get('skills');
-    const location = searchParams.get('location');
-    const employmentType = searchParams.get('employmentType');
-    const availabilityStatus = searchParams.get('availabilityStatus');
-    const isStudent = searchParams.get('isStudent');
+    const skills = sanitizeUrlParam(searchParams.get('skills'));
+    const location = sanitizeUrlParam(searchParams.get('location'));
+    const employmentType = sanitizeUrlParam(searchParams.get('employmentType'));
+    const availabilityStatus = sanitizeUrlParam(searchParams.get('availabilityStatus'));
+    const isStudent = sanitizeUrlParam(searchParams.get('isStudent'));
+
+    // Validate employment type enum
+    const validEmploymentTypes = ['full_time', 'contract', 'freelance', 'open_to_all'];
+    if (employmentType && !validEmploymentTypes.includes(employmentType)) {
+      return NextResponse.json(
+        { error: 'Invalid employment type' },
+        { status: 400 }
+      );
+    }
+
+    // Validate availability status enum
+    const validAvailabilityStatuses = ['available', 'not_available', 'employed'];
+    if (availabilityStatus && !validAvailabilityStatuses.includes(availabilityStatus)) {
+      return NextResponse.json(
+        { error: 'Invalid availability status' },
+        { status: 400 }
+      );
+    }
 
     // Build filter conditions
     const conditions = [];
 
     if (skills) {
       // Filter by skills (JSON array contains the skill)
-      conditions.push(
-        sql`${candidateProfiles.skills}::jsonb ? ${skills}`
-      );
+      // Sanitize skills to prevent JSON injection
+      const sanitizedSkills = skills.replace(/[^\w\s-]/g, '');
+      if (sanitizedSkills) {
+        conditions.push(
+          sql`${candidateProfiles.skills}::jsonb ? ${sanitizedSkills}`
+        );
+      }
     }
 
     if (location) {
       // Case-insensitive partial match on location
+      // Drizzle's like() function handles escaping, but we've sanitized above
       conditions.push(
         like(candidateProfiles.location, `%${location}%`)
       );

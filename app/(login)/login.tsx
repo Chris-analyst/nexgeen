@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { CircleIcon, Loader2 } from 'lucide-react';
 import { signIn, signUp } from './actions';
 import { ActionState } from '@/lib/auth/middleware';
+import { isValidRedirectUrl } from '@/lib/security/url-validation';
 
 export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const searchParams = useSearchParams();
@@ -17,6 +18,11 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const priceId = searchParams.get('priceId');
   const inviteId = searchParams.get('inviteId');
   const errorParam = searchParams.get('error');
+
+  // Sanitize redirect parameters to prevent open redirect attacks
+  const safeRedirect = isValidRedirectUrl(redirect);
+  const safeReturnTo = isValidRedirectUrl(returnTo);
+
   const [state, formAction, pending] = useActionState<ActionState, FormData>(
     mode === 'signin' ? signIn : signUp,
     { error: '' }
@@ -63,8 +69,8 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <form className="space-y-6" action={formAction}>
-          <input type="hidden" name="redirect" value={redirect || ''} />
-          <input type="hidden" name="returnTo" value={returnTo || ''} />
+          <input type="hidden" name="redirect" value={safeRedirect || ''} />
+          <input type="hidden" name="returnTo" value={safeReturnTo || ''} />
           <input type="hidden" name="priceId" value={priceId || ''} />
           <input type="hidden" name="inviteId" value={inviteId || ''} />
           {mode === 'signup' && (
@@ -188,8 +194,8 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
           <div className="mt-6">
             <Link
               href={`${mode === 'signin' ? '/sign-up' : '/sign-in'}${
-                redirect ? `?redirect=${encodeURIComponent(redirect)}` : ''
-              }${returnTo ? `&returnTo=${encodeURIComponent(returnTo)}` : ''}${
+                safeRedirect ? `?redirect=${encodeURIComponent(safeRedirect)}` : ''
+              }${safeReturnTo ? `&returnTo=${encodeURIComponent(safeReturnTo)}` : ''}${
                 priceId ? `&priceId=${priceId}` : ''
               }`}
               className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-full shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E5FF]"
