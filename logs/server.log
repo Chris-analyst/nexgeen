@@ -908,3 +908,22 @@ If you did not create an account, please ignore this email.
  POST /dashboard/general 200 in 157ms
  GET /dashboard/general 200 in 187ms
  GET /api/user 200 in 78ms
+ ✓ Compiled in 185ms
+ ✓ Compiled middleware in 100ms
+ ✓ Compiled in 11ms
+ GET /sign-in 200 in 281ms
+ ✓ Compiled /sign-in in 3ms
+ ✓ Compiled /dashboard/general in 1ms
+ GET /sign-in 200 in 43ms
+ GET /sign-in 200 in 94ms
+ GET /sign-in 200 in 28ms
+ GET /sign-in 200 in 24ms
+ GET /sign-in 200 in 22ms
+ GET /sign-in 200 in 10ms
+ GET /sign-in 200 in 9ms
+ GET /sign-in 200 in 9ms
+ GET /sign-in 200 in 9ms
+ GET /dashboard/general 200 in 857ms
+ GET /dashboard/general 200 in 558ms
+ GET /dashboard/general 200 in 592ms
+ GET /dashboard/general 200 in 505ms
