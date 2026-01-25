@@ -49,6 +49,9 @@ const signInSchema = z.object({
 export const signIn = validatedAction(signInSchema, async (data, formData) => {
   const { email, password } = data;
 
+  // Extract redirect URL from formData if present
+  const redirectTo = formData.get('redirect') as string | null;
+
   const [foundUser] = await db
     .select()
     .from(users)
@@ -81,7 +84,9 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
     logActivity(foundUser.id, 'SIGN_IN', 'user', foundUser.id)
   ]);
 
-  redirect('/dashboard');
+  // Redirect to the specified URL or default to /dashboard
+  // The redirect parameter is consumed (single-use) and won't persist
+  redirect(redirectTo || '/dashboard');
 });
 
 const signUpSchema = z.object({
@@ -92,6 +97,9 @@ const signUpSchema = z.object({
 
 export const signUp = validatedAction(signUpSchema, async (data, formData) => {
   const { email, password, name } = data;
+
+  // Extract redirect URL from formData if present
+  const redirectTo = formData.get('redirect') as string | null;
 
   const existingUser = await db
     .select()
@@ -144,7 +152,8 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     setSession(createdUser)
   ]);
 
-  redirect('/dashboard');
+  // Redirect to the specified URL or default to /dashboard
+  redirect(redirectTo || '/dashboard');
 });
 
 export async function signOut() {

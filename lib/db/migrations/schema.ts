@@ -1,4 +1,4 @@
-import { pgTable, index, foreignKey, uuid, varchar, date, integer, text, timestamp, uniqueIndex, unique, numeric, boolean, jsonb, pgEnum } from "drizzle-orm/pg-core"
+import { pgTable, index, foreignKey, uuid, varchar, date, integer, text, timestamp, uniqueIndex, unique, numeric, boolean, jsonb, serial, pgEnum } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 export const applicationStatus = pgEnum("application_status", ['pending', 'approved', 'rejected', 'waitlisted'])
@@ -339,3 +339,11 @@ export const activityLogs = pgTable("activity_logs", {
 			name: "activity_logs_user_id_users_id_fk"
 		}).onDelete("cascade"),
 ]);
+
+export const drizzleMigrations = pgTable("drizzle_migrations", {
+	id: serial().primaryKey().notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	name: text().notNull(),
+	hash: text().notNull(),
+	createdBy: text("created_by").default('unknown'),
+});
