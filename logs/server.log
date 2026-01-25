@@ -685,3 +685,14 @@ If you did not create an account, please ignore this email.
 [Middleware] Protected route + invalid session, redirecting with error
 [Middleware] Path: /sign-in Protected: false Has session: false
  GET /sign-in?redirect=%2Fdashboard&error=session_expired 200 in 46ms
+[Middleware] Path: /sign-in Protected: false Has session: false
+ GET /sign-in 200 in 65ms
+[Middleware] Path: /sign-in Protected: false Has session: false
+[Middleware] Path: /dashboard Protected: true Has session: true
+[Middleware] Session valid for user: 0016eea7-3727-4844-a317-c49930bb56fd
+ GET /dashboard 200 in 150ms
+ POST /sign-in 303 in 366ms
+ GET /api/user 200 in 465ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 5ms
+ ✓ Compiled in 33ms

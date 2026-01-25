@@ -9,11 +9,8 @@ export async function middleware(request: NextRequest) {
   const sessionCookie = request.cookies.get('session');
   const isProtectedRoute = pathname.startsWith(protectedRoutes);
 
-  console.log('[Middleware] Path:', pathname, 'Protected:', isProtectedRoute, 'Has session:', !!sessionCookie);
-
   // If trying to access protected route without session, redirect to login
   if (isProtectedRoute && !sessionCookie) {
-    console.log('[Middleware] No session cookie, redirecting to login');
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
@@ -24,18 +21,15 @@ export async function middleware(request: NextRequest) {
   if (sessionCookie) {
     try {
       // Verify the token - will throw if expired
-      const decoded = await verifyToken(sessionCookie.value);
-      console.log('[Middleware] Session valid for user:', decoded.user?.id);
+      await verifyToken(sessionCookie.value);
 
       // Session is valid, continue
       return NextResponse.next();
     } catch (error) {
       // Session is expired or invalid
-      console.error('[Middleware] Session verification failed:', error);
 
       // If trying to access protected route, redirect to login with session expired message
       if (isProtectedRoute) {
-        console.log('[Middleware] Protected route + invalid session, redirecting with error');
         const url = request.nextUrl.clone();
         url.pathname = '/sign-in';
         url.searchParams.set('redirect', pathname);
