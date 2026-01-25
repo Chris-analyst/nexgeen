@@ -34,7 +34,7 @@ async function getCandidate(id: string): Promise<Candidate | null> {
     });
 
     if (!response.ok) {
-      if (response.status === 404) {
+      if (response.status === 404 || response.status === 400) {
         return null;
       }
       throw new Error('Failed to fetch candidate');
