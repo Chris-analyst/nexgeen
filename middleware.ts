@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken } from '@/lib/auth/session';
+import { verifyToken, shouldRefreshSession, createNewSessionToken } from '@/lib/auth/session';
 
 const protectedRoutes = '/dashboard';
 
@@ -9,23 +9,67 @@ export async function middleware(request: NextRequest) {
   const sessionCookie = request.cookies.get('session');
   const isProtectedRoute = pathname.startsWith(protectedRoutes);
 
+  console.log('[Middleware] Path:', pathname, 'Has session:', !!sessionCookie);
+
   // If trying to access protected route without session, redirect to login
   if (isProtectedRoute && !sessionCookie) {
+    console.log('[Middleware] No session on protected route, redirecting to login');
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
     return NextResponse.redirect(url);
   }
 
-  // If session exists, verify it's still valid
+  // If session exists, verify it's still valid and refresh if needed
   if (sessionCookie) {
     try {
       // Verify the token - will throw if expired
       await verifyToken(sessionCookie.value);
+      console.log('[Middleware] Token verified successfully');
 
-      // Session is valid, continue
-      return NextResponse.next();
+      // Session is valid - check if we need to refresh it
+      // (if within 24 hours of expiration)
+      const refreshCheck = await shouldRefreshSession(sessionCookie.value);
+      console.log('[Middleware] Refresh check:', refreshCheck.shouldRefresh, 'User:', refreshCheck.userId);
+
+      if (refreshCheck.shouldRefresh && refreshCheck.userId) {
+        console.log('[Middleware] Token needs refresh, creating new token...');
+        // Token is valid but will expire within 24 hours - refresh it
+        const newToken = await createNewSessionToken(refreshCheck.userId);
+
+        if (newToken) {
+          console.log('[Middleware] New token created, setting cookie');
+          // Calculate new cookie expiration (7 days from now)
+          const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+          // Create response and set the new token
+          const response = NextResponse.next();
+          response.cookies.set('session', newToken, {
+            expires: expiresInSevenDays,
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax',
+          });
+
+          // Add debug header
+          response.headers.set('x-session-refreshed', 'true');
+
+          // Log refresh for debugging (remove in production)
+          console.log('[Session Refresh] SUCCESS - Token refreshed for user:', refreshCheck.userId);
+          return response;
+        } else {
+          console.log('[Middleware] Failed to create new token');
+        }
+      } else {
+        console.log('[Middleware] Token does not need refresh');
+      }
+
+      // No refresh needed, continue normally
+      const response = NextResponse.next();
+      response.headers.set('x-session-refreshed', 'false');
+      return response;
     } catch (error) {
+      console.log('[Middleware] Token verification failed:', error);
       // Session is expired or invalid
 
       // If trying to access protected route, redirect to login with session expired message
@@ -43,6 +87,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  // No session or public route, continue normally
   return NextResponse.next();
 }
 

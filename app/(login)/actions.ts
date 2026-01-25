@@ -103,7 +103,8 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     return {
       error: 'User already exists. Please sign in.',
       email,
-      password
+      password,
+      name
     };
   }
 
@@ -123,7 +124,8 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     return {
       error: 'Failed to create user. Please try again.',
       email,
-      password
+      password,
+      name
     };
   }
 

@@ -927,3 +927,1624 @@ If you did not create an account, please ignore this email.
  GET /dashboard/general 200 in 558ms
  GET /dashboard/general 200 in 592ms
  GET /dashboard/general 200 in 505ms
+ GET /dashboard/general 200 in 581ms
+ GET /dashboard/general 200 in 556ms
+ GET /dashboard/general 200 in 192ms
+ GET /dashboard/general 200 in 173ms
+ GET /dashboard/general 200 in 134ms
+ GET /dashboard/general 200 in 123ms
+ ✓ Compiled middleware in 6ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 39ms
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 37ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 50ms
+ ✓ Compiled /sign-in in 114ms
+ GET /sign-in 200 in 219ms
+ GET /sign-in 200 in 30ms
+ GET /sign-in 200 in 22ms
+ GET /sign-in 200 in 27ms
+ GET /sign-in 200 in 35ms
+ GET /sign-in 200 in 21ms
+ GET /sign-in 200 in 26ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 18ms
+ GET /dashboard/general 200 in 694ms
+ GET /dashboard/general 200 in 467ms
+ GET /dashboard/general 200 in 454ms
+ GET /dashboard/general 200 in 446ms
+ GET /dashboard/general 200 in 490ms
+ GET /dashboard/general 200 in 91ms
+ GET /dashboard/general 200 in 125ms
+ GET /dashboard/general 200 in 87ms
+ GET /dashboard/general 200 in 94ms
+ GET /dashboard/general 200 in 503ms
+ GET /sign-in 200 in 109ms
+ POST /sign-in 200 in 487ms
+ ✓ Compiled / in 6ms
+ GET / 200 in 176ms
+ GET /sign-in 200 in 62ms
+ ✓ Compiled /dashboard in 5ms
+ GET /dashboard 200 in 551ms
+ POST /sign-in 303 in 764ms
+ GET /api/user 200 in 492ms
+ GET /dashboard 200 in 148ms
+ POST /sign-in 303 in 362ms
+ GET /api/user 200 in 81ms
+ ✓ Compiled middleware in 1ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /dashboard 200 in 626ms
+ GET /dashboard 200 in 802ms
+ GET /dashboard 200 in 648ms
+ GET /dashboard 200 in 625ms
+ GET /dashboard 200 in 828ms
+ GET /dashboard 200 in 648ms
+ GET /dashboard 200 in 650ms
+ GET /dashboard 200 in 621ms
+ GET /dashboard 200 in 665ms
+ GET /dashboard 200 in 605ms
+ GET /dashboard 200 in 666ms
+ GET /dashboard 200 in 635ms
+ GET /dashboard 200 in 221ms
+ GET /dashboard 200 in 204ms
+ GET /dashboard 200 in 233ms
+ GET /dashboard 200 in 225ms
+ GET /dashboard 200 in 229ms
+ GET /dashboard 200 in 231ms
+ GET /dashboard 200 in 235ms
+ GET /dashboard 200 in 269ms
+ GET /dashboard 200 in 267ms
+ GET /dashboard 200 in 294ms
+ GET /dashboard 200 in 278ms
+ GET /dashboard 200 in 271ms
+ GET /dashboard 200 in 343ms
+ GET /dashboard 200 in 307ms
+ GET /dashboard 200 in 289ms
+ GET /dashboard 200 in 290ms
+ GET /dashboard 200 in 293ms
+ GET /dashboard 200 in 296ms
+ GET /dashboard 200 in 293ms
+ GET /dashboard 200 in 271ms
+ GET /dashboard 200 in 275ms
+ GET /dashboard 200 in 274ms
+ GET /dashboard 200 in 293ms
+ GET /dashboard 200 in 282ms
+ GET /dashboard 200 in 307ms
+ GET /dashboard 200 in 327ms
+ GET /dashboard 200 in 325ms
+ GET /dashboard 200 in 282ms
+ GET /dashboard 200 in 326ms
+ GET /dashboard 200 in 313ms
+ GET /dashboard 200 in 322ms
+ GET /dashboard 200 in 282ms
+ GET /dashboard 200 in 330ms
+ GET /dashboard 200 in 356ms
+ GET /dashboard 200 in 360ms
+ GET /dashboard 200 in 346ms
+ GET /dashboard 200 in 434ms
+ GET /dashboard 200 in 416ms
+ GET /dashboard 200 in 399ms
+ GET /dashboard 200 in 367ms
+ GET /dashboard 200 in 399ms
+ GET /dashboard 200 in 368ms
+ GET /dashboard 200 in 349ms
+ GET /dashboard 200 in 344ms
+ GET /dashboard 200 in 349ms
+ GET /dashboard 200 in 311ms
+ GET /dashboard 200 in 264ms
+ GET /dashboard 200 in 257ms
+ GET /dashboard 200 in 231ms
+ GET /dashboard 200 in 255ms
+ GET /dashboard 200 in 274ms
+ GET /dashboard 200 in 277ms
+ GET /dashboard 200 in 284ms
+ GET /dashboard 200 in 303ms
+ GET /dashboard 200 in 353ms
+ GET /dashboard 200 in 323ms
+ GET /dashboard 200 in 314ms
+ GET /dashboard 200 in 345ms
+ GET /dashboard 200 in 314ms
+ GET /dashboard 200 in 345ms
+ GET /dashboard 200 in 275ms
+ GET /dashboard 200 in 272ms
+ GET /dashboard 200 in 267ms
+ GET /dashboard 200 in 267ms
+ GET /dashboard 200 in 273ms
+ GET /dashboard 200 in 226ms
+ GET /dashboard 200 in 241ms
+ GET /dashboard 200 in 252ms
+ GET /dashboard 200 in 258ms
+ GET /dashboard 200 in 284ms
+ GET /dashboard 200 in 268ms
+ GET /dashboard 200 in 268ms
+ GET /dashboard 200 in 281ms
+ GET /dashboard 200 in 263ms
+ GET /dashboard 200 in 227ms
+ GET /dashboard 200 in 214ms
+ GET /dashboard 200 in 220ms
+ GET /dashboard 200 in 217ms
+ ✓ Compiled /api/debug/session-info in 59ms
+ GET /api/debug/session-info 200 in 83ms
+ ✓ Compiled /_not-found/page in 9ms
+ GET /sign-out 404 in 517ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /sign-out 404 in 189ms
+ GET /sign-out 404 in 481ms
+ GET /sign-out 404 in 415ms
+ GET /sign-out 404 in 531ms
+ GET /sign-out 404 in 419ms
+ GET /sign-out 404 in 430ms
+ GET /sign-out 404 in 435ms
+ GET /sign-out 404 in 88ms
+ GET /sign-out 404 in 87ms
+ GET /sign-out 404 in 85ms
+ GET /sign-out 404 in 79ms
+ GET /sign-out 404 in 80ms
+ GET /sign-out 404 in 78ms
+ GET /sign-out 404 in 85ms
+ GET /sign-out 404 in 78ms
+ GET /sign-out 404 in 86ms
+ GET /sign-out 404 in 81ms
+ GET /sign-out 404 in 81ms
+ GET /sign-out 404 in 87ms
+ GET /sign-out 404 in 95ms
+ GET /sign-out 404 in 88ms
+ GET /sign-out 404 in 94ms
+ GET /sign-out 404 in 101ms
+ GET /sign-out 404 in 434ms
+ GET /sign-out 404 in 94ms
+ GET /sign-out 404 in 143ms
+ GET /sign-out 404 in 127ms
+ GET /sign-out 404 in 122ms
+ GET /sign-out 404 in 146ms
+ GET /sign-out 404 in 138ms
+ GET /sign-out 404 in 92ms
+ GET /sign-out 404 in 83ms
+ GET /sign-out 404 in 81ms
+ GET /sign-out 404 in 83ms
+ GET /sign-out 404 in 87ms
+ GET /sign-out 404 in 83ms
+ GET /sign-out 404 in 81ms
+ GET /sign-out 404 in 82ms
+ GET /sign-out 404 in 87ms
+ GET /sign-out 404 in 85ms
+ GET /sign-out 404 in 83ms
+ GET /sign-out 404 in 84ms
+ GET /sign-out 404 in 115ms
+ GET /sign-out 404 in 88ms
+ GET /sign-out 404 in 106ms
+ GET /sign-out 404 in 68ms
+ GET /sign-out 404 in 82ms
+ GET /sign-out 404 in 116ms
+ GET /sign-in 200 in 172ms
+ ✓ Compiled /api/debug/set-near-expiry-token in 50ms
+ GET /api/debug/set-near-expiry-token 200 in 101ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/debug/set-near-expiry-token 200 in 421ms
+ GET /dashboard 200 in 177ms
+ POST /sign-in 303 in 395ms
+ GET /api/user 200 in 98ms
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:34:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+ GET /dashboard 200 in 263ms
+ GET /api/user 200 in 72ms
+ GET /api/debug/session-info 200 in 20ms
+ ✓ Compiled /programs in 10ms
+ GET /programs 200 in 607ms
+ ✓ Compiled middleware in 4ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 37ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 3f515bc5-bf18-4351-b1fd-baa263a5df31
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 234ms
+ GET /api/user 200 in 73ms
+ GET /api/debug/session-info 200 in 6ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 39ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 34ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-out Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 3f515bc5-bf18-4351-b1fd-baa263a5df31
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /sign-out 404 in 543ms
+ ✓ Compiled /api/debug/test-refresh-flow in 28ms
+ GET /api/debug/test-refresh-flow 307 in 50ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 3ms
+ GET /dashboard 200 in 647ms
+ GET /api/user 200 in 434ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 584ms
+ GET /dashboard 200 in 501ms
+ GET /dashboard 200 in 507ms
+ GET /dashboard 200 in 485ms
+ GET /api/debug/session-info 200 in 21ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 259ms
+ GET /api/user 200 in 88ms
+ GET /api/debug/session-info 200 in 6ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 48ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 40ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:39:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 9ms
+ GET /dashboard 200 in 633ms
+ GET /api/user 200 in 82ms
+ GET /api/debug/session-info 200 in 3ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 14ms
+ GET /sign-up 200 in 181ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature132-test@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImZlYXR1cmUxMzItdGVzdEBleGFtcGxlLmNvbSIsInVzZXJJZCI6IjY1Y2RhY2JmLWQ1ZDYtNDlhNS04ODE3LWUxYTViYjYxZTcxMSIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTgwMzMsImV4cCI6MTc2OTQ0NDQzM30.89CH-KCm8s3GeyAKj3NAYzlPqRFsC5suh5V6GsqwzbE
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 145ms
+ POST /sign-up 303 in 754ms
+ GET /api/user 200 in 72ms
+[Middleware] Path: /sign-out Has session: false
+ GET /sign-out 404 in 25ms
+[Middleware] Path: /sign-out Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-out 404 in 109ms
+ ✓ Compiled middleware in 3ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 30ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:37:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /sign-up 200 in 127ms
+ GET /dashboard 200 in 213ms
+ GET /api/user 200 in 83ms
+ GET /api/debug/session-info 200 in 7ms
+ ✓ Compiled middleware in 4ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 34ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 114ms
+ ✓ Compiled middleware in 3ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 31ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:38:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 210ms
+ GET /api/user 200 in 78ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:38:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 188ms
+ GET /api/debug/session-info 200 in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:38:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 179ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 107ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 107ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:112:56)
+    at async middleware (middleware.ts:38:26)
+  110 |     const { db } = await import('@/lib/db/drizzle');
+  111 |     const { users, eq } = await import('@/lib/db/schema');
+> 112 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  113 |
+  114 |     if (!user) {
+  115 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard 200 in 629ms
+ GET /api/user 200 in 78ms
+ GET /api/debug/session-info 200 in 4ms
+[Middleware] Path: / Has session: false
+ POST / 200 in 45ms
+ ✓ Compiled middleware in 3ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /sign-up in 4ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 518ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 436ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 429ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 462ms
+ GET /sign-up 200 in 447ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604699 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 92ms
+ GET /sign-up 200 in 449ms
+ GET /sign-up 200 in 87ms
+ GET /sign-up 200 in 83ms
+ GET /sign-up 200 in 84ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3434 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:118:56)
+    at async middleware (middleware.ts:38:26)
+  116 |     const { db } = await import('@/lib/db/drizzle');
+  117 |     const { users, eq } = await import('@/lib/db/schema');
+> 118 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  119 |
+  120 |     if (!user) {
+  121 |       return null;
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 7ms
+ GET /dashboard?t=1 200 in 683ms
+ GET /api/user 200 in 490ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3431 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:118:56)
+    at async middleware (middleware.ts:38:26)
+  116 |     const { db } = await import('@/lib/db/drizzle');
+  117 |     const { users, eq } = await import('@/lib/db/schema');
+> 118 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  119 |
+  120 |     if (!user) {
+  121 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=2 200 in 191ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678 threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 146ms
+ ✓ Compiled middleware in 41ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3414, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=1 200 in 620ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /dashboard?t=1 200 in 747ms
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=1 200 in 562ms
+ GET /dashboard?t=1 200 in 706ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3413, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=1 200 in 743ms
+ GET /dashboard?t=1 200 in 720ms
+ GET /dashboard?t=1 200 in 220ms
+ GET /dashboard?t=1 200 in 186ms
+ GET /dashboard?t=1 200 in 154ms
+ GET /dashboard?t=1 200 in 170ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 5ms
+ GET / 200 in 160ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3411, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=3 200 in 208ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 15ms
+ GET /sign-up 200 in 192ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature132-success@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImZlYXR1cmUxMzItc3VjY2Vzc0BleGFtcGxlLmNvbSIsInVzZXJJZCI6IjAxMWQzMThkLThjZGUtNGU3NS1iYTJkLWZlZTBjOTMwZjZmMiIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTgxNzIsImV4cCI6MTc2OTQ0NDU3Mn0.BSd0Wp7ubNOjAU3Vb7poORvWOmbFgJxCeSTV47qLPXY
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 172ms
+ POST /sign-up 303 in 774ms
+ GET /api/user 200 in 480ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3397, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:22:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+Error creating new session token: TypeError: eq is not a function
+    at createNewSessionToken (lib/auth/session.ts:129:56)
+    at async middleware (middleware.ts:38:26)
+  127 |     const { db } = await import('@/lib/db/drizzle');
+  128 |     const { users, eq } = await import('@/lib/db/schema');
+> 129 |     const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+      |                                                        ^
+  130 |
+  131 |     if (!user) {
+  132 |       return null;
+[Middleware] Failed to create new token
+ GET /dashboard?t=reload 200 in 302ms
+ GET /api/user 200 in 82ms
+ GET /api/debug/session-info 200 in 47ms
+[Middleware] Path: /test-animation Has session: false
+ ✓ Compiled /test-animation in 27ms
+ GET /test-animation 200 in 226ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604782, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 120ms
+ ✓ Compiled middleware in 14ms
+[Middleware] Path: /sign-up Has session: true
+ ✓ Compiled in 55ms
+[Middleware] Token verified successfully
+[Middleware] Path: /test-animation Has session: false
+[shouldRefreshSession] Starting check...
+ ✓ Compiled /test-animation in 3ms
+[shouldRefreshSession] secondsUntilExpiry: 604777, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /sign-up in 3ms
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 204ms
+ GET /test-animation 200 in 14ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 31ms
+ GET /test-animation 200 in 13ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 28ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+ GET /test-animation 200 in 23ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 34ms
+ GET /test-animation 200 in 11ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 24ms
+ GET /test-animation 200 in 11ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 445ms
+ GET /sign-up 200 in 592ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 429ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 448ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 430ms
+ GET /sign-up 200 in 105ms
+ GET /sign-up 200 in 88ms
+ GET /sign-up 200 in 89ms
+ GET /sign-up 200 in 449ms
+ GET /sign-up 200 in 89ms
+ ✓ Compiled middleware in 3ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+ ✓ Compiled in 30ms
+[Middleware] Token verified successfully
+ ✓ Compiled /test-animation in 3ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /sign-up in 5ms
+ GET /test-animation 200 in 218ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+ GET /test-animation 200 in 26ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 67ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+ GET /test-animation 200 in 36ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 74ms
+[Middleware] Path: /sign-up Has session: true
+ GET /test-animation 200 in 31ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 46ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+ GET /test-animation 200 in 66ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 25ms
+ GET /test-animation 200 in 20ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 568ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 80ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 506ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 83ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 511ms
+ GET /sign-up 200 in 83ms
+ GET /sign-up 200 in 467ms
+ GET /sign-up 200 in 78ms
+ GET /sign-up 200 in 414ms
+ GET /sign-up 200 in 378ms
+ ✓ Compiled middleware in 6ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+ ✓ Compiled in 41ms
+[Middleware] Token verified successfully
+ ✓ Compiled /test-animation in 4ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ ✓ Compiled /sign-up in 4ms
+ GET /test-animation 200 in 227ms
+[Middleware] Path: /sign-up Has session: true
+ GET /test-animation 200 in 17ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 31ms
+ GET /test-animation 200 in 16ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 33ms
+ GET /test-animation 200 in 30ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 27ms
+ GET /test-animation 200 in 13ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 30ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /test-animation 200 in 19ms
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 506ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 398ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 392ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+ GET /sign-up 200 in 82ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+ GET /sign-up 200 in 83ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 75ms
+ GET /sign-up 200 in 426ms
+ GET /sign-up 200 in 97ms
+ GET /sign-up 200 in 483ms
+ GET /sign-up 200 in 483ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3367, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+[createNewSessionToken] Creating new token for userId: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[createNewSessionToken] Error creating new session token: TypeError: eq is not a function
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 7ms
+ GET /dashboard?t=final-test 200 in 784ms
+ GET /api/user 200 in 455ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604765, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 160ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 3349, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:41.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+[createNewSessionToken] Creating new token for userId: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+ ✓ Compiled /sign-up in 5ms
+ ✓ Compiled in 207ms
+ ✓ Compiled middleware in 12ms
+[createNewSessionToken] Error creating new session token: TypeError: eq is not a function
+[Middleware] Failed to create new token
+ ✓ Compiled /dashboard in 5ms
+ GET /test-animation 200 in 391ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+ ✓ Compiled /test-animation in 3ms
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] secondsUntilExpiry: 3348, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Token expires at: 2026-01-25T17:19:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[Middleware] Path: /test-animation Has session: false
+[shouldRefreshSession] Returning shouldRefresh=true
+[Middleware] Refresh check: true User: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Token needs refresh, creating new token...
+ GET /test-animation 200 in 46ms
+[createNewSessionToken] Creating new token for userId: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+ GET /test-animation 200 in 58ms
+[Middleware] Path: /test-animation Has session: false
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 35ms
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 14ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 22ms
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 16ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 33ms
+[Middleware] Path: /test-animation Has session: false
+ GET /test-animation 200 in 16ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /test-animation 200 in 46ms
+ GET /sign-up 200 in 751ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 93ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[createNewSessionToken] Creating new token, expires at: 2026-02-01T16:23:42.908Z
+ GET /sign-up 200 in 485ms
+[createNewSessionToken] New token created successfully, length: 232
+[Middleware] New token created, setting cookie
+[Session Refresh] SUCCESS - Token refreshed for user: 87f01b9f-1bca-4ca9-9937-7bbdf33603d7
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604750, threshold: 86400
+ GET /sign-up 200 in 109ms
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:42.000Z
+ GET /sign-up 200 in 436ms
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?t=final-test 200 in 738ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] secondsUntilExpiry: 604749, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:22:52.000Z
+ GET /sign-up 200 in 138ms
+ GET /sign-up 200 in 542ms
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 537ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 85ms
+ GET /dashboard?t=final-test 200 in 276ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 554ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?t=final-test 200 in 198ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?t=final-test 200 in 146ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?t=final-test 200 in 578ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:23:42.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:23:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?t=final-test 200 in 680ms
+ GET /dashboard?t=final-test 200 in 634ms
+ GET /dashboard?t=final-test 200 in 611ms
+ GET /dashboard?t=final-test 200 in 233ms
+ GET /dashboard?t=final-test 200 in 656ms
+ GET /dashboard?t=fixed 200 in 313ms
+ GET /api/user 200 in 462ms
+ GET /api/debug/session-info 200 in 44ms

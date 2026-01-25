@@ -60,52 +60,102 @@ export async function setSession(user: NewUser) {
 
 /**
  * Check if session token should be refreshed (within 24 hours of expiry)
- * and refresh it if needed.
+ * and return a new token if needed.
  *
- * @returns {boolean} - true if session was refreshed, false otherwise
+ * This function is designed to work with the middleware's request/response API.
+ *
+ * @param token - The current session token
+ * @returns {object} - { shouldRefresh: boolean, newToken?: string, error?: string }
  */
-export async function refreshSessionIfNeeded(token: string): Promise<boolean> {
+export async function shouldRefreshSession(token: string) {
+  const fs = await import('fs/promises');
+  const logFile = '/tmp/refresh-debug.log';
+
+  const log = async (msg: string) => {
+    const timestamp = new Date().toISOString();
+    await fs.appendFile(logFile, `${timestamp} - ${msg}\n`).catch(() => {});
+    console.log(msg); // Still log to console
+  };
+
   try {
+    await log('[shouldRefreshSession] Starting check...');
     const { payload } = await jwtVerify(token, key, {
       algorithms: ['HS256'],
     });
 
     // Check if token has expiration time
     if (!payload.exp) {
-      return false;
+      await log('[shouldRefreshSession] No expiration in token');
+      return { shouldRefresh: false };
     }
 
     // Calculate time until expiration in seconds
     const now = Math.floor(Date.now() / 1000);
     const secondsUntilExpiry = payload.exp - now;
-
-    // If token expires within 24 hours (86400 seconds), refresh it
     const REFRESH_THRESHOLD = 24 * 60 * 60; // 24 hours in seconds
 
+    await log(`[shouldRefreshSession] secondsUntilExpiry: ${secondsUntilExpiry}, threshold: ${REFRESH_THRESHOLD}`);
+    await log(`[shouldRefreshSession] Token expires at: ${new Date(payload.exp * 1000).toISOString()}`);
+    await log(`[shouldRefreshSession] Current time: ${new Date(now * 1000).toISOString()}`);
+
+    // If token expires within 24 hours (86400 seconds), it should be refreshed
     if (secondsUntilExpiry <= REFRESH_THRESHOLD && secondsUntilExpiry > 0) {
-      // Token is valid but will expire soon - refresh it
-      const userId = payload.user?.id;
-      if (!userId) {
-        return false;
-      }
-
-      // Get user from database
-      const { db } = await import('@/lib/db/drizzle');
-      const { users, eq } = await import('@/lib/db/schema');
-      const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
-
-      if (!user) {
-        return false;
-      }
-
-      // Create new session with fresh 7-day expiration
-      await setSession(user);
-      return true;
+      // Token is valid but will expire soon - should refresh
+      await log('[shouldRefreshSession] Returning shouldRefresh=true');
+      return {
+        shouldRefresh: true,
+        userId: payload.user?.id
+      };
     }
 
-    return false;
+    await log('[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)');
+    return { shouldRefresh: false };
   } catch (error) {
     // Token is invalid or expired - don't refresh
-    return false;
+    await log(`[shouldRefreshSession] Error: ${error}`);
+    return { shouldRefresh: false, error: 'Token invalid' };
+  }
+}
+
+/**
+ * Create a new session token for the given user
+ * This is used by the middleware to refresh sessions
+ */
+export async function createNewSessionToken(userId: string): Promise<string | null> {
+  const fs = await import('fs/promises');
+  const logFile = '/tmp/create-token-debug.log';
+  const log = async (msg: string) => {
+    const timestamp = new Date().toISOString();
+    await fs.appendFile(logFile, `${timestamp} - ${msg}\n`).catch(() => {});
+    console.log('[createNewSessionToken]', msg);
+  };
+
+  try {
+    await log(`Creating new token for userId: ${userId}`);
+    // Get user from database
+    const { db } = await import('@/lib/db/drizzle');
+    const { users } = await import('@/lib/db/schema');
+    const { eq } = await import('drizzle-orm');
+    const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+
+    if (!user) {
+      await log('User not found in database');
+      return null;
+    }
+
+    // Create new session with fresh 7-day expiration
+    const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    const session: SessionData = {
+      user: { id: user.id! },
+      expires: expiresInSevenDays.toISOString(),
+    };
+
+    await log(`Creating new token, expires at: ${expiresInSevenDays.toISOString()}`);
+    const token = await signToken(session);
+    await log(`New token created successfully, length: ${token.length}`);
+    return token;
+  } catch (error) {
+    await log(`Error creating new session token: ${error}`);
+    return null;
   }
 }
