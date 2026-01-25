@@ -89,3 +89,11 @@ Import trace:
  GET /sign-in 200 in 47ms
  GET /sign-in 200 in 85ms
  GET /sign-in 200 in 50ms
+ GET / 200 in 75ms
+ GET / 200 in 27ms
+ GET / 200 in 84ms
+ GET / 200 in 89ms
+ GET /sign-in 200 in 57ms
+ GET /sign-in 200 in 80ms
+ GET / 200 in 75ms
+ GET /sign-in 200 in 69ms
