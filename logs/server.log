@@ -509,3 +509,179 @@ If you did not create an account, please ignore this email.
  POST /sign-in 200 in 461ms
  POST /dashboard/general 200 in 157ms
  POST /dashboard/general 200 in 154ms
+ GET /sign-up 200 in 267ms
+ GET /dashboard/general 200 in 144ms
+ GET /api/user 200 in 74ms
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature43test@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImZlYXR1cmU0M3Rlc3RAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiIwMDE2ZWVhNy0zNzI3LTQ4NDQtYTMxNy1jNDk5MzBiYjU2ZmQiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5MzU3MTIyLCJleHAiOjE3Njk0NDM1MjJ9.h7wm4j-LOUhMJbNUajYsPAhaQlNGdyt9wVflz6P8xy8
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ GET /dashboard 200 in 152ms
+ POST /sign-up 303 in 786ms
+ GET /api/user 200 in 73ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /dashboard/general 200 in 644ms
+ GET /dashboard/general 200 in 417ms
+ GET /dashboard/general 200 in 500ms
+ GET /dashboard/general 200 in 437ms
+ GET /dashboard/general 200 in 438ms
+ GET /dashboard/general 200 in 382ms
+ GET /dashboard 200 in 870ms
+ GET /dashboard 200 in 890ms
+ GET /dashboard/general 200 in 262ms
+ GET /dashboard/general 200 in 226ms
+ GET /dashboard/general 200 in 196ms
+ GET /dashboard 200 in 720ms
+ GET /dashboard 200 in 663ms
+ GET /dashboard 200 in 729ms
+ GET /dashboard/general 200 in 238ms
+ GET /dashboard 200 in 735ms
+ GET /dashboard/general 200 in 255ms
+ GET /dashboard 200 in 738ms
+ GET /dashboard/general 200 in 235ms
+ GET /dashboard 200 in 755ms
+ GET /dashboard 200 in 643ms
+ GET /dashboard 200 in 762ms
+ GET /dashboard/general 200 in 253ms
+ GET /dashboard/general 200 in 205ms
+ GET /dashboard 200 in 722ms
+ GET /dashboard 200 in 780ms
+ GET /dashboard/general 200 in 180ms
+ GET /dashboard/general 200 in 156ms
+ GET /dashboard 200 in 376ms
+ GET /dashboard 200 in 428ms
+ GET /dashboard/general 200 in 165ms
+ GET /dashboard 200 in 360ms
+ GET /dashboard 200 in 398ms
+ GET /dashboard/general 200 in 162ms
+ GET /dashboard 200 in 376ms
+ GET /dashboard 200 in 364ms
+ GET /dashboard/general 200 in 212ms
+ GET /dashboard 200 in 380ms
+ GET /dashboard/general 200 in 193ms
+ GET /dashboard 200 in 432ms
+ GET /dashboard 200 in 367ms
+ GET /dashboard 200 in 406ms
+ ✓ Compiled /api/test/expire-session in 53ms
+ GET /api/test/expire-session 307 in 83ms
+ GET /dashboard/general 200 in 243ms
+ GET /dashboard/general 200 in 206ms
+ GET /dashboard 200 in 351ms
+ GET /dashboard 200 in 481ms
+ GET /dashboard 200 in 406ms
+ GET /dashboard 200 in 547ms
+ GET /dashboard 200 in 199ms
+ GET /dashboard/general 200 in 311ms
+ GET /dashboard/general 200 in 259ms
+ GET /dashboard/general 200 in 311ms
+ GET /dashboard 200 in 592ms
+ GET /sign-in?redirect=%2Fdashboard 200 in 191ms
+ GET /dashboard 200 in 551ms
+ GET /dashboard/general 200 in 109ms
+ GET /dashboard/general 200 in 96ms
+ GET /dashboard 200 in 534ms
+ GET /dashboard 200 in 567ms
+ GET /dashboard 200 in 462ms
+ GET /dashboard 200 in 417ms
+ GET /dashboard/general 200 in 136ms
+ GET /dashboard/general 200 in 133ms
+ GET /dashboard 200 in 304ms
+ GET /dashboard/general 200 in 113ms
+ GET /dashboard 200 in 243ms
+ GET /dashboard/general 200 in 122ms
+ GET /dashboard/general 200 in 88ms
+ GET /dashboard 200 in 243ms
+ GET /dashboard/general 200 in 123ms
+ GET /dashboard 200 in 243ms
+ GET /dashboard/general 200 in 152ms
+ GET /dashboard 200 in 262ms
+ GET /dashboard 200 in 229ms
+ GET /dashboard/general 200 in 154ms
+ GET /dashboard/general 200 in 132ms
+ GET /dashboard 200 in 244ms
+ GET /dashboard 200 in 275ms
+ GET /dashboard/general 200 in 117ms
+ GET /dashboard 200 in 252ms
+ GET /dashboard/general 200 in 108ms
+ GET /dashboard 200 in 191ms
+ GET /dashboard/general 200 in 108ms
+ GET /dashboard 200 in 202ms
+ GET /dashboard 200 in 192ms
+ GET /dashboard 200 in 178ms
+ GET /dashboard 200 in 169ms
+ GET /dashboard 200 in 164ms
+ GET /dashboard 200 in 165ms
+ GET /dashboard 200 in 157ms
+ GET /dashboard 200 in 161ms
+ GET /dashboard 200 in 158ms
+ GET /dashboard 200 in 152ms
+ GET /dashboard 200 in 147ms
+ GET /dashboard 200 in 147ms
+ GET /sign-in?redirect=%2Fdashboard 200 in 70ms
+ ✓ Compiled middleware in 2ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 9ms
+ GET /api/test/expire-session 307 in 6ms
+[Middleware] Path: /dashboard Protected: true Has session: false
+[Middleware] No session cookie, redirecting to login
+[Middleware] Path: /sign-in Protected: false Has session: false
+ GET /sign-in?redirect=%2Fdashboard 200 in 53ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/test/expire-session 200 in 30ms
+[Middleware] Path: /dashboard Protected: true Has session: false
+[Middleware] No session cookie, redirecting to login
+[Middleware] Path: /sign-in Protected: false Has session: false
+ GET /sign-in?redirect=%2Fdashboard 200 in 52ms
+[Middleware] Path: / Protected: false Has session: false
+ GET / 200 in 114ms
+[Middleware] Path: /programs Protected: false Has session: false
+ ✓ Compiled /programs in 135ms
+ GET /programs 200 in 295ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Protected: false Has session: false
+ GET /sign-in 200 in 62ms
+[Middleware] Path: / Protected: false Has session: false
+ GET / 200 in 64ms
+ GET /api/test/expire-session 200 in 23ms
+[Middleware] Path: /dashboard Protected: true Has session: true
+[Middleware] Session valid for user: test-user-id
+ GET /dashboard 200 in 109ms
+ GET /api/user 200 in 79ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/test/expire-session 200 in 51ms
+[Middleware] Path: /dashboard Protected: true Has session: true
+[Middleware] Session verification failed: JWTExpired: "exp" claim timestamp check failed
+    at async verifyToken (lib/auth/session.ts:34:23)
+    at async middleware (middleware.ts:27:23)
+  32 |
+  33 | export async function verifyToken(input: string) {
+> 34 |   const { payload } = await jwtVerify(input, key, {
+     |                       ^
+  35 |     algorithms: ['HS256'],
+  36 |   });
+  37 |   return payload as SessionData; {
+  code: 'ERR_JWT_EXPIRED',
+  claim: 'exp',
+  reason: 'check_failed',
+  payload: [Object],
+  [cause]: [Object]
+}
+[Middleware] Protected route + invalid session, redirecting with error
+[Middleware] Path: /sign-in Protected: false Has session: false
+ GET /sign-in?redirect=%2Fdashboard&error=session_expired 200 in 46ms
