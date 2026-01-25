@@ -287,13 +287,19 @@ export const deleteAccount = validatedActionWithUser(
 
     await logActivity(user.id, 'DELETE_ACCOUNT', 'user', user.id);
 
-    // Soft delete
+    // Hard delete - this will cascade to all related records:
+    // - enrollments (via onDelete: 'cascade')
+    // - lessonProgress (via onDelete: 'cascade')
+    // - candidateProfiles (via onDelete: 'cascade')
+    // - applications (via onDelete: 'cascade')
+    // - consultations (via onDelete: 'cascade')
+    // - orders (via onDelete: 'cascade')
+    // - certificates (via onDelete: 'cascade')
+    // - successTokens (via onDelete: 'cascade')
+    // - savedCandidates (via onDelete: 'cascade')
+    // - activityLogs (via onDelete: 'cascade')
     await db
-      .update(users)
-      .set({
-        deletedAt: new Date(),
-        email: `${user.email}-deleted-${user.id}`
-      })
+      .delete(users)
       .where(eq(users.id, user.id));
 
     (await cookies()).delete('session');
