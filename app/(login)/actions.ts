@@ -49,7 +49,9 @@ const signInSchema = z.object({
 export const signIn = validatedAction(signInSchema, async (data, formData) => {
   const { email, password } = data;
 
-  // Extract redirect URL from formData if present
+  // Extract redirect URLs from formData if present
+  // Priority: returnTo (user's intended destination) > redirect (middleware's protected route) > default
+  const returnTo = formData.get('returnTo') as string | null;
   const redirectTo = formData.get('redirect') as string | null;
 
   const [foundUser] = await db
@@ -84,9 +86,9 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
     logActivity(foundUser.id, 'SIGN_IN', 'user', foundUser.id)
   ]);
 
-  // Redirect to the specified URL or default to /dashboard
-  // The redirect parameter is consumed (single-use) and won't persist
-  redirect(redirectTo || '/dashboard');
+  // Redirect to returnTo if present, otherwise redirect, otherwise default to /dashboard
+  // The returnTo/redirect parameters are consumed (single-use) and won't persist
+  redirect(returnTo || redirectTo || '/dashboard');
 });
 
 const signUpSchema = z.object({
@@ -98,7 +100,9 @@ const signUpSchema = z.object({
 export const signUp = validatedAction(signUpSchema, async (data, formData) => {
   const { email, password, name } = data;
 
-  // Extract redirect URL from formData if present
+  // Extract redirect URLs from formData if present
+  // Priority: returnTo (user's intended destination) > redirect (middleware's protected route) > default
+  const returnTo = formData.get('returnTo') as string | null;
   const redirectTo = formData.get('redirect') as string | null;
 
   const existingUser = await db
@@ -152,8 +156,8 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     setSession(createdUser)
   ]);
 
-  // Redirect to the specified URL or default to /dashboard
-  redirect(redirectTo || '/dashboard');
+  // Redirect to returnTo if present, otherwise redirect, otherwise default to /dashboard
+  redirect(returnTo || redirectTo || '/dashboard');
 });
 
 export async function signOut() {
