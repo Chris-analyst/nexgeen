@@ -1,0 +1,792 @@
+- Notifications: In-app only (no email service)
+  ⎿  User rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+     │ Mechanical Engineering Recruitment & Training Platform - Implementation Plan                                                    │
+     │                                                                                                                                 │
+     │ Project Overview                                                                                                                │
+     │                                                                                                                                 │
+     │ Build a comprehensive Mechanical Engineering Recruitment & Training Platform using the existing Next.js 16 boilerplate with     │
+     │ BetterAuth, Drizzle ORM, and OpenRouter AI.                                                                                     │
+     │                                                                                                                                 │
+     │ Key Features:                                                                                                                   │
+     │ - Public marketing pages (Landing, Employers, Job Seekers)                                                                      │
+     │ - Candidate database with Toptal-style cards and data masking (no timezone display)                                             │
+     │ - Job board with applications                                                                                                   │
+     │ - Protected training portal (Student/Admin roles) with written content + downloadable materials                                 │
+     │ - Cal.com booking integration                                                                                                   │
+     │ - In-app notifications (no email service required)                                                                              │
+     │                                                                                                                                 │
+     │ Authentication:                                                                                                                 │
+     │ - BetterAuth with Google OAuth only (no email/password login)                                                                   │
+     │                                                                                                                                 │
+     │ Implementation Order:                                                                                                           │
+     │ 1. Landing Page (first priority)                                                                                                │
+     │ 2. Database + Seed Data (5 sample candidates/jobs/testimonials)                                                                 │
+     │ 3. Employer Hub (Candidate Database)                                                                                            │
+     │ 4. Job Board                                                                                                                    │
+     │ 5. Training Portal                                                                                                              │
+     │ 6. Admin Panel                                                                                                                  │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 1: Foundation (Foundation & Design System)                                                                                │
+     │                                                                                                                                 │
+     │ Tasks                                                                                                                           │
+     │                                                                                                                                 │
+     │ 1. Extend database schema with 10 new tables                                                                                    │
+     │ 2. Configure Tailwind with brand colors (Navy #001A33, Electric Yellow #F8FF00, Cyan, Magenta)                                  │
+     │ 3. Add fonts: Outfit (headings) + Inter (body)                                                                                  │
+     │ 4. Create route structure skeletons                                                                                             │
+     │                                                                                                                                 │
+     │ Critical Files                                                                                                                  │
+     │                                                                                                                                 │
+     │ - src/lib/schema.ts - Add tables: candidates, employers, jobs, applications, courses, lessons, progress, leads, testimonials,   │
+     │ calendlyEvents                                                                                                                  │
+     │ - tailwind.config.ts - Add brand colors and custom animations                                                                   │
+     │ - src/app/globals.css - Add brand CSS variables and utility classes                                                             │
+     │ - src/app/layout.tsx - Configure fonts                                                                                          │
+     │                                                                                                                                 │
+     │ Database Schema Additions                                                                                                       │
+     │                                                                                                                                 │
+     │ // Key tables to add:                                                                                                           │
+     │ candidates - id, userId, firstName, lastName, email, phone, location, specialization, yearsOfExperience, skills[], bio, status, │
+     │ resumeUrl                                                                                                                       │
+     │ employers - id, userId, companyName, industry, contactPerson, logoUrl, plan                                                     │
+     │ jobs - id, employerId, title, description, specialization, employmentType, salaryMin, salaryMax, status                         │
+     │ applications - id, jobId, candidateId, coverLetter, status                                                                      │
+     │ courses - id, title, description, category, level, duration, instructor, thumbnailUrl                                           │
+     │ lessons - id, courseId, title, youtubeId, vimeoId, writtenContent, attachments[], duration, order                               │
+     │ // writtenContent: markdown/text for written lessons                                                                            │
+     │ // attachments: array of file URLs (PDF, CSV, etc.) for downloadable materials                                                  │
+     │ progress - id, userId, courseId, lessonId, completed, watchTime, lastPosition                                                   │
+     │ leads - id, name, email, company, interestedIn, message, status                                                                 │
+     │ testimonials - id, name, role, content, rating, featured                                                                        │
+     │ notifications - id, userId, type, title, message, read, createdAt (in-app notifications)                                        │
+     │                                                                                                                                 │
+     │ Seed Data (5 samples each)                                                                                                      │
+     │                                                                                                                                 │
+     │ - 5 sample candidates with realistic ME profiles                                                                                │
+     │ - 5 sample job listings                                                                                                         │
+     │ - 5 testimonials (mix of employer/candidate/student)                                                                            │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 2: Landing Page                                                                                                           │
+     │                                                                                                                                 │
+     │ Components to Build                                                                                                             │
+     │                                                                                                                                 │
+     │ - src/components/landing/hero-section.tsx - Dual CTA, Framer Motion animations                                                  │
+     │ - src/components/landing/services-overview.tsx - Staffing, Training, Consultation                                               │
+     │ - src/components/landing/featured-candidates.tsx - Teaser cards (masked data)                                                   │
+     │ - src/components/landing/testimonials-section.tsx - Carousel                                                                    │
+     │ - src/components/landing/cta-section.tsx - Bottom CTA                                                                           │
+     │                                                                                                                                 │
+     │ Route                                                                                                                           │
+     │                                                                                                                                 │
+     │ - src/app/(public)/page.tsx - Redesigned landing page                                                                           │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 3: Authentication & Roles                                                                                                 │
+     │                                                                                                                                 │
+     │ Tasks                                                                                                                           │
+     │                                                                                                                                 │
+     │ 1. Extend BetterAuth with roles (employer, student, admin)                                                                      │
+     │ 2. Create training login at /training/login                                                                                     │
+     │ 3. Implement role-based registration                                                                                            │
+     │ 4. Add route protection middleware                                                                                              │
+     │                                                                                                                                 │
+     │ Critical Files                                                                                                                  │
+     │                                                                                                                                 │
+     │ - src/lib/auth.ts - Add role configuration                                                                                      │
+     │ - src/lib/auth-client.ts - Add role hooks (useIsAdmin, useIsStudent, useIsEmployer)                                             │
+     │ - src/app/(training)/layout.tsx - Protected training portal layout                                                              │
+     │ - src/middleware.ts - Role-based redirects                                                                                      │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 4: Employer Hub                                                                                                           │
+     │                                                                                                                                 │
+     │ Components to Build                                                                                                             │
+     │                                                                                                                                 │
+     │ - src/components/candidates/candidate-card.tsx - Toptal-style two-column (25% avatar/CTA, 75% details)                          │
+     │ - src/components/candidates/candidate-grid.tsx - Grid with search/filters                                                       │
+     │ - src/components/candidates/candidate-filter-bar.tsx - Search, specialization, experience, skills                               │
+     │ - src/components/candidates/candidate-modal.tsx - Detailed view                                                                 │
+     │ - src/components/forms/employer-contact-form.tsx - Lead capture                                                                 │
+     │ - src/components/booking/calcom-modal.tsx - Cal.com embed                                                                       │
+     │                                                                                                                                 │
+     │ Routes                                                                                                                          │
+     │                                                                                                                                 │
+     │ - src/app/(public)/employers/page.tsx - Employer hub                                                                            │
+     │ - src/app/(public)/employers/candidates/page.tsx - Candidate database                                                           │
+     │ - src/app/(public)/employers/contact/page.tsx - Contact form                                                                    │
+     │                                                                                                                                 │
+     │ API Routes                                                                                                                      │
+     │                                                                                                                                 │
+     │ - src/app/api/candidates/route.ts - GET all, POST                                                                               │
+     │ - src/app/api/candidates/[id]/route.ts - GET by ID                                                                              │
+     │ - src/app/api/search/route.ts - Candidate search with filters                                                                   │
+     │ - src/app/api/leads/route.ts - Lead capture                                                                                     │
+     │ - src/app/api/upload/route.ts - File upload (PDF, CSV, images for training materials)                                           │
+     │                                                                                                                                 │
+     │ Data Masking                                                                                                                    │
+     │                                                                                                                                 │
+     │ - src/lib/candidate-masking.ts - Hide email, phone, salary for public view                                                      │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 5: Job Board                                                                                                              │
+     │                                                                                                                                 │
+     │ Components to Build                                                                                                             │
+     │                                                                                                                                 │
+     │ - src/components/jobs/job-card.tsx                                                                                              │
+     │ - src/components/jobs/job-list.tsx                                                                                              │
+     │ - src/components/jobs/job-detail.tsx                                                                                            │
+     │ - src/components/jobs/job-application-form.tsx                                                                                  │
+     │ - src/components/jobs/job-filters.tsx                                                                                           │
+     │                                                                                                                                 │
+     │ Routes                                                                                                                          │
+     │                                                                                                                                 │
+     │ - src/app/(public)/job-seekers/jobs/page.tsx                                                                                    │
+     │ - src/app/(public)/job-seekers/jobs/[id]/page.tsx                                                                               │
+     │                                                                                                                                 │
+     │ API Routes                                                                                                                      │
+     │                                                                                                                                 │
+     │ - src/app/api/jobs/route.ts                                                                                                     │
+     │ - src/app/api/jobs/[id]/route.ts                                                                                                │
+     │ - src/app/api/jobs/[id]/apply/route.ts                                                                                          │
+     │ - src/app/api/upload/route.ts - Resume upload                                                                                   │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 6: Training Portal                                                                                                        │
+     │                                                                                                                                 │
+     │ Components to Build                                                                                                             │
+     │                                                                                                                                 │
+     │ - src/components/training/course-card.tsx                                                                                       │
+     │ - src/components/training/course-grid.tsx                                                                                       │
+     │ - src/components/training/video-player.tsx - YouTube/Vimeo embed with progress tracking                                         │
+     │ - src/components/training/written-content.tsx - Markdown/text content display                                                   │
+     │ - src/components/training/downloadable-materials.tsx - File list for PDF, CSV attachments                                       │
+     │ - src/components/training/lesson-sidebar.tsx                                                                                    │
+     │ - src/components/training/progress-tracker.tsx                                                                                  │
+     │                                                                                                                                 │
+     │ Routes                                                                                                                          │
+     │                                                                                                                                 │
+     │ - src/app/(training)/dashboard/page.tsx - Student dashboard                                                                     │
+     │ - src/app/(training)/courses/page.tsx - All courses                                                                             │
+     │ - src/app/(training)/courses/[id]/page.tsx - Course detail                                                                      │
+     │ - src/app/(training)/courses/[id]/lessons/[lessonId]/page.tsx - Video player                                                    │
+     │                                                                                                                                 │
+     │ API Routes                                                                                                                      │
+     │                                                                                                                                 │
+     │ - src/app/api/courses/route.ts                                                                                                  │
+     │ - src/app/api/courses/[id]/route.ts                                                                                             │
+     │ - src/app/api/lessons/route.ts                                                                                                  │
+     │ - src/app/api/progress/route.ts - Track video progress                                                                          │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 7: Admin Panel                                                                                                            │
+     │                                                                                                                                 │
+     │ Components to Build                                                                                                             │
+     │                                                                                                                                 │
+     │ - src/components/admin/admin-dashboard.tsx                                                                                      │
+     │ - src/components/admin/candidate-manager.tsx                                                                                    │
+     │ - src/components/admin/lead-manager.tsx                                                                                         │
+     │ - src/components/admin/course-editor.tsx                                                                                        │
+     │ - src/components/admin/analytics-dashboard.tsx                                                                                  │
+     │                                                                                                                                 │
+     │ Routes                                                                                                                          │
+     │                                                                                                                                 │
+     │ - src/app/(admin)/dashboard/page.tsx                                                                                            │
+     │ - src/app/(admin)/candidates/page.tsx                                                                                           │
+     │ - src/app/(admin)/leads/page.tsx                                                                                                │
+     │ - src/app/(admin)/courses/page.tsx                                                                                              │
+     │ - src/app/(admin)/analytics/page.tsx                                                                                            │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Phase 8: AI Features (Optional/Advanced)                                                                                        │
+     │                                                                                                                                 │
+     │ OpenRouter Integrations                                                                                                         │
+     │                                                                                                                                 │
+     │ - src/app/api/match-candidates/route.ts - AI job matching                                                                       │
+     │ - src/app/api/parse-resume/route.ts - Resume parsing                                                                            │
+     │ - src/app/api/recommend-jobs/route.ts - Job recommendations                                                                     │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Critical Implementation Notes                                                                                                   │
+     │                                                                                                                                 │
+     │ Design System                                                                                                                   │
+     │                                                                                                                                 │
+     │ /* Tailwind colors to add */                                                                                                    │
+     │ navy: #001A33                                                                                                                   │
+     │ electric-yellow: #F8FF00                                                                                                        │
+     │ cyan: #00E5FF                                                                                                                   │
+     │ magenta: #FF00FF                                                                                                                │
+     │                                                                                                                                 │
+     │ /* Fonts */                                                                                                                     │
+     │ --font-outfit (headings, 700 weight)                                                                                            │
+     │ --font-inter (body, 400 weight)                                                                                                 │
+     │                                                                                                                                 │
+     │ Candidate Card Structure (Toptal-style)                                                                                         │
+     │                                                                                                                                 │
+     │ ┌─────────────────┬─────────────────────────────────┐                                                                           │
+     │ │  Avatar (25%)   │  Name + Role + Verified Badge  │                                                                            │
+     │ │  [clipped]      │  Location | Member Since        │                                                                           │
+     │ │                 │  Bio (250 chars)               │                                                                            │
+     │ │  [View Button]  │  Skills Pills (footer)         │                                                                            │
+     │ └─────────────────┴─────────────────────────────────┘                                                                           │
+     │ (No timezone display - removed per requirements)                                                                                │
+     │                                                                                                                                 │
+     │ Auth Strategy                                                                                                                   │
+     │                                                                                                                                 │
+     │ - Use existing BetterAuth (NOT Clerk from reference)                                                                            │
+     │ - Google OAuth only - disable email/password login                                                                              │
+     │ - Extend with role field on users table                                                                                         │
+     │ - Roles: employer, student, admin                                                                                               │
+     │ - Protected routes via middleware + layout checks                                                                               │
+     │                                                                                                                                 │
+     │ BetterAuth Google OAuth Setup                                                                                                   │
+     │                                                                                                                                 │
+     │ // src/lib/auth.ts configuration needed:                                                                                        │
+     │ google: {                                                                                                                       │
+     │   clientId: process.env.GOOGLE_CLIENT_ID,                                                                                       │
+     │   clientSecret: process.env.GOOGLE_CLIENT_SECRET,                                                                               │
+     │ }                                                                                                                               │
+     │                                                                                                                                 │
+     │ File Storage                                                                                                                    │
+     │                                                                                                                                 │
+     │ - Use existing src/lib/storage.ts abstraction                                                                                   │
+     │ - Resumes: Local dev public/uploads/, Production: Vercel Blob                                                                   │
+     │ - Videos: YouTube/Vimeo embed (store only video ID in database, no file upload needed)                                          │
+     │                                                                                                                                 │
+     │ Video Hosting Strategy                                                                                                          │
+     │                                                                                                                                 │
+     │ - YouTube/Vimeo embed (chosen)                                                                                                  │
+     │ - Store youtubeId or vimeoId in lessons table                                                                                   │
+     │ - Embed using iframe in video-player component                                                                                  │
+     │ - No storage costs, built-in streaming, works on all devices                                                                    │
+     │ - Progress tracking via YouTube/Vimeo Player APIs                                                                               │
+     │                                                                                                                                 │
+     │ Notifications                                                                                                                   │
+     │                                                                                                                                 │
+     │ - In-app notifications (no email service)                                                                                       │
+     │ - Notifications table stores: type, title, message, read status                                                                 │
+     │ - Display notification bell in header for logged-in users                                                                       │
+     │ - Notification types: new_application, booking_confirmed, course_enrolled, lesson_completed                                     │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ Environment Variables to Add                                                                                                    │
+     │                                                                                                                                 │
+     │ # Google OAuth (Required - only auth method)                                                                                    │
+     │ GOOGLE_CLIENT_ID=                                                                                                               │
+     │ GOOGLE_CLIENT_SECRET=                                                                                                           │
+     │                                                                                                                                 │
+     │ # Cal.com (optional - for booking)                                                                                              │
+     │ CAL_COM_LINK=https://cal.com/your-username/consultation                                                                         │
+     │                                                                                                                                 │
+     │ # No email service needed (using in-app notifications)                                                                          │
+     │                                                                                                                                 │
+     │ ---                                                                                                                             │
+     │ First Sprint: Landing Page + Foundation                                                                                         │
+     │                                                                                                                                 │
+     │ Deliverables:                                                                                                                   │
+     │ 1. Tailwind config with Navy/Yellow/Cyan/Magenta colors                                                                         │
+     │ 2. Outfit + Inter fonts configured                                                                                              │
+     │ 3. Landing page with all sections (Hero, Services, Featured Candidates, Testimonials, CTA)                                      │
+     │ 4. Database schema extended with all tables                                                                                     │
+     │ 5. 5 seed candidates, 5 jobs, 5 testimonials                                                                                    │
+     │ 6. Framer Motion animations                                                                                                     │
+     │                                                                                                                                 │
+     │ Files to Create:                                                                                                                │
+     │ - tailwind.config.ts (extend colors)                                                                                            │
+     │ - src/app/globals.css (brand CSS)                                                                                               │
+     │ - src/app/layout.tsx (fonts)                                                                                                    │
+     │ - src/lib/schema.ts (extend schema)                                                                                             │
+     │ - src/seed-data/ (sample data)                                                                                                  │
+     │ - src/app/(public)/page.tsx (landing)                                                                                           │
+     │ - src/components/landing/ (all sections)                                                                                        │
+     │                                                                                                                                 │
+     ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+> span up an @agent-general-purpose to review @prompts/app_spec.txt from my research on a app that have many of the features I want.
+ like. my focus is on the programs selling features so admin can create programs by bundling courses and sell it on a self paced or 
+instructor led plan. Also mention  any other features you think we could add to make this unique and a great resources using the 
+@prompts/app_spec.txt. making sure it would be compatible with our boilerplate, light for a first iteration, flexible to support 
+further features integrations at a later point from that spec file 
+  ⎿  Read prompts/app_spec.txt (332 lines)
+
+⏺ I'll launch a general-purpose agent to review the app_spec.txt file and focus on the program selling features while ensuring compatibility with our boilerplate.
+
+⏺ Task(Review app spec and design program features)
+  ⎿  Done (3 tool uses · 31.0k tokens · 29m 51s)                                                                                   
+
+⏺ Excellent analysis! The agent has identified a solid foundation for program selling features. Let me update the implementation plan with these additions:
+
+⏺ Reading Plan(~/.claude/plans/fluffy-knitting-meerkat.md)
+  ⎿  Read 291 lines
+
+⏺ Let me update the plan with the program selling features from the analysis:
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Now let me add a dedicated section for the Program Selling features. I'll add it after Phase 6 (Training Portal):
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Now let me update the environment variables and implementation order:
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ The plan has been updated with the program selling features from the app_spec.txt analysis. Here's a summary of what was added:
+
+  Program Selling Features Added
+
+  Database Schema Extensions:
+  - programs - Bundle courses with pricing
+  - program_courses - Many-to-many relationship
+  - program_enrollments - Track program purchases
+  - course_enrollments - Track individual course purchases
+  - payments - Stripe payment tracking
+  - user_badges - Completion badges
+
+  Key Components:
+  - Program catalog and pricing page
+  - Course bundle builder (admin)
+  - Stripe checkout integration
+  - Badge display on profiles
+  - Certificate generator
+
+  Access Control Logic:
+  1. Individual course enrollment
+  2. Program enrollment (via bundle)
+  3. Free lesson preview (first N lessons)
+  4. Completely free courses
+
+  First Iteration Scope:
+  - ✅ Free vs Paid courses with preview lessons
+  - ✅ Program bundling (self-paced)
+  - ✅ Stripe payment integration
+  - ✅ Basic badges & certificates
+  - ⏳ Instructor-led cohorts (later)
+
+  The plan is now complete and ready for implementation.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Ready to code?
+
+ Here is Claude's plan:
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Mechanical Engineering Recruitment & Training Platform - Implementation Plan
+
+ Project Overview
+
+ Build a comprehensive Mechanical Engineering Recruitment & Training Platform using the existing Next.js 16 boilerplate with
+ BetterAuth, Drizzle ORM, and OpenRouter AI.
+
+ Key Features:
+ - Public marketing pages (Landing, Employers, Job Seekers)
+ - Candidate database with Toptal-style cards and data masking (no timezone display)
+ - Job board with applications
+ - Protected training portal (Student/Admin roles) with written content + downloadable materials
+ - Program Selling: Bundle courses into programs, sell as self-paced or instructor-led plans
+ - Cal.com booking integration
+ - In-app notifications (no email service required)
+
+ Authentication:
+ - BetterAuth with Google OAuth only (no email/password login)
+
+ Implementation Order:
+ 1. Landing Page (first priority)
+ 2. Database + Seed Data (5 sample candidates/jobs/testimonials/courses)
+ 3. Employer Hub (Candidate Database)
+ 4. Job Board
+ 5. Training Portal (basic courses)
+ 6. Program Selling Features (monetization)
+ 7. Admin Panel (enhanced with program management)
+
+ ---
+ Phase 1: Foundation (Foundation & Design System)
+
+ Tasks
+
+ 1. Extend database schema with 10 new tables
+ 2. Configure Tailwind with brand colors (Navy #001A33, Electric Yellow #F8FF00, Cyan, Magenta)
+ 3. Add fonts: Outfit (headings) + Inter (body)
+ 4. Create route structure skeletons
+
+ Critical Files
+
+ - src/lib/schema.ts - Add tables: candidates, employers, jobs, applications, courses, lessons, progress, leads, testimonials,
+ calendlyEvents
+ - tailwind.config.ts - Add brand colors and custom animations
+ - src/app/globals.css - Add brand CSS variables and utility classes
+ - src/app/layout.tsx - Configure fonts
+
+ Database Schema Additions
+
+ // Key tables to add:
+ candidates - id, userId, firstName, lastName, email, phone, location, specialization, yearsOfExperience, skills[], bio, status,
+ resumeUrl
+ employers - id, userId, companyName, industry, contactPerson, logoUrl, plan
+ jobs - id, employerId, title, description, specialization, employmentType, salaryMin, salaryMax, status
+ applications - id, jobId, candidateId, coverLetter, status
+
+ // === TRAINING & PROGRAM SELLING ===
+ courses - id, title, description, category, level, duration, instructor, thumbnailUrl, price, isFree, freeLessonCount
+ // Added: price (decimal), isFree (boolean), freeLessonCount (int, default 2)
+
+ lessons - id, courseId, title, youtubeId, vimeoId, writtenContent, attachments[], duration, order
+ // writtenContent: markdown/text for written lessons
+ // attachments: array of file URLs (PDF, CSV, etc.) for downloadable materials
+
+ progress - id, userId, courseId, lessonId, completed, watchTime, lastPosition
+
+ // Program Bundling (NEW)
+ programs - id, title, description, thumbnailUrl, price, isPublished, level, category, duration, createdAt
+ program_courses - id, programId, courseId, order (many-to-many relationship)
+
+ // Enrollments & Payments (NEW)
+ program_enrollments - id, userId, programId, status, enrolledAt, completedAt, progressPercent
+ course_enrollments - id, userId, courseId, programEnrollmentId (nullable), status, enrolledAt, completedAt
+ payments - id, userId, programId (nullable), courseEnrollmentId (nullable), stripePaymentIntentId, amount, status, createdAt
+
+ // Badges (NEW)
+ user_badges - id, userId, badgeType, badgeId, earnedAt
+
+ // === OTHER TABLES ===
+ leads - id, name, email, company, interestedIn, message, status
+ testimonials - id, name, role, content, rating, featured
+ notifications - id, userId, type, title, message, read, createdAt (in-app notifications)
+
+ Seed Data (5 samples each)
+
+ - 5 sample candidates with realistic ME profiles
+ - 5 sample job listings
+ - 5 testimonials (mix of employer/candidate/student)
+
+ ---
+ Phase 2: Landing Page
+
+ Components to Build
+
+ - src/components/landing/hero-section.tsx - Dual CTA, Framer Motion animations
+ - src/components/landing/services-overview.tsx - Staffing, Training, Consultation
+ - src/components/landing/featured-candidates.tsx - Teaser cards (masked data)
+ - src/components/landing/testimonials-section.tsx - Carousel
+ - src/components/landing/cta-section.tsx - Bottom CTA
+
+ Route
+
+ - src/app/(public)/page.tsx - Redesigned landing page
+
+ ---
+ Phase 3: Authentication & Roles
+
+ Tasks
+
+ 1. Extend BetterAuth with roles (employer, student, admin)
+ 2. Create training login at /training/login
+ 3. Implement role-based registration
+ 4. Add route protection middleware
+
+ Critical Files
+
+ - src/lib/auth.ts - Add role configuration
+ - src/lib/auth-client.ts - Add role hooks (useIsAdmin, useIsStudent, useIsEmployer)
+ - src/app/(training)/layout.tsx - Protected training portal layout
+ - src/middleware.ts - Role-based redirects
+
+ ---
+ Phase 4: Employer Hub
+
+ Components to Build
+
+ - src/components/candidates/candidate-card.tsx - Toptal-style two-column (25% avatar/CTA, 75% details)
+ - src/components/candidates/candidate-grid.tsx - Grid with search/filters
+ - src/components/candidates/candidate-filter-bar.tsx - Search, specialization, experience, skills
+ - src/components/candidates/candidate-modal.tsx - Detailed view
+ - src/components/forms/employer-contact-form.tsx - Lead capture
+ - src/components/booking/calcom-modal.tsx - Cal.com embed
+
+ Routes
+
+ - src/app/(public)/employers/page.tsx - Employer hub
+ - src/app/(public)/employers/candidates/page.tsx - Candidate database
+ - src/app/(public)/employers/contact/page.tsx - Contact form
+
+ API Routes
+
+ - src/app/api/candidates/route.ts - GET all, POST
+ - src/app/api/candidates/[id]/route.ts - GET by ID
+ - src/app/api/search/route.ts - Candidate search with filters
+ - src/app/api/leads/route.ts - Lead capture
+ - src/app/api/upload/route.ts - File upload (PDF, CSV, images for training materials)
+
+ Data Masking
+
+ - src/lib/candidate-masking.ts - Hide email, phone, salary for public view
+
+ ---
+ Phase 5: Job Board
+
+ Components to Build
+
+ - src/components/jobs/job-card.tsx
+ - src/components/jobs/job-list.tsx
+ - src/components/jobs/job-detail.tsx
+ - src/components/jobs/job-application-form.tsx
+ - src/components/jobs/job-filters.tsx
+
+ Routes
+
+ - src/app/(public)/job-seekers/jobs/page.tsx
+ - src/app/(public)/job-seekers/jobs/[id]/page.tsx
+
+ API Routes
+
+ - src/app/api/jobs/route.ts
+ - src/app/api/jobs/[id]/route.ts
+ - src/app/api/jobs/[id]/apply/route.ts
+ - src/app/api/upload/route.ts - Resume upload
+
+ ---
+ Phase 6: Training Portal
+
+ Components to Build
+
+ - src/components/training/course-card.tsx
+ - src/components/training/course-grid.tsx
+ - src/components/training/video-player.tsx - YouTube/Vimeo embed with progress tracking
+ - src/components/training/written-content.tsx - Markdown/text content display
+ - src/components/training/downloadable-materials.tsx - File list for PDF, CSV attachments
+ - src/components/training/lesson-sidebar.tsx
+ - src/components/training/progress-tracker.tsx
+
+ Routes
+
+ - src/app/(training)/dashboard/page.tsx - Student dashboard
+ - src/app/(training)/courses/page.tsx - All courses
+ - src/app/(training)/courses/[id]/page.tsx - Course detail
+ - src/app/(training)/courses/[id]/lessons/[lessonId]/page.tsx - Video player
+
+ API Routes
+
+ - src/app/api/courses/route.ts
+ - src/app/api/courses/[id]/route.ts
+ - src/app/api/lessons/route.ts
+ - src/app/api/progress/route.ts - Track video progress
+
+ ---
+ Phase 6B: Program Selling Features (Monetization)
+
+ Access Control Logic
+
+ // Lesson Access Priority (in order):
+ 1. Individual course enrollment (purchased separately)
+ 2. Program enrollment (via program bundle)
+ 3. Free lesson preview (first N lessons as configured)
+ 4. Completely free course (all lessons accessible)
+
+ Components to Build
+
+ - src/components/programs/program-card.tsx - Program display with pricing
+ - src/components/programs/program-grid.tsx - Grid of programs
+ - src/components/programs/program-detail.tsx - Full program info with course list
+ - src/components/programs/course-bundle-builder.tsx - Admin: drag-drop courses into programs
+ - src/components/payment/checkout-button.tsx - Stripe checkout button
+ - src/components/payment/pricing-card.tsx - Pricing display
+ - src/components/badges/badge-display.tsx - Show earned badges on profiles
+ - src/components/badges/certificate-generator.tsx - Generate completion certificates
+
+ Routes
+
+ - src/app/(public)/programs/page.tsx - Programs catalog (pricing page)
+ - src/app/(public)/programs/[id]/page.tsx - Program detail page
+ - src/app/(training)/my-programs/page.tsx - Student's enrolled programs
+ - src/app/(admin)/programs/page.tsx - Admin program management
+ - src/app/(admin)/programs/[id]/edit/page.tsx - Admin program editor
+
+ API Routes
+
+ - src/app/api/programs/route.ts - GET all, POST new
+ - src/app/api/programs/[id]/route.ts - GET, PUT, DELETE
+ - src/app/api/programs/[id]/courses/route.ts - Manage program courses
+ - src/app/api/enrollments/program/route.ts - Enroll in program
+ - src/app/api/enrollments/course/route.ts - Enroll in individual course
+ - src/app/api/payments/create-intent/route.ts - Stripe payment intent
+ - src/app/api/payments/stripe-webhook/route.ts - Stripe webhook handler
+ - src/app/api/badges/route.ts - Get user badges
+
+ Stripe Integration
+
+ // Environment variables needed:
+ STRIPE_SECRET_KEY=sk_test_...
+ STRIPE_PUBLISHABLE_KEY=pk_test_...
+ STRIPE_WEBHOOK_SECRET=whsec_...
+
+ // Payment flow:
+ 1. User clicks "Purchase Program"
+ 2. Create Stripe Payment Intent via API
+ 3. User completes payment via Stripe Checkout
+ 4. Stripe webhook confirms payment
+ 5. Auto-enroll user in program/courses
+ 6. Send in-app notification
+
+ Admin Features
+
+ - Create programs by bundling courses
+ - Set program pricing (separate from individual course prices)
+ - Mark courses as free or set custom prices
+ - Configure free lesson preview count per course
+ - View program enrollment analytics
+ - Manage payments and refunds
+
+ First Iteration Scope
+
+ ✅ Build Now:
+ - Free vs Paid courses with preview lessons
+ - Program bundling (self-paced only)
+ - Stripe payment integration
+ - Basic badges on completion
+ - Certificate generation
+
+ ⏳ Later Phases:
+ - Instructor-led cohorts with scheduling
+ - Live session integration
+ - Cohort management
+ - Subscription plans
+ - Employer-sponsored training
+ - AI skill gap analysis
+
+ ---
+ Phase 7: Admin Panel
+
+ Components to Build
+
+ - src/components/admin/admin-dashboard.tsx
+ - src/components/admin/candidate-manager.tsx
+ - src/components/admin/lead-manager.tsx
+ - src/components/admin/course-editor.tsx
+ - src/components/admin/analytics-dashboard.tsx
+
+ Routes
+
+ - src/app/(admin)/dashboard/page.tsx
+ - src/app/(admin)/candidates/page.tsx
+ - src/app/(admin)/leads/page.tsx
+ - src/app/(admin)/courses/page.tsx
+ - src/app/(admin)/analytics/page.tsx
+
+ ---
+ Phase 8: AI Features (Optional/Advanced)
+
+ OpenRouter Integrations
+
+ - src/app/api/match-candidates/route.ts - AI job matching
+ - src/app/api/parse-resume/route.ts - Resume parsing
+ - src/app/api/recommend-jobs/route.ts - Job recommendations
+
+ ---
+ Critical Implementation Notes
+
+ Design System
+
+ /* Tailwind colors to add */
+ navy: #001A33
+ electric-yellow: #F8FF00
+ cyan: #00E5FF
+ magenta: #FF00FF
+
+ /* Fonts */
+ --font-outfit (headings, 700 weight)
+ --font-inter (body, 400 weight)
+
+ Candidate Card Structure (Toptal-style)
+
+ ┌─────────────────┬─────────────────────────────────┐
+ │  Avatar (25%)   │  Name + Role + Verified Badge  │
+ │  [clipped]      │  Location | Member Since        │
+ │                 │  Bio (250 chars)               │
+ │  [View Button]  │  Skills Pills (footer)         │
+ └─────────────────┴─────────────────────────────────┘
+ (No timezone display - removed per requirements)
+
+ Auth Strategy
+
+ - Use existing BetterAuth (NOT Clerk from reference)
+ - Google OAuth only - disable email/password login
+ - Extend with role field on users table
+ - Roles: employer, student, admin
+ - Protected routes via middleware + layout checks
+
+ BetterAuth Google OAuth Setup
+
+ // src/lib/auth.ts configuration needed:
+ google: {
+   clientId: process.env.GOOGLE_CLIENT_ID,
+   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+ }
+
+ File Storage
+
+ - Use existing src/lib/storage.ts abstraction
+ - Resumes: Local dev public/uploads/, Production: Vercel Blob
+ - Videos: YouTube/Vimeo embed (store only video ID in database, no file upload needed)
+
+ Video Hosting Strategy
+
+ - YouTube/Vimeo embed (chosen)
+ - Store youtubeId or vimeoId in lessons table
+ - Embed using iframe in video-player component
+ - No storage costs, built-in streaming, works on all devices
+ - Progress tracking via YouTube/Vimeo Player APIs
+
+ Notifications
+
+ - In-app notifications (no email service)
+ - Notifications table stores: type, title, message, read status
+ - Display notification bell in header for logged-in users
+ - Notification types: new_application, booking_confirmed, course_enrolled, lesson_completed
+
+ ---
+ Environment Variables to Add
+
+ # Google OAuth (Required - only auth method)
+ GOOGLE_CLIENT_ID=
+ GOOGLE_CLIENT_SECRET=
+
+ # Cal.com (optional - for booking)
+ CAL_COM_LINK=https://cal.com/your-username/consultation
+
+ # Stripe (Required for program selling)
+ STRIPE_SECRET_KEY=sk_test_...
+ STRIPE_PUBLISHABLE_KEY=pk_test_...
+ STRIPE_WEBHOOK_SECRET=whsec_...
+
+ # No email service needed (using in-app notifications)
+
+ ---
+ First Sprint: Landing Page + Foundation
+
+ Deliverables:
+ 1. Tailwind config with Navy/Yellow/Cyan/Magenta colors
+ 2. Outfit + Inter fonts configured
+ 3. Landing page with all sections (Hero, Services, Featured Candidates, Testimonials, CTA)
+ 4. Database schema extended with all tables
+ 5. 5 seed candidates, 5 jobs, 5 testimonials
+ 6. Framer Motion animations
+
+ Files to Create:
+ - tailwind.config.ts (extend colors)
+ - src/app/globals.css (brand CSS)
+ - src/app/layout.tsx (fonts)
+ - src/lib/schema.ts (extend schema)
+ - src/seed-data/ (sample data)
+ - src/app/(public)/page.tsx (landing)
+ - src/components/landing/ (all sections)
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌

@@ -5,138 +5,439 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
+  decimal,
+  pgEnum,
+  uuid,
+  date,
+  jsonb,
+  uniqueIndex,
+  index,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
+// Enums
+export const userRoleEnum = pgEnum('user_role', ['admin', 'student', 'public']);
+export const programTypeEnum = pgEnum('program_type', ['self_paced', 'instructor_led', 'both']);
+export const enrollmentStatusEnum = pgEnum('enrollment_status', ['active', 'completed', 'cancelled']);
+export const applicationStatusEnum = pgEnum('application_status', ['pending', 'approved', 'rejected', 'waitlisted']);
+export const consultationTypeEnum = pgEnum('consultation_type', ['employer', 'student']);
+export const consultationStatusEnum = pgEnum('consultation_status', ['pending', 'confirmed', 'completed', 'cancelled']);
+export const orderStatusEnum = pgEnum('order_status', ['pending', 'completed', 'failed', 'refunded']);
+export const employmentTypeEnum = pgEnum('employment_type', ['full_time', 'contract', 'freelance', 'open_to_all']);
+export const availabilityStatusEnum = pgEnum('availability_status', ['available', 'not_available', 'employed']);
+export const visibilityEnum = pgEnum('visibility', ['public', 'private', 'employers_only']);
+export const cohortStatusEnum = pgEnum('cohort_status', ['upcoming', 'active', 'completed']);
+export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
+
+// Users table (extended from template)
 export const users = pgTable('users', {
-  id: serial('id').primaryKey(),
+  id: uuid('id').defaultRandom().primaryKey(),
   name: varchar('name', { length: 100 }),
   email: varchar('email', { length: 255 }).notNull().unique(),
   passwordHash: text('password_hash').notNull(),
-  role: varchar('role', { length: 20 }).notNull().default('member'),
+  role: userRoleEnum('role').notNull().default('public'),
+  avatarUrl: varchar('avatar_url', { length: 500 }),
+  emailVerified: boolean('email_verified').notNull().default(false),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
   deletedAt: timestamp('deleted_at'),
-});
+}, (table) => ({
+  emailIdx: index('users_email_idx').on(table.email),
+}));
 
-export const teams = pgTable('teams', {
-  id: serial('id').primaryKey(),
-  name: varchar('name', { length: 100 }).notNull(),
+// Programs table
+export const programs = pgTable('programs', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description').notNull(),
+  thumbnailUrl: varchar('thumbnail_url', { length: 500 }),
+  selfPacedPrice: decimal('self_paced_price', { precision: 10, scale: 2 }).notNull().default('0'),
+  instructorLedPrice: decimal('instructor_led_price', { precision: 10, scale: 2 }).notNull().default('0'),
+  type: programTypeEnum('type').notNull().default('self_paced'),
+  isPublished: boolean('is_published').notNull().default(false),
+  isFeatured: boolean('is_featured').notNull().default(false),
+  whatsIncluded: jsonb('whats_included').$type<string[]>(),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
-  stripeCustomerId: text('stripe_customer_id').unique(),
-  stripeSubscriptionId: text('stripe_subscription_id').unique(),
-  stripeProductId: text('stripe_product_id'),
-  planName: varchar('plan_name', { length: 50 }),
-  subscriptionStatus: varchar('subscription_status', { length: 20 }),
-});
+}, (table) => ({
+  titleIdx: index('programs_title_idx').on(table.title),
+  typeIdx: index('programs_type_idx').on(table.type),
+  publishedIdx: index('programs_published_idx').on(table.isPublished),
+}));
 
-export const teamMembers = pgTable('team_members', {
-  id: serial('id').primaryKey(),
-  userId: integer('user_id')
-    .notNull()
-    .references(() => users.id),
-  teamId: integer('team_id')
-    .notNull()
-    .references(() => teams.id),
-  role: varchar('role', { length: 50 }).notNull(),
-  joinedAt: timestamp('joined_at').notNull().defaultNow(),
-});
+// Courses table
+export const courses = pgTable('courses', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description').notNull(),
+  durationMinutes: integer('duration_minutes').notNull().default(0),
+  orderIndex: integer('order_index').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  programIdIdx: index('courses_program_id_idx').on(table.programId),
+  orderIdx: index('courses_order_idx').on(table.orderIndex),
+}));
 
-export const activityLogs = pgTable('activity_logs', {
-  id: serial('id').primaryKey(),
-  teamId: integer('team_id')
-    .notNull()
-    .references(() => teams.id),
-  userId: integer('user_id').references(() => users.id),
-  action: text('action').notNull(),
-  timestamp: timestamp('timestamp').notNull().defaultNow(),
-  ipAddress: varchar('ip_address', { length: 45 }),
-});
+// Lessons table
+export const lessons = pgTable('lessons', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 255 }).notNull(),
+  content: text('content').notNull(),
+  videoUrl: varchar('video_url', { length: 500 }),
+  durationMinutes: integer('duration_minutes').notNull().default(0),
+  orderIndex: integer('order_index').notNull().default(0),
+  resources: jsonb('resources').$type<Array<{ name: string; url: string }>>(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  courseIdIdx: index('lessons_course_id_idx').on(table.courseId),
+  orderIdx: index('lessons_order_idx').on(table.orderIndex),
+}));
 
-export const invitations = pgTable('invitations', {
-  id: serial('id').primaryKey(),
-  teamId: integer('team_id')
-    .notNull()
-    .references(() => teams.id),
+// Cohorts table
+export const cohorts = pgTable('cohorts', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' }),
+  name: varchar('name', { length: 255 }).notNull(),
+  startDate: date('start_date').notNull(),
+  endDate: date('end_date').notNull(),
+  capacity: integer('capacity').notNull(),
+  currentEnrollment: integer('current_enrollment').notNull().default(0),
+  status: cohortStatusEnum('status').notNull().default('upcoming'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  programIdIdx: index('cohorts_program_id_idx').on(table.programId),
+  statusIdx: index('cohorts_status_idx').on(table.status),
+}));
+
+// Enrollments table
+export const enrollments = pgTable('enrollments', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' }),
+  cohortId: uuid('cohort_id').references(() => cohorts.id, { onDelete: 'set null' }),
+  status: enrollmentStatusEnum('status').notNull().default('active'),
+  progressPercentage: integer('progress_percentage').notNull().default(0),
+  enrolledAt: timestamp('enrolled_at').notNull().defaultNow(),
+  completedAt: timestamp('completed_at'),
+}, (table) => ({
+  userIdIdx: index('enrollments_user_id_idx').on(table.userId),
+  programIdIdx: index('enrollments_program_id_idx').on(table.programId),
+  userProgramUnique: uniqueIndex('enrollments_user_program_unique').on(table.userId, table.programId),
+}));
+
+// Lesson Progress table
+export const lessonProgress = pgTable('lesson_progress', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  lessonId: uuid('lesson_id').notNull().references(() => lessons.id, { onDelete: 'cascade' }),
+  isCompleted: boolean('is_completed').notNull().default(false),
+  completedAt: timestamp('completed_at'),
+}, (table) => ({
+  userLessonUnique: uniqueIndex('lesson_progress_user_lesson_unique').on(table.userId, table.lessonId),
+  userIdIdx: index('lesson_progress_user_id_idx').on(table.userId),
+  lessonIdIdx: index('lesson_progress_lesson_id_idx').on(table.lessonId),
+}));
+
+// Candidate Profiles table
+export const candidateProfiles = pgTable('candidate_profiles', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().unique().references(() => users.id, { onDelete: 'cascade' }),
+  resumeUrl: varchar('resume_url', { length: 500 }),
+  phone: varchar('phone', { length: 20 }),
+  location: varchar('location', { length: 255 }),
+  employmentType: employmentTypeEnum('employment_type').notNull().default('open_to_all'),
+  availabilityStatus: availabilityStatusEnum('availability_status').notNull().default('available'),
+  about: text('about'),
+  skills: jsonb('skills').$type<string[]>().notNull().default('[]'),
+  experience: jsonb('experience').$type<Array<{ company: string; role: string; duration: string }>>().notNull().default('[]'),
+  education: jsonb('education').$type<Array<{ school: string; degree: string; year: string }>>().notNull().default('[]'),
+  portfolioUrl: varchar('portfolio_url', { length: 500 }),
+  githubUrl: varchar('github_url', { length: 500 }),
+  linkedinUrl: varchar('linkedin_url', { length: 500 }),
+  isStudent: boolean('is_student').notNull().default(false),
+  isGraduate: boolean('is_graduate').notNull().default(false),
+  visibility: visibilityEnum('visibility').notNull().default('public'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  userIdUnique: uniqueIndex('candidate_profiles_user_id_unique').on(table.userId),
+  locationIdx: index('candidate_profiles_location_idx').on(table.location),
+  employmentTypeIdx: index('candidate_profiles_employment_type_idx').on(table.employmentType),
+  availabilityIdx: index('candidate_profiles_availability_idx').on(table.availabilityStatus),
+}));
+
+// Applications table
+export const applications = pgTable('applications', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  cohortId: uuid('cohort_id').notNull().references(() => cohorts.id, { onDelete: 'cascade' }),
+  status: applicationStatusEnum('status').notNull().default('pending'),
+  appliedAt: timestamp('applied_at').notNull().defaultNow(),
+  reviewedAt: timestamp('reviewed_at'),
+  notes: text('notes'),
+}, (table) => ({
+  userIdIdx: index('applications_user_id_idx').on(table.userId),
+  cohortIdIdx: index('applications_cohort_id_idx').on(table.cohortId),
+  statusIdx: index('applications_status_idx').on(table.status),
+}));
+
+// Consultations table
+export const consultations = pgTable('consultations', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  type: consultationTypeEnum('type').notNull(),
+  topic: varchar('topic', { length: 255 }).notNull(),
+  preferredDate: date('preferred_date').notNull(),
+  preferredTime: varchar('preferred_time', { length: 50 }).notNull(),
+  durationMinutes: integer('duration_minutes').notNull().default(30),
+  status: consultationStatusEnum('status').notNull().default('pending'),
+  paymentId: varchar('payment_id', { length: 255 }),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  userIdIdx: index('consultations_user_id_idx').on(table.userId),
+  statusIdx: index('consultations_status_idx').on(table.status),
+}));
+
+// Orders table
+export const orders = pgTable('orders', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' }),
+  amount: decimal('amount', { precision: 10, scale: 2 }).notNull(),
+  currency: varchar('currency', { length: 3 }).notNull().default('USD'),
+  stripePaymentIntentId: varchar('stripe_payment_intent_id', { length: 255 }).unique(),
+  status: orderStatusEnum('status').notNull().default('pending'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  userIdIdx: index('orders_user_id_idx').on(table.userId),
+  programIdIdx: index('orders_program_id_idx').on(table.programId),
+  stripePaymentIntentIdx: uniqueIndex('orders_stripe_payment_intent_idx').on(table.stripePaymentIntentId),
+}));
+
+// Certificates table
+export const certificates = pgTable('certificates', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' }),
+  certificateUrl: varchar('certificate_url', { length: 500 }).notNull(),
+  issuedAt: timestamp('issued_at').notNull().defaultNow(),
+}, (table) => ({
+  userProgramUnique: uniqueIndex('certificates_user_program_unique').on(table.userId, table.programId),
+  userIdIdx: index('certificates_user_id_idx').on(table.userId),
+}));
+
+// Saved Candidates table
+export const savedCandidates = pgTable('saved_candidates', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  employerId: uuid('employer_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  candidateId: uuid('candidate_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  employerCandidateUnique: uniqueIndex('saved_candidates_employer_candidate_unique').on(table.employerId, table.candidateId),
+}));
+
+// Employer Inquiries table
+export const employerInquiries = pgTable('employer_inquiries', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  companyName: varchar('company_name', { length: 255 }).notNull(),
+  contactPerson: varchar('contact_person', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull(),
-  role: varchar('role', { length: 50 }).notNull(),
-  invitedBy: integer('invited_by')
-    .notNull()
-    .references(() => users.id),
-  invitedAt: timestamp('invited_at').notNull().defaultNow(),
-  status: varchar('status', { length: 20 }).notNull().default('pending'),
-});
-
-export const teamsRelations = relations(teams, ({ many }) => ({
-  teamMembers: many(teamMembers),
-  activityLogs: many(activityLogs),
-  invitations: many(invitations),
+  phone: varchar('phone', { length: 20 }),
+  requirements: text('requirements').notNull(),
+  status: inquiryStatusEnum('status').notNull().default('new'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  statusIdx: index('employer_inquiries_status_idx').on(table.status),
+  createdAtIdx: index('employer_inquiries_created_at_idx').on(table.createdAt),
 }));
 
+// Activity Logs table
+export const activityLogs = pgTable('activity_logs', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  action: varchar('action', { length: 100 }).notNull(),
+  entityType: varchar('entity_type', { length: 50 }).notNull(),
+  entityId: uuid('entity_id').notNull(),
+  metadata: jsonb('metadata'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  userIdIdx: index('activity_logs_user_id_idx').on(table.userId),
+  createdAtIdx: index('activity_logs_created_at_idx').on(table.createdAt),
+}));
+
+// Relations
 export const usersRelations = relations(users, ({ many }) => ({
-  teamMembers: many(teamMembers),
-  invitationsSent: many(invitations),
+  enrollments: many(enrollments),
+  lessonProgress: many(lessonProgress),
+  candidateProfile: many(candidateProfiles),
+  applications: many(applications),
+  consultations: many(consultations),
+  orders: many(orders),
+  certificates: many(certificates),
+  savedCandidates: many(savedCandidates),
+  activityLogs: many(activityLogs),
 }));
 
-export const invitationsRelations = relations(invitations, ({ one }) => ({
-  team: one(teams, {
-    fields: [invitations.teamId],
-    references: [teams.id],
-  }),
-  invitedBy: one(users, {
-    fields: [invitations.invitedBy],
-    references: [users.id],
-  }),
+export const programsRelations = relations(programs, ({ many }) => ({
+  courses: many(courses),
+  cohorts: many(cohorts),
+  enrollments: many(enrollments),
+  orders: many(orders),
+  certificates: many(certificates),
 }));
 
-export const teamMembersRelations = relations(teamMembers, ({ one }) => ({
+export const coursesRelations = relations(courses, ({ one, many }) => ({
+  program: one(programs, {
+    fields: [courses.programId],
+    references: [programs.id],
+  }),
+  lessons: many(lessons),
+}));
+
+export const lessonsRelations = relations(lessons, ({ one, many }) => ({
+  course: one(courses, {
+    fields: [lessons.courseId],
+    references: [courses.id],
+  }),
+  progress: many(lessonProgress),
+}));
+
+export const cohortsRelations = relations(cohorts, ({ one, many }) => ({
+  program: one(programs, {
+    fields: [cohorts.programId],
+    references: [programs.id],
+  }),
+  applications: many(applications),
+  enrollments: many(enrollments),
+}));
+
+export const enrollmentsRelations = relations(enrollments, ({ one }) => ({
   user: one(users, {
-    fields: [teamMembers.userId],
+    fields: [enrollments.userId],
     references: [users.id],
   }),
-  team: one(teams, {
-    fields: [teamMembers.teamId],
-    references: [teams.id],
+  program: one(programs, {
+    fields: [enrollments.programId],
+    references: [programs.id],
+  }),
+  cohort: one(cohorts, {
+    fields: [enrollments.cohortId],
+    references: [cohorts.id],
+  }),
+}));
+
+export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
+  user: one(users, {
+    fields: [lessonProgress.userId],
+    references: [users.id],
+  }),
+  lesson: one(lessons, {
+    fields: [lessonProgress.lessonId],
+    references: [lessons.id],
+  }),
+}));
+
+export const candidateProfilesRelations = relations(candidateProfiles, ({ one }) => ({
+  user: one(users, {
+    fields: [candidateProfiles.userId],
+    references: [users.id],
+  }),
+}));
+
+export const applicationsRelations = relations(applications, ({ one }) => ({
+  user: one(users, {
+    fields: [applications.userId],
+    references: [users.id],
+  }),
+  cohort: one(cohorts, {
+    fields: [applications.cohortId],
+    references: [cohorts.id],
+  }),
+}));
+
+export const consultationsRelations = relations(consultations, ({ one }) => ({
+  user: one(users, {
+    fields: [consultations.userId],
+    references: [users.id],
+  }),
+}));
+
+export const ordersRelations = relations(orders, ({ one }) => ({
+  user: one(users, {
+    fields: [orders.userId],
+    references: [users.id],
+  }),
+  program: one(programs, {
+    fields: [orders.programId],
+    references: [programs.id],
+  }),
+}));
+
+export const certificatesRelations = relations(certificates, ({ one }) => ({
+  user: one(users, {
+    fields: [certificates.userId],
+    references: [users.id],
+  }),
+  program: one(programs, {
+    fields: [certificates.programId],
+    references: [programs.id],
+  }),
+}));
+
+export const savedCandidatesRelations = relations(savedCandidates, ({ one }) => ({
+  employer: one(users, {
+    fields: [savedCandidates.employerId],
+    references: [users.id],
+  }),
+  candidate: one(users, {
+    fields: [savedCandidates.candidateId],
+    references: [users.id],
   }),
 }));
 
 export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
-  team: one(teams, {
-    fields: [activityLogs.teamId],
-    references: [teams.id],
-  }),
   user: one(users, {
     fields: [activityLogs.userId],
     references: [users.id],
   }),
 }));
 
+// Types
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
-export type Team = typeof teams.$inferSelect;
-export type NewTeam = typeof teams.$inferInsert;
-export type TeamMember = typeof teamMembers.$inferSelect;
-export type NewTeamMember = typeof teamMembers.$inferInsert;
+export type Program = typeof programs.$inferSelect;
+export type NewProgram = typeof programs.$inferInsert;
+export type Course = typeof courses.$inferSelect;
+export type NewCourse = typeof courses.$inferInsert;
+export type Lesson = typeof lessons.$inferSelect;
+export type NewLesson = typeof lessons.$inferInsert;
+export type Cohort = typeof cohorts.$inferSelect;
+export type NewCohort = typeof cohorts.$inferInsert;
+export type Enrollment = typeof enrollments.$inferSelect;
+export type NewEnrollment = typeof enrollments.$inferInsert;
+export type LessonProgress = typeof lessonProgress.$inferSelect;
+export type NewLessonProgress = typeof lessonProgress.$inferInsert;
+export type CandidateProfile = typeof candidateProfiles.$inferSelect;
+export type NewCandidateProfile = typeof candidateProfiles.$inferInsert;
+export type Application = typeof applications.$inferSelect;
+export type NewApplication = typeof applications.$inferInsert;
+export type Consultation = typeof consultations.$inferSelect;
+export type NewConsultation = typeof consultations.$inferInsert;
+export type Order = typeof orders.$inferSelect;
+export type NewOrder = typeof orders.$inferInsert;
+export type Certificate = typeof certificates.$inferSelect;
+export type NewCertificate = typeof certificates.$inferInsert;
+export type SavedCandidate = typeof savedCandidates.$inferSelect;
+export type NewSavedCandidate = typeof savedCandidates.$inferInsert;
+export type EmployerInquiry = typeof employerInquiries.$inferSelect;
+export type NewEmployerInquiry = typeof employerInquiries.$inferInsert;
 export type ActivityLog = typeof activityLogs.$inferSelect;
 export type NewActivityLog = typeof activityLogs.$inferInsert;
-export type Invitation = typeof invitations.$inferSelect;
-export type NewInvitation = typeof invitations.$inferInsert;
-export type TeamDataWithMembers = Team & {
-  teamMembers: (TeamMember & {
-    user: Pick<User, 'id' | 'name' | 'email'>;
-  })[];
-};
-
-export enum ActivityType {
-  SIGN_UP = 'SIGN_UP',
-  SIGN_IN = 'SIGN_IN',
-  SIGN_OUT = 'SIGN_OUT',
-  UPDATE_PASSWORD = 'UPDATE_PASSWORD',
-  DELETE_ACCOUNT = 'DELETE_ACCOUNT',
-  UPDATE_ACCOUNT = 'UPDATE_ACCOUNT',
-  CREATE_TEAM = 'CREATE_TEAM',
-  REMOVE_TEAM_MEMBER = 'REMOVE_TEAM_MEMBER',
-  INVITE_TEAM_MEMBER = 'INVITE_TEAM_MEMBER',
-  ACCEPT_INVITATION = 'ACCEPT_INVITATION',
-}
