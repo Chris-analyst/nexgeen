@@ -1,5 +1,5 @@
-import { db } from './lib/db';
-import { enrollments, users, programs } from './lib/schema';
+import { db } from './lib/db/drizzle';
+import { enrollments, users, programs } from './lib/db/schema';
 
 async function verifyFeature66() {
   console.log('=== Feature #66 Regression Test: Enrollment Persistence ===\n');

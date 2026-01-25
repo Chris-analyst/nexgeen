@@ -17,6 +17,7 @@ export default function AdminProgramsPage() {
   const router = useRouter();
   const [programs, setPrograms] = useState<Program[]>([]);
   const [loading, setLoading] = useState(true);
+  const [deletingProgramId, setDeletingProgramId] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadPrograms() {
@@ -35,6 +36,48 @@ export default function AdminProgramsPage() {
 
     loadPrograms();
   }, []);
+
+  const handleDelete = async (programId: string, programTitle: string) => {
+    // Prevent double-click: if already deleting this program, ignore
+    if (deletingProgramId === programId) {
+      return;
+    }
+
+    // Set deleting state IMMEDIATELY to prevent double-clicks
+    // This happens BEFORE confirmation dialog
+    setDeletingProgramId(programId);
+
+    // Confirm deletion
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${programTitle}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      // Clear deleting state if user cancels
+      setDeletingProgramId(null);
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/programs/${programId}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to delete program');
+      }
+
+      // Remove program from state
+      setPrograms(programs.filter((p) => p.id !== programId));
+    } catch (error) {
+      console.error('Failed to delete program:', error);
+      alert(error instanceof Error ? error.message : 'Failed to delete program');
+    } finally {
+      // Clear deleting state
+      setDeletingProgramId(null);
+    }
+  };
 
   if (loading) {
     return (
@@ -85,12 +128,20 @@ export default function AdminProgramsPage() {
                       </span>
                     </div>
                   </div>
-                  <div className="ml-4">
+                  <div className="ml-4 flex gap-2">
                     <Button
                       onClick={() => router.push(`/admin/programs/${program.id}/edit`)}
                       variant="outline"
+                      disabled={deletingProgramId === program.id}
                     >
                       Edit
+                    </Button>
+                    <Button
+                      onClick={() => handleDelete(program.id, program.title)}
+                      variant="destructive"
+                      disabled={deletingProgramId === program.id}
+                    >
+                      {deletingProgramId === program.id ? 'Deleting...' : 'Delete'}
                     </Button>
                   </div>
                 </div>
@@ -104,6 +155,7 @@ export default function AdminProgramsPage() {
           <Button
             variant="ghost"
             onClick={() => router.push('/dashboard')}
+            disabled={deletingProgramId !== null}
           >
             ← Back to Dashboard
           </Button>

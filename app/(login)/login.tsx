@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useState, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,6 +27,41 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
     mode === 'signin' ? signIn : signUp,
     { error: '' }
   );
+
+  // Add immediate submit state to prevent double-clicks
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    // Prevent double-click by checking if already submitting
+    if (isSubmitting) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Clear any existing timeout
+    if (submitTimeoutRef.current) {
+      clearTimeout(submitTimeoutRef.current);
+    }
+
+    // Set a safety timeout to reset isSubmitting if something goes wrong
+    submitTimeoutRef.current = setTimeout(() => {
+      setIsSubmitting(false);
+    }, 5000);
+  };
+
+  // Reset isSubmitting when pending changes
+  if (!pending && isSubmitting) {
+    if (submitTimeoutRef.current) {
+      clearTimeout(submitTimeoutRef.current);
+      submitTimeoutRef.current = null;
+    }
+    // Don't immediately reset - wait a bit to prevent rapid resubmission
+    setTimeout(() => setIsSubmitting(false), 500);
+  }
 
   return (
     <div className="min-h-[100dvh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
@@ -68,7 +103,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <form className="space-y-6" action={formAction}>
+        <form className="space-y-6" action={formAction} onSubmit={handleFormSubmit}>
           <input type="hidden" name="redirect" value={safeRedirect || ''} />
           <input type="hidden" name="returnTo" value={safeReturnTo || ''} />
           <input type="hidden" name="priceId" value={priceId || ''} />
@@ -161,9 +196,9 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
             <Button
               type="submit"
               className="w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-[#001A33] hover:bg-[#003366] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E5FF]"
-              disabled={pending}
+              disabled={pending || isSubmitting}
             >
-              {pending ? (
+              {pending || isSubmitting ? (
                 <>
                   <Loader2 className="animate-spin mr-2 h-4 w-4" />
                   Loading...

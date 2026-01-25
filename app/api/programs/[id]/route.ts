@@ -162,3 +162,63 @@ export async function PATCH(
     );
   }
 }
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuidRegex.test(id)) {
+      return NextResponse.json(
+        { error: 'Invalid program ID format' },
+        { status: 400 }
+      );
+    }
+
+    // Verify authentication
+    const sessionCookie = request.cookies.get('session');
+    if (!sessionCookie) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
+    const payload = await verifyToken(sessionCookie.value);
+    if (!payload || !payload.user || payload.user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Forbidden - Admin access required' },
+        { status: 403 }
+      );
+    }
+
+    // Check if program exists
+    const [program] = await db
+      .select()
+      .from(programs)
+      .where(eq(programs.id, id))
+      .limit(1);
+
+    if (!program) {
+      return NextResponse.json(
+        { error: 'Program not found' },
+        { status: 404 }
+      );
+    }
+
+    // Delete program (cascade will handle courses and lessons via database constraints)
+    await db.delete(programs).where(eq(programs.id, id));
+
+    return NextResponse.json({ success: true, message: 'Program deleted successfully' });
+  } catch (error) {
+    console.error('Failed to delete program:', error);
+    return NextResponse.json(
+      { error: 'Failed to delete program' },
+      { status: 500 }
+    );
+  }
+}
