@@ -1,0 +1,114 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+
+interface Program {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  isPublished: boolean;
+}
+
+export default function AdminProgramsPage() {
+  const router = useRouter();
+  const [programs, setPrograms] = useState<Program[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadPrograms() {
+      try {
+        const response = await fetch('/api/programs');
+        if (response.ok) {
+          const data = await response.json();
+          setPrograms(data);
+        }
+      } catch (error) {
+        console.error('Failed to load programs:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadPrograms();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-gray-900">Programs</h1>
+          <p className="mt-2 text-sm text-gray-600">
+            Manage your training programs
+          </p>
+        </div>
+
+        {/* Programs List */}
+        <div className="space-y-4">
+          {programs.length === 0 ? (
+            <Card className="p-6">
+              <p className="text-center text-gray-500">No programs found</p>
+            </Card>
+          ) : (
+            programs.map((program) => (
+              <Card key={program.id} className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900">
+                      {program.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600 line-clamp-2">
+                      {program.description}
+                    </p>
+                    <div className="mt-2 flex gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        {program.type}
+                      </span>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        program.isPublished
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-gray-100 text-gray-800'
+                      }`}>
+                        {program.isPublished ? 'Published' : 'Draft'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="ml-4">
+                    <Button
+                      onClick={() => router.push(`/admin/programs/${program.id}/edit`)}
+                      variant="outline"
+                    >
+                      Edit
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            ))
+          )}
+        </div>
+
+        {/* Back Button */}
+        <div className="mt-6">
+          <Button
+            variant="ghost"
+            onClick={() => router.push('/dashboard')}
+          >
+            ← Back to Dashboard
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

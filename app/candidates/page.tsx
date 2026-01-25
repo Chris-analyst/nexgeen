@@ -1,0 +1,503 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface Candidate {
+  id: string;
+  name: string;
+  email: string;
+  location: string | null;
+  skills: string[];
+  employmentType: string;
+  availabilityStatus: string;
+  isStudent: boolean;
+  isGraduate: boolean;
+  about: string | null;
+}
+
+export default function CandidatesPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+  const [filters, setFilters] = useState({
+    skills: searchParams.get('skills') || '',
+    location: searchParams.get('location') || '',
+    employmentType: searchParams.get('employmentType') || '',
+    availabilityStatus: searchParams.get('availabilityStatus') || '',
+    isStudent: searchParams.get('isStudent') || '',
+  });
+
+  // Update URL when filters change
+  const updateFilters = (key: string, value: string) => {
+    const newFilters = { ...filters, [key]: value };
+    setFilters(newFilters);
+
+    // Save to localStorage for persistence across navigation
+    localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
+
+    // Build query string
+    const params = new URLSearchParams();
+    Object.entries(newFilters).forEach(([k, v]) => {
+      if (v) params.set(k, v);
+    });
+
+    // Update URL without causing a full navigation
+    const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
+    router.push(newUrl, { scroll: false });
+  };
+
+  // Restore filters from localStorage on mount
+  useEffect(() => {
+    const savedFilters = localStorage.getItem('candidates-filters');
+    if (savedFilters) {
+      try {
+        const parsed = JSON.parse(savedFilters);
+        // Only restore if URL doesn't already have params
+        if (!searchParams.toString()) {
+          setFilters(parsed);
+        }
+      } catch (error) {
+        console.error('Error parsing saved filters:', error);
+      }
+    }
+  }, []);
+
+  // Fetch candidates when filters change
+  useEffect(() => {
+    const fetchCandidates = async () => {
+      setLoading(true);
+      try {
+        const params = new URLSearchParams();
+        Object.entries(filters).forEach(([k, v]) => {
+          if (v) params.set(k, v);
+        });
+
+        const response = await fetch(`/api/candidates?${params.toString()}`);
+        if (!response.ok) throw new Error('Failed to fetch candidates');
+        const data = await response.json();
+        setCandidates(data);
+      } catch (error) {
+        console.error('Error fetching candidates:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCandidates();
+  }, [filters]);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <h1 className="text-3xl font-bold text-gray-900">Browse Candidates</h1>
+          <p className="mt-2 text-gray-600">
+            Find the perfect talent for your team
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Filters */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {/* Skills Filter */}
+            <div>
+              <label htmlFor="skills" className="block text-sm font-medium text-gray-700 mb-1">
+                Skills
+              </label>
+              <input
+                id="skills"
+                type="text"
+                value={filters.skills}
+                onChange={(e) => updateFilters('skills', e.target.value)}
+                placeholder="e.g., react, python"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            {/* Location Filter */}
+            <div>
+              <label htmlFor="location" className="block text-sm font-medium text-gray-700 mb-1">
+                Location
+              </label>
+              <input
+                id="location"
+                type="text"
+                value={filters.location}
+                onChange={(e) => updateFilters('location', e.target.value)}
+                placeholder="e.g., Austin, TX"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            {/* Employment Type Filter */}
+            <div>
+              <label htmlFor="employmentType" className="block text-sm font-medium text-gray-700 mb-1">
+                Employment Type
+              </label>
+              <select
+                id="employmentType"
+                value={filters.employmentType}
+                onChange={(e) => updateFilters('employmentType', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">All Types</option>
+                <option value="full_time">Full-time</option>
+                <option value="contract">Contract</option>
+                <option value="freelance">Freelance</option>
+                <option value="open_to_all">Open to All</option>
+              </select>
+            </div>
+
+            {/* Availability Filter */}
+            <div>
+              <label htmlFor="availabilityStatus" className="block text-sm font-medium text-gray-700 mb-1">
+                Availability
+              </label>
+              <select
+                id="availabilityStatus"
+                value={filters.availabilityStatus}
+                onChange={(e) => updateFilters('availabilityStatus', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">All</option>
+                <option value="available">Available</option>
+                <option value="not_available">Not Available</option>
+                <option value="employed">Employed</option>
+              </select>
+            </div>
+
+            {/* Student Status Filter */}
+            <div>
+              <label htmlFor="isStudent" className="block text-sm font-medium text-gray-700 mb-1">
+                Student Status
+              </label>
+              <select
+                id="isStudent"
+                value={filters.isStudent}
+                onChange={(e) => updateFilters('isStudent', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">All</option>
+                <option value="true">Students Only</option>
+                <option value="false">Non-Students</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Clear Filters Button */}
+          {(Object.values(filters).some((v) => v !== '')) && (
+            <div className="mt-4">
+              <button
+                onClick={() => {
+                  const clearedFilters = {
+                    skills: '',
+                    location: '',
+                    employmentType: '',
+                    availabilityStatus: '',
+                    isStudent: '',
+                  };
+                  setFilters(clearedFilters);
+                  localStorage.removeItem('candidates-filters');
+                  router.push(pathname);
+                }}
+                className="text-sm text-blue-600 hover:text-blue-800"
+              >
+                Clear all filters
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Results Count */}
+        <div className="mb-4">
+          <p className="text-sm text-gray-600">
+            {loading ? (
+              'Loading candidates...'
+            ) : (
+              <>
+                Showing <strong>{candidates.length}</strong> candidate{candidates.length !== 1 ? 's' : ''}
+              </>
+            )}
+          </p>
+        </div>
+
+        {/* Candidates Grid */}
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="bg-white rounded-lg shadow-sm p-6 animate-pulse">
+                <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                <div className="h-3 bg-gray-200 rounded w-1/2 mb-4"></div>
+                <div className="h-3 bg-gray-200 rounded w-full mb-2"></div>
+                <div className="h-3 bg-gray-200 rounded w-2/3"></div>
+              </div>
+            ))}
+          </div>
+        ) : candidates.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">No candidates found matching your filters</p>
+            <button
+              onClick={() => {
+                const clearedFilters = {
+                  skills: '',
+                  location: '',
+                  employmentType: '',
+                  availabilityStatus: '',
+                  isStudent: '',
+                };
+                setFilters(clearedFilters);
+                localStorage.removeItem('candidates-filters');
+                router.push(pathname);
+              }}
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            >
+              Clear Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {candidates.map((candidate) => (
+              <motion.div
+                key={candidate.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer"
+                onClick={() => setSelectedCandidate(candidate)}
+              >
+                {/* Name and Location */}
+                <div className="mb-3">
+                  <h3 className="text-lg font-semibold text-gray-900">
+                    {candidate.name}
+                  </h3>
+                  {candidate.location && (
+                    <p className="text-sm text-gray-600 flex items-center mt-1">
+                      <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      {candidate.location}
+                    </p>
+                  )}
+                </div>
+
+                {/* Badges */}
+                <div className="flex flex-wrap gap-2 mb-3">
+                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                    candidate.availabilityStatus === 'available'
+                      ? 'bg-green-100 text-green-800'
+                      : candidate.availabilityStatus === 'employed'
+                      ? 'bg-gray-100 text-gray-800'
+                      : 'bg-yellow-100 text-yellow-800'
+                  }`}>
+                    {candidate.availabilityStatus === 'available'
+                      ? 'Available'
+                      : candidate.availabilityStatus === 'employed'
+                      ? 'Employed'
+                      : 'Not Available'}
+                  </span>
+
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    {candidate.employmentType === 'full_time'
+                      ? 'Full-time'
+                      : candidate.employmentType === 'contract'
+                      ? 'Contract'
+                      : candidate.employmentType === 'freelance'
+                      ? 'Freelance'
+                      : 'Open to All'}
+                  </span>
+
+                  {candidate.isStudent && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                      Student
+                    </span>
+                  )}
+
+                  {candidate.isGraduate && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                      Graduate
+                    </span>
+                  )}
+                </div>
+
+                {/* Skills */}
+                {candidate.skills && candidate.skills.length > 0 && (
+                  <div className="mb-3">
+                    <p className="text-sm font-medium text-gray-700 mb-1">Skills</p>
+                    <div className="flex flex-wrap gap-1">
+                      {candidate.skills.slice(0, 4).map((skill) => (
+                        <span
+                          key={skill}
+                          className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                      {candidate.skills.length > 4 && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">
+                          +{candidate.skills.length - 4} more
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* View Profile Button */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedCandidate(candidate);
+                  }}
+                  className="w-full mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+                >
+                  View Profile
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Candidate Modal */}
+      <AnimatePresence>
+        {selectedCandidate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            onClick={() => setSelectedCandidate(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">
+                  {selectedCandidate.name}
+                </h2>
+                <button
+                  onClick={() => setSelectedCandidate(null)}
+                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="px-6 py-4">
+                {/* Email */}
+                <div className="mb-4">
+                  <p className="text-sm text-gray-600">{selectedCandidate.email}</p>
+                </div>
+
+                {/* Location */}
+                {selectedCandidate.location && (
+                  <div className="mb-4">
+                    <p className="text-sm text-gray-600 flex items-center">
+                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      {selectedCandidate.location}
+                    </p>
+                  </div>
+                )}
+
+                {/* Badges */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                    selectedCandidate.availabilityStatus === 'available'
+                      ? 'bg-green-100 text-green-800'
+                      : selectedCandidate.availabilityStatus === 'employed'
+                      ? 'bg-gray-100 text-gray-800'
+                      : 'bg-yellow-100 text-yellow-800'
+                  }`}>
+                    {selectedCandidate.availabilityStatus === 'available'
+                      ? 'Available'
+                      : selectedCandidate.availabilityStatus === 'employed'
+                      ? 'Employed'
+                      : 'Not Available'}
+                  </span>
+
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                    {selectedCandidate.employmentType === 'full_time'
+                      ? 'Full-time'
+                      : selectedCandidate.employmentType === 'contract'
+                      ? 'Contract'
+                      : selectedCandidate.employmentType === 'freelance'
+                      ? 'Freelance'
+                      : 'Open to All'}
+                  </span>
+
+                  {selectedCandidate.isStudent && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                      Student
+                    </span>
+                  )}
+
+                  {selectedCandidate.isGraduate && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+                      Graduate
+                    </span>
+                  )}
+                </div>
+
+                {/* About */}
+                {selectedCandidate.about && (
+                  <div className="mb-4">
+                    <h3 className="text-sm font-semibold text-gray-900 mb-2">About</h3>
+                    <p className="text-sm text-gray-600">{selectedCandidate.about}</p>
+                  </div>
+                )}
+
+                {/* Skills */}
+                {selectedCandidate.skills && selectedCandidate.skills.length > 0 && (
+                  <div className="mb-4">
+                    <h3 className="text-sm font-semibold text-gray-900 mb-2">Skills</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedCandidate.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-gray-100 text-gray-700"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Actions */}
+                <div className="flex gap-3 mt-6 pt-6 border-t border-gray-200">
+                  <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium">
+                    Contact Candidate
+                  </button>
+                  <button className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium">
+                    Save to Favorites
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

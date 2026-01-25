@@ -18,7 +18,10 @@ export async function comparePasswords(
 }
 
 type SessionData = {
-  user: { id: string };
+  user: {
+    id: string;
+    role: string;
+  };
   expires: string;
 };
 
@@ -46,7 +49,10 @@ export async function getSession() {
 export async function setSession(user: NewUser) {
   const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const session: SessionData = {
-    user: { id: user.id! },
+    user: {
+      id: user.id!,
+      role: user.role!
+    },
     expires: expiresInSevenDays.toISOString(),
   };
   const encryptedSession = await signToken(session);
@@ -146,7 +152,10 @@ export async function createNewSessionToken(userId: string): Promise<string | nu
     // Create new session with fresh 7-day expiration
     const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     const session: SessionData = {
-      user: { id: user.id! },
+      user: {
+        id: user.id!,
+        role: user.role!
+      },
       expires: expiresInSevenDays.toISOString(),
     };
 
