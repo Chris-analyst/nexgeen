@@ -29,3 +29,22 @@
  GET /sign-in 200 in 340ms
  GET /sign-in 200 in 96ms
  GET /sign-in 200 in 64ms
+ ✓ Compiled /sign-up in 123ms
+ GET /sign-up 200 in 196ms
+ ✓ Compiled /dashboard in 320ms
+ GET /dashboard 200 in 418ms
+ POST /sign-up 303 in 1002ms
+ ✓ Compiled /api/team in 134ms
+ ✓ Compiled /api/user in 45ms
+ GET /api/team 200 in 544ms
+ GET /api/user 200 in 423ms
+ GET / 200 in 83ms
+ GET / 200 in 100ms
+ GET /sign-in 200 in 76ms
+ GET /sign-in 200 in 63ms
+ ✓ Compiled /_not-found/page in 109ms
+ GET /programs 404 in 186ms
+ ✓ Compiled /dashboard/general in 176ms
+ GET /dashboard/general 200 in 354ms
+ GET /api/user 200 in 79ms
+ GET / 200 in 106ms
