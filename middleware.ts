@@ -3,11 +3,13 @@ import type { NextRequest } from 'next/server';
 import { verifyToken, shouldRefreshSession, createNewSessionToken } from '@/lib/auth/session';
 
 const protectedRoutes = '/dashboard';
+const adminRoutes = '/admin';
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionCookie = request.cookies.get('session');
   const isProtectedRoute = pathname.startsWith(protectedRoutes);
+  const isAdminRoute = pathname.startsWith(adminRoutes);
 
   console.log('[Middleware] Path:', pathname, 'Has session:', !!sessionCookie);
 
@@ -20,12 +22,32 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // If trying to access admin route without session, redirect to login
+  if (isAdminRoute && !sessionCookie) {
+    console.log('[Middleware] No session on admin route, redirecting to login');
+    const url = request.nextUrl.clone();
+    url.pathname = '/sign-in';
+    url.searchParams.set('redirect', pathname);
+    return NextResponse.redirect(url);
+  }
+
   // If session exists, verify it's still valid and refresh if needed
   if (sessionCookie) {
     try {
       // Verify the token - will throw if expired
-      await verifyToken(sessionCookie.value);
+      const payload = await verifyToken(sessionCookie.value);
       console.log('[Middleware] Token verified successfully');
+
+      // Check if user has admin role when accessing admin routes
+      if (isAdminRoute && payload.user?.role !== 'admin') {
+        console.log('[Middleware] Non-admin user attempting to access admin route, redirecting');
+        const url = request.nextUrl.clone();
+        url.pathname = '/dashboard'; // or could redirect to a 403 page
+        // Add query parameter to show error message
+        url.searchParams.set('error', 'access_denied');
+        url.searchParams.set('message', 'Admin access required');
+        return NextResponse.redirect(url);
+      }
 
       // Session is valid - check if we need to refresh it
       // (if within 24 hours of expiration)

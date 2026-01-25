@@ -46,6 +46,46 @@ export async function getSession() {
   return await verifyToken(session);
 }
 
+/**
+ * Check if the current user has admin role
+ * @returns true if user is admin, false otherwise
+ */
+export async function isAdmin(): Promise<boolean> {
+  const session = await getSession();
+  if (!session) return false;
+  return session.user.role === 'admin';
+}
+
+/**
+ * Check if the current user has student role
+ * @returns true if user is student, false otherwise
+ */
+export async function isStudent(): Promise<boolean> {
+  const session = await getSession();
+  if (!session) return false;
+  return session.user.role === 'student';
+}
+
+/**
+ * Check if the current user has public role
+ * @returns true if user is public, false otherwise
+ */
+export async function isPublic(): Promise<boolean> {
+  const session = await getSession();
+  if (!session) return false;
+  return session.user.role === 'public';
+}
+
+/**
+ * Get the current user's role
+ * @returns the user's role or null if not authenticated
+ */
+export async function getUserRole(): Promise<string | null> {
+  const session = await getSession();
+  if (!session) return null;
+  return session.user.role;
+}
+
 export async function setSession(user: NewUser) {
   const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const session: SessionData = {
