@@ -4552,3 +4552,17 @@ Email verification token verification failed: JWSInvalid: Invalid Compact JWS
  GET /dashboard 200 in 157ms
  POST /sign-in?redirect=/programs 303 in 374ms
  GET /api/user 200 in 78ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604795, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-01T16:30:33.000Z
+[shouldRefreshSession] Current time: 2026-01-25T16:30:38.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 151ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 89ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 72ms
