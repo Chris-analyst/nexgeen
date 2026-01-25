@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { eq, and, lt } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { users, enrollments, programs } from '@/lib/db/schema';
+import { users, enrollments, programs, successTokens } from '@/lib/db/schema';
 import { setSession } from '@/lib/auth/session';
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/payments/stripe';
@@ -46,6 +46,71 @@ export async function GET(request: NextRequest) {
     if (!program) {
       throw new Error('Program not found');
     }
+
+    // Find and consume the success token (prevents resubmission)
+    const now = new Date();
+    const [tokenRecord] = await db
+      .select()
+      .from(successTokens)
+      .where(
+        and(
+          eq(successTokens.stripeSessionId, sessionId),
+          eq(successTokens.userId, userId),
+          eq(successTokens.consumed, false)
+        )
+      )
+      .limit(1);
+
+    if (!tokenRecord) {
+      // Check if there's an already consumed token (means this was already used)
+      const [consumedToken] = await db
+        .select()
+        .from(successTokens)
+        .where(
+          and(
+            eq(successTokens.stripeSessionId, sessionId),
+            eq(successTokens.userId, userId),
+            eq(successTokens.consumed, true)
+          )
+        )
+        .limit(1);
+
+      if (consumedToken) {
+        // Token was already consumed - redirect to success page anyway
+        // (user is using back/forward buttons, just show success page)
+        await setSession(user);
+        const successUrl = new URL('/programs/success', request.url);
+        successUrl.searchParams.set('program', program.title);
+        successUrl.searchParams.set('session_id', sessionId);
+        return NextResponse.redirect(successUrl.toString());
+      }
+
+      // No token found - enrollment might not be ready yet (webhook still processing)
+      // Redirect to a "processing" page or show a message
+      console.log('No success token found yet, webhook might still be processing');
+      return NextResponse.redirect(
+        new URL('/programs/processing?session_id=' + sessionId, request.url)
+      );
+    }
+
+    // Check if token is expired
+    if (tokenRecord.expiresAt < now) {
+      console.log('Success token expired');
+      return NextResponse.redirect(
+        new URL('/programs/error?message=' + encodeURIComponent('Your session has expired. Please contact support.'), request.url)
+      );
+    }
+
+    // Mark token as consumed (prevents resubmission)
+    await db
+      .update(successTokens)
+      .set({
+        consumed: true,
+        consumedAt: new Date(),
+      })
+      .where(eq(successTokens.id, tokenRecord.id));
+
+    console.log('✅ Success token consumed:', tokenRecord.token);
 
     // Set session and redirect to success page
     await setSession(user);

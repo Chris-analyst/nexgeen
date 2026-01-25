@@ -3,7 +3,8 @@ import { stripe } from '@/lib/payments/stripe';
 import { NextRequest, NextResponse } from 'next/server';
 import { eq } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { users, orders, enrollments, programs, activityLogs } from '@/lib/db/schema';
+import { users, orders, enrollments, programs, activityLogs, successTokens } from '@/lib/db/schema';
+import { randomBytes } from 'crypto';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
@@ -103,6 +104,23 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     });
 
     console.log('✅ Activity logged');
+
+    // 7. Create one-time success token (prevents form resubmission)
+    // Token expires in 24 hours
+    const tokenExpiry = new Date();
+    tokenExpiry.setHours(tokenExpiry.getHours() + 24);
+
+    const successToken = randomBytes(32).toString('hex');
+    await db.insert(successTokens).values({
+      token: successToken,
+      userId: userId,
+      enrollmentId: enrollment.id,
+      stripeSessionId: session.id,
+      consumed: false,
+      expiresAt: tokenExpiry,
+    });
+
+    console.log('✅ Success token created:', successToken);
   } catch (error) {
     console.error('Error processing checkout session:', error);
     throw error;

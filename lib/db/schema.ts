@@ -273,6 +273,26 @@ export const activityLogs = pgTable('activity_logs', {
   createdAtIdx: index('activity_logs_created_at_idx').on(table.createdAt),
 }));
 
+// One-time success tokens table (prevents form resubmission)
+export const successTokens = pgTable('success_tokens', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  token: varchar('token', { length: 255 }).notNull().unique(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  enrollmentId: uuid('enrollment_id').notNull().references(() => enrollments.id, { onDelete: 'cascade' }),
+  stripeSessionId: varchar('stripe_session_id', { length: 255 }).notNull(),
+  consumed: boolean('consumed').notNull().default(false),
+  consumedAt: timestamp('consumed_at'),
+  expiresAt: timestamp('expires_at').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  tokenIdx: uniqueIndex('success_tokens_token_unique').on(table.token),
+  userIdIdx: index('success_tokens_user_id_idx').on(table.userId),
+  enrollmentIdIdx: index('success_tokens_enrollment_id_idx').on(table.enrollmentId),
+  sessionIdIdx: index('success_tokens_session_id_idx').on(table.stripeSessionId),
+  consumedIdx: index('success_tokens_consumed_idx').on(table.consumed),
+  expiresAtIdx: index('success_tokens_expires_at_idx').on(table.expiresAt),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -284,6 +304,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   certificates: many(certificates),
   savedCandidates: many(savedCandidates),
   activityLogs: many(activityLogs),
+  successTokens: many(successTokens),
 }));
 
 export const programsRelations = relations(programs, ({ many }) => ({
@@ -319,7 +340,7 @@ export const cohortsRelations = relations(cohorts, ({ one, many }) => ({
   enrollments: many(enrollments),
 }));
 
-export const enrollmentsRelations = relations(enrollments, ({ one }) => ({
+export const enrollmentsRelations = relations(enrollments, ({ one, many }) => ({
   user: one(users, {
     fields: [enrollments.userId],
     references: [users.id],
@@ -332,6 +353,7 @@ export const enrollmentsRelations = relations(enrollments, ({ one }) => ({
     fields: [enrollments.cohortId],
     references: [cohorts.id],
   }),
+  successTokens: many(successTokens),
 }));
 
 export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
@@ -441,3 +463,5 @@ export type EmployerInquiry = typeof employerInquiries.$inferSelect;
 export type NewEmployerInquiry = typeof employerInquiries.$inferInsert;
 export type ActivityLog = typeof activityLogs.$inferSelect;
 export type NewActivityLog = typeof activityLogs.$inferInsert;
+export type SuccessToken = typeof successTokens.$inferSelect;
+export type NewSuccessToken = typeof successTokens.$inferInsert;
