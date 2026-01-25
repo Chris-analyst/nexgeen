@@ -18,6 +18,11 @@ import {
   validatedAction,
   validatedActionWithUser
 } from '@/lib/auth/middleware';
+import {
+  generateEmailVerificationToken,
+  generateVerificationUrl,
+  logVerificationEmail
+} from '@/lib/auth/email-verification';
 
 async function logActivity(
   userId: string,
@@ -121,6 +126,16 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
       password
     };
   }
+
+  // Generate email verification token and log to console
+  const verificationToken = await generateEmailVerificationToken(
+    createdUser.email,
+    createdUser.id!
+  );
+  const verificationUrl = generateVerificationUrl(verificationToken);
+
+  // Log the verification email (in production, this would send a real email)
+  logVerificationEmail(createdUser.email, verificationUrl);
 
   await Promise.all([
     logActivity(createdUser.id, 'SIGN_UP', 'user', createdUser.id),

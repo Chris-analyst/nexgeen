@@ -48,3 +48,227 @@
  GET /dashboard/general 200 in 354ms
  GET /api/user 200 in 79ms
  GET / 200 in 106ms
+ GET /sign-up 200 in 73ms
+ GET /dashboard 200 in 81ms
+ POST /sign-up 303 in 351ms
+ GET /api/team 200 in 69ms
+ GET /api/user 200 in 70ms
+ GET /sign-out 404 in 95ms
+ GET /sign-in 200 in 101ms
+ GET /dashboard 200 in 76ms
+ POST /sign-in 303 in 284ms
+ GET /api/team 200 in 70ms
+ GET /api/user 200 in 70ms
+ GET /sign-in 200 in 100ms
+ POST /sign-in 200 in 127ms
+ POST /sign-in 200 in 75ms
+ GET /sign-in 200 in 107ms
+ GET /dashboard 200 in 83ms
+ POST /sign-in 303 in 277ms
+ GET /api/team 200 in 74ms
+ GET /api/user 200 in 71ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 47ms
+ GET /dashboard 200 in 186ms
+ GET /api/team 200 in 69ms
+ GET /dashboard 200 in 501ms
+ GET /api/user 200 in 69ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 62ms
+ ✓ Compiled /dashboard in 1ms
+ GET /dashboard 200 in 101ms
+ GET /dashboard 200 in 200ms
+ GET /api/team 200 in 69ms
+ GET /dashboard 200 in 524ms
+ GET /api/user 200 in 71ms
+ ✓ Compiled /dashboard/general in 7ms
+ GET /dashboard/general 200 in 596ms
+ GET /api/user 200 in 70ms
+ GET / 200 in 71ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 3ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET / 200 in 141ms
+ GET / 200 in 38ms
+ GET / 200 in 92ms
+ GET / 200 in 17ms
+ GET / 200 in 31ms
+ GET / 200 in 32ms
+ GET / 200 in 11ms
+ GET / 200 in 14ms
+ GET / 200 in 13ms
+ GET / 200 in 13ms
+ GET / 200 in 14ms
+ GET / 200 in 14ms
+ GET / 200 in 12ms
+ GET / 200 in 15ms
+ GET / 200 in 12ms
+ GET / 200 in 13ms
+ GET / 200 in 12ms
+ GET / 200 in 14ms
+ GET / 200 in 13ms
+ GET / 200 in 10ms
+ GET / 200 in 15ms
+ GET / 200 in 11ms
+ GET / 200 in 11ms
+ GET /dashboard/general 200 in 617ms
+ GET / 200 in 30ms
+ GET / 200 in 10ms
+ GET /dashboard/general 200 in 520ms
+ GET / 200 in 24ms
+ GET / 200 in 10ms
+ GET /dashboard/general 200 in 523ms
+ GET /dashboard/general 200 in 94ms
+ GET / 200 in 28ms
+ GET / 200 in 27ms
+ GET /dashboard/general 200 in 97ms
+ GET /dashboard/general 200 in 542ms
+ GET /dashboard/general 200 in 506ms
+ GET /dashboard/general 200 in 102ms
+ GET / 200 in 60ms
+ GET /dashboard/general 200 in 85ms
+ GET / 200 in 42ms
+ GET /dashboard/general 200 in 537ms
+ GET /dashboard/general 200 in 92ms
+ GET /dashboard/general 200 in 104ms
+ GET /dashboard/general 200 in 95ms
+ GET /dashboard/general 200 in 94ms
+ GET /dashboard/general 200 in 111ms
+ GET /dashboard/general 200 in 95ms
+ GET /dashboard/general 200 in 113ms
+ GET /dashboard/general 200 in 93ms
+ GET /dashboard/general 200 in 88ms
+ GET /dashboard/general 200 in 92ms
+ GET /dashboard/general 200 in 86ms
+ GET /dashboard/general 200 in 98ms
+ GET /dashboard/general 200 in 94ms
+ GET /dashboard/general 200 in 95ms
+ GET /dashboard/general 200 in 100ms
+ GET /dashboard/general 200 in 85ms
+ GET /dashboard/general 200 in 86ms
+ GET /dashboard/general 200 in 90ms
+ GET /dashboard/general 200 in 87ms
+ GET /dashboard/general 200 in 92ms
+ GET /dashboard/general 200 in 88ms
+ GET /dashboard 200 in 231ms
+ GET /api/team 200 in 430ms
+ GET /api/user 200 in 424ms
+ ✓ Compiled /sign-in in 19ms
+ GET /sign-in 200 in 170ms
+ GET /dashboard 200 in 170ms
+ GET /api/team 200 in 70ms
+ GET /api/user 200 in 74ms
+ ✓ Compiled middleware in 1ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /sign-in 200 in 154ms
+ GET /sign-in 200 in 29ms
+ GET /sign-in 200 in 30ms
+ GET /sign-in 200 in 25ms
+ GET /sign-in 200 in 31ms
+ GET /sign-in 200 in 26ms
+ GET /sign-in 200 in 14ms
+ GET /sign-in 200 in 10ms
+ GET /sign-in 200 in 12ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 9ms
+ GET /sign-in 200 in 11ms
+ GET /sign-in 200 in 10ms
+ GET /sign-in 200 in 11ms
+ GET /sign-in 200 in 12ms
+ GET /sign-in 200 in 11ms
+ GET /sign-in 200 in 10ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 11ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 11ms
+ GET /sign-in 200 in 12ms
+ GET /dashboard 200 in 574ms
+ GET /sign-in 200 in 30ms
+ GET /dashboard 200 in 425ms
+ GET /sign-in 200 in 26ms
+ GET /sign-in 200 in 10ms
+ GET /sign-in 200 in 8ms
+ GET /sign-in 200 in 9ms
+ GET /dashboard 200 in 417ms
+ GET /dashboard 200 in 89ms
+ GET /dashboard 200 in 446ms
+ GET /sign-in 200 in 22ms
+ GET /dashboard 200 in 82ms
+ GET /sign-in 200 in 30ms
+ GET /dashboard 200 in 437ms
+ GET /sign-in 200 in 10ms
+ GET /dashboard 200 in 75ms
+ GET /sign-in 200 in 24ms
+ GET /sign-in 200 in 21ms
+ GET /dashboard 200 in 92ms
+ GET /dashboard 200 in 482ms
+ GET /dashboard 200 in 101ms
+ GET /dashboard 200 in 83ms
+ GET /dashboard 200 in 92ms
+ GET /dashboard 200 in 80ms
+ GET /dashboard 200 in 99ms
+ GET /dashboard 200 in 96ms
+ GET /dashboard 200 in 99ms
+ ✓ Compiled in 2ms
+ GET /dashboard 200 in 119ms
+ GET /dashboard 200 in 98ms
+ GET /dashboard 200 in 86ms
+ GET /dashboard 200 in 86ms
+ GET /dashboard 200 in 85ms
+ GET /dashboard 200 in 81ms
+ GET /dashboard 200 in 92ms
+ GET /dashboard 200 in 78ms
+ GET /dashboard 200 in 75ms
+ GET /dashboard 200 in 81ms
+ GET /dashboard 200 in 90ms
+ GET /dashboard 200 in 79ms
+ GET /dashboard 200 in 81ms
+ GET /dashboard 200 in 81ms
+ GET /dashboard 200 in 76ms
+ GET /dashboard 200 in 78ms
+ ✓ Compiled /sign-up in 13ms
+ GET /sign-up 200 in 242ms
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: test-email-verify-1737827@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QtZW1haWwtdmVyaWZ5LTE3Mzc4MjdAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiI0NDgzNjAyNy1lMDNkLTQ1NjQtOTg3ZS01OTVkY2UxMzBlYjYiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5MzU2MjE0LCJleHAiOjE3Njk0NDI2MTR9.bVQqgpIk48l9HKvqzw-gms5c0Myd_Ld7p_hH-xK8WtA
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ GET /dashboard 200 in 106ms
+ POST /sign-up 303 in 693ms
+ GET /api/team 200 in 447ms
+ GET /api/user 200 in 400ms
+ ✓ Compiled /auth/verify-email in 123ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QtZW1haWwtdmVyaWZ5LTE3Mzc4MjdAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiI0NDgzNjAyNy1lMDNkLTQ1NjQtOTg3ZS01OTVkY2UxMzBlYjYiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5MzU2MjE0LCJleHAiOjE3Njk0NDI2MTR9.bVQqgpIk48l9HKvqzw-gms5c0Myd_Ld7p_hH-xK8WtA 200 in 246ms
+ ✓ Compiled /api/auth/verify-email in 83ms
+ POST /api/auth/verify-email 200 in 256ms
+ GET /auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QtZW1haWwtdmVyaWZ5LTE3Mzc4MjdAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiI0NDgzNjAyNy1lMDNkLTQ1NjQtOTg3ZS01OTVkY2UxMzBlYjYiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5MzU2MjE0LCJleHAiOjE3Njk0NDI2MTR9.bVQqgpIk48l9HKvqzw-gms5c0Myd_Ld7p_hH-xK8WtA 200 in 114ms
+ POST /api/auth/verify-email 200 in 73ms
+Email verification token verification failed: JWSInvalid: Invalid Compact JWS
+    at verifyEmailVerificationToken (lib/auth/email-verification.ts:40:40)
+    at POST (app/api/auth/verify-email/route.ts:28:57)
+  38 | ): Promise<EmailVerificationToken | null> {
+  39 |   try {
+> 40 |     const { payload } = await jwtVerify(token, key, {
+     |                                        ^
+  41 |       algorithms: ['HS256'],
+  42 |     });
+  43 | {
+  code: 'ERR_JWS_INVALID'
+}
+ POST /api/auth/verify-email 400 in 79ms
+ GET /auth/verify-email?token=invalid-token 200 in 186ms
