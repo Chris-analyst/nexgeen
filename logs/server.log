@@ -783,3 +783,128 @@ If you did not create an account, please ignore this email.
  GET /dashboard 200 in 164ms
  ✓ Compiled /test-tailwind in 114ms
  GET /test-tailwind 200 in 478ms
+ GET / 200 in 111ms
+ GET /sign-in 200 in 127ms
+ ✓ Compiled in 55ms
+ GET / 200 in 90ms
+ ✓ Compiled in 50ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /sign-in 200 in 180ms
+ GET / 200 in 215ms
+ GET /sign-in 200 in 26ms
+ GET / 200 in 28ms
+ GET /sign-in 200 in 29ms
+ GET /sign-in 200 in 12ms
+ GET / 200 in 33ms
+ GET /sign-in 200 in 21ms
+ GET / 200 in 39ms
+ GET /sign-in 200 in 26ms
+ GET / 200 in 26ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 25ms
+ GET / 200 in 37ms
+ GET /sign-in 200 in 23ms
+ GET / 200 in 25ms
+ GET /sign-in 200 in 14ms
+ GET /sign-in 200 in 24ms
+ GET / 200 in 37ms
+ GET /sign-in 200 in 23ms
+ GET / 200 in 25ms
+ GET /sign-in 200 in 14ms
+ GET /sign-in 200 in 23ms
+ GET / 200 in 50ms
+ GET /sign-in 200 in 29ms
+ GET / 200 in 32ms
+ GET /sign-in 200 in 23ms
+ GET / 200 in 23ms
+ GET /sign-in 200 in 12ms
+ GET /sign-in 200 in 23ms
+ GET / 200 in 36ms
+ GET /sign-in 200 in 20ms
+ GET / 200 in 26ms
+ GET /sign-in 200 in 24ms
+ GET / 200 in 20ms
+ GET /sign-in 200 in 13ms
+ GET /sign-in 200 in 18ms
+ GET / 200 in 28ms
+ GET /sign-in 200 in 19ms
+ GET /sign-in 200 in 16ms
+ GET / 200 in 30ms
+ GET /sign-in 200 in 42ms
+ GET / 200 in 66ms
+ GET /sign-in 200 in 49ms
+ GET /sign-in 200 in 59ms
+ GET / 200 in 90ms
+ GET /sign-in 200 in 31ms
+ GET / 200 in 41ms
+ GET /sign-in 200 in 21ms
+ GET /sign-in 200 in 13ms
+ GET / 200 in 27ms
+ GET /sign-in 200 in 20ms
+ GET / 200 in 36ms
+ GET /sign-in 200 in 25ms
+ GET / 200 in 27ms
+ GET /sign-in 200 in 15ms
+ GET /sign-in 200 in 21ms
+ GET / 200 in 34ms
+ GET /sign-in 200 in 22ms
+ GET /sign-in 200 in 12ms
+ GET / 200 in 27ms
+ GET /sign-in 200 in 21ms
+ GET / 200 in 34ms
+ GET /sign-in 200 in 24ms
+ GET / 200 in 26ms
+ GET /sign-in 200 in 15ms
+ GET /sign-in 200 in 31ms
+ GET / 200 in 55ms
+ GET /sign-in 200 in 25ms
+ GET / 200 in 26ms
+ GET /sign-in 200 in 23ms
+ GET /sign-in 200 in 11ms
+ GET / 200 in 27ms
+ GET / 200 in 17ms
+ GET / 200 in 14ms
+ GET / 200 in 14ms
+ GET / 200 in 14ms
+ GET / 200 in 12ms
+ GET / 200 in 13ms
+ GET / 200 in 18ms
+ GET / 200 in 13ms
+ GET / 200 in 12ms
+ GET / 200 in 10ms
+ GET / 200 in 10ms
+ GET / 200 in 10ms
+ GET / 200 in 10ms
+ ✓ Compiled /test-animation in 366ms
+ GET /test-animation 200 in 472ms
+ GET /sign-in 200 in 92ms
+ GET /sign-in?redirect=%2Fdashboard 200 in 66ms
+ GET /sign-up 200 in 116ms
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature8-test@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImZlYXR1cmU4LXRlc3RAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiIxYmY0N2FlNC0wYzMyLTRiNmMtYTRlOS0xZWY5ZmViODkzN2UiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5MzU3NTc5LCJleHAiOjE3Njk0NDM5Nzl9.6Mv-VCisfP5gTeG9IUh8cD8SaQRnccrvjQqjaYsT1cc
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ GET /dashboard 200 in 501ms
+ POST /sign-up 303 in 1180ms
+ GET /api/user 200 in 477ms
+ GET /dashboard/general 200 in 38ms
+ GET /api/user 200 in 84ms
+ POST /dashboard/general 200 in 157ms
+ GET /dashboard/general 200 in 187ms
+ GET /api/user 200 in 78ms
