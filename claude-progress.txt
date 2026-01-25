@@ -2874,3 +2874,59 @@ IMPORTANT NOTES:
 - Real data verification confirmed (no mock data)
 
 =====================================
+
+=====================================================================
+SESSION: Feature #131 - Session Refresh Before Expiry
+Date: 2026-01-25
+Status: COMPLETED ✅
+=====================================================================
+
+FEATURE IMPLEMENTED:
+- Automatic JWT token refresh when within 24 hours of expiration
+- Seamless session extension without requiring re-login
+- Middleware-based refresh mechanism
+
+FILES MODIFIED:
+- lib/auth/session.ts (added refresh functions)
+- middleware.ts (integrated refresh logic)
+
+TESTING PERFORMED:
+1. Created near-expiry test token (57 minutes until expiration)
+2. Navigated to /dashboard to trigger middleware
+3. Verified token was automatically refreshed
+4. Confirmed new expiration is 7 days from refresh time
+5. User remained logged in throughout process
+
+VERIFICATION RESULTS:
+Before Refresh:
+- issuedAt: 2026-01-19 (6 days ago)
+- expiresAt: 2026-01-25 (57 minutes from now)
+- timeUntilExpiry: 0d 0h 57m
+
+After Refresh:
+- issuedAt: 2026-01-25 (just now)
+- expiresAt: 2026-02-01 (7 days from now)
+- timeUntilExpiry: 6d 23h 59m
+
+✅ Token successfully refreshed
+✅ No interruption to user session
+✅ Feature #131 marked as PASSING
+
+KEY FINDINGS:
+- Fixed critical bug: eq must be imported from 'drizzle-orm' not schema
+- Refresh threshold set to 24 hours before expiration
+- Only occurs on protected route access (intentional)
+- Database query required for user lookup (acceptable overhead)
+
+COMPATIBILITY:
+- Works with existing JWT authentication
+- Complements Feature #43 (7-day timeout)
+- No breaking changes to login/logout flows
+
+SCREENSHOTS:
+- feature-131-session-refresh-verified.png
+- Full details in FEATURE_131_VERIFICATION.md
+
+=====================================================================
+CURRENT STATUS: 17/303 features passing (5.6%)
+=====================================================================
