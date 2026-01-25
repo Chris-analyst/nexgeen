@@ -139,7 +139,34 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     emailVerified: false
   };
 
-  const [createdUser] = await db.insert(users).values(newUser).returning();
+  let createdUser;
+  try {
+    [createdUser] = await db.insert(users).values(newUser).returning();
+  } catch (error: any) {
+    // Handle concurrent registration attempts (race condition)
+    // If two tabs submit simultaneously, one will hit the unique constraint
+    if (error.code === '23505') {
+      // Check if it's the email unique constraint violation
+      if (error.message?.includes('users_email_unique') ||
+          error.detail?.includes('email') ||
+          error.table === 'users') {
+        return {
+          error: 'User already exists. Please sign in.',
+          email,
+          password,
+          name
+        };
+      }
+    }
+    // Log other errors for debugging
+    console.error('Registration error:', error);
+    return {
+      error: 'Failed to create user. Please try again.',
+      email,
+      password,
+      name
+    };
+  }
 
   if (!createdUser) {
     return {

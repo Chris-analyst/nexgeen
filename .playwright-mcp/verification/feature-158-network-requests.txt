@@ -1,0 +1,8 @@
+[GET] http://localhost:3000/api/programs => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[DELETE] http://localhost:3000/api/programs/bb77f92b-6ceb-4b96-a1f7-6ad7fbf60f24 => [200] OK
+[GET] http://localhost:3000/admin/programs?_rsc=8crvj => [200] OK
+[GET] http://localhost:3000/admin/programs?_rsc=8crvj => [200] OK
+[GET] http://localhost:3000/admin/programs?_rsc=8crvj => [200] OK
+[GET] http://localhost:3000/admin/programs?_rsc=8crvj => [200] OK
+[GET] http://localhost:3000/admin/programs?_rsc=8crvj => [200] OK
