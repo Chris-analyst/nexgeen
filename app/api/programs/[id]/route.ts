@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/auth/session';
 import { db } from '@/lib/db/drizzle';
-import { programs } from '@/lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { programs, courses, lessons } from '@/lib/db/schema';
+import { eq, asc } from 'drizzle-orm';
 
 export async function GET(
   request: NextRequest,
@@ -11,9 +11,22 @@ export async function GET(
   try {
     const { id } = await params;
 
-    const program = await db.query.programs.findFirst({
-      where: eq(programs.id, id)
-    });
+    // Get the program
+    const [program] = await db
+      .select({
+        id: programs.id,
+        title: programs.title,
+        description: programs.description,
+        thumbnailUrl: programs.thumbnailUrl,
+        selfPacedPrice: programs.selfPacedPrice,
+        instructorLedPrice: programs.instructorLedPrice,
+        type: programs.type,
+        isFeatured: programs.isFeatured,
+        whatsIncluded: programs.whatsIncluded,
+      })
+      .from(programs)
+      .where(eq(programs.id, id))
+      .limit(1);
 
     if (!program) {
       return NextResponse.json(
@@ -22,7 +35,58 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(program);
+    // Get courses for this program
+    const programCourses = await db
+      .select({
+        id: courses.id,
+        title: courses.title,
+        description: courses.description,
+        durationMinutes: courses.durationMinutes,
+      })
+      .from(courses)
+      .where(eq(courses.programId, id))
+      .orderBy(asc(courses.orderIndex));
+
+    // Get lessons for each course
+    const coursesWithLessons = [];
+    for (const course of programCourses) {
+      const courseLessons = await db
+        .select({
+          id: lessons.id,
+          title: lessons.title,
+          durationMinutes: lessons.durationMinutes,
+        })
+        .from(lessons)
+        .where(eq(lessons.courseId, course.id))
+        .orderBy(asc(lessons.orderIndex));
+
+      coursesWithLessons.push({
+        id: String(course.id),
+        title: String(course.title),
+        description: String(course.description),
+        durationMinutes: Number(course.durationMinutes),
+        lessons: courseLessons.map(l => ({
+          id: String(l.id),
+          title: String(l.title),
+          durationMinutes: Number(l.durationMinutes),
+        })),
+      });
+    }
+
+    const responseData = {
+      id: String(program.id),
+      title: String(program.title),
+      description: String(program.description),
+      thumbnailUrl: String(program.thumbnailUrl || ''),
+      selfPacedPrice: String(program.selfPacedPrice),
+      instructorLedPrice: String(program.instructorLedPrice),
+      type: String(program.type),
+      isFeatured: Boolean(program.isFeatured),
+      whatsIncluded: Array.isArray(program.whatsIncluded) ? program.whatsIncluded : [],
+      courses: coursesWithLessons,
+    };
+
+    return NextResponse.json(responseData);
   } catch (error) {
     console.error('Failed to fetch program:', error);
     return NextResponse.json(
