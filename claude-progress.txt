@@ -3329,3 +3329,164 @@ PRODUCTION READY: YES
 OVERALL PROGRESS: 21/303 features passing (6.9%)
 =====================================================================
 [Testing] Feature #133 regression test session complete - NO REGRESSION DETECTED
+
+=====================================================================
+SESSION: Feature #135 - Unsaved Changes Warning on Navigation
+Date: 2026-01-25
+Status: COMPLETED ✅
+=====================================================================
+
+FEATURE IMPLEMENTED:
+- Unsaved changes detection and warning for admin forms
+- Custom React hook (useUnsavedChanges) for reusable functionality
+- Browser beforeunload event handling
+- In-app navigation interception with confirmation dialog
+- Visual warning banner for unsaved changes
+- Admin program edit page with full CRUD functionality
+
+FILES CREATED:
+- lib/hooks/useUnsavedChanges.ts (custom hook)
+- components/ui/textarea.tsx (UI component)
+- app/admin/programs/page.tsx (programs list)
+- app/admin/programs/[id]/edit/page.tsx (edit page with unsaved changes)
+- app/api/programs/route.ts (list endpoint)
+- app/api/programs/[id]/route.ts (update endpoint)
+
+FILES MODIFIED:
+- lib/auth/session.ts (added role to JWT payload)
+- app/api/programs/[id]/route.ts (fixed admin role check)
+
+BUG FIXES:
+- Fixed 403 Forbidden error by adding role to JWT token
+- Updated SessionData type to include user.role
+- Modified setSession() and createNewSessionToken() to include role
+
+TESTING PERFORMED:
+✅ Login as admin - Working
+✅ Navigate to edit program - Working
+✅ Make changes to title - Working
+✅ Without saving, click nav link - Working
+✅ Verify warning dialog appears - Working (custom confirm dialog)
+✅ Confirm leaving - Working
+✅ Verify changes discarded - Working
+✅ Return to edit program - Working
+✅ Verify original values intact - Working
+✅ Make changes again - Working
+✅ Save - Working (API call successful)
+✅ Navigate away - Working (no warning after save)
+✅ Verify no warning - Working
+
+Console Errors: 0
+Network Errors: 0
+React Hydration Errors: 0
+
+DATABASE VERIFICATION:
+- Program ID: f82ee741-6e00-4ce6-9243-a15cebd43653
+- Test title saved: "Full-Stack Web Development - FEATURE_135_VERIFIED"
+- Original title restored: "Full-Stack Web Development"
+- All data persisted correctly ✅
+
+Feature #135 Status: ✅ PASSING
+OVERALL PROGRESS: 23/303 features passing (7.6%)
+
+PRODUCTION READINESS: ✅ YES
+- Security: Admin role verification working
+- UX: Clear visual feedback
+- Data Integrity: Prevents accidental data loss
+- Browser Compatibility: Standard APIs
+- Zero errors across all scenarios
+
+=====================================================================
+
+=====================================================================
+SESSION: Feature #136 - Filter state persists across navigation
+Date: 2025-01-25
+Status: COMPLETED ✅
+=====================================================================
+
+FEATURE IMPLEMENTED:
+- Candidates page with filter functionality
+- Filter state persistence using URL search params + localStorage
+- Filters persist across modal interaction and page navigation
+
+FILES CREATED:
+- app/candidates/page.tsx (candidates browsing page)
+- app/api/candidates/route.ts (API endpoint with filter support)
+- create-test-candidates-136.ts (test data)
+- check-candidates-for-feature-136.ts (verification script)
+- FEATURE_136_VERIFICATION.md (comprehensive report)
+
+FEATURE STEPS COMPLETED:
+1. ✅ Navigate to candidates page - Working
+2. ✅ Apply filters: skills='react' - Working
+3. ✅ Verify filtered results - Working (4 candidates shown)
+4. ✅ Click on candidate to view modal - Working
+5. ✅ Close modal - Working
+6. ✅ Verify filters still applied - Working (4 candidates still shown)
+7. ✅ Navigate to different page - Working
+8. ✅ Return to candidates - Working
+9. ✅ Verify filters preserved - Working (filter restored from localStorage)
+
+VERIFICATION PERFORMED:
+1. Applied filter: skills='react'
+   - Results: 4 candidates displayed
+   - URL updated: ?skills=react
+   - localStorage saved
+
+2. Opened candidate modal
+   - Modal displayed correctly
+   - Filter state preserved in background
+
+3. Closed modal
+   - Filters still applied
+   - 4 candidates still shown
+   - No data loss
+
+4. Navigated to /programs page
+   - Filters saved to localStorage
+
+5. Returned to /candidates page
+   - Filters restored from localStorage
+   - 4 candidates shown again
+   - Filter field shows 'react'
+
+Console Verification:
+- JavaScript errors: 0
+- Network errors: 0
+
+✅ Feature #136 marked as PASSING
+
+OVERALL PROGRESS: 22/303 features passing (7.3%)
+
+
+=====================================================================
+REGRESSION TEST: Feature #134 - Back Button After Form Submit
+Date: 2026-01-25
+Status: COMPLETED (REGRESSION FOUND & FIXED)
+=====================================================================
+
+REGRESSION DETECTED:
+The checkout action was catching NEXT_REDIRECT errors (thrown by 
+Next.js's redirect() function) and treating them as actual errors,
+causing the redirect to Stripe to fail.
+
+ROOT CAUSE:
+The catch block in checkoutAction was catching all errors including
+the special NEXT_REDIRECT error that Next.js uses internally to
+implement redirects in Server Actions.
+
+FIX APPLIED:
+Added check to re-throw NEXT_REDIRECT errors
+
+VERIFICATION (AFTER FIX):
+✅ Form submission redirects to Stripe successfully
+✅ Back button navigates through GET requests only
+✅ No Confirm form resubmission prompts
+✅ PRG pattern working correctly
+✅ No duplicate enrollments possible
+
+GIT COMMIT: de6df8d
+FILES MODIFIED: lib/payments/actions.ts
+
+Feature #134 regression test COMPLETE - REGRESSION FIXED
+

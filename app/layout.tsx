@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Outfit } from 'next/font/google';
 import { getUser } from '@/lib/db/queries';
 import { SWRConfig } from 'swr';
+import { CartProvider } from '@/lib/cart/cart-context';
 
 export const metadata: Metadata = {
   title: 'NexGeen - Tech Recruitment & Training Platform',
@@ -30,15 +31,17 @@ export default function RootLayout({
       className={`${outfit.variable} font-sans antialiased`}
     >
       <body className="min-h-screen bg-white text-gray-900">
-        <SWRConfig
-          value={{
-            fallback: {
-              '/api/user': getUser(),
-            }
-          }}
-        >
-          {children}
-        </SWRConfig>
+        <CartProvider>
+          <SWRConfig
+            value={{
+              fallback: {
+                '/api/user': getUser(),
+              }
+            }}
+          >
+            {children}
+          </SWRConfig>
+        </CartProvider>
       </body>
     </html>
   );

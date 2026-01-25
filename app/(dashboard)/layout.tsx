@@ -16,6 +16,7 @@ import { useRouter } from 'next/navigation';
 import { User } from '@/lib/db/schema';
 import useSWR, { mutate } from 'swr';
 import { useAuthSync } from '@/lib/hooks/useAuthSync';
+import { CartIcon } from '@/components/cart/cart-icon';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -96,6 +97,10 @@ function Header() {
           <span className="ml-2 text-xl font-semibold text-gray-900">ACME</span>
         </Link>
         <div className="flex items-center space-x-4">
+          <Link href="/programs" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+            Programs
+          </Link>
+          <CartIcon />
           <Suspense fallback={<div className="h-9" />}>
             <UserMenu />
           </Suspense>
