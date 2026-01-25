@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { signToken, verifyToken } from '@/lib/auth/session';
+import { verifyToken } from '@/lib/auth/session';
 
 const protectedRoutes = '/dashboard';
 
@@ -9,38 +9,44 @@ export async function middleware(request: NextRequest) {
   const sessionCookie = request.cookies.get('session');
   const isProtectedRoute = pathname.startsWith(protectedRoutes);
 
+  // If trying to access protected route without session, redirect to login
   if (isProtectedRoute && !sessionCookie) {
-    return NextResponse.redirect(new URL('/sign-in', request.url));
+    const url = request.nextUrl.clone();
+    url.pathname = '/sign-in';
+    url.searchParams.set('redirect', pathname);
+    return NextResponse.redirect(url);
   }
 
-  let res = NextResponse.next();
-
-  if (sessionCookie && request.method === 'GET') {
+  // If session exists, verify it's still valid
+  if (sessionCookie) {
     try {
-      const parsed = await verifyToken(sessionCookie.value);
-      const expiresInOneDay = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      // Verify the token - will throw if expired
+      await verifyToken(sessionCookie.value);
 
-      res.cookies.set({
-        name: 'session',
-        value: await signToken({
-          ...parsed,
-          expires: expiresInOneDay.toISOString()
-        }),
-        httpOnly: true,
-        secure: true,
-        sameSite: 'lax',
-        expires: expiresInOneDay
-      });
+      // Session is valid, continue
+      return NextResponse.next();
     } catch (error) {
-      console.error('Error updating session:', error);
+      // Session is expired or invalid
+      console.error('Session verification failed:', error);
+
+      // Clear the invalid session cookie
+      const res = NextResponse.next();
       res.cookies.delete('session');
+
+      // If trying to access protected route, redirect to login with session expired message
       if (isProtectedRoute) {
-        return NextResponse.redirect(new URL('/sign-in', request.url));
+        const url = request.nextUrl.clone();
+        url.pathname = '/sign-in';
+        url.searchParams.set('redirect', pathname);
+        url.searchParams.set('error', 'session_expired');
+        return NextResponse.redirect(url);
       }
+
+      return res;
     }
   }
 
-  return res;
+  return NextResponse.next();
 }
 
 export const config = {

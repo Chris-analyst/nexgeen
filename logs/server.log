@@ -454,3 +454,58 @@ If you did not create an account, please ignore this email.
  POST /sign-up 303 in 770ms
  GET /api/team 200 in 426ms
  GET /api/user 200 in 415ms
+ GET /dashboard/general 200 in 198ms
+ GET /api/user 200 in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 84ms
+ GET /dashboard/general 200 in 84ms
+ GET /sign-in 200 in 106ms
+ ✓ Compiled /dashboard in 5ms
+ GET /dashboard 200 in 605ms
+ POST /sign-in 303 in 851ms
+ GET /api/user 200 in 70ms
+ GET /sign-out 404 in 141ms
+ GET / 200 in 122ms
+ GET /sign-in 200 in 106ms
+ GET /dashboard 200 in 148ms
+ POST /sign-in 303 in 348ms
+ GET /api/user 200 in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 2ms
+ ✓ Compiled in 30ms
+ GET /login 404 in 41ms
+ GET / 200 in 72ms
+ GET /sign-up 200 in 62ms
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: regression-test-26@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InJlZ3Jlc3Npb24tdGVzdC0yNkBleGFtcGxlLmNvbSIsInVzZXJJZCI6IjNmNjUzYjRkLWU2OWMtNDgwMS05YTY3LTkwYjBmZTEyN2UxOCIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzNTcwNzMsImV4cCI6MTc2OTQ0MzQ3M30.GYaoxmzl6p_71pIO9GIvAc6yhpDUja1i7Pgfn5JGEu4
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /dashboard 200 in 148ms
+ POST /sign-up 303 in 436ms
+ ✓ Compiled in 42ms
+ GET /api/user 200 in 67ms
+ GET /dashboard/general 200 in 144ms
+ GET /api/user 200 in 82ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 68ms
+ GET / 200 in 79ms
+ GET /sign-in 200 in 213ms
+ POST /sign-in 200 in 461ms
+ POST /dashboard/general 200 in 157ms
+ POST /dashboard/general 200 in 154ms

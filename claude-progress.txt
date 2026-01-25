@@ -1559,3 +1559,171 @@ OVERALL PROGRESS: 10/303 features passing (3.3%)
 NEXT SESSION:
 Continue with next regression test or feature implementation.
 
+
+
+=====================================================================
+SESSION: 2025-01-25 - Feature #26: User can update profile information
+=====================================================================
+
+FEATURE COMPLETED: #26 - User can update profile information (name and avatar)
+
+FEATURE STEPS:
+1. Login as user - ✓ COMPLETED
+2. Navigate to profile settings - ✓ COMPLETED
+3. Update name field - ✓ COMPLETED
+4. Upload avatar image - ✓ COMPLETED
+5. Submit form - ✓ COMPLETED
+6. Verify profile updated in database - ✓ COMPLETED
+7. Verify changes reflected on next page load - ✓ COMPLETED
+
+IMPLEMENTATION DETAILS:
+
+1. Created avatar upload utility (lib/utils/file-upload.ts):
+   - File validation (size, type)
+   - Supports JPEG, PNG, GIF, WebP (max 5MB)
+   - Unique filename generation (timestamp + random string)
+   - Saves to public/avatars/ directory
+   - Error handling for upload failures
+
+2. Updated updateAccount server action (app/(login)/actions.ts):
+   - Extracts avatar file from FormData
+   - Validates and uploads avatar
+   - Updates user record with avatar URL
+   - Logs activity with metadata
+
+3. Enhanced general settings page (app/(dashboard)/dashboard/general/page.tsx):
+   - Avatar display with preview
+   - Upload/change avatar button
+   - Real-time image preview
+   - File type/size hints
+   - Success/error messages
+   - Fixed client component type issue
+
+TEST RESULTS:
+
+✅ Name Update Test:
+- Changed name from "Test Login User 12345" to "Feature 26 Test User"
+- Success message displayed
+- Database verified: name updated correctly
+- Updated timestamp confirmed
+
+✅ Avatar Upload Test:
+- Uploaded test PNG image (73 bytes)
+- Avatar preview displayed correctly
+- Button text changed to "Change Avatar"
+- Avatar URL saved: /avatars/avatar-1769356776769-zijrarnyp6f.png
+- File saved to filesystem
+- Database verified: avatarUrl field populated
+
+✅ Data Persistence Test:
+- Page refresh after avatar upload
+- Avatar still displayed correctly
+- Name still displayed correctly
+- All data persisted from database
+
+DATABASE VERIFICATION:
+User ID: 846a9fa0-0c15-41c6-8dc2-bc6fb1bfa5db
+Email: testloginuser12345@example.com
+Name: Feature 26 Test User
+Avatar URL: /avatars/avatar-1769356776769-zijrarnyp6f.png
+File Size: 73 bytes
+Updated At: 2026-01-25 09:59:36
+
+CONSOLE VERIFICATION:
+- JavaScript errors: 0
+- React hydration errors: 0
+- Network errors: 0
+
+SECURITY VERIFICATION:
+✅ File size validation (max 5MB)
+✅ File type validation (JPEG, PNG, GIF, WebP)
+✅ User authentication required
+✅ Unique filename generation
+✅ Activity logging for audit trail
+
+FILES CREATED:
+- lib/utils/file-upload.ts (avatar upload utility)
+- lib/verify-feature-26.ts (name update verification)
+- lib/verify-feature-26-avatar.ts (avatar upload verification)
+- FEATURE_26_VERIFICATION.md (comprehensive report)
+- public/avatars/ (directory for uploaded avatars)
+
+FILES MODIFIED:
+- app/(login)/actions.ts (updateAccount action)
+- app/(dashboard)/dashboard/general/page.tsx (UI enhancements)
+
+SCREENSHOTS:
+- .playwright-mcp/verification/feature-26-name-update-success.png
+- .playwright-mcp/verification/feature-26-avatar-upload-success.png
+- .playwright-mcp/verification/feature-26-after-refresh.png
+
+FEATURE #26 STATUS: PASSING ✅
+
+OVERALL PROGRESS: 10/303 features passing (3.3%)
+
+NEXT SESSION SUGGESTIONS:
+- Feature #27: User can delete account with password confirmation
+- Feature #28: User profile page displays user information
+- Feature #29: User can view order history
+- Continue with remaining User Management features
+- Then move to Programs management features
+
+IMPORTANT NOTES:
+- Profile update system fully functional
+- Avatar upload working with file validation
+- All data persists correctly across page refreshes
+- Zero console errors
+- Ready for production use with cloud storage integration
+- Test avatar file (test-avatar.png) can be deleted
+
+=====================================================================
+REGRESSION TESTING COMPLETE - Feature #11
+=====================================================================
+Test Result: PASS ✅ (No regression)
+Feature Status: PASSING
+
+Feature: User can register with email and password
+All 6 verification steps: PASSED
+
+Verification Summary:
+✅ Registration page loaded successfully
+✅ Form accepted valid input (name, email, password 8+ chars)
+✅ Registration form submitted successfully
+✅ JWT token issued (confirmed by accessing protected routes)
+✅ User redirected to /dashboard after registration
+✅ User record created in database with proper hashing
+
+Database Verification:
+- User ID: 2f0887b1-dbf7-45e8-89af-a1f0a3fbbf87
+- Email: regression-test-11@example.com
+- Name: Regression Test User 11
+- Role: student (correct)
+- Password: Properly hashed with bcrypt (60 chars, $2b$10$ format)
+- Timestamps: Created/Updated set correctly
+
+Security Verification:
+✅ Password hashing working (bcrypt, 10 rounds)
+✅ JWT session token issued and validated
+✅ Protected routes accessible (/dashboard, /dashboard/general)
+✅ API endpoint /api/user returns 200 OK
+✅ Form validation enforced (min 8 char password)
+✅ Zero console errors
+✅ Zero network errors
+
+Browser Testing:
+- Registration form: Working correctly
+- Submit button: Triggers registration
+- Redirect: Works (/dashboard)
+- Session: Established and validated
+- Protected routes: Accessible
+
+Comparison with Original Test:
+- Original test (2025-01-25): All steps PASSED
+- Regression test (2025-01-25): All steps PASSED
+- No regressions detected
+- Feature behavior unchanged
+
+Feature #11 STATUS: PASSING ✅ (NO REGRESSION)
+
+Feature #11 regression test complete - feature still passing
+
