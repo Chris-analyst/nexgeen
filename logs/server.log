@@ -272,3 +272,35 @@ Email verification token verification failed: JWSInvalid: Invalid Compact JWS
 }
  POST /api/auth/verify-email 400 in 79ms
  GET /auth/verify-email?token=invalid-token 200 in 186ms
+ GET / 200 in 50ms
+ GET / 200 in 26ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 46ms
+ GET / 200 in 70ms
+ ✓ Compiled /sign-in in 29ms
+ GET /sign-in 200 in 188ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /sign-in 200 in 123ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 43ms
+ GET /sign-in 200 in 62ms
+ GET /sign-in 200 in 63ms
+ GET / 200 in 69ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled /dashboard in 18ms
+ GET /api/team 200 in 73ms
+ GET /dashboard 200 in 579ms
+ POST /sign-in 303 in 1156ms
+ GET /api/user 200 in 74ms
+ ✓ Compiled /dashboard/general in 22ms
+ GET /dashboard/general 200 in 98ms
+ GET /api/user 200 in 85ms
+ POST /dashboard/general 200 in 828ms
+ GET /dashboard 200 in 85ms
+ POST /sign-in 303 in 297ms
+ GET /api/team 200 in 79ms
+ GET /api/user 200 in 75ms

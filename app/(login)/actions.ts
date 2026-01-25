@@ -253,14 +253,44 @@ const updateAccountSchema = z.object({
 
 export const updateAccount = validatedActionWithUser(
   updateAccountSchema,
-  async (data, _, user) => {
+  async (data, formData, user) => {
     const { name, email } = data;
 
+    // Handle avatar upload if present
+    const avatarFile = (formData as FormData).get('avatar') as File | null;
+    let avatarUrl = user.avatarUrl;
+
+    if (avatarFile && avatarFile.size > 0) {
+      const { uploadAvatar } = await import('@/lib/utils/file-upload');
+      const uploadResult = await uploadAvatar(avatarFile);
+
+      if (!uploadResult.success) {
+        return {
+          error: uploadResult.error || 'Failed to upload avatar'
+        };
+      }
+
+      avatarUrl = uploadResult.url;
+    }
+
     await Promise.all([
-      db.update(users).set({ name, email }).where(eq(users.id, user.id)),
-      logActivity(user.id, 'UPDATE_ACCOUNT', 'user', user.id)
+      db.update(users)
+        .set({
+          name,
+          email,
+          avatarUrl,
+          updatedAt: new Date()
+        })
+        .where(eq(users.id, user.id)),
+      logActivity(user.id, 'UPDATE_ACCOUNT', 'user', user.id, {
+        updatedFields: ['name', 'email', avatarUrl ? 'avatarUrl' : null].filter(Boolean)
+      })
     ]);
 
-    return { name, success: 'Account updated successfully.' };
+    return {
+      name,
+      success: 'Account updated successfully.',
+      avatarUrl
+    };
   }
 );
