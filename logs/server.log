@@ -1652,3 +1652,67 @@ Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise 
  GET /sign-in?redirect=%2Fadmin%2Fprograms 200 in 54ms
 [Middleware] Path: /sign-in Has session: false
  POST /sign-in?redirect=%2Fadmin%2Fprograms 200 in 81ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=/admin/programs 200 in 65ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:38:07.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:38:07.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 83ms
+ GET /api/programs 200 in 112ms
+ GET /admin/programs 200 in 459ms
+ POST /sign-in?redirect=/admin/programs 303 in 667ms
+[Middleware] Path: /admin/programs/43085543-2d91-4506-acb6-e50e5a41630c/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604784, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:38:07.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:38:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/[id]/edit in 133ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/43085543-2d91-4506-acb6-e50e5a41630c/edit 200 in 487ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/43085543-2d91-4506-acb6-e50e5a41630c 200 in 177ms
+ GET /api/programs/43085543-2d91-4506-acb6-e50e5a41630c 200 in 141ms
+ PATCH /api/programs/43085543-2d91-4506-acb6-e50e5a41630c 200 in 88ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604746, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:38:07.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:39:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs 200 in 13ms
+ GET /api/programs 200 in 76ms
+ GET /api/programs 200 in 76ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604734, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:38:07.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:39:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ProgramsPage (app/programs/page.tsx:31:27)
+  29 |       programs={programsWithPrices}
+  30 |       isAuthenticated={!!user}
+> 31 |       error={searchParams.error}
+     |                           ^
+  32 |     />
+  33 |   );
+  34 | }
+ GET /programs 200 in 741ms

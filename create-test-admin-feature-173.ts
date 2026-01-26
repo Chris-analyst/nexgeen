@@ -2,15 +2,16 @@
  * Create test admin user for Feature #173 verification
  */
 
-import { db } from './lib/db/drizzle';
-import { users } from './lib/db/schema';
-import { eq } from 'drizzle-orm';
-import bcrypt from 'bcryptjs';
+import { hash } from 'bcryptjs';
 
 async function createTestAdmin() {
+  const { db } = await import('./lib/db/drizzle');
+  const { users } = await import('./lib/db/schema');
+  const { eq } = await import('drizzle-orm');
+
   const email = 'test_admin_173@example.com';
   const password = 'TestAdmin123';
-  const hashedPassword = await bcrypt.hash(password, 10);
+  const hashedPassword = await hash(password, 10);
 
   try {
     // Check if user exists
@@ -31,10 +32,10 @@ async function createTestAdmin() {
       .insert(users)
       .values({
         email,
-        password_hash: hashedPassword,
+        passwordHash: hashedPassword,
         name: 'Test Admin 173',
         role: 'admin',
-        email_verified: true,
+        emailVerified: true,
       })
       .returning();
 
