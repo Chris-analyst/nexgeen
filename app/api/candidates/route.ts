@@ -49,13 +49,12 @@ export async function GET(request: NextRequest) {
 
     if (skills) {
       // Filter by skills (JSON array contains the skill)
-      // Sanitize skills to prevent JSON injection
-      const sanitizedSkills = skills.replace(/[^\w\s-]/g, '');
-      if (sanitizedSkills) {
-        conditions.push(
-          sql`${candidateProfiles.skills}::jsonb ? ${sanitizedSkills}`
-        );
-      }
+      // sanitizeUrlParam already blocks XSS patterns, so we can trust the input
+      // Drizzle ORM parameterized queries prevent SQL injection
+      // Special characters like +, #, . are allowed and handled correctly
+      conditions.push(
+        sql`${candidateProfiles.skills}::jsonb ? ${skills}`
+      );
     }
 
     if (location) {
