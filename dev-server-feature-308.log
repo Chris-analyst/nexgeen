@@ -268,3 +268,6 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
  GET /programs 200 in 205ms
 [Middleware] Path: /programs Has session: false
  GET /programs 200 in 215ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 180ms
+ GET /api/candidates?page=1&limit=9 200 in 146ms
