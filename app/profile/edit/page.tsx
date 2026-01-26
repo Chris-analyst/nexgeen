@@ -35,6 +35,9 @@ export default function EditProfilePage() {
   const [isStudent, setIsStudent] = useState(false);
   const [isGraduate, setIsGraduate] = useState(false);
 
+  // Store original profile data for reset functionality
+  const [originalProfile, setOriginalProfile] = useState<CandidateProfile | null>(null);
+
   // Load existing profile
   useEffect(() => {
     async function loadProfile() {
@@ -43,6 +46,9 @@ export default function EditProfilePage() {
         if (response.ok) {
           const data = await response.json();
           if (data) {
+            // Store original data
+            setOriginalProfile(data);
+
             setPhone(data.phone || '');
             setLocation(data.location || '');
             setEmploymentType(data.employmentType || '');
@@ -62,6 +68,21 @@ export default function EditProfilePage() {
 
     loadProfile();
   }, []);
+
+  // Reset form to original values
+  const handleReset = () => {
+    if (originalProfile) {
+      setPhone(originalProfile.phone || '');
+      setLocation(originalProfile.location || '');
+      setEmploymentType(originalProfile.employmentType || '');
+      setAvailabilityStatus(originalProfile.availabilityStatus || '');
+      setAbout(originalProfile.about || '');
+      setSkills(originalProfile.skills || []);
+      setIsStudent(originalProfile.isStudent || false);
+      setIsGraduate(originalProfile.isGraduate || false);
+      setSkillInput('');
+    }
+  };
 
   const addSkill = () => {
     if (skillInput.trim() && !skills.includes(skillInput.trim())) {
@@ -289,6 +310,14 @@ export default function EditProfilePage() {
 
             {/* Action Buttons */}
             <div className="flex justify-end gap-3 pt-4 border-t">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleReset}
+                disabled={saving}
+              >
+                Reset
+              </Button>
               <Button
                 type="button"
                 variant="outline"

@@ -23,6 +23,16 @@ export default function BookConsultationPage() {
   const [duration, setDuration] = useState('30');
   const [notes, setNotes] = useState('');
 
+  // Reset form to defaults
+  const handleReset = () => {
+    setTopic('');
+    setPreferredDate('');
+    setPreferredTime('');
+    setDuration('30');
+    setNotes('');
+    setError('');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -198,6 +208,14 @@ export default function BookConsultationPage() {
 
             {/* Submit Button */}
             <div className="flex justify-end gap-3 pt-4 border-t">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleReset}
+                disabled={loading}
+              >
+                Reset
+              </Button>
               <Button
                 type="button"
                 variant="outline"

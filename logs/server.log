@@ -1284,3 +1284,79 @@ If you did not create an account, please ignore this email.
 [Middleware] Token does not need refresh
  GET /dashboard 200 in 157ms
  GET /api/user 200 in 84ms
+[Middleware] Path: /admin/programs/new Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 78ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604763, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:21:53.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:22:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 98ms
+ GET /api/candidate-profile 200 in 167ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 133ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 47ms
+ GET /api/candidate-profile 200 in 160ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 42ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/programs/new Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 78ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:25:28.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:25:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/new in 128ms
+ GET /admin/programs/new 200 in 226ms
+ POST /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 303 in 428ms
+[Middleware] Path: /consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:25:28.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:25:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /consultations 200 in 556ms
+[Middleware] Path: /sign-out Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604521, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:21:53.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:26:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-out 404 in 149ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604725, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:25:28.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:26:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 161ms
+ GET /profile/edit 200 in 582ms

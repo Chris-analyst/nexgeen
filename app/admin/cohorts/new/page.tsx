@@ -31,6 +31,16 @@ export default function NewCohortPage() {
   const [endDate, setEndDate] = useState('');
   const [capacity, setCapacity] = useState('10');
 
+  // Reset form to defaults
+  const handleReset = () => {
+    setProgramId('');
+    setName('');
+    setStartDate('');
+    setEndDate('');
+    setCapacity('10');
+    setError('');
+  };
+
   // Load programs (only instructor-led programs can have cohorts)
   useEffect(() => {
     async function loadPrograms() {
@@ -225,6 +235,14 @@ export default function NewCohortPage() {
 
             {/* Submit Button */}
             <div className="flex justify-end gap-3 pt-4 border-t">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleReset}
+                disabled={saving}
+              >
+                Reset
+              </Button>
               <Button
                 type="button"
                 variant="outline"

@@ -21,6 +21,18 @@ export default function NewProgramPage() {
   const [isPublished, setIsPublished] = useState(false); // ✅ Default: false
   const [isFeatured, setIsFeatured] = useState(false);
 
+  // Reset form to defaults
+  const handleReset = () => {
+    setTitle('');
+    setDescription('');
+    setThumbnailUrl('');
+    setSelfPacedPrice('0');
+    setInstructorLedPrice('0');
+    setType('self_paced');
+    setIsPublished(false);
+    setIsFeatured(false);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setCreating(true);
@@ -201,6 +213,14 @@ export default function NewProgramPage() {
 
             {/* Action Buttons */}
             <div className="flex justify-end gap-3 pt-4 border-t">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleReset}
+                disabled={creating}
+              >
+                Reset
+              </Button>
               <Button
                 type="button"
                 variant="outline"
