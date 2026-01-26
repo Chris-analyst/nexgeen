@@ -11113,3 +11113,92 @@ REPORT: REGRESSION_TEST_FEATURE_170_2026-01-26.md
 =====================================================================
 
 Feature #170 regression test completed successfully!
+
+=====================================================================
+FEATURE #193: SPECIFIC FIELD-LEVEL ERROR MESSAGES - COMPLETE
+=====================================================================
+DATE: 2026-01-25 21:15:00
+STATUS: PASSING - VERIFIED END-TO-END
+
+FEATURE DESCRIPTION:
+Each field shows specific error message instead of generic form errors
+
+VERIFICATION SUMMARY:
+====================
+✅ Step 1: Navigate to registration - working
+✅ Step 2: Submit with multiple errors - working
+✅ Step 3: Verify email field shows email error - confirmed
+✅ Step 4: Verify password field shows password error - confirmed
+✅ Step 5: Verify errors are field-specific - confirmed
+✅ Step 6: Verify not generic form errors - confirmed
+
+TECHNICAL IMPLEMENTATION:
+========================
+Backend: validatedAction collects field-specific errors from Zod
+Frontend: login.tsx displays state.fieldErrors for each field
+Styling: text-red-500 text-xs font-bold (consistent with Feature #186)
+
+TEST RESULTS:
+=============
+✅ Name field shows "Name is required"
+✅ Email field shows "Invalid email"
+✅ Password field has specific validation messages
+✅ Multiple errors can display simultaneously
+✅ All errors are field-specific, not generic
+
+CONSOLE ERRORS: 0
+NETWORK ERRORS: 0
+
+Feature #193 Status: PASSING
+PRODUCTION READY: YES
+
+REPORT: FEATURE_193_VERIFICATION.md
+COMMIT: ced6bbf
+=====================================================================
+OVERALL PROGRESS: 78/389 features passing (20.1%)
+=====================================================================
+
+
+=====================================================================
+REGRESSION TEST COMPLETE - Feature #172: Pagination Reset on New Search
+=====================================================================
+DATE: 2026-01-26 21:15:00
+STATUS: ✅ NO REGRESSION DETECTED
+
+SUMMARY:
+Successfully verified Feature #172 - Pagination reset on new search.
+This feature ensures that when users change search filters, pagination
+resets to page 1 instead of staying on the current page.
+
+VERIFICATION RESULTS:
+✅ Test 1: From page 3, search 'python' → Reset to page 1
+✅ Test 2: From page 4, search 'java' → Reset to page 1
+✅ URL params updated correctly (?skills=xxx&page=1)
+✅ Search results filtered correctly
+✅ Page indicator updated correctly
+✅ No console errors, no network errors
+
+KEY BEHAVIOR VERIFIED:
+1. Pagination resets to page 1 when search changes
+2. Old page offset is cleared
+3. Search results correctly filtered
+4. Results count updates correctly
+5. No confusion from invalid page numbers
+
+CONSOLE ERRORS: 0 ✅
+NETWORK ERRORS: 0 ✅
+REGRESSIONS FOUND: 0 ✅
+
+Feature #172 Status: ✅ PASSING - NO REGRESSION
+PRODUCTION READY: YES ✅
+
+SCREENSHOTS:
+- verification/feature-172-page-3-before-search.png
+- verification/feature-172-after-search-reset-to-page-1.png
+- verification/feature-172-page-4-before-search.png
+- verification/feature-172-after-java-search-reset-to-page-1.png
+
+REPORT: REGRESSION_TEST_FEATURE_172_2026-01-26.md
+
+=====================================================================
+
