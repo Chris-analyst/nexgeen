@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+
+type ToastVariant = 'success' | 'error';
 
 interface ToastProps {
   message: string;
+  variant?: ToastVariant;
   duration?: number; // Duration in milliseconds, default 5000
   onClose?: () => void;
 }
 
-export function Toast({ message, duration = 5000, onClose }: ToastProps) {
+export function Toast({ message, variant = 'success', duration = 5000, onClose }: ToastProps) {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
@@ -26,17 +29,33 @@ export function Toast({ message, duration = 5000, onClose }: ToastProps) {
 
   if (!isVisible) return null;
 
+  // Variant-specific styles
+  const variantStyles = {
+    success: {
+      border: 'border-l-4 border-green-500',
+      icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
+      iconBg: 'bg-green-50',
+    },
+    error: {
+      border: 'border-l-4 border-red-500',
+      icon: <AlertCircle className="h-5 w-5 text-red-500" />,
+      iconBg: 'bg-red-50',
+    },
+  };
+
+  const style = variantStyles[variant];
+
   return (
     <div
-      className={`fixed top-4 right-4 z-50 max-w-md w-full bg-white border-l-4 border-green-500 rounded-lg shadow-lg p-4 flex items-start gap-3 transition-all duration-300 ${
+      className={`fixed top-4 right-4 z-50 max-w-md w-full bg-white rounded-lg shadow-lg p-4 flex items-start gap-3 transition-all duration-300 ${
         isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full'
-      }`}
+      } ${style.border}`}
       role="alert"
-      aria-live="polite"
+      aria-live={variant === 'error' ? 'assertive' : 'polite'}
     >
-      {/* Success Icon */}
-      <div className="flex-shrink-0">
-        <CheckCircle2 className="h-5 w-5 text-green-500" />
+      {/* Icon */}
+      <div className={`flex-shrink-0 p-1 rounded-full ${style.iconBg}`}>
+        {style.icon}
       </div>
 
       {/* Message */}
@@ -51,7 +70,7 @@ export function Toast({ message, duration = 5000, onClose }: ToastProps) {
             setIsVisible(false);
             setTimeout(onClose, 300);
           }}
-          className="flex-shrink-0 inline-flex text-gray-400 hover:text-gray-500 focus:outline-none"
+          className="flex-shrink-0 inline-flex text-gray-400 hover:text-gray-500 focus:outline-none transition-colors duration-200"
           aria-label="Close notification"
         >
           <X className="h-4 w-4" />
@@ -62,12 +81,15 @@ export function Toast({ message, duration = 5000, onClose }: ToastProps) {
 }
 
 export function useToast() {
-  const [toasts, setToasts] = useState<Array<{ id: string; message: string }>>([]);
+  const [toasts, setToasts] = useState<Array<{ id: string; message: string; variant: ToastVariant }>>([]);
 
-  const showToast = (message: string) => {
+  const showToast = (message: string, variant: ToastVariant = 'success') => {
     const id = Date.now().toString();
-    setToasts((prev) => [...prev, { id, message }]);
+    setToasts((prev) => [...prev, { id, message, variant }]);
   };
+
+  const showSuccess = (message: string) => showToast(message, 'success');
+  const showError = (message: string) => showToast(message, 'error');
 
   const removeToast = (id: string) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
@@ -76,6 +98,8 @@ export function useToast() {
   return {
     toasts,
     showToast,
+    showSuccess,
+    showError,
     removeToast,
     ToastContainer: () => (
       <>
@@ -83,6 +107,7 @@ export function useToast() {
           <Toast
             key={toast.id}
             message={toast.message}
+            variant={toast.variant}
             onClose={() => removeToast(toast.id)}
           />
         ))}
