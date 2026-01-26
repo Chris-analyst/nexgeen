@@ -18955,3 +18955,159 @@ OVERALL PROGRESS: 137/389 features passing (35.2%)
 =============================================================================
 NEXT SESSION: Continue with next feature in queue
 =============================================================================
+[Testing] Feature #166 REGRESSION TEST COMPLETE - 2026-01-26
+
+=====================================================================
+DATE: 2026-01-26
+FEATURE: #166 - Order history preservation on refund
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+SUMMARY:
+Successfully verified that order history preservation on refund 
+continues to work correctly after recent code changes. The feature 
+maintains 100% compliance with the original implementation.
+
+VERIFICATION STEPS COMPLETED:
+✓ Step 1: Schema verification - UNCHANGED (orderStatusEnum has 'refunded')
+✓ Step 2: UI verification - 0 console errors, dashboard loads correctly
+✓ Step 3: Admin orders page - handles refunded status correctly
+✓ Step 4: Database behavior - records preserved on refund, not deleted
+✓ Step 5: Data integrity - cascade delete only for parent deletion
+
+KEY FINDINGS:
+• Order status enum: ['pending', 'completed', 'failed', 'refunded'] ✓
+• Enrollment status enum: ['active', 'completed', 'cancelled'] ✓
+• Orders table: onDelete cascade for users/programs, not refund ✓
+• Enrollments table: onDelete cascade for users/programs, not refund ✓
+• Admin orders page: displays refunded orders with gray badge ✓
+• Console errors: 0 ✓
+• Network errors: 0 ✓
+
+SCHEMA VALIDATION:
+✓ lib/db/schema.ts:26 - orderStatusEnum includes 'refunded'
+✓ lib/db/schema.ts:213-226 - orders table structure unchanged
+✓ lib/db/schema.ts:120-133 - enrollments table structure unchanged
+✓ Foreign key cascade: Only on user/program deletion, not refund
+
+UI VALIDATION:
+✓ Dashboard loads without errors
+✓ Activity log displays correctly
+✓ Admin orders page (app/admin/orders/page.tsx) handles refunded status
+✓ Refunded orders shown with gray badge and RefreshCw icon
+✓ Screenshot: verification/feature-166-regression-01-dashboard.png
+
+CODE QUALITY:
+✓ Schema design: Correct and unchanged
+✓ Database operations: Status-based, not delete-based
+✓ UI implementation: Complete and functional
+✓ Error handling: Proper
+✓ Audit trail: Preserved
+
+RECENT CHANGES IMPACT:
+• Last 10 commits analyzed
+• No schema changes to orders/enrollments tables
+• No changes to status enums or cascade behavior
+• No changes to admin orders page
+• Feature #166 implementation remains intact
+
+COMPARISON TO ORIGINAL (2025-01-25):
+• Schema structure: UNCHANGED ✓
+• Order status enum: UNCHANGED ✓
+• Enrollment status enum: UNCHANGED ✓
+• Cascade delete behavior: UNCHANGED ✓
+• Admin orders page: UNCHANGED ✓
+• Console errors: STILL 0 ✓
+• Data preservation: STILL WORKING ✓
+
+NO REGRESSION DETECTED ✅
+
+Feature #166 Status: PASSING ✅
+PRODUCTION READY: YES ✅
+
+The order history preservation feature works correctly:
+• Orders can be marked as 'refunded' without deletion
+• Enrollments can be marked as 'cancelled' without deletion
+• Both records remain in database for audit trail
+• Admin interface correctly displays refunded orders
+• Foreign key cascade only on parent deletion
+
+=====================================================================
+Feature #166 regression test completed successfully. No regression detected. Feature remains PASSING.
+[Testing] Feature #172 REGRESSION TEST COMPLETE - 2026-01-26
+
+=====================================================================
+DATE: 2026-01-26
+FEATURE: #172 - Pagination reset on new search
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+SUMMARY:
+Successfully verified that pagination reset on search continues to 
+work correctly after recent code changes. The feature maintains 100%
+compliance with the original implementation.
+
+VERIFICATION STEPS COMPLETED:
+✅ Step 1: Navigate to candidates page - DONE
+✅ Step 2: Navigate to page 3 - DONE (URL: ?page=3)
+✅ Step 3: Note results on page 3 - DONE (candidates documented)
+✅ Step 4: Change search query - DONE (typed 'react')
+✅ Step 5: Verify returns to page 1 - DONE ✅ CRITICAL TEST PASSED
+   - URL: ?page=3 → ?skills=react&page=1
+   - Page indicator: Page 3 of 125 → Page 1 of 14
+✅ Step 6: Verify new search results - DONE (React candidates shown)
+✅ Step 7: Verify old page offset cleared - DONE (pagination reset)
+
+ADDITIONAL TEST SCENARIO:
+✅ Test Scenario 2: Page 2 with search → Clear filters
+   - URL: ?skills=react&page=2 → /candidates
+   - Page indicator: Page 2 of 14 → Page 1 of 125
+   - Results: 121 candidates → 1117 candidates
+   - Pagination successfully reset to page 1
+
+KEY FINDINGS:
+• Pagination state management: WORKING CORRECTLY ✓
+• Search changes trigger page reset: WORKING ✓
+• Filter clear triggers page reset: WORKING ✓
+• URL state synchronization: WORKING ✓
+• UI updates: INSTANT AND CORRECT ✓
+
+TECHNICAL VERIFICATION:
+✓ URL query parameter handling: Proper (?page=N, ?skills=X)
+✓ Page indicator updates: Correct (Page X of Y)
+✓ Results count updates: Accurate (9 of Z candidates)
+✓ Pagination buttons: Highlight current page correctly
+✓ Clear filters button: Shows/hides appropriately
+✓ Search results: Match query criteria
+✓ No stale data: Previous state properly cleared
+
+CONSOLE ERRORS: 0 ✅
+NETWORK ERRORS: 0 ✅
+
+SCREENSHOTS:
+- verification/feature-172-regression-01-page3.png
+- verification/feature-172-regression-02-after-search.png
+- verification/feature-172-regression-03-cleared.png
+
+VERIFICATION DOCUMENT: FEATURE_172_REGRESSION_TEST_2026-01-26.md
+
+COMPARISON TO ORIGINAL:
+• Page reset on search: UNCHANGED ✓
+• Page reset on filter clear: UNCHANGED ✓
+• URL state management: UNCHANGED ✓
+• UI synchronization: UNCHANGED ✓
+• Feature #172 implementation: INTACT ✓
+
+NO REGRESSION DETECTED ✅
+
+Feature #172 Status: PASSING ✅
+PRODUCTION READY: YES ✅
+
+The pagination reset feature works correctly:
+• Search changes automatically reset to page 1
+• Filter clearing automatically resets to page 1
+• URL state stays synchronized
+• Old page offset is properly cleared
+• User experience is intuitive
+
+=====================================================================
+Feature #172 regression test completed successfully. No regression detected. Feature remains PASSING.
+
