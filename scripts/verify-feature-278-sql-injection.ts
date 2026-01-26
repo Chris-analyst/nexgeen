@@ -26,7 +26,7 @@ const colors = {
 
 console.log(`${colors.blue}========================================`);
 console.log('Feature #278: SQL Injection Protection');
-console.log('========================================${colors.reset}\n');
+console.log('========================================${colors.reset}\n`);
 
 // Test results
 let testsPassed = 0;
@@ -356,8 +356,8 @@ async function runAllTests() {
 
   // Print summary
   console.log(`\n${colors.blue}========================================`);
-  console.log('Test Summary');
-  console.log('========================================${colors.reset}`);
+  console.log(`Test Summary`);
+  console.log(`========================================${colors.reset}`);
   console.log(`${colors.green}Tests Passed: ${testsPassed}${colors.reset}`);
   console.log(`${colors.red}Tests Failed: ${testsFailed}${colors.reset}`);
   console.log(`Total Tests: ${testsPassed + testsFailed}`);

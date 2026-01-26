@@ -1,21 +1,26 @@
 
-> dev
+> @ dev /Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen
 > next dev --turbopack
 
- ⚠ Port 3000 is in use by process 87805, using available port 3001 instead.
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
    ▲ Next.js 15.6.0-canary.59 (Turbopack)
-   - Local:        http://localhost:3001
-   - Network:      http://192.168.1.247:3001
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
    - Environments: .env
    - Experiments (use with caution):
      ✓ ppr
      ✓ rdcForNavigations (enabled by `experimental.ppr`)
 
  ✓ Starting...
- ✓ Compiled middleware in 205ms
+ ✓ Compiled middleware in 124ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
- ⨯ Unable to acquire lock at /Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/lock, is another instance of next dev running?
-   Suggestion: If you intended to restart next dev, terminate the other process, and then try again.
-[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
-[?25h
+ ✓ Ready in 428ms
+[Middleware] Path: /sign-up Has session: false
+ ○ Compiling /sign-up ...
+ ✓ Compiled /sign-up in 1173ms
+ GET /sign-up 200 in 1369ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 121ms
+ GET / 200 in 166ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 64ms

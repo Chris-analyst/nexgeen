@@ -86,6 +86,31 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
     };
   }
 
+  // TWO-FACTOR AUTHENTICATION (2FA) HOOK
+  // This is where 2FA verification would be integrated when enabled
+  //
+  // Implementation plan for future 2FA:
+  // 1. Check if foundUser.twoFactorEnabled === true
+  // 2. If true, redirect to 2FA verification page instead of continuing
+  // 3. On 2FA page, prompt user for TOTP code from authenticator app
+  // 4. Verify TOTP code using foundUser.totpSecret
+  // 5. If TOTP fails, allow fallback with backup codes from foundUser.backupCodes
+  // 6. Only call setSession() after successful 2FA verification
+  //
+  // Example code structure:
+  // if (foundUser.twoFactorEnabled) {
+  //   // Store user ID in temporary cookie for 2FA verification page
+  //   // Redirect to /verify-2fa with totp code input
+  //   return { requires2FA: true, userId: foundUser.id };
+  // }
+  //
+  // The database schema already includes:
+  // - totpSecret: varchar(255) - for storing TOTP secret key
+  // - backupCodes: jsonb - for storing encrypted backup codes
+  // - twoFactorEnabled: boolean - flag to enable/disable 2FA
+  //
+  // No changes needed to database - schema is 2FA-ready!
+
   // Session Fixation Prevention:
   // Explicitly delete any existing session cookie before creating a new one.
   // This ensures the session ID changes on login, preventing session fixation attacks
