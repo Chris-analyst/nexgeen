@@ -48,7 +48,10 @@ export default function CandidatesPage() {
 
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
-    const newFilters = { ...filters, [key]: value };
+    // Feature #177: Trim whitespace from filter values
+    // Whitespace-only searches should be treated as empty
+    const trimmedValue = value.trim();
+    const newFilters = { ...filters, [key]: trimmedValue };
     setFilters(newFilters);
 
     // CRITICAL: Reset to page 1 when filters change (Feature #172)
