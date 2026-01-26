@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CircleIcon, Loader2 } from 'lucide-react';
+import { CircleIcon, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { signIn, signUp } from './actions';
 import { ActionState } from '@/lib/auth/middleware';
 import { isValidRedirectUrl } from '@/lib/security/url-validation';
@@ -32,8 +32,10 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Add client-side email validation
+  // Add client-side email validation with inline feedback
   const [emailError, setEmailError] = useState('');
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [emailValid, setEmailValid] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
 
   const validateEmail = (email: string): boolean => {
@@ -44,11 +46,41 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value;
-    setEmailError(''); // Clear error when user types
 
-    // Show error if email is invalid and not empty
-    if (email && !validateEmail(email)) {
-      setEmailError('Invalid email');
+    // Clear error when user types
+    if (emailError) {
+      setEmailError('');
+    }
+
+    // Validate email and update validity state
+    if (email === '') {
+      setEmailValid(false);
+    } else if (validateEmail(email)) {
+      setEmailValid(true);
+      setEmailError('');
+    } else {
+      setEmailValid(false);
+    }
+  };
+
+  const handleEmailBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const email = e.target.value;
+    setEmailTouched(true);
+
+    // Show "Email required" if empty on blur
+    if (email === '') {
+      setEmailError('Email required');
+      setEmailValid(false);
+    }
+    // Show "Invalid email" if not valid format
+    else if (!validateEmail(email)) {
+      setEmailError('Invalid email format');
+      setEmailValid(false);
+    }
+    // Valid email
+    else {
+      setEmailValid(true);
+      setEmailError('');
     }
   };
 
@@ -64,10 +96,23 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
     const emailInput = emailInputRef.current;
     if (emailInput && mode === 'signup') {
       const email = emailInput.value;
-      if (email && !validateEmail(email)) {
+
+      // Mark as touched on submit attempt
+      setEmailTouched(true);
+
+      // Check if email is empty
+      if (!email) {
         e.preventDefault();
         e.stopPropagation();
-        setEmailError('Invalid email');
+        setEmailError('Email required');
+        return;
+      }
+
+      // Check if email is invalid
+      if (!validateEmail(email)) {
+        e.preventDefault();
+        e.stopPropagation();
+        setEmailError('Invalid email format');
         return;
       }
     }
@@ -173,7 +218,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
             >
               Email
             </Label>
-            <div className="mt-1">
+            <div className="mt-1 relative">
               <Input
                 id="email"
                 name="email"
@@ -184,13 +229,38 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 maxLength={255}
                 ref={mode === 'signup' ? emailInputRef : undefined}
                 onChange={mode === 'signup' ? handleEmailChange : undefined}
-                className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
+                onBlur={mode === 'signup' ? handleEmailBlur : undefined}
+                className={`appearance-none rounded-full relative block w-full px-3 py-2 pr-10 border placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:z-10 sm:text-sm ${
+                  emailTouched && emailError
+                    ? 'border-red-500 focus:border-red-500'
+                    : emailTouched && emailValid
+                    ? 'border-green-500 focus:border-green-500'
+                    : 'border-gray-300 focus:border-[#00E5FF]'
+                }`}
                 placeholder="Enter your email"
               />
+              {/* Show validation icon */}
+              {mode === 'signup' && emailTouched && (
+                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  {emailValid ? (
+                    <CheckCircle2 className="h-5 w-5 text-green-500" aria-hidden="true" />
+                  ) : emailError ? (
+                    <AlertCircle className="h-5 w-5 text-red-500" aria-hidden="true" />
+                  ) : null}
+                </div>
+              )}
               {/* Show field-specific error from server validation OR client-side validation */}
               {(state.fieldErrors?.email || emailError) && (
-                <div className="mt-1 text-red-500 text-xs font-bold">
-                  {state.fieldErrors?.email || emailError}
+                <div className="mt-1 text-red-500 text-xs font-bold flex items-center gap-1">
+                  <AlertCircle className="h-3 w-3" />
+                  <span>{state.fieldErrors?.email || emailError}</span>
+                </div>
+              )}
+              {/* Show success message when email is valid */}
+              {mode === 'signup' && emailTouched && emailValid && !emailError && !state.fieldErrors?.email && (
+                <div className="mt-1 text-green-600 text-xs font-medium flex items-center gap-1">
+                  <CheckCircle2 className="h-3 w-3" />
+                  <span>Valid email format</span>
                 </div>
               )}
             </div>
