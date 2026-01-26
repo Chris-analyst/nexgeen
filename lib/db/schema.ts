@@ -60,6 +60,7 @@ export const programs = pgTable('programs', {
   title: varchar('title', { length: 255 }).notNull(),
   description: text('description').notNull(),
   thumbnailUrl: varchar('thumbnail_url', { length: 500 }),
+  instructorAvatarUrl: varchar('instructor_avatar_url', { length: 500 }), // Feature #318: Instructor avatar image
   selfPacedPrice: decimal('self_paced_price', { precision: 10, scale: 2 }).notNull().default('0'),
   instructorLedPrice: decimal('instructor_led_price', { precision: 10, scale: 2 }).notNull().default('0'),
   type: programTypeEnum('type').notNull().default('self_paced'),
