@@ -25,7 +25,7 @@ type ActionState = {
   name?: string;
   error?: string;
   success?: string;
-  avatarUrl?: string;
+  avatarUrl?: string | null;
 };
 
 type AccountFormProps = {

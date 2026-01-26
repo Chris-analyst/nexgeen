@@ -50,13 +50,14 @@ export async function GET(request: NextRequest) {
     if (skills) {
       // Filter by skills (JSON array contains the skill)
       // Feature #183: Case-insensitive search
+      // Feature #184: Partial match search (e.g., "jav" finds "javascript", "java")
       // sanitizeUrlParam already blocks XSS patterns, so we can trust the input
       // Drizzle ORM parameterized queries prevent SQL injection
       // Special characters like +, #, . are allowed and handled correctly
       conditions.push(
         sql`exists (
           select 1 from jsonb_array_elements_text(${candidateProfiles.skills}) as skill
-          where skill ILIKE ${skills}
+          where skill ILIKE ${`%${skills}%`}
         )`
       );
     }

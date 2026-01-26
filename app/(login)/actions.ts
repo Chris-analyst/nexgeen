@@ -331,7 +331,7 @@ export const updateAccount = validatedActionWithUser(
         };
       }
 
-      avatarUrl = uploadResult.url;
+      avatarUrl = uploadResult.url || null;
     }
 
     await Promise.all([
