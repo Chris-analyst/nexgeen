@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatDateWithTimezone } from '@/lib/utils/date-format';
-import type { Certificate, Program } from '@/lib/db/schema';
+import type { Certificate } from '@/lib/db/schema';
 import { useEffect, useState } from 'react';
 import { getUserCertificates } from '@/lib/actions/certificates';
 
@@ -11,7 +11,12 @@ interface CertificatesDisplayProps {
 }
 
 interface CertificateWithProgram extends Certificate {
-  program?: Program;
+  program?: {
+    id: string;
+    title: string;
+    description: string;
+    thumbnailUrl: string | null;
+  };
 }
 
 export function CertificatesDisplay({ userId }: CertificatesDisplayProps) {

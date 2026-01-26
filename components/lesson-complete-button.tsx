@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, CheckCircle2 } from 'lucide-react';
-import { markLessonComplete } from '@/lib/actions/lessons';
+import { markLessonCompleteForm } from '@/lib/actions/lessons';
 
 interface LessonCompleteButtonProps {
   lessonId: string;
@@ -12,33 +12,27 @@ interface LessonCompleteButtonProps {
 }
 
 export function LessonCompleteButton({ lessonId, isCompleted: initialIsCompleted = false }: LessonCompleteButtonProps) {
-  const [isPending, startTransition] = useTransition();
   const [isCompleted, setIsCompleted] = useState(initialIsCompleted);
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(formData: FormData) {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+
+    const formData = new FormData();
+    formData.append('lessonId', lessonId);
+
     startTransition(async () => {
-      try {
-        const result = await markLessonComplete(formData);
+      const result = await markLessonCompleteForm(formData);
 
-        if (result.success) {
-          setIsCompleted(true);
-
-          // Show toast notification (you can integrate your toast system here)
-          if (result.idempotent) {
-            console.log('✅ Lesson already completed (idempotent operation)');
-          } else {
-            console.log('✅ Lesson marked as complete');
-          }
-        } else if (result.error) {
-          console.error('❌ Error:', result.error);
-          alert(result.error);
-        }
-      } catch (error) {
-        console.error('❌ Unexpected error:', error);
-        alert('An unexpected error occurred. Please try again.');
+      if ('success' in result) {
+        setIsCompleted(true);
+      } else if ('error' in result) {
+        setError(result.error);
       }
     });
-  }
+  };
 
   return (
     <Card className="mb-6">
@@ -60,7 +54,7 @@ export function LessonCompleteButton({ lessonId, isCompleted: initialIsCompleted
             Great job! You've completed this lesson.
           </p>
         ) : (
-          <form action={handleSubmit}>
+          <form onSubmit={handleSubmit}>
             <input type="hidden" name="lessonId" value={lessonId} />
             <Button
               type="submit"
@@ -71,12 +65,15 @@ export function LessonCompleteButton({ lessonId, isCompleted: initialIsCompleted
               {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Marking as Complete...
+                  Marking...
                 </>
               ) : (
                 'Mark as Complete'
               )}
             </Button>
+            {error && (
+              <p className="text-sm text-red-600 mt-2">{error}</p>
+            )}
           </form>
         )}
       </CardContent>

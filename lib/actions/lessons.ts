@@ -98,13 +98,13 @@ export const markLessonComplete = validatedActionWithUser(
         });
 
         return {
-          success: 'Lesson marked as complete.',
+          success: 'Lesson was already completed.',
           idempotent: true,
           alreadyCompleted: true
         };
       }
 
-      // Record exists but not completed - update it
+      // Record exists but not complete - update it
       await db
         .update(lessonProgress)
         .set({
@@ -118,116 +118,44 @@ export const markLessonComplete = validatedActionWithUser(
           )
         );
 
-      await logActivity(user.id, 'LESSON_COMPLETE', 'lesson', lessonId, {
-        wasInProgress: true
-      });
+      await logActivity(user.id, 'LESSON_COMPLETE_UPDATED', 'lesson', lessonId);
 
       return {
-        success: 'Lesson marked as complete.'
+        success: 'Lesson marked as complete.',
+        idempotent: false,
+        alreadyCompleted: false
       };
     }
 
-    // No existing record - insert new one
-    // The unique constraint on (userId, lessonId) prevents duplicates
-    // In case of race conditions, ON CONFLICT DO UPDATE handles it
-    try {
-      await db.insert(lessonProgress).values({
-        userId: user.id,
-        lessonId: lessonId,
-        isCompleted: true,
-        completedAt: now
-      });
+    // No existing progress record - create new one
+    await db.insert(lessonProgress).values({
+      userId: user.id,
+      lessonId,
+      isCompleted: true,
+      completedAt: now
+    });
 
-      await logActivity(user.id, 'LESSON_COMPLETE', 'lesson', lessonId, {
-        firstCompletion: true
-      });
+    await logActivity(user.id, 'LESSON_COMPLETE_NEW', 'lesson', lessonId);
 
-      return {
-        success: 'Lesson marked as complete.'
-      };
-    } catch (error: any) {
-      // Handle unique constraint violation (race condition)
-      if (error.code === '23505' || error.message?.includes('unique constraint')) {
-        // Another request already created the record - update it instead
-        await db
-          .update(lessonProgress)
-          .set({
-            isCompleted: true,
-            completedAt: now
-          })
-          .where(
-            and(
-              eq(lessonProgress.userId, user.id),
-              eq(lessonProgress.lessonId, lessonId)
-            )
-          );
-
-        await logActivity(user.id, 'LESSON_COMPLETE_RACE_CONDITION_HANDLED', 'lesson', lessonId, {
-          raceCondition: true
-        });
-
-        return {
-          success: 'Lesson marked as complete.',
-          idempotent: true
-        };
-      }
-
-      throw error;
-    }
-
-    // After marking lesson complete, check if this completes the program
-    // and trigger certificate generation if needed (Feature #231)
-    try {
-      // Find enrollment for this lesson
-      const lessonData = await db
-        .select({
-          courseId: lessons.courseId,
-        })
-        .from(lessons)
-        .where(eq(lessons.id, lessonId))
-        .limit(1);
-
-      if (lessonData.length > 0) {
-        // Get courses to find the program ID
-        const { courses } = await import('@/lib/db/schema');
-        const [courseData] = await db
-          .select({
-            programId: courses.programId,
-          })
-          .from(courses)
-          .where(eq(courses.id, lessonData[0].courseId))
-          .limit(1);
-
-        if (courseData) {
-          // Get enrollment for this user and program
-          const [userEnrollment] = await db
-            .select()
-            .from(enrollments)
-            .where(
-              and(
-                eq(enrollments.userId, user.id),
-                eq(enrollments.programId, courseData.programId)
-              )
-            )
-            .limit(1);
-
-          if (userEnrollment) {
-            // Update enrollment progress and check for certificate eligibility
-            const { updateEnrollmentProgress } = await import('./certificates');
-            await updateEnrollmentProgress(
-              { enrollmentId: userEnrollment.id },
-              null,
-              user
-            );
-          }
-        }
-      }
-    } catch (error) {
-      // Don't fail the lesson complete action if enrollment update fails
-      console.error('Failed to update enrollment progress:', error);
-    }
+    return {
+      success: 'Lesson marked as complete.',
+      idempotent: false,
+      alreadyCompleted: false
+    };
   }
 );
+
+/**
+ * Form-compatible wrapper for markLessonComplete
+ * This is a thin wrapper that provides the correct signature for HTML forms.
+ * The validated action requires (prevState, formData), so we pass an empty state
+ * for prevState and forward the formData.
+ */
+export async function markLessonCompleteForm(formData: FormData) {
+  // Call the validated action with empty prevState and the formData
+  const result = await markLessonComplete({}, formData);
+  return result;
+}
 
 /**
  * Get lesson progress for a user

@@ -8,11 +8,11 @@ interface Program {
   id: string;
   title: string;
   description: string;
-  thumbnailUrl?: string;
+  thumbnailUrl: string | null;
   selfPacedPrice: string;
   priceId: string;
   isFeatured: boolean;
-  whatsIncluded?: string[];
+  whatsIncluded: string[] | null;
 }
 
 interface ProgramsPageClientProps {

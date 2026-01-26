@@ -147,6 +147,8 @@ export async function POST(request: NextRequest) {
             : 'available', // ✅ Default
           about: body.about || null,
           skills: body.skills || [],
+          experience: body.experience || [],
+          education: body.education || [],
           portfolioUrl: body.portfolioUrl || null,
           githubUrl: body.githubUrl || null,
           linkedinUrl: body.linkedinUrl || null,

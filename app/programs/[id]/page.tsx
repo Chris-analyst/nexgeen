@@ -23,7 +23,7 @@ interface Program {
   id: string;
   title: string;
   description: string;
-  thumbnailUrl: string;
+  thumbnailUrl: string | null;
   selfPacedPrice: string;
   instructorLedPrice: string;
   type: string;

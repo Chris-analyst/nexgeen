@@ -129,19 +129,30 @@ export async function shouldRefreshSession(token: string) {
       algorithms: ['HS256'],
     });
 
+    // Type the JWT payload to include user property
+    type JWTPayload = {
+      user?: {
+        id: string;
+        role: string;
+      };
+      exp?: number;
+      iat?: number;
+    };
+    const typedPayload = payload as JWTPayload;
+
     // Check if token has expiration time
-    if (!payload.exp) {
+    if (!typedPayload.exp) {
       await log('[shouldRefreshSession] No expiration in token');
       return { shouldRefresh: false };
     }
 
     // Calculate time until expiration in seconds
     const now = Math.floor(Date.now() / 1000);
-    const secondsUntilExpiry = payload.exp - now;
+    const secondsUntilExpiry = typedPayload.exp - now;
     const REFRESH_THRESHOLD = 24 * 60 * 60; // 24 hours in seconds
 
     await log(`[shouldRefreshSession] secondsUntilExpiry: ${secondsUntilExpiry}, threshold: ${REFRESH_THRESHOLD}`);
-    await log(`[shouldRefreshSession] Token expires at: ${new Date(payload.exp * 1000).toISOString()}`);
+    await log(`[shouldRefreshSession] Token expires at: ${new Date(typedPayload.exp * 1000).toISOString()}`);
     await log(`[shouldRefreshSession] Current time: ${new Date(now * 1000).toISOString()}`);
 
     // If token expires within 24 hours (86400 seconds), it should be refreshed
@@ -150,7 +161,7 @@ export async function shouldRefreshSession(token: string) {
       await log('[shouldRefreshSession] Returning shouldRefresh=true');
       return {
         shouldRefresh: true,
-        userId: payload.user?.id
+        userId: typedPayload.user?.id
       };
     }
 
