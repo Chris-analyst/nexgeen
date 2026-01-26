@@ -3,7 +3,7 @@ import { users } from './lib/db/schema';
 import { eq } from 'drizzle-orm';
 
 async function cleanupTestUser() {
-  const testEmail = 'test-doubleclick-149-1769386370341@example.com';
+  const testEmail = 'test-doubleclick-149@example.com';
 
   console.log(`Cleaning up test user: ${testEmail}`);
 

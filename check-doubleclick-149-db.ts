@@ -7,7 +7,7 @@ async function checkDoubleClickPrevention() {
   console.log('Feature #149: Double-click Prevention Test');
   console.log('========================================\n');
 
-  const testEmail = 'test-doubleclick-149-1769386370341@example.com';
+  const testEmail = 'test-doubleclick-149@example.com';
 
   console.log(`Checking for users with email: ${testEmail}\n`);
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { users, candidateProfiles } from '@/lib/db/schema';
-import { eq, like, or, and, sql } from 'drizzle-orm';
+import { eq, or, and, sql } from 'drizzle-orm';
 import { sanitizeUrlParam } from '@/lib/security/url-validation';
 
 export async function GET(request: NextRequest) {
@@ -49,19 +49,23 @@ export async function GET(request: NextRequest) {
 
     if (skills) {
       // Filter by skills (JSON array contains the skill)
+      // Feature #183: Case-insensitive search
       // sanitizeUrlParam already blocks XSS patterns, so we can trust the input
       // Drizzle ORM parameterized queries prevent SQL injection
       // Special characters like +, #, . are allowed and handled correctly
       conditions.push(
-        sql`${candidateProfiles.skills}::jsonb ? ${skills}`
+        sql`exists (
+          select 1 from jsonb_array_elements_text(${candidateProfiles.skills}) as skill
+          where skill ILIKE ${skills}
+        )`
       );
     }
 
     if (location) {
-      // Case-insensitive partial match on location
-      // Drizzle's like() function handles escaping, but we've sanitized above
+      // Feature #183: Case-insensitive partial match on location
+      // Using ILIKE instead of LIKE for case-insensitive search
       conditions.push(
-        like(candidateProfiles.location, `%${location}%`)
+        sql`${candidateProfiles.location} ILIKE ${`%${location}%`}`
       );
     }
 
