@@ -464,9 +464,9 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               onClick={() => {
                 window.location.href = `/programs/${course.programId}`;
               }}
-              className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold py-3 px-6 rounded-lg transition-colors duration-200"
+              className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-lg py-3 px-6 rounded-lg transition-colors duration-200"
             >
-              Enroll in Program
+              Enroll Now
             </button>
           </div>
         </div>
