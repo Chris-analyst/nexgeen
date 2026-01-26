@@ -1,57 +1,65 @@
 import { db } from './lib/db/drizzle';
-import { enrollments, users, programs } from './lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { users, enrollments } from './lib/db/schema';
+import { eq, and } from 'drizzle-orm';
 
-async function createTestEnrollment() {
-  const programId = '827911f6-3376-4e45-bf7b-3a7f7823bd41';
+async function createEnrollmentForExistingUser() {
+  const programId = 'bf3fd97d-c963-4f8b-93f4-a2d992cfc616'; // FEATURE_142_TEST program
 
-  // Get a test user
-  const userResult = await db
-    .select()
-    .from(users)
-    .where(eq(users.email, 'testuser11@nexgeen.test'))
-    .limit(1);
+  console.log('=== Creating Enrollment for Feature #142 Test ===\n');
 
-  if (userResult.length === 0) {
-    console.log('Test user not found');
+  // Get first user that doesn't have this enrollment
+  const allUsers = await db.select().from(users).limit(10);
+
+  let targetUser = null;
+
+  for (const user of allUsers) {
+    const userEnrollments = await db
+      .select()
+      .from(enrollments)
+      .where(
+        and(
+          eq(enrollments.userId, user.id),
+          eq(enrollments.programId, programId)
+        )
+      );
+
+    if (userEnrollments.length === 0) {
+      targetUser = user;
+      break;
+    }
+  }
+
+  if (!targetUser) {
+    console.log('❌ Could not find user without enrollment');
+    console.log('All first 10 users already enrolled in this program');
     process.exit(1);
   }
 
-  const user = userResult[0];
+  console.log(`Found user: ${targetUser.email}`);
+  console.log(`User ID: ${targetUser.id}`);
 
-  // Check if enrollment already exists
-  const existingEnrollment = await db
-    .select()
-    .from(enrollments)
-    .where(eq(enrollments.userId, user.id))
-    .limit(1);
-
-  if (existingEnrollment.length > 0) {
-    console.log('User already has enrollment(s)');
-    // Delete existing enrollments for this user to test with new program
-    for (const enrollment of existingEnrollment) {
-      await db.delete(enrollments).where(eq(enrollments.id, enrollment.id));
-    }
-    console.log('Deleted existing enrollments');
-  }
-
-  // Create new enrollment
-  const newEnrollment = await db
+  // Create enrollment
+  const newEnrollments = await db
     .insert(enrollments)
     .values({
-      userId: user.id,
+      userId: targetUser.id,
       programId: programId,
       status: 'active',
-      progressPercentage: 0,
+      enrolledAt: new Date(),
     })
     .returning();
 
-  console.log('✅ Created enrollment for user:', user.email);
-  console.log('   Program ID:', programId);
-  console.log('   Enrollment ID:', newEnrollment[0].id);
-  console.log('\nYou can now sign in as testuser11@nexgeen.test to access lessons');
+  console.log('\n✅ Created enrollment');
+  console.log(`   Enrollment ID: ${newEnrollments[0].id}`);
+  console.log(`   User: ${targetUser.email}`);
+  console.log(`   Program ID: ${programId}`);
+
+  console.log('\n=== Test Instructions ===');
+  console.log(`1. Sign in as: ${targetUser.email}`);
+  console.log(`2. Navigate to: http://localhost:3000/lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61`);
+  console.log(`3. Should see lesson content (NOT redirect)`);
 
   process.exit(0);
 }
 
-createTestEnrollment().catch(console.error);
+createEnrollmentForExistingUser().catch(console.error);

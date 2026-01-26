@@ -9,6 +9,7 @@ interface Candidate {
   id: string;
   name: string;
   email: string;
+  avatarUrl: string | null;
   location: string | null;
   skills: string[];
   employmentType: string;
@@ -799,23 +800,51 @@ function CandidatesPageContent() {
               tabIndex={-1}
             >
               {/* Modal Header */}
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2
-                  id={`modal-title-${selectedCandidate.id}`}
-                  className="text-2xl font-bold text-gray-900 truncate pr-4"
-                  title={selectedCandidate.name}
-                >
-                  {selectedCandidate.name}
-                </h2>
-                <button
-                  onClick={() => setSelectedCandidate(null)}
-                  className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
-                  aria-label="Close modal"
-                >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center gap-4">
+                    {/* Avatar */}
+                    <div className="flex-shrink-0">
+                      {selectedCandidate.avatarUrl ? (
+                        <img
+                          src={selectedCandidate.avatarUrl}
+                          alt={selectedCandidate.name}
+                          className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+                        />
+                      ) : (
+                        <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-200 flex items-center justify-center">
+                          <svg
+                            className="w-12 h-12 text-gray-400"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                          </svg>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Name */}
+                    <h2
+                      id={`modal-title-${selectedCandidate.id}`}
+                      className="text-2xl font-bold text-gray-900 truncate"
+                      title={selectedCandidate.name}
+                    >
+                      {selectedCandidate.name}
+                    </h2>
+                  </div>
+
+                  <button
+                    onClick={() => setSelectedCandidate(null)}
+                    className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
+                    aria-label="Close modal"
+                  >
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
               </div>
 
               {/* Modal Body */}

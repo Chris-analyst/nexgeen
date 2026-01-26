@@ -2615,3 +2615,241 @@ If you did not create an account, please ignore this email.
 [shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
 [Middleware] Refresh check: false User: undefined
 [Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /lessons/8fb5b919-7a08-414a-9ac9-5142079c9414 200 in 613ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:23:05.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:23:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 374ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604776, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:23:05.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:23:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 100ms
+ ✓ Compiled /api/auth/logout in 49ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 72ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 72ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 70ms
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+ GET / 200 in 118ms
+[Middleware] Path: /lessons/8fb5b919-7a08-414a-9ac9-5142079c9414 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs Has session: false
+ GET /lessons/8fb5b919-7a08-414a-9ac9-5142079c9414 307 in 272ms
+ GET /programs?enrollmentRequired=true&programId=827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 216ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ GET / 200 in 138ms
+[RateLimit] Cleaned up 1 expired entries
+[CORS] Same-origin request (no Origin header)
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: api-test-1-1769451875757@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...olmvT9rE
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ POST /api/auth/register 201 in 259ms
+[CORS] Same-origin request (no Origin header)
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: api-test-2-1769451875757@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...wtWuHeJw
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ POST /api/auth/register 201 in 208ms
+[CORS] Same-origin request (no Origin header)
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: api-admin-1769451875757@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...o1ZlT_bY
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ POST /api/auth/register 201 in 204ms
+ GET /api/admin/cohorts 403 in 33ms
+[Middleware] Path: /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs Has session: false
+ GET /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 307 in 348ms
+ GET /programs?enrollmentRequired=true&programId=bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 205ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 190ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 133ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 130ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 99ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 71ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:27:01.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:27:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:27:01.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:27:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 183ms
+ POST /sign-in 303 in 409ms
+ GET /api/user 200 in 79ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:27:01.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:27:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs in 159ms
+ GET /api/programs 200 in 105ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 60ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /admin/programs 200 in 911ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 100ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 79ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 10ms
+ GET /candidates 200 in 328ms
+ GET /api/candidates?page=1&limit=9 200 in 518ms
+ ✓ Compiled /api/admin/programs/import in 61ms
+⚠️  ClamAV not installed - virus scanning unavailable
+⚠️  File test-import-programs.csv was NOT scanned for viruses
+💡 To enable virus scanning, install ClamAV:
+   macOS: brew install clamav
+   Ubuntu: sudo apt-get install clamav
+   Or set ENABLE_VIRUS_SCAN=false in .env
+✅ Virus scan passed for test-import-programs.csv (11ms, engine: unavailable)
+ POST /api/admin/programs/import 400 in 100ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 199ms
+[Middleware] Path: /candidates/5b9c5a69-2e05-4e5c-9a7e-0d4e1e7c3e1f Has session: false
+ ✓ Compiled /candidates/[id] in 264ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/candidates/[id] in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/5b9c5a69-2e05-4e5c-9a7e-0d4e1e7c3e1f 404 in 577ms
+ GET /api/candidates/5b9c5a69-2e05-4e5c-9a7e-0d4e1e7c3e1f 404 in 937ms
+ GET /candidates/5b9c5a69-2e05-4e5c-9a7e-0d4e1e7c3e1f 404 in 1662ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 130ms
+ GET /api/candidates?page=1&limit=9 200 in 114ms
+ GET /api/candidates?limit=1 200 in 111ms
+⚠️  ClamAV not installed - virus scanning unavailable
+⚠️  File test-import-simple.csv was NOT scanned for viruses
+💡 To enable virus scanning, install ClamAV:
+   macOS: brew install clamav
+   Ubuntu: sudo apt-get install clamav
+   Or set ENABLE_VIRUS_SCAN=false in .env
+✅ Virus scan passed for test-import-simple.csv (6ms, engine: unavailable)
+ POST /api/admin/programs/import 200 in 12ms
+ PUT /api/admin/programs/import 200 in 149ms
+[Middleware] Path: /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 109ms
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 147ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604702, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:27:01.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:28:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 310ms
+ GET /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 568ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /api/programs 200 in 94ms
+ GET /test-thumbnail.jpg 404 in 75ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:27:01.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:29:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 153ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /api/programs 200 in 93ms
+ GET /test-thumbnail.jpg 404 in 77ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null

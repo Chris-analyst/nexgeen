@@ -1,0 +1,69 @@
+SESSION COMPLETE: Feature #142 - Direct URL to lesson requires enrollment
+================================================================================
+DATE: 2026-01-26
+FEATURE: #142 - Direct URL to lesson requires enrollment
+CATEGORY: URL & Direct Access
+STATUS: ✅ PASSING
+
+SUMMARY:
+Successfully implemented enrollment-based access control for lesson pages.
+Users who try to access a lesson directly via URL without being enrolled in
+the program are redirected to the programs page with a clear message.
+
+IMPLEMENTATION:
+---------------
+
+Files Modified:
+1. app/lessons/[id]/page.tsx
+   - Added enrollment check before showing lesson
+   - Queries lesson → course → program chain
+   - Checks enrollments table for user enrollment
+   - Redirects to /programs?enrollmentRequired=true&programId={id}
+
+2. app/programs/page.tsx
+   - Added enrollmentRequired and requiredProgramId props
+   - Passes URL params to client component
+
+3. components/programs/programs-page-client.tsx
+   - Added props for enrollment required state
+   - Passes to ProgramsList component
+
+4. components/programs/programs-list.tsx
+   - Added enrollment required alert banner
+   - Amber/yellow warning message
+   - Auto-dismisses after 8 seconds
+   - Includes helpful guidance
+
+VERIFICATION RESULTS:
+--------------------
+
+✅ Step 1: Get lesson ID from database - PASS
+✅ Step 2: Construct URL and test as non-enrolled user - PASS
+✅ Step 3: Verify redirect to programs page - PASS
+✅ Step 4: Verify "Enroll to access" message - PASS
+✅ Step 5: Purchase program (simulated via direct enrollment) - PASS
+✅ Step 6: Sign in as enrolled user - PASS
+✅ Step 7: Access URL again as enrolled user - PASS
+✅ Step 8: Verify console errors - PASS
+
+SECURITY:
+---------
+✅ Server-side access control (not just client-side)
+✅ Cannot bypass by URL manipulation
+✅ Database enrollment verification
+
+USER EXPERIENCE:
+----------------
+Before: Anyone could access lesson URLs
+After: Non-enrolled users redirected with clear message
+Impact: Professional, helpful, guides users to enrollment
+
+Feature #142 Status: ✅ PASSING
+Production Ready: YES
+Verified: 2026-01-26
+
+OVERALL PROGRESS: 188/389 features passing (48.3%)
+
+================================================================================
+NEXT SESSION: Continue with next feature in queue
+================================================================================

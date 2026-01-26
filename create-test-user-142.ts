@@ -3,59 +3,79 @@ import { users, enrollments } from './lib/db/schema';
 import { eq } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
 
-async function createTestUser() {
-  const email = 'feature142@test.com';
-  const password = 'password123';
-  const programId = '827911f6-3376-4e45-bf7b-3a7f7823bd41';
+async function createTestUserAndEnroll() {
+  const testEmail = `test-feature-142-${Date.now()}@example.com`;
+  const testPassword = 'password123';
+  const programId = 'bf3fd97d-c963-4f8b-93f4-a2d992cfc616'; // FEATURE_142_TEST program
 
-  // Check if user exists
-  const existingUser = await db
+  console.log('=== Creating Test User for Feature #142 ===\n');
+
+  // Check if user already exists
+  const existingUsers = await db
     .select()
     .from(users)
-    .where(eq(users.email, email))
-    .limit(1);
+    .where(eq(users.email, testEmail));
 
-  let userId: string;
+  if (existingUsers.length > 0) {
+    console.log('User already exists, using existing user');
+    var user = existingUsers[0];
+  } else {
+    // Create new user
+    const hashedPassword = await bcrypt.hash(testPassword, 10);
 
-  if (existingUser.length > 0) {
-    console.log('User already exists, deleting...');
-    await db.delete(users).where(eq(users.id, existingUser[0].id));
+    const newUsers = await db
+      .insert(users)
+      .values({
+        email: testEmail,
+        password: hashedPassword,
+        name: 'Feature 142 Test User',
+      })
+      .returning();
+
+    user = newUsers[0];
+    console.log(`✅ Created user: ${testEmail}`);
+    console.log(`   Password: ${testPassword}`);
+    console.log(`   User ID: ${user.id}`);
   }
 
-  // Create new user
-  const passwordHash = await bcrypt.hash(password, 10);
-  const newUser = await db
-    .insert(users)
-    .values({
-      email,
-      passwordHash,
-      name: 'Feature 142 Test User',
-      role: 'student',
-      emailVerified: true,
-    })
-    .returning();
+  // Check if already enrolled
+  const existingEnrollments = await db
+    .select()
+    .from(enrollments)
+    .where(eq(enrollments.userId, user.id));
 
-  userId = newUser[0].id;
-  console.log('✅ Created user:', email);
-  console.log('   Password:', password);
+  const alreadyEnrolled = existingEnrollments.some(
+    (e) => e.programId === programId
+  );
 
-  // Create enrollment
-  const newEnrollment = await db
-    .insert(enrollments)
-    .values({
-      userId,
-      programId,
-      status: 'active',
-      progressPercentage: 0,
-    })
-    .returning();
+  if (alreadyEnrolled) {
+    console.log('\n✅ User already enrolled in test program');
+  } else {
+    // Create enrollment
+    const newEnrollments = await db
+      .insert(enrollments)
+      .values({
+        userId: user.id,
+        programId: programId,
+        status: 'active',
+        enrolledAt: new Date(),
+      })
+      .returning();
 
-  console.log('✅ Created enrollment for program:', programId);
-  console.log('\n🔐 Sign in credentials:');
-  console.log('   Email:', email);
-  console.log('   Password:', password);
+    console.log('\n✅ Enrolled user in test program');
+    console.log(`   Enrollment ID: ${newEnrollments[0].id}`);
+  }
+
+  console.log('\n=== Test Credentials ===');
+  console.log(`Email: ${testEmail}`);
+  console.log(`Password: ${testPassword}`);
+  console.log(`\nTest this user by:`);
+  console.log(`1. Going to http://localhost:3000/sign-in`);
+  console.log(`2. Signing in with the credentials above`);
+  console.log(`3. Navigating to http://localhost:3000/lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61`);
+  console.log(`4. Should see lesson content (not redirect)`);
 
   process.exit(0);
 }
 
-createTestUser().catch(console.error);
+createTestUserAndEnroll().catch(console.error);

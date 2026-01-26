@@ -25,6 +25,7 @@ export async function GET(
         id: users.id,
         name: users.name,
         email: users.email,
+        avatarUrl: users.avatarUrl,
         phone: candidateProfiles.phone,
         location: candidateProfiles.location,
         skills: candidateProfiles.skills,

@@ -5,6 +5,7 @@ interface Candidate {
   id: string;
   name: string;
   email: string;
+  avatarUrl: string | null;
   phone: string | null;
   location: string | null;
   skills: string[];
@@ -89,8 +90,31 @@ export default async function CandidateProfilePage({ params }: PageProps) {
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-start gap-6">
+            {/* Avatar */}
+            <div className="flex-shrink-0">
+              {candidate.avatarUrl ? (
+                <img
+                  src={candidate.avatarUrl}
+                  alt={candidate.name}
+                  className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
+                />
+              ) : (
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-200 flex items-center justify-center">
+                  <svg
+                    className="w-14 h-14 text-gray-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            {/* Name and Location */}
+            <div className="flex-1">
               <h1 className="text-3xl font-bold text-gray-900">
                 {candidate.name}
               </h1>

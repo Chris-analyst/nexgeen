@@ -103,6 +103,7 @@ export async function GET(request: NextRequest) {
         id: users.id,
         name: users.name,
         email: users.email,
+        avatarUrl: users.avatarUrl,
         location: candidateProfiles.location,
         skills: candidateProfiles.skills,
         employmentType: candidateProfiles.employmentType,

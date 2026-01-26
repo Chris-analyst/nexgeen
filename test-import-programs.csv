@@ -1,0 +1,4 @@
+title,description,type,selfPacedPrice,instructorLedPrice,isPublished,isFeatured,whatsIncluded,thumbnailUrl
+"Advanced React Development","Master advanced React concepts including hooks, context, and performance optimization",self_paced,299.99,499.99,true,true,"Video lectures,Coding exercises,Project templates",https://example.com/react-thumb.jpg
+"Node.js Backend Architecture","Build scalable backend systems with Node.js, Express, and PostgreSQL",instructor_led,0,799.99,false,false,"Live sessions,Recorded videos,Assignments",
+"Full-Stack TypeScript","Complete full-stack development with TypeScript from frontend to backend",both,199.99,699.99,true,true,"TypeScript tutorials,Real-world projects,Certificate"
