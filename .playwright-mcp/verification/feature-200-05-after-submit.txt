@@ -1,0 +1,32 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - img [ref=e5]
+      - heading "Create your account" [level=2] [ref=e7]
+      - paragraph [ref=e8]: Start your tech career journey
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: Name
+          - textbox "Name" [ref=e14]:
+            - /placeholder: Enter your name
+            - text: Test User 200
+        - generic [ref=e15]:
+          - generic [ref=e16]: Email
+          - textbox "Email" [ref=e18]:
+            - /placeholder: Enter your email
+            - text: testuser200@example.com
+        - generic [ref=e19]:
+          - generic [ref=e20]: Password
+          - textbox "Password" [active] [ref=e22]:
+            - /placeholder: Password (min. 8 characters)
+            - text: password123
+        - generic [ref=e44]: User already exists. Please sign in.
+        - button "Sign up" [ref=e25]
+      - generic [ref=e26]:
+        - generic [ref=e31]: Already have an account?
+        - link "Sign in to existing account" [ref=e33] [cursor=pointer]:
+          - /url: /sign-in
+  - button "Open Next.js Dev Tools" [ref=e39] [cursor=pointer]:
+    - img [ref=e40]
+  - alert [ref=e43]
