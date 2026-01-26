@@ -177,13 +177,11 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       />
 
       {/* Modal Container - centered overlay */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 pointer-events-none">
         {/* Modal Content - white background, rounded corners */}
         <div
-          className="bg-white rounded-lg shadow-2xl pointer-events-auto animate-in zoom-in-95 fade-in duration-200"
+          className="bg-white rounded-lg shadow-2xl pointer-events-auto animate-in zoom-in-95 fade-in duration-200 w-full max-w-[95vw] sm:max-w-[600px]"
           style={{
-            width: '100%',
-            maxWidth: '600px',
             maxHeight: '80vh',
             overflow: 'hidden',
             display: 'flex',
@@ -191,9 +189,9 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
           }}
         >
           {/* Header - close button */}
-          <div className="flex items-start justify-between p-6 border-b border-gray-200">
-            <div className="flex-1 pr-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <div className="flex items-start justify-between p-4 sm:p-6 border-b border-gray-200">
+            <div className="flex-1 pr-6 sm:pr-8">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
                 {course.title}
               </h2>
 
