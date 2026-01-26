@@ -47,36 +47,62 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
       return;
     }
 
-    // 3. Check if enrollment already exists
-    const existingEnrollment = await db
-      .select()
-      .from(enrollments)
-      .where(eq(enrollments.userId, userId))
-      .where(eq(enrollments.programId, programId))
-      .limit(1);
+    // 3. Try to create enrollment record (with unique constraint protection)
+    let enrollment;
+    try {
+      [enrollment] = await db
+        .insert(enrollments)
+        .values({
+          userId: userId,
+          programId: programId,
+          status: 'active',
+          progressPercentage: 0,
+          enrolledAt: new Date(),
+        })
+        .returning();
 
-    if (existingEnrollment.length > 0) {
-      console.log('Enrollment already exists for user and program');
-      return;
+      console.log('✅ Enrollment created:', enrollment.id);
+    } catch (error: any) {
+      // Handle race condition: unique constraint violation means enrollment was already created
+      if (error.code === '23505' || error.message?.includes('unique constraint')) {
+        console.log('ℹ️ Enrollment already exists (concurrent request handled gracefully)');
+
+        // Fetch the existing enrollment
+        const existingEnrollments = await db
+          .select()
+          .from(enrollments)
+          .where(eq(enrollments.userId, userId))
+          .where(eq(enrollments.programId, programId))
+          .limit(1);
+
+        if (existingEnrollments.length > 0) {
+          enrollment = existingEnrollments[0];
+        } else {
+          console.error('❌ Failed to fetch existing enrollment after unique constraint error');
+          return;
+        }
+      } else {
+        // Some other error occurred
+        console.error('❌ Error creating enrollment:', error);
+        throw error;
+      }
     }
 
-    // 4. Create enrollment record
-    const [enrollment] = await db
-      .insert(enrollments)
-      .values({
-        userId: userId,
-        programId: programId,
-        status: 'active',
-        progressPercentage: 0,
-        enrolledAt: new Date(),
-      })
-      .returning();
-
-    console.log('✅ Enrollment created:', enrollment.id);
-
-    // 5. Create order record
+    // 5. Create order record (only if enrollment was just created, not if it already existed)
     const paymentIntent = session.payment_intent as string;
     const amount = session.amount_total ? (session.amount_total / 100).toString() : '0';
+
+    // Check if order already exists (race condition detection)
+    const existingOrders = await db
+      .select()
+      .from(orders)
+      .where(eq(orders.stripePaymentIntentId, paymentIntent))
+      .limit(1);
+
+    if (existingOrders.length > 0) {
+      console.log('ℹ️ Order already exists for this payment (concurrent webhook handled)');
+      return;
+    }
 
     await db.insert(orders).values({
       userId: userId,

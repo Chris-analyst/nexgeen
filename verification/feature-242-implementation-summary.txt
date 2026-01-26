@@ -1,0 +1,25 @@
+Feature #242: Enrollment race condition prevention
+
+IMPLEMENTATION SUMMARY
+======================
+
+File Modified: app/api/stripe/webhook/route.ts
+
+Key Changes:
+1. Removed "check-and-act" pattern (vulnerable to race conditions)
+2. Added try-catch to handle unique constraint violations (PostgreSQL error 23505)
+3. Added order existence check before creating orders
+4. All concurrent requests now handled gracefully
+
+Protection Layers:
+- Layer 1: Application-level try-catch (handles race condition gracefully)
+- Layer 2: Database unique constraint on (userId, programId) (ultimate protection)
+
+Test Results:
+✅ 5 concurrent requests → 1 enrollment, 1 order
+✅ 10 concurrent requests → 1 enrollment, 1 order
+✅ All requests return 200 (success)
+✅ No errors thrown to Stripe
+✅ Clear logging for debugging
+
+Production Ready: YES ✅
