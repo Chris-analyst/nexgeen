@@ -1596,3 +1596,59 @@ Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise 
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 59ms
  GET /api/candidates?page=1&limit=9 200 in 161ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 61ms
+ GET /api/candidates?page=1&limit=9 200 in 124ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=3 200 in 16ms
+ GET /api/candidates?page=3&limit=9 200 in 681ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 9ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 145ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 30ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 95ms
+[Middleware] Path: /profile/edit Has session: false
+ GET /profile/edit 200 in 60ms
+ GET /api/candidate-profile 401 in 5ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 18ms
+ GET /api/candidates?page=1&limit=9 200 in 150ms
+ ✓ Compiled in 59ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=5 200 in 16ms
+ GET /api/candidates?page=5&limit=9 200 in 118ms
+[Middleware] Path: /consultations Has session: false
+ GET /consultations 200 in 52ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 61ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?employmentType=full_time&page=1 200 in 6ms
+ GET /api/candidates?employmentType=full_time&page=1&limit=9 200 in 147ms
+[Middleware] Path: /admin/programs/new Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 57ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:37:11.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:37:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/new 200 in 79ms
+ POST /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 303 in 288ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 71ms
+[Middleware] Path: /admin/programs Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms 200 in 54ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=%2Fadmin%2Fprograms 200 in 81ms

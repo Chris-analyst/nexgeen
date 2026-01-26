@@ -9,6 +9,7 @@ interface Program {
   id: string;
   title: string;
   description: string;
+  thumbnailUrl?: string;
   type: string;
   isPublished: boolean;
 }
@@ -116,6 +117,19 @@ export default function AdminProgramsPage() {
             programs.map((program) => (
               <Card key={program.id} className="p-6">
                 <div className="flex items-center justify-between">
+                  {/* Thumbnail */}
+                  <div className="flex-shrink-0 mr-6">
+                    <div className="w-32 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden flex items-center justify-center">
+                      {program.thumbnailUrl ? (
+                        <img src={program.thumbnailUrl} alt={program.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <svg className="w-12 h-12 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-gray-900">
                       {program.title}
