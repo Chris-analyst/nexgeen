@@ -65,6 +65,7 @@ export function ConfirmDialog({
         className="fixed inset-0 bg-black bg-opacity-50 transition-opacity z-40"
         onClick={handleBackdropClick}
         aria-hidden="true"
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
       />
 
       {/* Dialog */}
@@ -72,15 +73,15 @@ export function ConfirmDialog({
         className="fixed inset-0 z-50 overflow-y-auto"
         onKeyDown={handleKeyDown}
       >
-        <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+        <div className="flex min-h-full items-center justify-center p-0 sm:p-4 text-center">
           <div
-            className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6"
+            className="relative transform overflow-hidden rounded-lg bg-white mx-4 my-4 sm:mx-auto sm:my-8 px-4 pb-4 pt-5 text-left shadow-xl transition-all w-full sm:max-w-lg sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={onCancel}
-              className="absolute right-4 top-4 text-gray-400 hover:text-gray-500 transition-colors"
+              className="absolute right-4 top-4 text-gray-400 hover:text-gray-500 transition-colors p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Close dialog"
             >
               <X className="h-5 w-5" />

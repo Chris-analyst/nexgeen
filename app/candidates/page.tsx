@@ -376,16 +376,19 @@ export default function CandidatesPage() {
               >
                 {/* Name and Location */}
                 <div className="mb-3">
-                  <h3 className="text-lg font-semibold text-gray-900">
+                  <h3
+                    className="text-lg font-semibold text-gray-900 truncate"
+                    title={candidate.name}
+                  >
                     {candidate.name}
                   </h3>
                   {candidate.location && (
-                    <p className="text-sm text-gray-600 flex items-center mt-1">
-                      <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <p className="text-sm text-gray-600 flex items-center mt-1 truncate" title={candidate.location}>
+                      <svg className="w-4 h-4 mr-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
-                      {candidate.location}
+                      <span className="truncate">{candidate.location}</span>
                     </p>
                   )}
                 </div>
@@ -437,7 +440,8 @@ export default function CandidatesPage() {
                       {candidate.skills.slice(0, 4).map((skill) => (
                         <span
                           key={skill}
-                          className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700"
+                          className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 truncate max-w-[150px]"
+                          title={skill}
                         >
                           {skill}
                         </span>
@@ -529,7 +533,7 @@ export default function CandidatesPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-0 sm:p-4"
             onClick={() => setSelectedCandidate(null)}
           >
             <motion.div
@@ -537,17 +541,18 @@ export default function CandidatesPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto m-0 sm:m-4"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
               <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-bold text-gray-900 truncate pr-4" title={selectedCandidate.name}>
                   {selectedCandidate.name}
                 </h2>
                 <button
                   onClick={() => setSelectedCandidate(null)}
-                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                  className="text-gray-400 hover:text-gray-600 transition-colors p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
+                  aria-label="Close modal"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -565,12 +570,12 @@ export default function CandidatesPage() {
                 {/* Location */}
                 {selectedCandidate.location && (
                   <div className="mb-4">
-                    <p className="text-sm text-gray-600 flex items-center">
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <p className="text-sm text-gray-600 flex items-center truncate" title={selectedCandidate.location}>
+                      <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
-                      {selectedCandidate.location}
+                      <span className="truncate">{selectedCandidate.location}</span>
                     </p>
                   </div>
                 )}
@@ -630,7 +635,8 @@ export default function CandidatesPage() {
                       {selectedCandidate.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-gray-100 text-gray-700"
+                          className="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-gray-100 text-gray-700 truncate max-w-[300px]"
+                          title={skill}
                         >
                           {skill}
                         </span>

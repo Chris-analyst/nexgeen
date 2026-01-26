@@ -1021,3 +1021,30 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 154ms
  GET /api/candidates?page=1&limit=9 200 in 130ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 71ms
+ ✓ Compiled in 75ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 140ms
+ GET /api/candidates?page=1&limit=9 200 in 130ms
+ ✓ Compiled in 68ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 95ms
+ GET /api/candidates?page=1&limit=9 200 in 150ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=1 200 in 14ms
+ GET /api/candidates?page=1&limit=9 200 in 108ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=1 200 in 16ms
+ GET /api/candidates?page=1&limit=9 200 in 139ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 38ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 66ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 36ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 54ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 50ms
