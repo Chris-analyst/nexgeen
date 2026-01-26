@@ -174,6 +174,12 @@ export default async function AdminDashboardPage() {
               >
                 Manage Consultations
               </Link>
+              <Link
+                href="/admin/orders"
+                className="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+              >
+                Manage Orders
+              </Link>
             </CardContent>
           </Card>
         </div>

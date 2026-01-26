@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Toast, useToast } from '@/components/ui/toast';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { User, Enrollment, Program } from '@/lib/db/schema';
 import { formatDateWithTimezone } from '@/lib/utils/date-format';
+import { CertificatesDisplay } from '@/components/certificates-display';
 
 interface DashboardContentProps {
   user: User;
@@ -23,6 +24,7 @@ export function DashboardContent({
   const { showToast, ToastContainer } = useToast();
   const hasShownRegistrationToast = useRef(false);
   const hasShownProfileToast = useRef(false);
+  const [activeTab, setActiveTab] = useState<'programs' | 'certificates'>('programs');
 
   useEffect(() => {
     if (showRegistrationSuccess && !hasShownRegistrationToast.current) {
@@ -95,12 +97,38 @@ export function DashboardContent({
             </Card>
           </div>
 
-          {/* Enrollments Section */}
+          {/* Tab Navigation */}
           <div className="mb-6">
-            <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-              My Programs
-            </h2>
+            <div className="flex space-x-4 border-b border-gray-200 dark:border-gray-700">
+              <button
+                onClick={() => setActiveTab('programs')}
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
+                  activeTab === 'programs'
+                    ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                }`}
+              >
+                My Programs
+              </button>
+              <button
+                onClick={() => setActiveTab('certificates')}
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
+                  activeTab === 'certificates'
+                    ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                }`}
+              >
+                Certificates
+              </button>
+            </div>
           </div>
+
+          {/* Programs Tab */}
+          {activeTab === 'programs' && (
+            <>
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+                My Programs
+              </h2>
 
           {/* Enrollments List */}
           {userEnrollments.length > 0 ? (
@@ -176,6 +204,18 @@ export function DashboardContent({
                 </Link>
               </CardContent>
             </Card>
+          )}
+            </>
+          )}
+
+          {/* Certificates Tab */}
+          {activeTab === 'certificates' && (
+            <>
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+                My Certificates
+              </h2>
+              <CertificatesDisplay userId={user.id} />
+            </>
           )}
         </div>
       </section>

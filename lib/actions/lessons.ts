@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { eq, and } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { lessonProgress, lessons } from '@/lib/db/schema';
+import { lessonProgress, lessons, enrollments } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import {
   validatedActionWithUser
@@ -173,6 +173,58 @@ export const markLessonComplete = validatedActionWithUser(
       }
 
       throw error;
+    }
+
+    // After marking lesson complete, check if this completes the program
+    // and trigger certificate generation if needed (Feature #231)
+    try {
+      // Find enrollment for this lesson
+      const lessonData = await db
+        .select({
+          courseId: lessons.courseId,
+        })
+        .from(lessons)
+        .where(eq(lessons.id, lessonId))
+        .limit(1);
+
+      if (lessonData.length > 0) {
+        // Get courses to find the program ID
+        const { courses } = await import('@/lib/db/schema');
+        const [courseData] = await db
+          .select({
+            programId: courses.programId,
+          })
+          .from(courses)
+          .where(eq(courses.id, lessonData[0].courseId))
+          .limit(1);
+
+        if (courseData) {
+          // Get enrollment for this user and program
+          const [userEnrollment] = await db
+            .select()
+            .from(enrollments)
+            .where(
+              and(
+                eq(enrollments.userId, user.id),
+                eq(enrollments.programId, courseData.programId)
+              )
+            )
+            .limit(1);
+
+          if (userEnrollment) {
+            // Update enrollment progress and check for certificate eligibility
+            const { updateEnrollmentProgress } = await import('./certificates');
+            await updateEnrollmentProgress(
+              { enrollmentId: userEnrollment.id },
+              null,
+              user
+            );
+          }
+        }
+      }
+    } catch (error) {
+      // Don't fail the lesson complete action if enrollment update fails
+      console.error('Failed to update enrollment progress:', error);
     }
   }
 );
