@@ -12,7 +12,7 @@ interface LessonPageProps {
 }
 
 export default async function LessonPage({ params }: LessonPageProps) {
-  const lessonId = params.id;
+  const { id: lessonId } = await params;
   const user = await getUser();
 
   // Get lesson details (simple query without nested relations to avoid RSC serialization issues)
