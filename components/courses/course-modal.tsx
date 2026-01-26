@@ -28,6 +28,9 @@ interface Course {
   programInstructorLedPrice: string;
   programType: string;
   programWhatsIncluded: string[] | null;
+  // Feature #315: Discount fields
+  programDiscountPercentage: number;
+  programDiscountValidUntil: string | null;
   lessonCount: number;
   lessons: Lesson[];
 }
@@ -89,7 +92,16 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
 
   if (!isOpen || !course) return null;
 
-  const price = parseFloat(course.programSelfPacedPrice);
+  // Feature #315: Calculate pricing with discount
+  const originalPrice = parseFloat(course.programSelfPacedPrice);
+  const discountPercentage = course.programDiscountPercentage || 0;
+  const hasDiscount = discountPercentage > 0;
+  const isDiscountValid = !course.programDiscountValidUntil ||
+                          new Date(course.programDiscountValidUntil) > new Date();
+
+  const discountedPrice = hasDiscount && isDiscountValid
+    ? originalPrice * (1 - discountPercentage / 100)
+    : originalPrice;
 
   return (
     <>
@@ -234,8 +246,25 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
 
               {/* Pricing */}
               <div className="bg-gray-50 rounded-lg p-4">
-                <div className="text-2xl font-bold text-gray-900">
-                  ${price}
+                <div className="flex items-baseline gap-3 mb-1">
+                  {/* Current Price */}
+                  <div className="text-[32px] font-bold text-gray-900 leading-none">
+                    ${discountedPrice.toFixed(2)}
+                  </div>
+
+                  {/* Feature #315: Original Price with Strikethrough */}
+                  {hasDiscount && isDiscountValid && (
+                    <div className="text-[18px] font-normal text-gray-500 line-through">
+                      ${originalPrice.toFixed(2)}
+                    </div>
+                  )}
+
+                  {/* Feature #315: Discount Badge */}
+                  {hasDiscount && isDiscountValid && (
+                    <div className="text-xs font-bold px-2 py-1 rounded-full bg-red-100 text-red-700">
+                      {discountPercentage}% OFF
+                    </div>
+                  )}
                 </div>
                 <div className="text-sm text-gray-500">
                   Full program access

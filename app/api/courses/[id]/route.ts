@@ -44,6 +44,9 @@ export async function GET(
         programType: programs.type,
         programIsFeatured: programs.isFeatured,
         programWhatsIncluded: programs.whatsIncluded,
+        // Feature #315: Discount fields
+        programDiscountPercentage: programs.discountPercentage,
+        programDiscountValidUntil: programs.discountValidUntil,
       })
       .from(courses)
       .innerJoin(programs, eq(courses.programId, programs.id))
@@ -89,6 +92,9 @@ export async function GET(
       programType: String(course.programType),
       programIsFeatured: Boolean(course.programIsFeatured),
       programWhatsIncluded: course.programWhatsIncluded,
+      // Feature #315: Discount information
+      programDiscountPercentage: Number(course.programDiscountPercentage || 0),
+      programDiscountValidUntil: course.programDiscountValidUntil ? String(course.programDiscountValidUntil) : null,
       lessonCount: courseLessons.length,
       lessons: courseLessons.map(l => ({
         id: String(l.id),

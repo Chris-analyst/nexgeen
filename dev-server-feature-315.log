@@ -89,3 +89,65 @@ If you did not create an account, please ignore this email.
  ✓ Compiled /api/courses/[id] in 34ms
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 588ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 21ms
+ ✓ Compiled /_not-found/page in 369ms
+ GET / 404 in 656ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 210ms
+ GET /programs 200 in 699ms
+[Middleware] Path: /admin/analytics Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fanalytics 200 in 151ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/analytics Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T19:04:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T19:04:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/analytics in 182ms
+ GET /admin/analytics 200 in 281ms
+ POST /sign-in?redirect=%2Fadmin%2Fanalytics 303 in 491ms
+ ✓ Compiled /api/admin/sales in 87ms
+ GET /api/admin/sales?preset=last30days 200 in 187ms
+ GET /api/admin/sales?preset=last30days 200 in 72ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T19:04:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T19:04:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /candidates in 190ms
+ GET /candidates 200 in 371ms
+ ✓ Compiled /api/candidates in 68ms
+ GET /api/candidates?page=1&limit=9 200 in 183ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T19:04:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T19:04:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-up 200 in 122ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 208ms
+ GET /courses 200 in 852ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 54ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 545ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 154ms
