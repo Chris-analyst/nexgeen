@@ -466,3 +466,684 @@ If you did not create an account, please ignore this email.
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 207ms
+[Middleware] Path: /programs/a494eed5-65de-46c3-b969-db2a4531fbdd Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604748, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:14:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 472ms
+ GET /api/programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 536ms
+[Middleware] Path: /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604723, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:14:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /lessons/[id] in 221ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 200 in 863ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 211ms
+[Middleware] Path: /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604696, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:14:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ POST /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 200 in 367ms
+[Middleware] Path: /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604690, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:14:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /lessons/56be8ad0-c054-460b-b964-19e7fa1e75c8 200 in 264ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 25ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 147ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 67ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 61ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 79ms
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 140ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: / Has session: false
+ GET / 200 in 98ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 227ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 81ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 76ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 76ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 105ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 84ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 308ms
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 154ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/auth/check 404 in 88ms
+ ✓ Compiled middleware in 1ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled in 0ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 404 in 509ms
+ GET /programs 404 in 509ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 154ms
+[Middleware] Path: /programs Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 75ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 30ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 26ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 16ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 16ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 17ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 21ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 17ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 16ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 16ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 20ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 15ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 17ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 28ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 21ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 17ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs 200 in 731ms
+ GET /programs 200 in 493ms
+[Middleware] Path: /programs Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 44ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 495ms
+ GET /programs 200 in 444ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 68ms
+ GET /programs 200 in 110ms
+ GET /programs 200 in 465ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 33ms
+ GET /programs 200 in 89ms
+ GET /programs 200 in 475ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 32ms
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 32ms
+ GET /programs 200 in 97ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 32ms
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 31ms
+ GET /programs 200 in 101ms
+[Middleware] Path: /programs Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs 200 in 85ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 39ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 30ms
+ GET /programs 200 in 112ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 33ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 89ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 26ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs 200 in 90ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 14ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs 200 in 111ms
+ GET /programs 200 in 85ms
+[Middleware] Path: /programs Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 22ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs 200 in 99ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 32ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs 200 in 209ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 127ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 181ms
+ GET /programs 200 in 173ms
+[Middleware] Path: /programs Has session: false
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 168ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 111ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 108ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 157ms
+ GET /programs 200 in 114ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 125ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs 200 in 89ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 108ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 118ms
+ GET /programs 200 in 97ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 90ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 86ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+ GET /programs 200 in 85ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 102ms
+ GET /programs 200 in 85ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 103ms
+ GET /programs 200 in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 544ms
+ GET /programs 200 in 89ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 111ms
+ GET /programs 200 in 93ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+ ✓ Compiled /api/auth/check in 77ms
+ GET /api/auth/check 401 in 119ms
+ GET /programs 200 in 116ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 118ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 128ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+ GET /programs 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 97ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 108ms
+ GET /programs 200 in 89ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 98ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 97ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+ GET /programs 200 in 78ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 75ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 77ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+ GET /programs 200 in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 97ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 101ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 103ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 106ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 86ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 90ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+ GET /programs 200 in 79ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 98ms
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+ GET /programs 200 in 77ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+ GET /programs 200 in 77ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 90ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 76ms
+ GET /programs 200 in 91ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 97ms
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 89ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 78ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 90ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 110ms
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 96ms
+ GET /programs 200 in 76ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+ GET /programs 200 in 75ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 76ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 78ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 99ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 143ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+ GET /programs 200 in 81ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 135ms
+ GET /programs 200 in 79ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 90ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 79ms
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 85ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+ GET /programs 200 in 79ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 76ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 78ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 88ms
+ GET /programs 200 in 77ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 98ms
+ GET /programs 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 79ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 77ms
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 93ms
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 97ms
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 81ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 89ms
+ GET /programs 200 in 86ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 86ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 85ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 81ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 74ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 100ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 94ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 86ms
+ GET /programs 200 in 84ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 96ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 91ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 78ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 79ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 80ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 89ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 95ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 98ms
+ GET /programs 200 in 81ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 85ms
+ GET /programs 200 in 83ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 92ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 113ms
+ GET /programs 200 in 97ms
+ GET /programs 200 in 83ms
+ GET /programs 200 in 85ms
+ GET /programs 200 in 98ms
+ GET /programs 200 in 178ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fprograms%2F9aff8030-2262-4334-ac35-2a4d627416d6 200 in 53ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 400ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 195ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 110ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:16:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:16:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 546ms
+ POST /sign-in 303 in 769ms
+ GET /api/user 200 in 102ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 120ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 181ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:07.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin in 310ms
+ GET /admin 200 in 929ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604787, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 144ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:17:10.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 106ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 112ms
+ POST /sign-in?redirect=/programs/9aff8030-2262-4334-ac35-2a4d627416d6 303 in 502ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /test-thumbnail.jpg 404 in 162ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 285ms
+ GET /api/auth/check 200 in 75ms
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604777, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/new in 112ms
+ GET /admin/programs/new 200 in 363ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604785, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:17:10.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 271ms
+ ✓ Compiled in 128ms
+[API] Program created: a3b1cbc0-2b85-4cb1-9321-e2811b9f9e57
+ POST /api/programs 201 in 159ms
+[Middleware] Path: /admin/programs/a3b1cbc0-2b85-4cb1-9321-e2811b9f9e57/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604761, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/[id]/edit in 229ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/a3b1cbc0-2b85-4cb1-9321-e2811b9f9e57/edit 200 in 569ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/a3b1cbc0-2b85-4cb1-9321-e2811b9f9e57 200 in 134ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604758, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:16:57.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:17:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 73ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 42ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /admin/programs 200 in 737ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.

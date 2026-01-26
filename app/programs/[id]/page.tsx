@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import CurriculumAccordion from './curriculum-accordion';
+import { useCart } from '@/lib/cart/cart-context';
+import { CartItem } from '@/lib/types/cart';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
 interface Lesson {
   id: string;
@@ -30,13 +33,19 @@ interface Program {
   isFeatured: boolean;
   whatsIncluded: string[];
   courses: Course[];
+  priceId?: string;
 }
 
 export default function ProgramDetailsPage() {
   const params = useParams();
+  const router = useRouter();
+  const { addToCart, removeFromCart, isInCart } = useCart();
   const [program, setProgram] = useState<Program | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
 
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -45,17 +54,24 @@ export default function ProgramDetailsPage() {
 
     async function fetchProgram() {
       try {
-        const response = await fetch(`/api/programs/${params.id}`, {
+        // Fetch program data
+        const programResponse = await fetch(`/api/programs/${params.id}`, {
           signal: abortController.signal,
         });
-        if (!response.ok) {
-          if (response.status === 404 || response.status === 400) {
+        if (!programResponse.ok) {
+          if (programResponse.status === 404 || programResponse.status === 400) {
             notFound();
           }
           throw new Error('Program not found or invalid ID');
         }
-        const data = await response.json();
+        const data = await programResponse.json();
         setProgram(data);
+
+        // Check authentication status
+        const authResponse = await fetch('/api/auth/check', {
+          signal: abortController.signal,
+        });
+        setIsAuthenticated(authResponse.ok);
       } catch (err) {
         // Feature #240: Ignore aborted requests (user navigated away)
         if (err instanceof Error && err.name === 'AbortError') {
@@ -146,6 +162,40 @@ export default function ProgramDetailsPage() {
 
   const totalLessons = program.courses.reduce((sum, c) => sum + c.lessons.length, 0);
   const totalMinutes = program.courses.reduce((sum, c) => sum + c.durationMinutes, 0);
+  const inCart = program ? isInCart(program.id) : false;
+  const price = parseFloat(program.selfPacedPrice);
+
+  const handleAddToCart = () => {
+    if (!program) return;
+
+    setIsAdding(true);
+
+    const item: CartItem = {
+      programId: program.id,
+      title: program.title,
+      description: program.description,
+      thumbnailUrl: program.thumbnailUrl || undefined,
+      price,
+      priceId: program.priceId || 'price_1StViuPJEvpHpmA9bbqrkrJ3',
+    };
+
+    addToCart(item);
+
+    setTimeout(() => {
+      setIsAdding(false);
+    }, 500);
+  };
+
+  const handleRemoveFromCart = () => {
+    if (!program) return;
+
+    setIsRemoving(true);
+    removeFromCart(program.id);
+
+    setTimeout(() => {
+      setIsRemoving(false);
+    }, 500);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
@@ -177,7 +227,8 @@ export default function ProgramDetailsPage() {
 
             {/* Content */}
             <div className="p-8">
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              {/* H1 - Primary heading: Largest and most prominent */}
+              <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
                 {program.title}
               </h1>
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 max-w-3xl">
@@ -187,7 +238,8 @@ export default function ProgramDetailsPage() {
               {/* What's Included */}
               {program.whatsIncluded && program.whatsIncluded.length > 0 && (
                 <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                  {/* H3 - Tertiary heading: Smaller and less prominent */}
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
                     What's Included
                   </h3>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -225,6 +277,75 @@ export default function ProgramDetailsPage() {
                 )}
               </div>
 
+              {/* CTA Buttons - Primary and Secondary Actions */}
+              <div className="mb-6">
+                {isAuthenticated ? (
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {!inCart ? (
+                      /* Primary CTA: Add to Cart - Most prominent */
+                      <button
+                        onClick={handleAddToCart}
+                        disabled={isAdding}
+                        className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-lg py-4 px-8 rounded-lg transition-all duration-200 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                      >
+                        {isAdding ? (
+                          <>
+                            <LoadingSpinner size="sm" className="border-white border-t-transparent" />
+                            Adding...
+                          </>
+                        ) : (
+                          <>
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to Cart - ${price}
+                          </>
+                        )}
+                      </button>
+                    ) : (
+                      <>
+                        {/* Secondary Action: Remove from Cart - Less prominent */}
+                        <button
+                          onClick={handleRemoveFromCart}
+                          disabled={isRemoving}
+                          className="px-6 py-3 border-2 border-[#001A33] text-[#001A33] hover:bg-[#001A33] hover:text-[#F8FF00] font-semibold rounded-lg transition-all duration-200 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        >
+                          {isRemoving ? (
+                            <>
+                              <LoadingSpinner size="sm" className="border-[#001A33] border-t-transparent" />
+                              Removing...
+                            </>
+                          ) : (
+                            'Remove from Cart'
+                          )}
+                        </button>
+                        {/* Primary CTA: View Cart - Most prominent when item in cart */}
+                        <button
+                          onClick={() => router.push('/cart')}
+                          className="flex-1 bg-[#00E5FF] text-[#001A33] hover:bg-[#00E5FF]/90 font-bold text-lg py-4 px-8 rounded-lg transition-all duration-200 ease-in-out flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                        >
+                          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                          </svg>
+                          View Cart & Checkout
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  /* Secondary CTA: Sign In - Less prominent than primary actions */
+                  <button
+                    onClick={() => router.push(`/sign-in?redirect=/programs/${program.id}`)}
+                    className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 ease-in-out flex items-center justify-center gap-2"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    </svg>
+                    Sign In to Enroll
+                  </button>
+                )}
+              </div>
+
               {/* Stats */}
               <div className="flex items-center gap-6 text-sm text-gray-500 dark:text-gray-400">
                 <div className="flex items-center">
@@ -252,7 +373,8 @@ export default function ProgramDetailsPage() {
 
         {/* Curriculum Section */}
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
+          {/* H2 - Secondary heading: Medium size, prominent but less than H1 */}
+          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">
             Curriculum
           </h2>
 

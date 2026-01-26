@@ -199,3 +199,232 @@ export function AdminConsultationsPageSkeleton() {
     </div>
   );
 }
+
+/**
+ * Admin analytics page skeleton
+ */
+export function AdminAnalyticsPageSkeleton() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <Skeleton className="w-48 h-9 mb-2" />
+              <Skeleton className="w-64 h-5" />
+            </div>
+            <Skeleton className="w-28 h-10 rounded-md" />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Filters */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <Skeleton className="w-40 h-4 mb-4" />
+          <div className="flex flex-wrap gap-4 items-end">
+            <div className="flex-1 min-w-[200px]">
+              <Skeleton className="w-20 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <div className="flex-1 min-w-[200px]">
+              <Skeleton className="w-20 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <div className="flex-1 min-w-[200px]">
+              <Skeleton className="w-20 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <Skeleton className="w-24 h-10 rounded-md" />
+          </div>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-sm p-6">
+              <Skeleton className="w-24 h-4 mb-2" />
+              <Skeleton className="w-32 h-8 mb-2" />
+              <Skeleton className="w-20 h-4" />
+            </div>
+          ))}
+        </div>
+
+        {/* Orders Table */}
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-gray-200">
+            <Skeleton className="w-32 h-5" />
+          </div>
+          <div className="divide-y divide-gray-100">
+            {[...Array(8)].map((_, i) => (
+              <div key={i} className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <Skeleton className="w-48 h-5 mb-2" />
+                    <Skeleton className="w-32 h-4" />
+                  </div>
+                  <Skeleton className="w-20 h-6 rounded-full" />
+                  <Skeleton className="w-24 h-5 ml-4" />
+                  <Skeleton className="w-16 h-8 rounded-md ml-4" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Admin applications page skeleton
+ */
+export function AdminApplicationsPageSkeleton() {
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-6">
+          <Skeleton className="w-56 h-9 mb-2" />
+          <Skeleton className="w-72 h-5" />
+        </div>
+
+        {/* Filters */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <Skeleton className="w-16 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <div className="flex-1">
+              <Skeleton className="w-12 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <div className="flex-1">
+              <Skeleton className="w-20 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+          </div>
+        </div>
+
+        {/* Applications List */}
+        <div className="space-y-4">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-sm p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <Skeleton className="w-40 h-5 mb-2" />
+                  <Skeleton className="w-64 h-4 mb-2" />
+                  <Skeleton className="w-48 h-4" />
+                </div>
+                <div className="flex gap-2 ml-4">
+                  <Skeleton className="w-20 h-6 rounded-full" />
+                  <Skeleton className="w-24 h-8 rounded-md" />
+                  <Skeleton className="w-20 h-8 rounded-md" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Admin candidates page skeleton
+ */
+export function AdminCandidatesPageSkeleton() {
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-6">
+          <Skeleton className="w-40 h-9 mb-2" />
+          <Skeleton className="w-64 h-5" />
+        </div>
+
+        {/* Filters */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <Skeleton className="w-16 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <Skeleton className="w-24 h-10 rounded-md" />
+          </div>
+        </div>
+
+        {/* Candidates Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(9)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-sm p-6">
+              <Skeleton className="w-32 h-5 mb-2" />
+              <Skeleton className="w-48 h-4 mb-3" />
+              <div className="flex gap-2 mb-3">
+                <Skeleton className="w-20 h-6 rounded-full" />
+                <Skeleton className="w-16 h-6 rounded-full" />
+              </div>
+              <Skeleton className="w-full h-8 rounded-md" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Admin enrollments page skeleton
+ */
+export function AdminEnrollmentsPageSkeleton() {
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-6">
+          <Skeleton className="w-44 h-9 mb-2" />
+          <Skeleton className="w-64 h-5" />
+        </div>
+
+        {/* Filters */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <Skeleton className="w-16 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <div className="flex-1">
+              <Skeleton className="w-12 h-4 mb-1" />
+              <Skeleton className="w-full h-11 rounded-md" />
+            </div>
+            <Skeleton className="w-28 h-10 rounded-md" />
+          </div>
+        </div>
+
+        {/* Enrollments Table */}
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="divide-y divide-gray-100">
+            {[...Array(10)].map((_, i) => (
+              <div key={i} className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <Skeleton className="w-40 h-5 mb-2" />
+                    <Skeleton className="w-56 h-4 mb-1" />
+                    <Skeleton className="w-48 h-4" />
+                  </div>
+                  <div className="flex gap-2 ml-4">
+                    <Skeleton className="w-24 h-6 rounded-full" />
+                    <Skeleton className="w-20 h-5 ml-2" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

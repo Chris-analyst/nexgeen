@@ -5,6 +5,7 @@ import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Users } from 'lucide-react';
+import { AdminCandidatesPageSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Candidate {
   id: string;
@@ -150,6 +151,10 @@ function AdminCandidatesPageContent() {
       setExporting(false);
     }
   };
+
+  if (loading) {
+    return <AdminCandidatesPageSkeleton />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

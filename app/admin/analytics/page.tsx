@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, DollarSign, Download, ArrowLeft, CheckCircle, XCircle, RefreshCw, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
+import { AdminAnalyticsPageSkeleton } from '@/components/admin/admin-skeletons';
 
 // Helper function to get status badge color
 function getStatusColor(status: string): string {
@@ -173,6 +174,10 @@ export default function AdminAnalyticsPage() {
   const completedOrders = orders.filter((o) => o.status === 'completed').length;
   const pendingOrders = orders.filter((o) => o.status === 'pending').length;
   const failedOrders = orders.filter((o) => o.status === 'failed').length;
+
+  if (loading) {
+    return <AdminAnalyticsPageSkeleton />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

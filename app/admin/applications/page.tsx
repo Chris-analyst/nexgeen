@@ -12,6 +12,7 @@ import {
   Calendar,
   Users,
 } from 'lucide-react';
+import { AdminApplicationsPageSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Application {
   id: string;
@@ -154,6 +155,10 @@ export default function ApplicationsManagePage() {
         return null;
     }
   };
+
+  if (loading) {
+    return <AdminApplicationsPageSkeleton />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
