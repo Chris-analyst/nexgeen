@@ -1,11 +1,13 @@
 ﻿Student Name,Student Email,Program,Program Type,Cohort,Status,Progress %,Enrolled Date,Completed Date
-David Brown,student-250-4@example.com,Data Science Bootcamp 250,Instructor-Led,,active,75,1/26/2026,
-Bob Smith,student-250-2@example.com,Full Stack Development 250,Self-Paced,,active,50,1/26/2026,
-Alice Johnson,student-250-1@example.com,Full Stack Development 250,Self-Paced,,active,25,1/26/2026,
+Feature 142 Test User,test142-1769463768@example.com,Full-Stack Web Development - FEATURE_142_TEST,Self-Paced,,active,0,1/26/2026,
+Feature 259 Test User,feature259-test@example.com,Full-Stack Web Development - FEATURE_142_TEST,Self-Paced,,active,0,1/26/2026,
+Feature 142 Test User,feature142@test.com,Full-Stack Web Development - FEATURE_138_TEST,Self-Paced,,active,0,1/26/2026,
+Test User 11,testuser11@nexgeen.test,Full-Stack Web Development - FEATURE_138_TEST,Self-Paced,,active,0,1/26/2026,
+Feature 66 Demo User,feature66-demo-1769423880131@nexgeen.test,Full Stack Web Development,Self-Paced,,active,0,1/26/2026,
 Feature 236 Test User,feature_236_test@example.com,Feature 236 Test Program,Self-Paced,,active,0,1/26/2026,
+Feature 231 Verification Student,feature-231-verify-1769403888519@nexgeen.test,FEATURE_231_VERIFIED - Certificate Date 1769403888519,Self-Paced,,completed,100,1/25/2026,1/23/2026
 Feature 134 Test User,feature134@nexgeen.test,Full-Stack Web Development - FEATURE_138_TEST,Self-Paced,,active,0,1/25/2026,
 Test User Feature 11,test-feature-11@example.com,Feature 66 Test Program 1769362544259,Both,,active,0,1/25/2026,
-Test User 11,testuser11@nexgeen.test,Feature 66 Test Program 1769362544259,Both,,active,0,1/25/2026,
 Feature 154 Test User,feature154-test@example.com,Feature 154 Test Program,Self-Paced,,active,0,1/25/2026,
 Feature 153 Test User,feature153_1769383557972@test.com,Feature 153 Test Program 1769383557972,Self-Paced,,active,0,1/25/2026,
 Feature 153 Test User,feature153_1769363502443@test.com,Feature 153 Test Program 1769363502443,Self-Paced,,active,0,1/25/2026,

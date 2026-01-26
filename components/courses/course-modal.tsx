@@ -1,0 +1,234 @@
+'use client';
+
+import { useEffect } from 'react';
+import { X, Clock, BookOpen, PlayCircle } from 'lucide-react';
+
+interface Lesson {
+  id: string;
+  title: string;
+  content: string;
+  videoUrl: string | null;
+  durationMinutes: number;
+  orderIndex: number;
+  resources: Array<{ name: string; url: string }> | null;
+}
+
+interface Course {
+  id: string;
+  title: string;
+  description: string;
+  durationMinutes: number;
+  programTitle: string;
+  programDescription: string;
+  programThumbnailUrl: string | null;
+  programSelfPacedPrice: string;
+  programInstructorLedPrice: string;
+  programType: string;
+  programWhatsIncluded: string[] | null;
+  lessonCount: number;
+  lessons: Lesson[];
+}
+
+interface CourseModalProps {
+  course: Course | null;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+/**
+ * CourseModal Component
+ *
+ * Displays detailed course information in a centered modal overlay.
+ * Features:
+ * - Centered overlay with semi-transparent backdrop
+ * - 600px width, 80% viewport height max
+ * - White background with rounded corners
+ * - Smooth fade-in and scale-up animation
+ * - Responsive design for mobile
+ */
+export default function CourseModal({ course, isOpen, onClose }: CourseModalProps) {
+  // Feature #314: Prevent background scrolling when modal is open
+  // and restore scroll position when closed
+  useEffect(() => {
+    if (isOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+
+      // Prevent background scrolling
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+
+      return () => {
+        // Restore scrolling and scroll position
+        const scrollY = document.body.style.top;
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+      };
+    }
+  }, [isOpen]);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, onClose]);
+
+  if (!isOpen || !course) return null;
+
+  const price = parseFloat(course.programSelfPacedPrice);
+
+  return (
+    <>
+      {/* Backdrop - semi-transparent black */}
+      <div
+        className="fixed inset-0 bg-black/50 z-50 animate-in fade-in duration-200"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Modal Container - centered overlay */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        {/* Modal Content - white background, rounded corners */}
+        <div
+          className="bg-white rounded-lg shadow-2xl pointer-events-auto animate-in zoom-in-95 fade-in duration-200"
+          style={{
+            width: '100%',
+            maxWidth: '600px',
+            maxHeight: '80vh',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          {/* Header - close button */}
+          <div className="flex items-start justify-between p-6 border-b border-gray-200">
+            <div className="flex-1 pr-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                {course.title}
+              </h2>
+              <p className="text-sm text-gray-500">
+                Part of: {course.programTitle}
+              </p>
+            </div>
+            <button
+              onClick={onClose}
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Scrollable Content */}
+          <div className="flex-1 overflow-y-auto p-6">
+            {/* Description */}
+            <p className="text-gray-700 mb-6">
+              {course.description}
+            </p>
+
+            {/* Stats */}
+            <div className="flex items-center gap-6 text-sm text-gray-600 mb-6">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4" />
+                <span>{course.lessonCount} lessons</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                <span>{course.durationMinutes} minutes</span>
+              </div>
+            </div>
+
+            {/* Lessons List */}
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                Lessons
+              </h3>
+              <div className="space-y-2">
+                {course.lessons.map((lesson, index) => (
+                  <div
+                    key={lesson.id}
+                    className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+                  >
+                    <span className="text-sm font-medium text-gray-500 w-6">
+                      {index + 1}
+                    </span>
+                    <PlayCircle className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    <span className="flex-1 text-gray-900">
+                      {lesson.title}
+                    </span>
+                    <div className="flex items-center gap-1 text-sm text-gray-500">
+                      <Clock className="w-3 h-3" />
+                      <span>{lesson.durationMinutes}m</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Program Info */}
+            <div className="border-t border-gray-200 pt-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                About This Program
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                {course.programDescription}
+              </p>
+
+              {/* What's Included */}
+              {course.programWhatsIncluded && course.programWhatsIncluded.length > 0 && (
+                <div className="mb-4">
+                  <h4 className="text-sm font-semibold text-gray-900 mb-2">
+                    What's Included
+                  </h4>
+                  <ul className="space-y-1">
+                    {course.programWhatsIncluded.map((item, index) => (
+                      <li key={index} className="flex items-start text-sm text-gray-600">
+                        <svg className="w-4 h-4 mr-2 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Pricing */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <div className="text-2xl font-bold text-gray-900">
+                  ${price}
+                </div>
+                <div className="text-sm text-gray-500">
+                  Full program access
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer - Enroll button */}
+          <div className="border-t border-gray-200 p-6">
+            <button
+              onClick={() => {
+                window.location.href = `/programs/${course.programId}`;
+              }}
+              className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold py-3 px-6 rounded-lg transition-colors duration-200"
+            >
+              Enroll in Program
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

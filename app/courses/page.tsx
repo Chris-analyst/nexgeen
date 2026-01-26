@@ -1,0 +1,68 @@
+import { db } from '@/lib/db/drizzle';
+import { courses, lessons, programs } from '@/lib/db/schema';
+import { desc, eq } from 'drizzle-orm';
+import { CoursesPageClient } from '@/components/courses/courses-page-client';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Courses - NexGeen',
+  description: 'Browse our comprehensive courses and master in-demand tech skills.'
+};
+
+interface Course {
+  id: string;
+  title: string;
+  description: string;
+  durationMinutes: number;
+  lessonCount: number;
+  programTitle: string;
+  programThumbnailUrl: string | null;
+  programSelfPacedPrice: string;
+}
+
+export default async function CoursesPage() {
+  // Fetch all courses with their programs
+  const allCourses = await db
+    .select({
+      id: courses.id,
+      title: courses.title,
+      description: courses.description,
+      durationMinutes: courses.durationMinutes,
+      programId: courses.programId,
+      programTitle: programs.title,
+      programThumbnailUrl: programs.thumbnailUrl,
+      programSelfPacedPrice: programs.selfPacedPrice,
+    })
+    .from(courses)
+    .innerJoin(programs, eq(courses.programId, programs.id))
+    .orderBy(desc(courses.createdAt));
+
+  // Count lessons for each course
+  const coursesWithLessonCount = await Promise.all(
+    allCourses.map(async (course) => {
+      const courseLessons = await db
+        .select({ id: lessons.id })
+        .from(lessons)
+        .where(eq(lessons.courseId, course.id));
+
+      return {
+        id: String(course.id),
+        title: course.title,
+        description: course.description,
+        durationMinutes: Number(course.durationMinutes),
+        lessonCount: courseLessons.length,
+        programTitle: course.programTitle,
+        programThumbnailUrl: course.programThumbnailUrl,
+        programSelfPacedPrice: String(course.programSelfPacedPrice),
+      };
+    })
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="container mx-auto px-4 py-16">
+        <CoursesPageClient initialCourses={coursesWithLessonCount} />
+      </div>
+    </div>
+  );
+}

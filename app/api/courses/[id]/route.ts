@@ -1,0 +1,108 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db/drizzle';
+import { courses, programs, lessons } from '@/lib/db/schema';
+import { eq, asc } from 'drizzle-orm';
+
+/**
+ * GET /api/courses/[id]
+ *
+ * Returns detailed information about a specific course including all lessons.
+ * Used for the course details modal.
+ */
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+
+    // Validate UUID format
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuidRegex.test(id)) {
+      return NextResponse.json(
+        { error: 'Invalid course ID format' },
+        { status: 400 }
+      );
+    }
+
+    // Get the course with program information
+    const [course] = await db
+      .select({
+        id: courses.id,
+        title: courses.title,
+        description: courses.description,
+        durationMinutes: courses.durationMinutes,
+        orderIndex: courses.orderIndex,
+        programId: courses.programId,
+        programTitle: programs.title,
+        programDescription: programs.description,
+        programThumbnailUrl: programs.thumbnailUrl,
+        programSelfPacedPrice: programs.selfPacedPrice,
+        programInstructorLedPrice: programs.instructorLedPrice,
+        programType: programs.type,
+        programIsFeatured: programs.isFeatured,
+        programWhatsIncluded: programs.whatsIncluded,
+      })
+      .from(courses)
+      .innerJoin(programs, eq(courses.programId, programs.id))
+      .where(eq(courses.id, id))
+      .limit(1);
+
+    if (!course) {
+      return NextResponse.json(
+        { error: 'Course not found' },
+        { status: 404 }
+      );
+    }
+
+    // Get lessons for this course
+    const courseLessons = await db
+      .select({
+        id: lessons.id,
+        title: lessons.title,
+        content: lessons.content,
+        videoUrl: lessons.videoUrl,
+        durationMinutes: lessons.durationMinutes,
+        orderIndex: lessons.orderIndex,
+        resources: lessons.resources,
+      })
+      .from(lessons)
+      .where(eq(lessons.courseId, id))
+      .orderBy(asc(lessons.orderIndex));
+
+    const responseData = {
+      id: String(course.id),
+      title: String(course.title),
+      description: String(course.description),
+      durationMinutes: Number(course.durationMinutes),
+      orderIndex: Number(course.orderIndex),
+      programId: String(course.programId),
+      programTitle: String(course.programTitle),
+      programDescription: String(course.programDescription),
+      programThumbnailUrl: course.programThumbnailUrl,
+      programSelfPacedPrice: String(course.programSelfPacedPrice),
+      programInstructorLedPrice: String(course.programInstructorLedPrice),
+      programType: String(course.programType),
+      programIsFeatured: Boolean(course.programIsFeatured),
+      programWhatsIncluded: course.programWhatsIncluded,
+      lessonCount: courseLessons.length,
+      lessons: courseLessons.map(l => ({
+        id: String(l.id),
+        title: String(l.title),
+        content: String(l.content),
+        videoUrl: l.videoUrl,
+        durationMinutes: Number(l.durationMinutes),
+        orderIndex: Number(l.orderIndex),
+        resources: l.resources,
+      })),
+    };
+
+    return NextResponse.json(responseData);
+  } catch (error) {
+    console.error('Error fetching course:', error);
+    return NextResponse.json(
+      { error: 'Failed to fetch course' },
+      { status: 500 }
+    );
+  }
+}

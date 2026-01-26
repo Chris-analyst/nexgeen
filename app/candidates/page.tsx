@@ -57,6 +57,8 @@ function CandidatesPageContent() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+  const [savedCandidates, setSavedCandidates] = useState<Set<string>>(new Set());
+  const [savingCandidateId, setSavingCandidateId] = useState<string | null>(null);
 
   // Feature #306: Calculate total years of experience for the selected candidate
   const totalYearsExperience = useMemo(() => {
@@ -209,6 +211,69 @@ function CandidatesPageContent() {
     }
   };
 
+  // Feature #311: Check if a candidate is saved
+  const checkIfSaved = async (candidateId: string): Promise<boolean> => {
+    try {
+      const response = await fetch(`/api/saved-candidates?candidateId=${candidateId}`);
+      if (!response.ok) return false;
+      const data = await response.json();
+      return data.isSaved || false;
+    } catch (error) {
+      console.error('Error checking if candidate is saved:', error);
+      return false;
+    }
+  };
+
+  // Feature #311: Toggle save/unsave candidate
+  const toggleSaveCandidate = async (candidateId: string) => {
+    setSavingCandidateId(candidateId);
+
+    try {
+      const isCurrentlySaved = savedCandidates.has(candidateId);
+
+      if (isCurrentlySaved) {
+        // Unsave the candidate
+        const response = await fetch(`/api/saved-candidates?candidateId=${candidateId}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          setSavedCandidates(prev => {
+            const newSet = new Set(prev);
+            newSet.delete(candidateId);
+            return newSet;
+          });
+        }
+      } else {
+        // Save the candidate
+        const response = await fetch('/api/saved-candidates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ candidateId }),
+        });
+
+        if (response.ok) {
+          setSavedCandidates(prev => new Set(prev).add(candidateId));
+        } else if (response.status === 401) {
+          // User not authenticated
+          alert('Please log in to save candidates');
+        }
+      }
+    } catch (error) {
+      console.error('Error toggling save candidate:', error);
+    } finally {
+      setSavingCandidateId(null);
+    }
+  };
+
+  // Feature #311: Handle contact candidate (open mailto)
+  const handleContactCandidate = (candidate: Candidate) => {
+    const email = candidate.email;
+    const subject = encodeURIComponent(`Inquiry about ${candidate.name}'s profile`);
+    const body = encodeURIComponent(`Hi ${candidate.name.split(' ')[0]},\n\nI came across your profile and am interested in learning more about your background and experience.\n\nBest regards`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  };
+
   // Fetch candidates when filters or page changes
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -256,6 +321,26 @@ function CandidatesPageContent() {
       abortController.abort();
     };
   }, [filters, currentPage]);
+
+  // Feature #311: Check if candidate is saved when modal opens
+  useEffect(() => {
+    if (!selectedCandidate) return;
+
+    const checkSavedStatus = async () => {
+      const isSaved = await checkIfSaved(selectedCandidate.id);
+      if (isSaved) {
+        setSavedCandidates(prev => new Set(prev).add(selectedCandidate.id));
+      } else {
+        setSavedCandidates(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(selectedCandidate.id);
+          return newSet;
+        });
+      }
+    };
+
+    checkSavedStatus();
+  }, [selectedCandidate]);
 
   // Feature #223: Focus trap and keyboard handling for modal
   useEffect(() => {
@@ -987,11 +1072,26 @@ function CandidatesPageContent() {
 
                 {/* Actions */}
                 <div className="flex gap-3 mt-6 pt-6 border-t border-gray-200">
-                  <button className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium min-h-[44px]">
+                  <button
+                    onClick={() => selectedCandidate && handleContactCandidate(selectedCandidate)}
+                    className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 active:bg-blue-800 transition-colors duration-200 ease-in-out font-medium min-h-[44px]"
+                  >
                     Contact Candidate
                   </button>
-                  <button className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium min-h-[44px]">
-                    Save to Favorites
+                  <button
+                    onClick={() => selectedCandidate && toggleSaveCandidate(selectedCandidate.id)}
+                    disabled={savingCandidateId === selectedCandidate.id}
+                    className={`flex-1 px-4 py-3 rounded-md font-medium min-h-[44px] transition-all duration-200 ease-in-out ${
+                      savedCandidates.has(selectedCandidate.id)
+                        ? 'bg-[#001A33] text-white border-[#001A33]'
+                        : 'border border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100'
+                    } ${savingCandidateId === selectedCandidate.id ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  >
+                    {savingCandidateId === selectedCandidate.id
+                      ? 'Saving...'
+                      : savedCandidates.has(selectedCandidate.id)
+                      ? 'Saved ✓'
+                      : 'Save to Favorites'}
                   </button>
                 </div>
               </div>
