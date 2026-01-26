@@ -52,7 +52,7 @@ export default function CartPage() {
 
         {/* Cart Items */}
         {cart.items.length === 0 ? (
-          <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
+          <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
             <svg
               className="mx-auto h-24 w-24 text-gray-400 mb-4"
               fill="none"

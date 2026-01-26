@@ -18,7 +18,7 @@ export default async function ProgramSuccessPage({ searchParams }: PageProps) {
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white dark:from-green-900/20 dark:to-gray-900 flex items-center justify-center px-4">
       <div className="max-w-2xl w-full">
         {/* Success Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 md:p-12">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl p-8 md:p-12">
           {/* Success Icon */}
           <div className="flex justify-center mb-6">
             <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">

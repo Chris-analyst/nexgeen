@@ -152,7 +152,7 @@ export default function ProgramDetailsPage() {
       <div className="container mx-auto px-4 py-16">
         {/* Program Header */}
         <div className="max-w-4xl mx-auto mb-12">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
             {/* Thumbnail */}
             {program.thumbnailUrl && (
               <div className="relative h-64 sm:h-80 md:h-96 bg-gradient-to-br from-[#001A33] to-[#00E5FF] overflow-hidden">

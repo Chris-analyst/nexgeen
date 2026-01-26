@@ -20,7 +20,7 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-blue-900/20 dark:to-gray-900 flex items-center justify-center px-4">
       <div className="max-w-2xl w-full">
         {/* Processing Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 md:p-12">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl p-8 md:p-12">
           {/* Loading Animation */}
           <div className="flex justify-center mb-6">
             <div className="relative">

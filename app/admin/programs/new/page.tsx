@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export default function NewProgramPage() {
   const router = useRouter();
@@ -204,31 +205,20 @@ export default function NewProgramPage() {
 
             {/* Publish Status */}
             <div className="flex items-center gap-6">
-              <div className="flex items-center">
-                <input
-                  id="isPublished"
-                  type="checkbox"
-                  checked={isPublished}
-                  onChange={(e) => setIsPublished(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
-                />
-                <label htmlFor="isPublished" className="ml-2 block text-sm text-gray-700">
-                  Publish immediately
-                </label>
-              </div>
+              <Checkbox
+                id="isPublished"
+                checked={isPublished}
+                onChange={(e) => setIsPublished(e.target.checked)}
+                label="Publish immediately"
+              />
 
-              <div className="flex items-center">
-                <input
-                  id="isFeatured"
-                  type="checkbox"
-                  checked={isFeatured}
-                  onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
-                />
-                <label htmlFor="isFeatured" className="ml-2 block text-sm text-gray-700">
-                  Featured program
-                </label>
-              </div>
+              <Checkbox
+                id="isFeatured"
+                checked={isFeatured}
+                onChange={(e) => setIsFeatured(e.target.checked)}
+                label="Featured program"
+              />
+            </div>
             </div>
             <p className="mt-1 text-xs text-gray-500">Default: Draft (not published)</p>
 

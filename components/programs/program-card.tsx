@@ -116,7 +116,7 @@ export function ProgramCard({
   return (
     <div
       onClick={handleCardClick}
-      className={`bg-white dark:bg-gray-800 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer ${isNavigating ? 'pointer-events-none opacity-70' : ''}`}
+      className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer ${isNavigating ? 'pointer-events-none opacity-70' : ''}`}
     >
       {/* Thumbnail or Placeholder */}
       <div className="relative h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF] overflow-hidden">

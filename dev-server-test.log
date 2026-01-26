@@ -1,0 +1,48 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 121ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 486ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /candidates Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 1580ms
+ GET /candidates 200 in 1806ms
+ GET / 200 in 1833ms
+ ✓ Compiled /api/candidates in 187ms
+ GET /api/candidates?page=1&limit=9 200 in 839ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 33ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604619, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:46:39.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:49:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 454ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604612, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:46:39.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:49:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /programs in 220ms
+ GET /programs 200 in 439ms

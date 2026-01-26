@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
 import { ProgressBar } from '@/components/ui/progress-bar';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface CandidateProfile {
   id?: string;
@@ -495,31 +496,19 @@ export default function EditProfilePage() {
 
             {/* Status Badges */}
             <div className="space-y-3">
-              <div className="flex items-center">
-                <input
-                  id="isStudent"
-                  type="checkbox"
-                  checked={isStudent}
-                  onChange={(e) => setIsStudent(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
-                />
-                <label htmlFor="isStudent" className="ml-2 block text-sm text-gray-700">
-                  I am a student
-                </label>
-              </div>
+              <Checkbox
+                id="isStudent"
+                checked={isStudent}
+                onChange={(e) => setIsStudent(e.target.checked)}
+                label="I am a student"
+              />
 
-              <div className="flex items-center">
-                <input
-                  id="isGraduate"
-                  type="checkbox"
-                  checked={isGraduate}
-                  onChange={(e) => setIsGraduate(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
-                />
-                <label htmlFor="isGraduate" className="ml-2 block text-sm text-gray-700">
-                  I am a program graduate
-                </label>
-              </div>
+              <Checkbox
+                id="isGraduate"
+                checked={isGraduate}
+                onChange={(e) => setIsGraduate(e.target.checked)}
+                label="I am a program graduate"
+              />
             </div>
 
             {/* Action Buttons */}
