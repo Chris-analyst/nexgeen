@@ -1147,3 +1147,53 @@ If you did not create an account, please ignore this email.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/analytics Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fanalytics 200 in 115ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/analytics Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:18:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:18:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/analytics in 204ms
+ GET /admin/analytics 200 in 318ms
+ POST /sign-in?redirect=%2Fadmin%2Fanalytics 303 in 546ms
+ ✓ Compiled /api/admin/sales in 74ms
+ GET /api/admin/sales?preset=last30days 200 in 175ms
+ GET /api/admin/sales?preset=last30days 200 in 71ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ DELETE /api/programs/a3b1cbc0-2b85-4cb1-9321-e2811b9f9e57 200 in 563ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604789, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:18:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:18:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/students in 158ms
+ GET /admin/students 200 in 322ms
+ ✓ Compiled /api/admin/students in 135ms
+ GET /api/admin/students?page=1&limit=20 200 in 801ms
+[Middleware] Path: /admin/candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:18:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:18:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/candidates in 290ms
+ GET /admin/candidates 200 in 451ms
+ ✓ Compiled /api/admin/candidates in 67ms
+ GET /api/admin/candidates?page=1&limit=20 200 in 240ms

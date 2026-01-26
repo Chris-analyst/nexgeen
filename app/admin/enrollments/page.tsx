@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ClipboardList } from 'lucide-react';
+import { AdminEnrollmentsPageSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Enrollment {
   id: string;
@@ -145,6 +146,10 @@ function AdminEnrollmentsPageContent() {
     if (status === 'cancelled') return 'bg-red-100 text-red-800';
     return 'bg-gray-100 text-gray-800';
   };
+
+  if (loading) {
+    return <AdminEnrollmentsPageSkeleton />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
