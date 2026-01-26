@@ -23,14 +23,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate duration is a number within reasonable bounds (15-120 minutes)
+    const duration = parseInt(durationMinutes);
+    if (isNaN(duration) || duration < 15 || duration > 120) {
+      return NextResponse.json(
+        { error: 'Duration must be between 15 and 120 minutes' },
+        { status: 400 }
+      );
+    }
+
     // Validate date is not in the past
-    const selectedDate = new Date(preferredDate);
+    // Parse the date string (YYYY-MM-DD) and normalize to midnight local time
+    const [year, month, day] = preferredDate.split('-').map(Number);
+    const selectedDate = new Date(year, month - 1, day); // month is 0-indexed
+    selectedDate.setHours(0, 0, 0, 0);
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     if (selectedDate < today) {
       return NextResponse.json(
-        { error: 'Preferred date cannot be in the past' },
+        { error: 'Date must be in the future' },
         { status: 400 }
       );
     }

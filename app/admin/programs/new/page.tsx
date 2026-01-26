@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/card';
 export default function NewProgramPage() {
   const router = useRouter();
   const [creating, setCreating] = useState(false);
+  const [error, setError] = useState('');
 
   // Form state with sensible defaults
   const [title, setTitle] = useState('');
@@ -31,11 +32,29 @@ export default function NewProgramPage() {
     setType('self_paced');
     setIsPublished(false);
     setIsFeatured(false);
+    setError('');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setCreating(true);
+    setError('');
+
+    // Client-side validation for prices
+    const selfPaced = parseFloat(selfPacedPrice);
+    const instructorLed = parseFloat(instructorLedPrice);
+
+    if (isNaN(selfPaced) || selfPaced < 0 || selfPaced > 999999.99) {
+      setError('Self-paced price must be between $0 and $999,999.99');
+      setCreating(false);
+      return;
+    }
+
+    if (isNaN(instructorLed) || instructorLed < 0 || instructorLed > 999999.99) {
+      setError('Instructor-led price must be between $0 and $999,999.99');
+      setCreating(false);
+      return;
+    }
 
     try {
       const response = await fetch('/api/programs', {
@@ -57,12 +76,12 @@ export default function NewProgramPage() {
         const newProgram = await response.json();
         router.push(`/admin/programs/${newProgram.id}/edit`);
       } else {
-        const error = await response.json();
-        alert(error.error || 'Failed to create program');
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to create program');
       }
     } catch (error) {
       console.error('Failed to create program:', error);
-      alert('Failed to create program');
+      setError('Failed to create program. Please try again.');
     } finally {
       setCreating(false);
     }
@@ -138,6 +157,7 @@ export default function NewProgramPage() {
                   type="number"
                   step="0.01"
                   min="0"
+                  max="999999.99"
                   value={selfPacedPrice}
                   onChange={(e) => setSelfPacedPrice(e.target.value)}
                   className="w-full"
@@ -154,6 +174,7 @@ export default function NewProgramPage() {
                   type="number"
                   step="0.01"
                   min="0"
+                  max="999999.99"
                   value={instructorLedPrice}
                   onChange={(e) => setInstructorLedPrice(e.target.value)}
                   className="w-full"
@@ -210,6 +231,13 @@ export default function NewProgramPage() {
               </div>
             </div>
             <p className="mt-1 text-xs text-gray-500">Default: Draft (not published)</p>
+
+            {/* Error Message */}
+            {error && (
+              <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                <p className="text-sm text-red-600 font-medium">{error}</p>
+              </div>
+            )}
 
             {/* Action Buttons */}
             <div className="flex justify-end gap-3 pt-4 border-t">

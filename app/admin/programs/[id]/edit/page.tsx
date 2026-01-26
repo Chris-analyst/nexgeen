@@ -28,6 +28,7 @@ export default function EditProgramPage() {
   const [program, setProgram] = useState<Program | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
 
   // Form state
   const [title, setTitle] = useState('');
@@ -86,6 +87,24 @@ export default function EditProgramPage() {
 
   const handleSave = async () => {
     setSaving(true);
+    setError('');
+
+    // Client-side validation for prices
+    const selfPaced = parseFloat(selfPacedPrice);
+    const instructorLed = parseFloat(instructorLedPrice);
+
+    if (isNaN(selfPaced) || selfPaced < 0 || selfPaced > 999999.99) {
+      setError('Self-paced price must be between $0 and $999,999.99');
+      setSaving(false);
+      return;
+    }
+
+    if (isNaN(instructorLed) || instructorLed < 0 || instructorLed > 999999.99) {
+      setError('Instructor-led price must be between $0 and $999,999.99');
+      setSaving(false);
+      return;
+    }
+
     try {
       const response = await fetch(`/api/programs/${programId}`, {
         method: 'PATCH',
@@ -107,10 +126,14 @@ export default function EditProgramPage() {
 
         // Navigate to programs list after successful save
         router.push('/admin/programs');
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to save program');
+        setSaving(false);
       }
     } catch (error) {
       console.error('Failed to save program:', error);
-    } finally {
+      setError('Failed to save program. Please try again.');
       setSaving(false);
     }
   };
@@ -251,6 +274,7 @@ export default function EditProgramPage() {
                   type="number"
                   step="0.01"
                   min="0"
+                  max="999999.99"
                   value={selfPacedPrice}
                   onChange={(e) => setSelfPacedPrice(e.target.value)}
                   className="w-full"
@@ -266,6 +290,7 @@ export default function EditProgramPage() {
                   type="number"
                   step="0.01"
                   min="0"
+                  max="999999.99"
                   value={instructorLedPrice}
                   onChange={(e) => setInstructorLedPrice(e.target.value)}
                   className="w-full"
@@ -308,6 +333,13 @@ export default function EditProgramPage() {
                     </div>
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* Error Message */}
+            {error && (
+              <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                <p className="text-sm text-red-600 font-medium">{error}</p>
               </div>
             )}
 

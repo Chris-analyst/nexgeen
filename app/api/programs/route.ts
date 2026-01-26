@@ -65,6 +65,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate numeric fields (prices)
+    const selfPacedPrice = parseFloat(body.selfPacedPrice || '0');
+    const instructorLedPrice = parseFloat(body.instructorLedPrice || '0');
+
+    if (isNaN(selfPacedPrice) || selfPacedPrice < 0 || selfPacedPrice > 999999.99) {
+      return NextResponse.json(
+        { error: 'Self-paced price must be between $0 and $999,999.99' },
+        { status: 400 }
+      );
+    }
+
+    if (isNaN(instructorLedPrice) || instructorLedPrice < 0 || instructorLedPrice > 999999.99) {
+      return NextResponse.json(
+        { error: 'Instructor-led price must be between $0 and $999,999.99' },
+        { status: 400 }
+      );
+    }
+
     // Generate idempotency key from request body
     const idempotencyKey = generateIdempotencyKey(body);
 
@@ -100,8 +118,8 @@ export async function POST(request: NextRequest) {
         title: body.title,
         description: body.description,
         thumbnailUrl: body.thumbnailUrl || null,
-        selfPacedPrice: body.selfPacedPrice || '0',
-        instructorLedPrice: body.instructorLedPrice || '0',
+        selfPacedPrice: selfPacedPrice.toString(),
+        instructorLedPrice: instructorLedPrice.toString(),
         type: body.type,
         isFeatured: body.isFeatured || false,
         isPublished: body.isPublished || false,

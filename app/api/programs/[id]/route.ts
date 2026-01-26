@@ -131,6 +131,27 @@ export async function PATCH(
 
     const body = await request.json();
 
+    // Validate numeric fields (prices) if provided
+    if (body.selfPacedPrice !== undefined) {
+      const selfPacedPrice = parseFloat(body.selfPacedPrice);
+      if (isNaN(selfPacedPrice) || selfPacedPrice < 0 || selfPacedPrice > 999999.99) {
+        return NextResponse.json(
+          { error: 'Self-paced price must be between $0 and $999,999.99' },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (body.instructorLedPrice !== undefined) {
+      const instructorLedPrice = parseFloat(body.instructorLedPrice);
+      if (isNaN(instructorLedPrice) || instructorLedPrice < 0 || instructorLedPrice > 999999.99) {
+        return NextResponse.json(
+          { error: 'Instructor-led price must be between $0 and $999,999.99' },
+          { status: 400 }
+        );
+      }
+    }
+
     // Update program
     const updated = await db
       .update(programs)
