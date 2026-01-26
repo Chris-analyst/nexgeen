@@ -18,69 +18,73 @@ async function createTestUserWithEnrollments() {
   const email = `test-160-${timestamp}@example.com`;
   const password = 'TestPassword123!';
   const hashedPassword = await bcrypt.hash(password, 10);
-  const userId = `user-test-160-${timestamp}`;
 
   console.log('Step 1: Creating test user with enrollments...');
 
   try {
-    // Create user
-    await sql`
-      INSERT INTO users (id, email, password, name, role, created_at, updated_at)
-      VALUES (${userId}, ${email}, ${hashedPassword}, ${'Test User 160'}, ${'student'}, NOW(), NOW())
+    // Create user (UUID will be auto-generated)
+    const userResult = await sql`
+      INSERT INTO users (email, password_hash, name, role, created_at, updated_at)
+      VALUES (${email}, ${hashedPassword}, ${'Test User 160'}, ${'student'}, NOW(), NOW())
+      RETURNING id
     `;
+    const userId = userResult[0].id;
     console.log(`✓ User created: ${userId}`);
 
     // Create programs
-    const program1Id = `prog-160-a-${timestamp}`;
-    const program2Id = `prog-160-b-${timestamp}`;
-
     await sql`
-      INSERT INTO programs (id, title, description, category, level, price, duration, published, created_at, updated_at)
+      INSERT INTO programs (title, description, self_paced_price, type, is_published, created_at, updated_at)
       VALUES
-        (${program1Id}, ${'Test Program 160-A'}, ${'Program for testing enrollment cleanup'}, ${'Technology'}, ${'Beginner'}, 100, 10, true, NOW(), NOW()),
-        (${program2Id}, ${'Test Program 160-B'}, ${'Second program for testing'}, ${'Business'}, ${'Advanced'}, 200, 20, true, NOW(), NOW())
+        (${'Test Program 160-A'}, ${'Program for testing enrollment cleanup'}, 100, ${'self_paced'}, true, NOW(), NOW()),
+        (${'Test Program 160-B'}, ${'Second program for testing'}, 200, ${'self_paced'}, true, NOW(), NOW())
+      RETURNING id
     `;
+    const programsResult = await sql`SELECT id FROM programs WHERE title LIKE ${'Test Program 160%'} ORDER BY created_at DESC LIMIT 2`;
+    const program1Id = programsResult[0].id;
+    const program2Id = programsResult[1].id;
     console.log(`✓ Programs created: ${program1Id}, ${program2Id}`);
 
     // Create courses
-    const course1Id = `course-160-a-${timestamp}`;
-    const course2Id = `course-160-b-${timestamp}`;
-
     await sql`
-      INSERT INTO courses (id, program_id, title, description, "order", created_at, updated_at)
+      INSERT INTO courses (program_id, title, description, duration_minutes, order_index, created_at, updated_at)
       VALUES
-        (${course1Id}, ${program1Id}, ${'Course 160-A'}, ${'First course'}, 1, NOW(), NOW()),
-        (${course2Id}, ${program2Id}, ${'Course 160-B'}, ${'Second course'}, 1, NOW(), NOW())
+        (${program1Id}, ${'Course 160-A'}, ${'First course'}, 60, 1, NOW(), NOW()),
+        (${program2Id}, ${'Course 160-B'}, ${'Second course'}, 60, 1, NOW(), NOW())
+      RETURNING id
     `;
+    const coursesResult = await sql`SELECT id FROM courses WHERE title LIKE ${'Course 160%'} ORDER BY created_at DESC LIMIT 2`;
+    const course1Id = coursesResult[0].id;
+    const course2Id = coursesResult[1].id;
     console.log(`✓ Courses created: ${course1Id}, ${course2Id}`);
 
     // Create lessons
-    const lesson1Id = `lesson-160-a-${timestamp}`;
-    const lesson2Id = `lesson-160-b-${timestamp}`;
-
     await sql`
-      INSERT INTO lessons (id, course_id, title, content, "order", created_at, updated_at)
+      INSERT INTO lessons (course_id, title, content, duration_minutes, order_index, created_at, updated_at)
       VALUES
-        (${lesson1Id}, ${course1Id}, ${'Lesson 160-A'}, ${'Content for lesson A'}, 1, NOW(), NOW()),
-        (${lesson2Id}, ${course2Id}, ${'Lesson 160-B'}, ${'Content for lesson B'}, 1, NOW(), NOW())
+        (${course1Id}, ${'Lesson 160-A'}, ${'Content for lesson A'}, 30, 1, NOW(), NOW()),
+        (${course2Id}, ${'Lesson 160-B'}, ${'Content for lesson B'}, 30, 1, NOW(), NOW())
+      RETURNING id
     `;
+    const lessonsResult = await sql`SELECT id FROM lessons WHERE title LIKE ${'Lesson 160%'} ORDER BY created_at DESC LIMIT 2`;
+    const lesson1Id = lessonsResult[0].id;
+    const lesson2Id = lessonsResult[1].id;
     console.log(`✓ Lessons created: ${lesson1Id}, ${lesson2Id}`);
 
     // Create enrollments
     await sql`
-      INSERT INTO enrollments (id, user_id, program_id, status, enrolled_at, updated_at)
+      INSERT INTO enrollments (user_id, program_id, status, enrolled_at)
       VALUES
-        (gen_random_uuid(), ${userId}, ${program1Id}, ${'active'}, NOW(), NOW()),
-        (gen_random_uuid(), ${userId}, ${program2Id}, ${'active'}, NOW(), NOW())
+        (${userId}, ${program1Id}, ${'active'}, NOW()),
+        (${userId}, ${program2Id}, ${'active'}, NOW())
     `;
     console.log(`✓ Created 2 enrollments for user ${userId}`);
 
     // Create lesson progress records
     await sql`
-      INSERT INTO lesson_progress (id, user_id, lesson_id, completed, completed_at, created_at, updated_at)
+      INSERT INTO lesson_progress (user_id, lesson_id, is_completed, completed_at)
       VALUES
-        (gen_random_uuid(), ${userId}, ${lesson1Id}, true, NOW(), NOW(), NOW()),
-        (gen_random_uuid(), ${userId}, ${lesson2Id}, false, NULL, NOW(), NOW())
+        (${userId}, ${lesson1Id}, true, NOW()),
+        (${userId}, ${lesson2Id}, false, NULL)
     `;
     console.log(`✓ Created 2 lesson progress records for user ${userId}`);
 

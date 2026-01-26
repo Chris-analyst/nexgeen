@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, notFound } from 'next/navigation';
+import Image from 'next/image';
 import CurriculumAccordion from './curriculum-accordion';
 
 interface Lesson {
@@ -155,11 +156,15 @@ export default function ProgramDetailsPage() {
             {/* Thumbnail */}
             {program.thumbnailUrl && (
               <div className="relative h-64 sm:h-80 md:h-96 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
-                <img
+                <Image
                   src={program.thumbnailUrl}
                   alt={program.title}
+                  width={1200}
+                  height={675}
                   className="w-full h-full object-cover"
                   loading="eager"
+                  priority
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1200px"
                   style={{ aspectRatio: '16/9' }}
                 />
                 {program.isFeatured && (

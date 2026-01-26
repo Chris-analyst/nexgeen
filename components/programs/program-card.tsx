@@ -4,6 +4,7 @@ import { useCart } from '@/lib/cart/cart-context';
 import { CartItem } from '@/lib/types/cart';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
 interface ProgramCardProps {
@@ -120,11 +121,14 @@ export function ProgramCard({
       {/* Thumbnail or Placeholder */}
       <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
         {thumbnailUrl ? (
-          <img
+          <Image
             src={thumbnailUrl}
             alt={title}
+            width={400}
+            height={225}
             className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
             loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             style={{ aspectRatio: '16/9' }}
           />
         ) : (
