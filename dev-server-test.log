@@ -440,3 +440,29 @@ If you did not create an account, please ignore this email.
  GET /dashboard?registration=success 200 in 608ms
  POST /sign-up 303 in 906ms
  GET /api/user 200 in 79ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:13:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 574ms
+[Middleware] Path: /programs/a494eed5-65de-46c3-b969-db2a4531fbdd Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604764, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:13:09.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:13:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 43ms
+ GET /programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 75ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 207ms
