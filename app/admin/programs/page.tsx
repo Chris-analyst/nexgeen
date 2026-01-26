@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface Program {
   id: string;
@@ -14,11 +15,22 @@ interface Program {
   isPublished: boolean;
 }
 
+interface DeleteConfirmation {
+  isOpen: boolean;
+  programId: string;
+  programTitle: string;
+}
+
 export default function AdminProgramsPage() {
   const router = useRouter();
   const [programs, setPrograms] = useState<Program[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingProgramId, setDeletingProgramId] = useState<string | null>(null);
+  const [deleteConfirmation, setDeleteConfirmation] = useState<DeleteConfirmation>({
+    isOpen: false,
+    programId: '',
+    programTitle: '',
+  });
 
   useEffect(() => {
     async function loadPrograms() {
@@ -38,26 +50,32 @@ export default function AdminProgramsPage() {
     loadPrograms();
   }, []);
 
-  const handleDelete = async (programId: string, programTitle: string) => {
+  const handleDeleteClick = (programId: string, programTitle: string) => {
     // Prevent double-click: if already deleting this program, ignore
     if (deletingProgramId === programId) {
       return;
     }
 
-    // Set deleting state IMMEDIATELY to prevent double-clicks
-    // This happens BEFORE confirmation dialog
+    // Show confirmation dialog
+    setDeleteConfirmation({
+      isOpen: true,
+      programId,
+      programTitle,
+    });
+  };
+
+  const handleDeleteConfirm = async () => {
+    const { programId, programTitle } = deleteConfirmation;
+
+    // Close dialog
+    setDeleteConfirmation({
+      isOpen: false,
+      programId: '',
+      programTitle: '',
+    });
+
+    // Set deleting state
     setDeletingProgramId(programId);
-
-    // Confirm deletion
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${programTitle}"? This action cannot be undone.`
-    );
-
-    if (!confirmed) {
-      // Clear deleting state if user cancels
-      setDeletingProgramId(null);
-      return;
-    }
 
     try {
       const response = await fetch(`/api/programs/${programId}`, {
@@ -71,6 +89,9 @@ export default function AdminProgramsPage() {
 
       // Remove program from state
       setPrograms(programs.filter((p) => p.id !== programId));
+
+      // Show success feedback
+      alert(`Successfully deleted "${programTitle}"`);
     } catch (error) {
       console.error('Failed to delete program:', error);
       alert(error instanceof Error ? error.message : 'Failed to delete program');
@@ -78,6 +99,14 @@ export default function AdminProgramsPage() {
       // Clear deleting state
       setDeletingProgramId(null);
     }
+  };
+
+  const handleDeleteCancel = () => {
+    setDeleteConfirmation({
+      isOpen: false,
+      programId: '',
+      programTitle: '',
+    });
   };
 
   if (loading) {
@@ -159,7 +188,7 @@ export default function AdminProgramsPage() {
                       Edit
                     </Button>
                     <Button
-                      onClick={() => handleDelete(program.id, program.title)}
+                      onClick={() => handleDeleteClick(program.id, program.title)}
                       variant="destructive"
                       disabled={deletingProgramId === program.id}
                     >
@@ -183,6 +212,18 @@ export default function AdminProgramsPage() {
           </Button>
         </div>
       </div>
+
+      {/* Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={deleteConfirmation.isOpen}
+        title="Delete Program"
+        message={`Are you sure you want to delete "${deleteConfirmation.programTitle}"? This action cannot be undone.`}
+        confirmText="Delete"
+        cancelText="Cancel"
+        onConfirm={handleDeleteConfirm}
+        onCancel={handleDeleteCancel}
+        variant="danger"
+      />
     </div>
   );
 }

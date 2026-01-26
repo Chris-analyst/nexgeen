@@ -1,0 +1,44 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e5]:
+      - heading "Transform Your Tech Career With NexGeen" [level=1] [ref=e6]:
+        - text: Transform Your Tech Career
+        - generic [ref=e7]: With NexGeen
+      - paragraph [ref=e8]: Expert-led training programs, hands-on projects, and direct connections to top employers. Your path to a successful tech career starts here.
+      - generic [ref=e9]:
+        - link "Explore Programs" [ref=e10] [cursor=pointer]:
+          - /url: /programs
+          - button "Explore Programs" [ref=e11]:
+            - text: Explore Programs
+            - img [ref=e12]
+        - link "Become a Candidate" [ref=e14] [cursor=pointer]:
+          - /url: /placement
+          - button "Become a Candidate" [ref=e15]
+    - generic [ref=e17]:
+      - heading "Why Choose NexGeen?" [level=2] [ref=e18]
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - img [ref=e22]
+          - heading "Expert-Led Training" [level=3] [ref=e25]
+          - paragraph [ref=e26]: Learn from industry experts with years of real-world experience. Our curriculum is designed to make you job-ready.
+        - generic [ref=e27]:
+          - img [ref=e29]
+          - heading "Connect with Employers" [level=3] [ref=e34]
+          - paragraph [ref=e35]: Get discovered by top tech companies actively seeking skilled graduates. Our candidate database puts you in front of hiring managers.
+        - generic [ref=e36]:
+          - img [ref=e38]
+          - heading "Hands-On Projects" [level=3] [ref=e40]
+          - paragraph [ref=e41]: Build real-world projects that showcase your skills to employers. Graduate with a portfolio that stands out from the crowd.
+    - generic [ref=e43]:
+      - heading "Ready to Start Your Journey?" [level=2] [ref=e44]
+      - paragraph [ref=e45]: Join thousands of graduates who have transformed their careers with NexGeen.
+      - generic [ref=e46]:
+        - link "Get Started Free" [ref=e47] [cursor=pointer]:
+          - /url: /sign-up
+          - button "Get Started Free" [ref=e48]
+        - link "Hire Talent" [ref=e49] [cursor=pointer]:
+          - /url: /employers
+          - button "Hire Talent" [ref=e50]
+  - button "Open Next.js Dev Tools" [ref=e56] [cursor=pointer]:
+    - img [ref=e57]
+  - alert [ref=e60]

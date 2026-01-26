@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { use, useState, Suspense } from 'react';
 import { Button } from '@/components/ui/button';
-import { CircleIcon, Home, LogOut } from 'lucide-react';
+import { CircleIcon, Home, LogOut, Menu, X } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,6 +19,63 @@ import { useAuthSync } from '@/lib/hooks/useAuthSync';
 import { CartIcon } from '@/components/cart/cart-icon';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
+
+function MobileUserMenu({ closeMenu }: { closeMenu: () => void }) {
+  const { data: user } = useSWR<User>('/api/user', fetcher);
+  const router = useRouter();
+  const { broadcastLogout } = useAuthSync();
+
+  async function handleSignOut() {
+    broadcastLogout();
+    await new Promise(resolve => setTimeout(resolve, 100));
+    await signOut();
+    mutate('/api/user');
+    router.push('/');
+    closeMenu();
+  }
+
+  if (!user) {
+    return (
+      <div className="flex flex-col space-y-3">
+        <Link
+          href="/pricing"
+          className="text-base font-medium text-gray-700 hover:text-gray-900 py-2"
+          onClick={closeMenu}
+        >
+          Pricing
+        </Link>
+        <Button
+          asChild
+          className="rounded-full w-full min-h-[44px]"
+          onClick={closeMenu}
+        >
+          <Link href="/sign-up">Sign Up</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col space-y-3">
+      <Link
+        href="/dashboard"
+        className="flex items-center text-base font-medium text-gray-700 hover:text-gray-900 py-2"
+        onClick={closeMenu}
+      >
+        <Home className="mr-2 h-5 w-5" />
+        <span>Dashboard</span>
+      </Link>
+      <button
+        type="button"
+        onClick={handleSignOut}
+        className="flex items-center w-full text-base font-medium text-gray-700 hover:text-gray-900 py-2 text-left"
+      >
+        <LogOut className="mr-2 h-5 w-5" />
+        <span>Sign out</span>
+      </button>
+    </div>
+  );
+}
 
 function UserMenu() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -98,22 +155,64 @@ function UserMenu() {
 }
 
 function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <header className="border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-        <Link href="/" className="flex items-center">
-          <CircleIcon className="h-6 w-6 text-orange-500" />
-          <span className="ml-2 text-xl font-semibold text-gray-900">ACME</span>
-        </Link>
-        <div className="flex items-center space-x-4">
-          <Link href="/programs" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-            Programs
+    <header className="border-b border-gray-200 sticky top-0 bg-white z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="flex justify-between items-center">
+          {/* Logo */}
+          <Link href="/" className="flex items-center">
+            <CircleIcon className="h-6 w-6 text-orange-500" />
+            <span className="ml-2 text-xl font-semibold text-gray-900">ACME</span>
           </Link>
-          <CartIcon />
-          <Suspense fallback={<div className="h-9" />}>
-            <UserMenu />
-          </Suspense>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Link href="/programs" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+              Programs
+            </Link>
+            <CartIcon />
+            <Suspense fallback={<div className="h-9" />}>
+              <UserMenu />
+            </Suspense>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
         </div>
+
+        {/* Mobile Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-4 pb-4 border-t border-gray-200 pt-4">
+            <nav className="flex flex-col space-y-3">
+              <Link
+                href="/programs"
+                className="text-base font-medium text-gray-700 hover:text-gray-900 py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Programs
+              </Link>
+              <div className="py-2">
+                <Suspense fallback={<div className="h-9" />}>
+                  <MobileUserMenu closeMenu={() => setMobileMenuOpen(false)} />
+                </Suspense>
+              </div>
+            </nav>
+          </div>
+        )}
       </div>
     </header>
   );
