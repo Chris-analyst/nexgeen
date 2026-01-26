@@ -18,6 +18,25 @@ interface Candidate {
   isGraduate: boolean;
   about: string | null;
   experience: Array<{ company: string; role: string; duration: string }> | null;
+  phone: string | null;
+}
+
+// Feature #306: Helper function to calculate total years of experience
+function calculateTotalYearsOfExperience(
+  experience: Array<{ company: string; role: string; duration: string }> | null
+): number {
+  if (!experience || experience.length === 0) return 0;
+
+  let totalYears = 0;
+  for (const job of experience) {
+    // Extract the number from duration strings like "3 years", "2 years", "1 year"
+    const match = job.duration.match(/(\d+)\s*years?/i);
+    if (match) {
+      totalYears += parseInt(match[1], 10);
+    }
+  }
+
+  return totalYears;
 }
 
 interface PaginatedResponse {
@@ -861,9 +880,34 @@ function CandidatesPageContent() {
 
               {/* Modal Body */}
               <div className="px-6 py-4">
-                {/* Email */}
+                {/* Feature #306: Calculate experience before rendering */}
+                {(() => {
+                  window.__tempTotalYears = selectedCandidate.experience && selectedCandidate.experience.length > 0
+                    ? calculateTotalYearsOfExperience(selectedCandidate.experience)
+                    : 0;
+                  return null;
+                })()}
+
+                {/* Contact Information Section */}
                 <div className="mb-4">
-                  <p className="text-sm text-gray-600 truncate" title={selectedCandidate.email}>{selectedCandidate.email}</p>
+                  <h3 className="text-sm font-semibold text-gray-900 mb-2">Contact Information</h3>
+
+                  {/* Email */}
+                  <div className="mb-2">
+                    <p className="text-sm text-gray-600 truncate" title={selectedCandidate.email}>{selectedCandidate.email}</p>
+                  </div>
+
+                  {/* Feature #307: Phone number (masked) */}
+                  {selectedCandidate.phone && (
+                    <div className="mb-2">
+                      <p className="text-sm text-gray-600 flex items-center">
+                        <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>{selectedCandidate.phone}</span>
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Location */}
@@ -875,6 +919,18 @@ function CandidatesPageContent() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                       <span className="truncate">{selectedCandidate.location}</span>
+                    </p>
+                  </div>
+                )}
+
+                {/* Feature #306: Experience & Rate section */}
+                {(window as any).__tempTotalYears > 0 && (
+                  <div className="mb-4">
+                    <p className="text-sm text-gray-600 flex items-center">
+                      <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      <span>{(window as any).__tempTotalYears} {(window as any).__tempTotalYears === 1 ? 'year' : 'years'} experience</span>
                     </p>
                   </div>
                 )}

@@ -65,10 +65,15 @@ export async function GET(
     const emailDomain = emailParts[1] || '';
     const anonymizedEmail = `${emailLocal.charAt(0)}***@${emailDomain}`;
 
-    // Anonymize phone: ****-0102 format
-    const anonymizedPhone = candidateData.phone
-      ? `****-${candidateData.phone.slice(-4)}`
-      : null;
+    // Feature #307: Mask phone number showing only last 4 digits in format ***-***-XXXX
+    let anonymizedPhone = null;
+    if (candidateData.phone && candidateData.phone.length > 0) {
+      const phoneDigits = candidateData.phone.replace(/\D/g, ''); // Remove non-digits
+      if (phoneDigits.length >= 4) {
+        const lastFour = phoneDigits.slice(-4);
+        anonymizedPhone = `***-***-${lastFour}`;
+      }
+    }
 
     return NextResponse.json({
       ...candidateData,

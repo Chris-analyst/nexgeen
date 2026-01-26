@@ -93,3 +93,101 @@
 [Middleware] Path: /candidates Has session: false
  GET /candidates?skills=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E&page=1 200 in 36ms
  GET /api/candidates?skills=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E&page=1&limit=9 200 in 115ms
+ GET /api/candidates?limit=1 200 in 114ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 67ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 65ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 124ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 231ms
+ GET /api/candidates?page=1&limit=9 200 in 123ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 58ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 67ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 139ms
+[Middleware] Path: / Has session: false
+ HEAD / 200 in 34ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ GET / 200 in 38ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 224ms
+ GET /api/candidates?page=1&limit=9 200 in 538ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 137ms
+ GET /api/candidates?page=1&limit=9 200 in 146ms
+ GET /api/candidates?limit=1 200 in 101ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 57ms
+ GET /api/candidates 200 in 102ms
+[Middleware] Path: /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 449ms
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 456ms
+ GET /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 577ms
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 77ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 239ms
+ GET /api/candidates?page=1&limit=9 200 in 153ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 220ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 104ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 128ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 82ms
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /programs/[id] in 255ms
+ GET /test-thumbnail.jpg 404 in 290ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 632ms
+ ✓ Compiled /api/programs/[id] in 70ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 1044ms
+ ✓ Compiled /api/auth/check in 62ms
+ GET /api/auth/check 401 in 91ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 77ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 616ms
+ GET /api/candidates/f56b2c41-a355-4cbf-966e-0c97363200d4 500 in 728ms
+ GET /api/candidates/f56b2c41-a355-4cbf-966e-0c97363200d4 500 in 22ms
+ GET /api/candidates/f56b2c41-a355-4cbf-966e-0c97363200d4 500 in 14ms
+ GET /api/candidates/f56b2c41-a355-4cbf-966e-0c97363200d4 500 in 18ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+ ✓ Compiled /candidates in 11ms
+ GET /candidates 200 in 254ms
+ GET /candidates 200 in 254ms
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 87ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 156ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 523ms
+ GET /api/auth/check 401 in 6ms
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 75ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 57ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 64ms

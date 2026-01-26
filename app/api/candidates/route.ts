@@ -112,6 +112,7 @@ export async function GET(request: NextRequest) {
         isGraduate: candidateProfiles.isGraduate,
         about: candidateProfiles.about,
         experience: candidateProfiles.experience,
+        phone: candidateProfiles.phone,
       })
       .from(users)
       .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))
@@ -145,10 +146,21 @@ export async function GET(request: NextRequest) {
       const emailDomain = emailParts[1] || '';
       const anonymizedEmail = `${emailLocal.charAt(0)}***@${emailDomain}`;
 
+      // Feature #307: Mask phone number showing only last 4 digits
+      let maskedPhone = null;
+      if (candidate.phone && candidate.phone.length > 0) {
+        const phoneDigits = candidate.phone.replace(/\D/g, ''); // Remove non-digits
+        if (phoneDigits.length >= 4) {
+          const lastFour = phoneDigits.slice(-4);
+          maskedPhone = `***-***-${lastFour}`;
+        }
+      }
+
       return {
         ...candidate,
         name: anonymizedName,
         email: anonymizedEmail,
+        phone: maskedPhone,
       };
     });
 
