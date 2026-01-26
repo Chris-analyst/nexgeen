@@ -1,5 +1,5 @@
 import { db } from './db/drizzle';
-import { users, activity_logs } from './db/schema';
+import { users, activityLogs } from './db/schema';
 import { eq } from 'drizzle-orm';
 
 async function verifyRegressionTest() {
@@ -80,8 +80,8 @@ async function verifyRegressionTest() {
   console.log('Activity Log Check:');
   const activityLogs = await db
     .select()
-    .from(activity_logs)
-    .where(eq(activity_logs.entityId, user.id))
+    .from(activityLogs)
+    .where(eq(activityLogs.entityId, user.id))
     .limit(5);
 
   if (activityLogs.length > 0) {

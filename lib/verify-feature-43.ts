@@ -110,14 +110,17 @@ export async function verifySessionTimeoutBehavior() {
   // Test 4: Session cookie behavior
   console.log('\nTest 4: Session Cookie Configuration');
   try {
-    const sessionCookie = (await cookies()).get('session');
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get('session');
     if (sessionCookie) {
       console.log('✅ Session cookie exists');
       console.log('Cookie name:', sessionCookie.name);
       console.log('Cookie length:', sessionCookie.value.length);
-      console.log('HTTP Only:', sessionCookie.httpOnly ? '✅' : '❌');
-      console.log('Secure:', sessionCookie.secure ? '✅' : '❌');
-      console.log('Same Site:', sessionCookie.sameSite || 'not set');
+      // Note: RequestCookie doesn't have httpOnly, secure, sameSite properties
+      // These are only available when setting cookies, not reading them
+      console.log('HTTP Only: (Not readable from RequestCookie)');
+      console.log('Secure: (Not readable from RequestCookie)');
+      console.log('Same Site: (Not readable from RequestCookie)');
 
       // Try to verify the current session
       try {
@@ -125,9 +128,9 @@ export async function verifySessionTimeoutBehavior() {
         console.log('✅ Current session is valid');
         console.log('User ID:', decoded.user?.id);
 
-        if (decoded.exp) {
+        if ((decoded as any).exp) {
           const now = Math.floor(Date.now() / 1000);
-          const secondsUntilExpiry = decoded.exp - now;
+          const secondsUntilExpiry = (decoded as any).exp - now;
           const daysUntilExpiry = Math.floor(secondsUntilExpiry / (24 * 60 * 60));
           console.log('Days until expiration:', daysUntilExpiry);
         }
