@@ -46,11 +46,17 @@ export async function POST(request: NextRequest) {
       // In production, this would send an email
       const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/auth/reset-password/confirm?token=${token}`;
 
+      // Redact token in logs for security
+      const redactedLink = resetLink.replace(
+        token,
+        token.substring(0, 16) + '...' + token.substring(token.length - 8)
+      );
+
       console.log('========================================');
       console.log('PASSWORD RESET LINK (Development Mode)');
       console.log('========================================');
       console.log(`Email: ${email}`);
-      console.log(`Reset Link: ${resetLink}`);
+      console.log(`Reset Link: ${redactedLink}`);
       console.log(`Expires At: ${expiresAt.toISOString()}`);
       console.log('========================================');
     }

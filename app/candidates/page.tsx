@@ -927,6 +927,7 @@ function CandidatesPageContent() {
       </AnimatePresence>
     </div>
   );
+}
 
 export default function CandidatesPage() {
   return (

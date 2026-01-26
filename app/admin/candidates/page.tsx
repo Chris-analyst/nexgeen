@@ -487,6 +487,7 @@ function AdminCandidatesPageContent() {
       </div>
     </div>
   );
+}
 
 export default function AdminCandidatesPage() {
   return (

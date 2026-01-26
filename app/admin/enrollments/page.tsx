@@ -390,6 +390,7 @@ function AdminEnrollmentsPageContent() {
       </div>
     </div>
   );
+}
 
 export default function AdminEnrollmentsPage() {
   return (
