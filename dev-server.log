@@ -1,0 +1,25 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 117ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 440ms
+[Middleware] Path: / Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 910ms
+ GET / 200 in 1045ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 49ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 71ms

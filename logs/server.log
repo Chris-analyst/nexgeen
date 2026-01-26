@@ -214,3 +214,62 @@ If you did not create an account, please ignore this email.
  GET /candidates 200 in 57ms
  GET /api/candidates?page=1&limit=9 200 in 105ms
  ✓ Compiled in 74ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /_error in 303ms
+ GET /sign-up 404 in 357ms
+[Middleware] Path: /auth/sign-up Has session: false
+ GET /auth/sign-up 404 in 13ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 10ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 10ms
+[Middleware] Path: / Has session: false
+ HEAD / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 10ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 10ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 5ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 2ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 6ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 11ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
