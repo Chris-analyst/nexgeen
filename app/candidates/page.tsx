@@ -17,6 +17,16 @@ interface Candidate {
   about: string | null;
 }
 
+interface PaginatedResponse {
+  candidates: Candidate[];
+  pagination: {
+    page: number;
+    limit: number;
+    totalCount: number;
+    totalPages: number;
+  };
+}
+
 export default function CandidatesPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -25,6 +35,9 @@ export default function CandidatesPage() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+  const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1', 10));
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [filters, setFilters] = useState({
     skills: searchParams.get('skills') || '',
     location: searchParams.get('location') || '',
@@ -38,37 +51,39 @@ export default function CandidatesPage() {
     const newFilters = { ...filters, [key]: value };
     setFilters(newFilters);
 
-    // Save to localStorage for persistence across navigation
-    localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
+    // CRITICAL: Reset to page 1 when filters change (Feature #172)
+    setCurrentPage(1);
 
     // Build query string
     const params = new URLSearchParams();
     Object.entries(newFilters).forEach(([k, v]) => {
       if (v) params.set(k, v);
     });
+    params.set('page', '1'); // Always reset to page 1
 
     // Update URL without causing a full navigation
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: false });
   };
 
-  // Restore filters from localStorage on mount
-  useEffect(() => {
-    const savedFilters = localStorage.getItem('candidates-filters');
-    if (savedFilters) {
-      try {
-        const parsed = JSON.parse(savedFilters);
-        // Only restore if URL doesn't already have params
-        if (!searchParams.toString()) {
-          setFilters(parsed);
-        }
-      } catch (error) {
-        console.error('Error parsing saved filters:', error);
-      }
-    }
-  }, []);
+  // Update page number and URL
+  const goToPage = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
 
-  // Fetch candidates when filters change
+    // Build query string with current filters and new page
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([k, v]) => {
+      if (v) params.set(k, v);
+    });
+    params.set('page', page.toString());
+
+    // Update URL
+    const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
+    router.push(newUrl, { scroll: true }); // Scroll to top when changing pages
+  };
+
+  // Fetch candidates when filters or page changes
   useEffect(() => {
     const fetchCandidates = async () => {
       setLoading(true);
@@ -77,11 +92,15 @@ export default function CandidatesPage() {
         Object.entries(filters).forEach(([k, v]) => {
           if (v) params.set(k, v);
         });
+        params.set('page', currentPage.toString());
+        params.set('limit', '9'); // 9 candidates per page (3x3 grid)
 
         const response = await fetch(`/api/candidates?${params.toString()}`);
         if (!response.ok) throw new Error('Failed to fetch candidates');
-        const data = await response.json();
-        setCandidates(data);
+        const data: PaginatedResponse = await response.json();
+        setCandidates(data.candidates);
+        setTotalCount(data.pagination.totalCount);
+        setTotalPages(data.pagination.totalPages);
       } catch (error) {
         console.error('Error fetching candidates:', error);
       } finally {
@@ -90,7 +109,7 @@ export default function CandidatesPage() {
     };
 
     fetchCandidates();
-  }, [filters]);
+  }, [filters, currentPage]);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -206,7 +225,7 @@ export default function CandidatesPage() {
                     isStudent: '',
                   };
                   setFilters(clearedFilters);
-                  localStorage.removeItem('candidates-filters');
+                  setCurrentPage(1); // Reset to page 1
                   router.push(pathname);
                 }}
                 className="text-sm text-blue-600 hover:text-blue-800"
@@ -218,16 +237,21 @@ export default function CandidatesPage() {
         </div>
 
         {/* Results Count */}
-        <div className="mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-gray-600">
             {loading ? (
               'Loading candidates...'
             ) : (
               <>
-                Showing <strong>{candidates.length}</strong> candidate{candidates.length !== 1 ? 's' : ''}
+                Showing <strong>{candidates.length}</strong> of <strong>{totalCount}</strong> candidate{totalCount !== 1 ? 's' : ''}
               </>
             )}
           </p>
+          {!loading && totalPages > 1 && (
+            <p className="text-sm text-gray-600">
+              Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+            </p>
+          )}
         </div>
 
         {/* Candidates Grid */}
@@ -255,7 +279,7 @@ export default function CandidatesPage() {
                   isStudent: '',
                 };
                 setFilters(clearedFilters);
-                localStorage.removeItem('candidates-filters');
+                setCurrentPage(1); // Reset to page 1
                 router.push(pathname);
               }}
               className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
@@ -363,6 +387,61 @@ export default function CandidatesPage() {
                 </button>
               </motion.div>
             ))}
+          </div>
+        )}
+
+        {/* Pagination */}
+        {!loading && totalPages > 1 && (
+          <div className="mt-8 flex items-center justify-center">
+            <div className="flex items-center gap-2">
+              {/* Previous Button */}
+              <button
+                onClick={() => goToPage(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors"
+              >
+                Previous
+              </button>
+
+              {/* Page Numbers */}
+              <div className="flex items-center gap-1">
+                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+                  let pageNum: number;
+                  if (totalPages <= 5) {
+                    pageNum = i + 1;
+                  } else if (currentPage <= 3) {
+                    pageNum = i + 1;
+                  } else if (currentPage >= totalPages - 2) {
+                    pageNum = totalPages - 4 + i;
+                  } else {
+                    pageNum = currentPage - 2 + i;
+                  }
+
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => goToPage(pageNum)}
+                      className={`min-w-[2.5rem] px-3 py-2 border rounded-md text-sm font-medium transition-colors ${
+                        currentPage === pageNum
+                          ? 'border-blue-600 bg-blue-600 text-white'
+                          : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Next Button */}
+              <button
+                onClick={() => goToPage(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors"
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </div>

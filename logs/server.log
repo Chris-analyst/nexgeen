@@ -1398,3 +1398,201 @@ If you did not create an account, please ignore this email.
  GET /api/candidate-profile 200 in 156ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 46ms
+ GET /api/candidate-profile 200 in 154ms
+ GET /api/candidate-profile 200 in 156ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 41ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 59ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 44ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 41ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled /_error in 289ms
+ GET / 404 in 334ms
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604730, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:28:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/new 404 in 17ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604728, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:29:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 404 in 21ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604725, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:29:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 404 in 12ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604710, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:29:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 404 in 14ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 11ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/programs/new Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 404 in 13ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 11ms
+ ✓ Compiled /api/candidates in 40ms
+ GET /api/candidates 200 in 164ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ HEAD / 200 in 46ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 206ms
+ GET /candidates 200 in 341ms
+ GET /api/candidates? 200 in 553ms
+[Middleware] Path: /programs Has session: false
+Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ProgramsPage (app/programs/page.tsx:31:27)
+  29 |       programs={programsWithPrices}
+  30 |       isAuthenticated={!!user}
+> 31 |       error={searchParams.error}
+     |                           ^
+  32 |     />
+  33 |   );
+  34 | }
+ GET /programs 200 in 186ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 52ms
+ GET /candidates 200 in 128ms
+ GET /api/candidates? 200 in 119ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=/programs 200 in 66ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 53ms
+ GET /candidates 200 in 140ms
+ GET /api/candidates? 200 in 117ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 53ms
+ GET /candidates 200 in 134ms
+ GET /api/candidates?page=1&limit=9 200 in 123ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 47ms
+[Middleware] Path: /sign-in Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:32:00.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:32:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled in 42ms
+Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ProgramsPage (app/programs/page.tsx:31:27)
+  29 |       programs={programsWithPrices}
+  30 |       isAuthenticated={!!user}
+> 31 |       error={searchParams.error}
+     |                           ^
+  32 |     />
+  33 |   );
+  34 | }
+ GET /programs 200 in 219ms
+ POST /sign-in?redirect=/programs 303 in 443ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 40ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 63ms
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:32:00.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:32:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/new 200 in 114ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 149ms
+ GET /api/candidates?page=1&limit=9 200 in 119ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 13ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 159ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 24ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 161ms
+[Middleware] Path: /consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604761, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:32:00.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:32:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /consultations 200 in 131ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604739, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:32:00.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:33:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 149ms
+ GET /profile/edit 200 in 610ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 15ms
+ GET /api/candidates?page=1&limit=9 200 in 123ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?location=austin&page=1 200 in 18ms
+ GET /api/candidates?location=austin&page=1&limit=9 200 in 162ms
+[Middleware] Path: /programs Has session: false
+Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ProgramsPage (app/programs/page.tsx:31:27)
+  29 |       programs={programsWithPrices}
+  30 |       isAuthenticated={!!user}
+> 31 |       error={searchParams.error}
+     |                           ^
+  32 |     />
+  33 |   );
+  34 | }
+ GET /programs 200 in 182ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 59ms
+ GET /api/candidates?page=1&limit=9 200 in 161ms

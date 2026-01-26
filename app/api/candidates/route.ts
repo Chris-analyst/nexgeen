@@ -13,6 +13,19 @@ export async function GET(request: NextRequest) {
     const availabilityStatus = sanitizeUrlParam(searchParams.get('availabilityStatus'));
     const isStudent = sanitizeUrlParam(searchParams.get('isStudent'));
 
+    // Pagination parameters
+    const page = parseInt(searchParams.get('page') || '1', 10);
+    const limit = parseInt(searchParams.get('limit') || '9', 10);
+    const offset = (page - 1) * limit;
+
+    // Validate pagination parameters
+    if (page < 1 || limit < 1 || limit > 50) {
+      return NextResponse.json(
+        { error: 'Invalid pagination parameters' },
+        { status: 400 }
+      );
+    }
+
     // Validate employment type enum
     const validEmploymentTypes = ['full_time', 'contract', 'freelance', 'open_to_all'];
     if (employmentType && !validEmploymentTypes.includes(employmentType)) {
@@ -75,7 +88,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Fetch candidates with filters
+    // Fetch candidates with filters and pagination
     const candidates = await db
       .select({
         id: users.id,
@@ -94,7 +107,19 @@ export async function GET(request: NextRequest) {
       .where(
         conditions.length > 0 ? and(...conditions) : undefined
       )
-      .limit(50);
+      .limit(limit)
+      .offset(offset);
+
+    // Get total count for pagination
+    const countResult = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(users)
+      .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))
+      .where(
+        conditions.length > 0 ? and(...conditions) : undefined
+      );
+
+    const totalCount = countResult[0]?.count || 0;
 
     // Anonymize data for public view
     const anonymizedCandidates = candidates.map((candidate) => {
@@ -115,7 +140,15 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json(anonymizedCandidates);
+    return NextResponse.json({
+      candidates: anonymizedCandidates,
+      pagination: {
+        page,
+        limit,
+        totalCount,
+        totalPages: Math.ceil(totalCount / limit),
+      },
+    });
   } catch (error) {
     console.error('Error fetching candidates:', error);
     return NextResponse.json(
