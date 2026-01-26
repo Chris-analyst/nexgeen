@@ -1,0 +1,3 @@
+[GET] http://localhost:3000/api/candidate-profile => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[POST] http://localhost:3000/api/resume-upload => [200] OK
