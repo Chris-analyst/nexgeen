@@ -1,0 +1,2275 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e97] [cursor=pointer]:
+    - img [ref=e98]
+  - alert [ref=e101]
+  - generic [ref=e103]:
+    - generic [ref=e104]:
+      - heading "Training Programs" [level=1] [ref=e105]
+      - paragraph [ref=e106]: Master in-demand skills with our comprehensive training programs
+    - generic [ref=e107]:
+      - generic [ref=e108] [cursor=pointer]:
+        - generic [ref=e109]:
+          - img [ref=e111]
+          - generic [ref=e113]: Featured
+        - generic [ref=e114]:
+          - heading "Full Stack Web Development" [level=3] [ref=e115]
+          - paragraph [ref=e116]: Learn modern web development with React, Node.js, and PostgreSQL
+          - list [ref=e117]:
+            - listitem [ref=e118]:
+              - img [ref=e119]
+              - text: Video lessons
+            - listitem [ref=e121]:
+              - img [ref=e122]
+              - text: Coding exercises
+            - listitem [ref=e124]:
+              - img [ref=e125]
+              - text: Certificate
+          - generic [ref=e127]:
+            - generic [ref=e128]: $299.99
+            - generic [ref=e129]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e130]
+      - generic [ref=e131] [cursor=pointer]:
+        - img [ref=e134]
+        - generic [ref=e136]:
+          - heading "Data Science with Python" [level=3] [ref=e137]
+          - paragraph [ref=e138]: Master data analysis, visualization, and machine learning with Python
+          - list [ref=e139]:
+            - listitem [ref=e140]:
+              - img [ref=e141]
+              - text: Video lessons
+            - listitem [ref=e143]:
+              - img [ref=e144]
+              - text: Projects
+            - listitem [ref=e146]:
+              - img [ref=e147]
+              - text: Datasets
+          - generic [ref=e149]:
+            - generic [ref=e150]: $349.99
+            - generic [ref=e151]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e152]
+      - generic [ref=e153] [cursor=pointer]:
+        - img [ref=e156]
+        - generic [ref=e158]:
+          - heading "Full-Stack Web Development - FEATURE_142_TEST" [level=3] [ref=e159]
+          - paragraph [ref=e160]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e161]:
+            - listitem [ref=e162]:
+              - img [ref=e163]
+              - text: 40+ hours of video
+            - listitem [ref=e165]:
+              - img [ref=e166]
+              - text: 10 projects
+            - listitem [ref=e168]:
+              - img [ref=e169]
+              - text: Certificate
+          - generic [ref=e171]:
+            - generic [ref=e172]: $199.99
+            - generic [ref=e173]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e174]
+      - generic [ref=e175] [cursor=pointer]:
+        - generic [ref=e176]:
+          - img [ref=e178]
+          - generic [ref=e180]: Featured
+        - generic [ref=e181]:
+          - heading "DevOps Engineering" [level=3] [ref=e182]
+          - paragraph [ref=e183]: Learn CI/CD, Docker, Kubernetes, and cloud infrastructure
+          - list [ref=e184]:
+            - listitem [ref=e185]:
+              - img [ref=e186]
+              - text: Live sessions
+            - listitem [ref=e188]:
+              - img [ref=e189]
+              - text: Labs
+            - listitem [ref=e191]:
+              - img [ref=e192]
+              - text: Certification prep
+          - generic [ref=e194]:
+            - generic [ref=e195]: $0
+            - generic [ref=e196]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e197]
+      - generic [ref=e198] [cursor=pointer]:
+        - img [ref=e201]
+        - generic [ref=e203]:
+          - heading "Feature 66 Test Program 1769362544259" [level=3] [ref=e204]
+          - paragraph [ref=e205]: Test program for Feature 66 verification
+          - list [ref=e206]:
+            - listitem [ref=e207]:
+              - img [ref=e208]
+              - text: Test feature 1
+            - listitem [ref=e210]:
+              - img [ref=e211]
+              - text: Test feature 2
+          - generic [ref=e213]:
+            - generic [ref=e214]: $99
+            - generic [ref=e215]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e216]
+      - generic [ref=e217] [cursor=pointer]:
+        - img [ref=e220]
+        - generic [ref=e222]:
+          - heading "Feature 66 Test Program 1769362552274" [level=3] [ref=e223]
+          - paragraph [ref=e224]: Test program for Feature 66 verification
+          - list [ref=e225]:
+            - listitem [ref=e226]:
+              - img [ref=e227]
+              - text: Test feature 1
+            - listitem [ref=e229]:
+              - img [ref=e230]
+              - text: Test feature 2
+          - generic [ref=e232]:
+            - generic [ref=e233]: $99
+            - generic [ref=e234]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e235]
+      - generic [ref=e236] [cursor=pointer]:
+        - img [ref=e239]
+        - generic [ref=e241]:
+          - heading "Feature 66 Test Program 1769362600067" [level=3] [ref=e242]
+          - paragraph [ref=e243]: Test program for Feature 66 verification
+          - list [ref=e244]:
+            - listitem [ref=e245]:
+              - img [ref=e246]
+              - text: Test feature 1
+            - listitem [ref=e248]:
+              - img [ref=e249]
+              - text: Test feature 2
+          - generic [ref=e251]:
+            - generic [ref=e252]: $99
+            - generic [ref=e253]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e254]
+      - generic [ref=e255] [cursor=pointer]:
+        - img [ref=e258]
+        - generic [ref=e260]:
+          - heading "Feature 66 Test Program 1769362669899" [level=3] [ref=e261]
+          - paragraph [ref=e262]: Test program for Feature 66 verification
+          - list [ref=e263]:
+            - listitem [ref=e264]:
+              - img [ref=e265]
+              - text: Test feature 1
+            - listitem [ref=e267]:
+              - img [ref=e268]
+              - text: Test feature 2
+          - generic [ref=e270]:
+            - generic [ref=e271]: $99
+            - generic [ref=e272]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e273]
+      - generic [ref=e274] [cursor=pointer]:
+        - img [ref=e277]
+        - generic [ref=e279]:
+          - heading "Feature 66 Test Program 1769362702851" [level=3] [ref=e280]
+          - paragraph [ref=e281]: Test program for Feature 66 verification
+          - list [ref=e282]:
+            - listitem [ref=e283]:
+              - img [ref=e284]
+              - text: Test feature 1
+            - listitem [ref=e286]:
+              - img [ref=e287]
+              - text: Test feature 2
+          - generic [ref=e289]:
+            - generic [ref=e290]: $99
+            - generic [ref=e291]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e292]
+      - generic [ref=e293] [cursor=pointer]:
+        - img [ref=e296]
+        - generic [ref=e298]:
+          - heading "Feature 66 Test Program 1769362729446" [level=3] [ref=e299]
+          - paragraph [ref=e300]: Test program for Feature 66 verification
+          - list [ref=e301]:
+            - listitem [ref=e302]:
+              - img [ref=e303]
+              - text: Test feature 1
+            - listitem [ref=e305]:
+              - img [ref=e306]
+              - text: Test feature 2
+          - generic [ref=e308]:
+            - generic [ref=e309]: $99
+            - generic [ref=e310]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e311]
+      - generic [ref=e312] [cursor=pointer]:
+        - img [ref=e315]
+        - generic [ref=e317]:
+          - heading "Feature 66 Test Program 1769362744204" [level=3] [ref=e318]
+          - paragraph [ref=e319]: Test program for Feature 66 verification
+          - list [ref=e320]:
+            - listitem [ref=e321]:
+              - img [ref=e322]
+              - text: Test feature 1
+            - listitem [ref=e324]:
+              - img [ref=e325]
+              - text: Test feature 2
+          - generic [ref=e327]:
+            - generic [ref=e328]: $99
+            - generic [ref=e329]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e330]
+      - generic [ref=e331] [cursor=pointer]:
+        - img [ref=e334]
+        - generic [ref=e336]:
+          - heading "Full-Stack Web Development - FEATURE_154_TEST" [level=3] [ref=e337]
+          - paragraph [ref=e338]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e339]:
+            - listitem [ref=e340]:
+              - img [ref=e341]
+              - text: 40+ hours of video
+            - listitem [ref=e343]:
+              - img [ref=e344]
+              - text: 10 projects
+            - listitem [ref=e346]:
+              - img [ref=e347]
+              - text: Certificate
+          - generic [ref=e349]:
+            - generic [ref=e350]: $199.99
+            - generic [ref=e351]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e352]
+      - generic [ref=e353] [cursor=pointer]:
+        - img [ref=e356]
+        - generic [ref=e358]:
+          - heading "Full-Stack Web Development - FEATURE_154_TEST" [level=3] [ref=e359]
+          - paragraph [ref=e360]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e361]:
+            - listitem [ref=e362]:
+              - img [ref=e363]
+              - text: 40+ hours of video
+            - listitem [ref=e365]:
+              - img [ref=e366]
+              - text: 10 projects
+            - listitem [ref=e368]:
+              - img [ref=e369]
+              - text: Certificate
+          - generic [ref=e371]:
+            - generic [ref=e372]: $199.99
+            - generic [ref=e373]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e374]
+      - generic [ref=e375] [cursor=pointer]:
+        - generic [ref=e376]:
+          - img [ref=e378]
+          - generic [ref=e380]: Featured
+        - generic [ref=e381]:
+          - 'heading "Flutter Training Program #1" [level=3] [ref=e382]'
+          - paragraph [ref=e383]: Master the fundamentals of Flutter with hands-on projects
+          - list [ref=e384]:
+            - listitem [ref=e385]:
+              - img [ref=e386]
+              - text: Live sessions
+            - listitem [ref=e388]:
+              - img [ref=e389]
+              - text: Assignments
+            - listitem [ref=e391]:
+              - img [ref=e392]
+              - text: Mentorship
+          - generic [ref=e394]:
+            - generic [ref=e395]: $278.31
+            - generic [ref=e396]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e397]
+      - generic [ref=e398] [cursor=pointer]:
+        - img [ref=e401]
+        - generic [ref=e403]:
+          - heading "Double-Click Test Program - 1769363629362" [level=3] [ref=e404]
+          - paragraph [ref=e405]: This program tests double-click prevention on delete button.
+          - generic [ref=e406]:
+            - generic [ref=e407]: $99.99
+            - generic [ref=e408]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e409]
+      - generic [ref=e410] [cursor=pointer]:
+        - img [ref=e413]
+        - generic [ref=e415]:
+          - heading "Feature 153 Test Program 1769363502443" [level=3] [ref=e416]
+          - paragraph [ref=e417]: Test program for duplicate enrollment prevention
+          - generic [ref=e418]:
+            - generic [ref=e419]: $0
+            - generic [ref=e420]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e421]
+      - generic [ref=e422] [cursor=pointer]:
+        - img [ref=e425]
+        - generic [ref=e427]:
+          - heading "Feature 154 Test Program" [level=3] [ref=e428]
+          - paragraph [ref=e429]: Test program for idempotent lesson complete feature
+          - generic [ref=e430]:
+            - generic [ref=e431]: $0
+            - generic [ref=e432]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e433]
+      - generic [ref=e434] [cursor=pointer]:
+        - generic [ref=e435]:
+          - img [ref=e437]
+          - generic [ref=e439]: Featured
+        - generic [ref=e440]:
+          - 'heading "Jenkins Training Program #2" [level=3] [ref=e441]'
+          - paragraph [ref=e442]: Master the fundamentals of Jenkins with hands-on projects
+          - list [ref=e443]:
+            - listitem [ref=e444]:
+              - img [ref=e445]
+              - text: Video lectures
+            - listitem [ref=e447]:
+              - img [ref=e448]
+              - text: Hands-on projects
+            - listitem [ref=e450]:
+              - img [ref=e451]
+              - text: Certificate of completion
+          - generic [ref=e453]:
+            - generic [ref=e454]: $526.5
+            - generic [ref=e455]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e456]
+      - generic [ref=e457] [cursor=pointer]:
+        - generic [ref=e458]:
+          - img [ref=e460]
+          - generic [ref=e462]: Featured
+        - generic [ref=e463]:
+          - 'heading "C++ Training Program #3" [level=3] [ref=e464]'
+          - paragraph [ref=e465]: Advanced C++ concepts and best practices
+          - list [ref=e466]:
+            - listitem [ref=e467]:
+              - img [ref=e468]
+              - text: Live sessions
+            - listitem [ref=e470]:
+              - img [ref=e471]
+              - text: Assignments
+            - listitem [ref=e473]:
+              - img [ref=e474]
+              - text: Mentorship
+          - generic [ref=e476]:
+            - generic [ref=e477]: $337.63
+            - generic [ref=e478]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e479]
+      - generic [ref=e480] [cursor=pointer]:
+        - generic [ref=e481]:
+          - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e482]
+          - generic [ref=e483]: Featured
+        - generic [ref=e484]:
+          - heading "Full-Stack Web Development - FEATURE_138_TEST" [level=3] [ref=e485]
+          - paragraph [ref=e486]: A comprehensive program to test accordion state persistence. Learn modern web development with Next.js, React, TypeScript, and PostgreSQL.
+          - list [ref=e487]:
+            - listitem [ref=e488]:
+              - img [ref=e489]
+              - text: 50+ hours of video content
+            - listitem [ref=e491]:
+              - img [ref=e492]
+              - text: Hands-on projects
+            - listitem [ref=e494]:
+              - img [ref=e495]
+              - text: Source code access
+          - generic [ref=e497]:
+            - generic [ref=e498]: $299
+            - generic [ref=e499]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e500]
+      - generic [ref=e501] [cursor=pointer]:
+        - img [ref=e504]
+        - generic [ref=e506]:
+          - heading "FEATURE_226_TIMEZONE_TEST" [level=3] [ref=e507]
+          - paragraph [ref=e508]: "Test program for timezone feature #226"
+          - generic [ref=e509]:
+            - generic [ref=e510]: $99.99
+            - generic [ref=e511]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e512]
+      - generic [ref=e513] [cursor=pointer]:
+        - img "FEATURE_231_VERIFIED - Certificate Date 1769403888519" [ref=e515]
+        - generic [ref=e516]:
+          - heading "FEATURE_231_VERIFIED - Certificate Date 1769403888519" [level=3] [ref=e517]
+          - paragraph [ref=e518]: Test program for certificate date verification
+          - list [ref=e519]:
+            - listitem [ref=e520]:
+              - img [ref=e521]
+              - text: Test course
+          - generic [ref=e523]:
+            - generic [ref=e524]: $99.99
+            - generic [ref=e525]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e526]
+      - generic [ref=e527] [cursor=pointer]:
+        - img [ref=e530]
+        - generic [ref=e532]:
+          - heading "Full-Stack Web Development - FEATURE_142_TEST" [level=3] [ref=e533]
+          - paragraph [ref=e534]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e535]:
+            - listitem [ref=e536]:
+              - img [ref=e537]
+              - text: 40+ hours of video
+            - listitem [ref=e539]:
+              - img [ref=e540]
+              - text: 10 projects
+            - listitem [ref=e542]:
+              - img [ref=e543]
+              - text: Certificate
+          - generic [ref=e545]:
+            - generic [ref=e546]: $199.99
+            - generic [ref=e547]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e548]
+      - generic [ref=e549] [cursor=pointer]:
+        - img [ref=e552]
+        - generic [ref=e554]:
+          - heading "Feature 236 Test Program" [level=3] [ref=e555]
+          - paragraph [ref=e556]: Program for testing concurrent lesson completion
+          - generic [ref=e557]:
+            - generic [ref=e558]: $99
+            - generic [ref=e559]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e560]
+      - generic [ref=e561] [cursor=pointer]:
+        - img [ref=e564]
+        - generic [ref=e566]:
+          - heading "Test Program for Feature 243" [level=3] [ref=e567]
+          - paragraph [ref=e568]: A test program for testing application approval race conditions
+          - generic [ref=e569]:
+            - generic [ref=e570]: $999
+            - generic [ref=e571]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e572]
+      - generic [ref=e573] [cursor=pointer]:
+        - img [ref=e576]
+        - generic [ref=e578]:
+          - heading "TEST_244_Program - SAVED" [level=3] [ref=e579]
+          - paragraph [ref=e580]: "Test program for cohort capacity race condition feature #244"
+          - generic [ref=e581]:
+            - generic [ref=e582]: $0
+            - generic [ref=e583]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e584]
+      - generic [ref=e585] [cursor=pointer]:
+        - generic [ref=e586]:
+          - img [ref=e588]
+          - generic [ref=e590]: Featured
+        - generic [ref=e591]:
+          - 'heading "REST API Training Program #4" [level=3] [ref=e592]'
+          - paragraph [ref=e593]: Complete REST API developer course with certification
+          - list [ref=e594]:
+            - listitem [ref=e595]:
+              - img [ref=e596]
+              - text: Live sessions
+            - listitem [ref=e598]:
+              - img [ref=e599]
+              - text: Assignments
+            - listitem [ref=e601]:
+              - img [ref=e602]
+              - text: Mentorship
+          - generic [ref=e604]:
+            - generic [ref=e605]: $191.89
+            - generic [ref=e606]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e607]
+      - generic [ref=e608] [cursor=pointer]:
+        - generic [ref=e609]:
+          - img [ref=e611]
+          - generic [ref=e613]: Featured
+        - generic [ref=e614]:
+          - 'heading "Cybersecurity Training Program #5" [level=3] [ref=e615]'
+          - paragraph [ref=e616]: Master the fundamentals of Cybersecurity with hands-on projects
+          - list [ref=e617]:
+            - listitem [ref=e618]:
+              - img [ref=e619]
+              - text: Interactive exercises
+            - listitem [ref=e621]:
+              - img [ref=e622]
+              - text: Quizzes
+            - listitem [ref=e624]:
+              - img [ref=e625]
+              - text: Final project
+          - generic [ref=e627]:
+            - generic [ref=e628]: $279.84
+            - generic [ref=e629]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e630]
+      - generic [ref=e631] [cursor=pointer]:
+        - generic [ref=e632]:
+          - img [ref=e634]
+          - generic [ref=e636]: Featured
+        - generic [ref=e637]:
+          - 'heading "Redis Training Program #6" [level=3] [ref=e638]'
+          - paragraph [ref=e639]: Advanced Redis concepts and best practices
+          - list [ref=e640]:
+            - listitem [ref=e641]:
+              - img [ref=e642]
+              - text: Comprehensive curriculum
+            - listitem [ref=e644]:
+              - img [ref=e645]
+              - text: Practice tests
+            - listitem [ref=e647]:
+              - img [ref=e648]
+              - text: Code reviews
+          - generic [ref=e650]:
+            - generic [ref=e651]: $576.3
+            - generic [ref=e652]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e653]
+      - generic [ref=e654] [cursor=pointer]:
+        - generic [ref=e655]:
+          - img [ref=e657]
+          - generic [ref=e659]: Featured
+        - generic [ref=e660]:
+          - 'heading "Dart Training Program #7" [level=3] [ref=e661]'
+          - paragraph [ref=e662]: Comprehensive Dart training for beginners and professionals
+          - list [ref=e663]:
+            - listitem [ref=e664]:
+              - img [ref=e665]
+              - text: Live sessions
+            - listitem [ref=e667]:
+              - img [ref=e668]
+              - text: Assignments
+            - listitem [ref=e670]:
+              - img [ref=e671]
+              - text: Mentorship
+          - generic [ref=e673]:
+            - generic [ref=e674]: $409.07
+            - generic [ref=e675]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e676]
+      - generic [ref=e677] [cursor=pointer]:
+        - generic [ref=e678]:
+          - img [ref=e680]
+          - generic [ref=e682]: Featured
+        - generic [ref=e683]:
+          - 'heading "MongoDB Training Program #8" [level=3] [ref=e684]'
+          - paragraph [ref=e685]: Build production-ready applications with MongoDB
+          - list [ref=e686]:
+            - listitem [ref=e687]:
+              - img [ref=e688]
+              - text: Self-paced learning
+            - listitem [ref=e690]:
+              - img [ref=e691]
+              - text: Downloadable resources
+            - listitem [ref=e693]:
+              - img [ref=e694]
+              - text: Mobile access
+          - generic [ref=e696]:
+            - generic [ref=e697]: $429.36
+            - generic [ref=e698]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e699]
+      - generic [ref=e700] [cursor=pointer]:
+        - generic [ref=e701]:
+          - img [ref=e703]
+          - generic [ref=e705]: Featured
+        - generic [ref=e706]:
+          - 'heading "React Training Program #9" [level=3] [ref=e707]'
+          - paragraph [ref=e708]: Complete React developer course with certification
+          - list [ref=e709]:
+            - listitem [ref=e710]:
+              - img [ref=e711]
+              - text: Self-paced learning
+            - listitem [ref=e713]:
+              - img [ref=e714]
+              - text: Downloadable resources
+            - listitem [ref=e716]:
+              - img [ref=e717]
+              - text: Mobile access
+          - generic [ref=e719]:
+            - generic [ref=e720]: $175.2
+            - generic [ref=e721]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e722]
+      - generic [ref=e723] [cursor=pointer]:
+        - generic [ref=e724]:
+          - img [ref=e726]
+          - generic [ref=e728]: Featured
+        - generic [ref=e729]:
+          - 'heading "Machine Learning Training Program #10" [level=3] [ref=e730]'
+          - paragraph [ref=e731]: Comprehensive Machine Learning training for beginners and professionals
+          - list [ref=e732]:
+            - listitem [ref=e733]:
+              - img [ref=e734]
+              - text: Comprehensive curriculum
+            - listitem [ref=e736]:
+              - img [ref=e737]
+              - text: Practice tests
+            - listitem [ref=e739]:
+              - img [ref=e740]
+              - text: Code reviews
+          - generic [ref=e742]:
+            - generic [ref=e743]: $125.77
+            - generic [ref=e744]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e745]
+      - generic [ref=e746] [cursor=pointer]:
+        - img [ref=e749]
+        - generic [ref=e751]:
+          - 'heading "Terraform Training Program #11" [level=3] [ref=e752]'
+          - paragraph [ref=e753]: Comprehensive Terraform training for beginners and professionals
+          - list [ref=e754]:
+            - listitem [ref=e755]:
+              - img [ref=e756]
+              - text: Live sessions
+            - listitem [ref=e758]:
+              - img [ref=e759]
+              - text: Assignments
+            - listitem [ref=e761]:
+              - img [ref=e762]
+              - text: Mentorship
+          - generic [ref=e764]:
+            - generic [ref=e765]: $447.77
+            - generic [ref=e766]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e767]
+      - generic [ref=e768] [cursor=pointer]:
+        - img [ref=e771]
+        - generic [ref=e773]:
+          - 'heading "Cybersecurity Training Program #12" [level=3] [ref=e774]'
+          - paragraph [ref=e775]: Deep dive into Cybersecurity architecture and design patterns
+          - list [ref=e776]:
+            - listitem [ref=e777]:
+              - img [ref=e778]
+              - text: Video lectures
+            - listitem [ref=e780]:
+              - img [ref=e781]
+              - text: Hands-on projects
+            - listitem [ref=e783]:
+              - img [ref=e784]
+              - text: Certificate of completion
+          - generic [ref=e786]:
+            - generic [ref=e787]: $164.45
+            - generic [ref=e788]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e789]
+      - generic [ref=e790] [cursor=pointer]:
+        - img [ref=e793]
+        - generic [ref=e795]:
+          - 'heading "Vue Training Program #13" [level=3] [ref=e796]'
+          - paragraph [ref=e797]: Learn Vue from industry experts with real-world examples
+          - list [ref=e798]:
+            - listitem [ref=e799]:
+              - img [ref=e800]
+              - text: Comprehensive curriculum
+            - listitem [ref=e802]:
+              - img [ref=e803]
+              - text: Practice tests
+            - listitem [ref=e805]:
+              - img [ref=e806]
+              - text: Code reviews
+          - generic [ref=e808]:
+            - generic [ref=e809]: $547.85
+            - generic [ref=e810]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e811]
+      - generic [ref=e812] [cursor=pointer]:
+        - img [ref=e815]
+        - generic [ref=e817]:
+          - 'heading "Ansible Training Program #14" [level=3] [ref=e818]'
+          - paragraph [ref=e819]: Master the fundamentals of Ansible with hands-on projects
+          - list [ref=e820]:
+            - listitem [ref=e821]:
+              - img [ref=e822]
+              - text: Self-paced learning
+            - listitem [ref=e824]:
+              - img [ref=e825]
+              - text: Downloadable resources
+            - listitem [ref=e827]:
+              - img [ref=e828]
+              - text: Mobile access
+          - generic [ref=e830]:
+            - generic [ref=e831]: $541.02
+            - generic [ref=e832]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e833]
+      - generic [ref=e834] [cursor=pointer]:
+        - img [ref=e837]
+        - generic [ref=e839]:
+          - 'heading "Machine Learning Training Program #15" [level=3] [ref=e840]'
+          - paragraph [ref=e841]: Comprehensive Machine Learning training for beginners and professionals
+          - list [ref=e842]:
+            - listitem [ref=e843]:
+              - img [ref=e844]
+              - text: Comprehensive curriculum
+            - listitem [ref=e846]:
+              - img [ref=e847]
+              - text: Practice tests
+            - listitem [ref=e849]:
+              - img [ref=e850]
+              - text: Code reviews
+          - generic [ref=e852]:
+            - generic [ref=e853]: $346.87
+            - generic [ref=e854]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e855]
+      - generic [ref=e856] [cursor=pointer]:
+        - img [ref=e859]
+        - generic [ref=e861]:
+          - 'heading "TypeScript Training Program #16" [level=3] [ref=e862]'
+          - paragraph [ref=e863]: Master the fundamentals of TypeScript with hands-on projects
+          - list [ref=e864]:
+            - listitem [ref=e865]:
+              - img [ref=e866]
+              - text: Self-paced learning
+            - listitem [ref=e868]:
+              - img [ref=e869]
+              - text: Downloadable resources
+            - listitem [ref=e871]:
+              - img [ref=e872]
+              - text: Mobile access
+          - generic [ref=e874]:
+            - generic [ref=e875]: $246.5
+            - generic [ref=e876]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e877]
+      - generic [ref=e878] [cursor=pointer]:
+        - img [ref=e881]
+        - generic [ref=e883]:
+          - 'heading "Kotlin Training Program #17" [level=3] [ref=e884]'
+          - paragraph [ref=e885]: Master the fundamentals of Kotlin with hands-on projects
+          - list [ref=e886]:
+            - listitem [ref=e887]:
+              - img [ref=e888]
+              - text: Video lectures
+            - listitem [ref=e890]:
+              - img [ref=e891]
+              - text: Hands-on projects
+            - listitem [ref=e893]:
+              - img [ref=e894]
+              - text: Certificate of completion
+          - generic [ref=e896]:
+            - generic [ref=e897]: $198.31
+            - generic [ref=e898]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e899]
+      - generic [ref=e900] [cursor=pointer]:
+        - img [ref=e903]
+        - generic [ref=e905]:
+          - 'heading "Vue Training Program #18" [level=3] [ref=e906]'
+          - paragraph [ref=e907]: Master the fundamentals of Vue with hands-on projects
+          - list [ref=e908]:
+            - listitem [ref=e909]:
+              - img [ref=e910]
+              - text: Video lectures
+            - listitem [ref=e912]:
+              - img [ref=e913]
+              - text: Hands-on projects
+            - listitem [ref=e915]:
+              - img [ref=e916]
+              - text: Certificate of completion
+          - generic [ref=e918]:
+            - generic [ref=e919]: $523.76
+            - generic [ref=e920]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e921]
+      - generic [ref=e922] [cursor=pointer]:
+        - img [ref=e925]
+        - generic [ref=e927]:
+          - 'heading "Dart Training Program #19" [level=3] [ref=e928]'
+          - paragraph [ref=e929]: Master the fundamentals of Dart with hands-on projects
+          - list [ref=e930]:
+            - listitem [ref=e931]:
+              - img [ref=e932]
+              - text: Live sessions
+            - listitem [ref=e934]:
+              - img [ref=e935]
+              - text: Assignments
+            - listitem [ref=e937]:
+              - img [ref=e938]
+              - text: Mentorship
+          - generic [ref=e940]:
+            - generic [ref=e941]: $418.53
+            - generic [ref=e942]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e943]
+      - generic [ref=e944] [cursor=pointer]:
+        - img [ref=e947]
+        - generic [ref=e949]:
+          - 'heading "Python Training Program #20" [level=3] [ref=e950]'
+          - paragraph [ref=e951]: Advanced Python concepts and best practices
+          - list [ref=e952]:
+            - listitem [ref=e953]:
+              - img [ref=e954]
+              - text: Comprehensive curriculum
+            - listitem [ref=e956]:
+              - img [ref=e957]
+              - text: Practice tests
+            - listitem [ref=e959]:
+              - img [ref=e960]
+              - text: Code reviews
+          - generic [ref=e962]:
+            - generic [ref=e963]: $166.08
+            - generic [ref=e964]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e965]
+      - generic [ref=e966] [cursor=pointer]:
+        - img [ref=e969]
+        - generic [ref=e971]:
+          - 'heading "Go Training Program #21" [level=3] [ref=e972]'
+          - paragraph [ref=e973]: Advanced Go concepts and best practices
+          - list [ref=e974]:
+            - listitem [ref=e975]:
+              - img [ref=e976]
+              - text: Live sessions
+            - listitem [ref=e978]:
+              - img [ref=e979]
+              - text: Assignments
+            - listitem [ref=e981]:
+              - img [ref=e982]
+              - text: Mentorship
+          - generic [ref=e984]:
+            - generic [ref=e985]: $372.14
+            - generic [ref=e986]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e987]
+      - generic [ref=e988] [cursor=pointer]:
+        - img [ref=e991]
+        - generic [ref=e993]:
+          - 'heading "JavaScript Training Program #22" [level=3] [ref=e994]'
+          - paragraph [ref=e995]: Build production-ready applications with JavaScript
+          - list [ref=e996]:
+            - listitem [ref=e997]:
+              - img [ref=e998]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1000]:
+              - img [ref=e1001]
+              - text: Practice tests
+            - listitem [ref=e1003]:
+              - img [ref=e1004]
+              - text: Code reviews
+          - generic [ref=e1006]:
+            - generic [ref=e1007]: $346.44
+            - generic [ref=e1008]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1009]
+      - generic [ref=e1010] [cursor=pointer]:
+        - img [ref=e1013]
+        - generic [ref=e1015]:
+          - 'heading "Docker Training Program #23" [level=3] [ref=e1016]'
+          - paragraph [ref=e1017]: Learn Docker from industry experts with real-world examples
+          - list [ref=e1018]:
+            - listitem [ref=e1019]:
+              - img [ref=e1020]
+              - text: Self-paced learning
+            - listitem [ref=e1022]:
+              - img [ref=e1023]
+              - text: Downloadable resources
+            - listitem [ref=e1025]:
+              - img [ref=e1026]
+              - text: Mobile access
+          - generic [ref=e1028]:
+            - generic [ref=e1029]: $415.6
+            - generic [ref=e1030]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1031]
+      - generic [ref=e1032] [cursor=pointer]:
+        - img [ref=e1035]
+        - generic [ref=e1037]:
+          - 'heading "GCP Training Program #24" [level=3] [ref=e1038]'
+          - paragraph [ref=e1039]: Advanced GCP concepts and best practices
+          - list [ref=e1040]:
+            - listitem [ref=e1041]:
+              - img [ref=e1042]
+              - text: Self-paced learning
+            - listitem [ref=e1044]:
+              - img [ref=e1045]
+              - text: Downloadable resources
+            - listitem [ref=e1047]:
+              - img [ref=e1048]
+              - text: Mobile access
+          - generic [ref=e1050]:
+            - generic [ref=e1051]: $530.62
+            - generic [ref=e1052]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1053]
+      - generic [ref=e1054] [cursor=pointer]:
+        - img [ref=e1057]
+        - generic [ref=e1059]:
+          - 'heading "Dart Training Program #25" [level=3] [ref=e1060]'
+          - paragraph [ref=e1061]: Comprehensive Dart training for beginners and professionals
+          - list [ref=e1062]:
+            - listitem [ref=e1063]:
+              - img [ref=e1064]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1066]:
+              - img [ref=e1067]
+              - text: Practice tests
+            - listitem [ref=e1069]:
+              - img [ref=e1070]
+              - text: Code reviews
+          - generic [ref=e1072]:
+            - generic [ref=e1073]: $361.41
+            - generic [ref=e1074]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1075]
+      - generic [ref=e1076] [cursor=pointer]:
+        - img [ref=e1079]
+        - generic [ref=e1081]:
+          - 'heading "Angular Training Program #26" [level=3] [ref=e1082]'
+          - paragraph [ref=e1083]: Build production-ready applications with Angular
+          - list [ref=e1084]:
+            - listitem [ref=e1085]:
+              - img [ref=e1086]
+              - text: Video lectures
+            - listitem [ref=e1088]:
+              - img [ref=e1089]
+              - text: Hands-on projects
+            - listitem [ref=e1091]:
+              - img [ref=e1092]
+              - text: Certificate of completion
+          - generic [ref=e1094]:
+            - generic [ref=e1095]: $364.36
+            - generic [ref=e1096]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1097]
+      - generic [ref=e1098] [cursor=pointer]:
+        - img [ref=e1101]
+        - generic [ref=e1103]:
+          - 'heading "Kubernetes Training Program #27" [level=3] [ref=e1104]'
+          - paragraph [ref=e1105]: Complete Kubernetes developer course with certification
+          - list [ref=e1106]:
+            - listitem [ref=e1107]:
+              - img [ref=e1108]
+              - text: Interactive exercises
+            - listitem [ref=e1110]:
+              - img [ref=e1111]
+              - text: Quizzes
+            - listitem [ref=e1113]:
+              - img [ref=e1114]
+              - text: Final project
+          - generic [ref=e1116]:
+            - generic [ref=e1117]: $541.3
+            - generic [ref=e1118]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1119]
+      - generic [ref=e1120] [cursor=pointer]:
+        - img [ref=e1123]
+        - generic [ref=e1125]:
+          - 'heading "Linux Training Program #28" [level=3] [ref=e1126]'
+          - paragraph [ref=e1127]: Complete Linux developer course with certification
+          - list [ref=e1128]:
+            - listitem [ref=e1129]:
+              - img [ref=e1130]
+              - text: Self-paced learning
+            - listitem [ref=e1132]:
+              - img [ref=e1133]
+              - text: Downloadable resources
+            - listitem [ref=e1135]:
+              - img [ref=e1136]
+              - text: Mobile access
+          - generic [ref=e1138]:
+            - generic [ref=e1139]: $419.98
+            - generic [ref=e1140]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1141]
+      - generic [ref=e1142] [cursor=pointer]:
+        - img [ref=e1145]
+        - generic [ref=e1147]:
+          - 'heading "Kubernetes Training Program #29" [level=3] [ref=e1148]'
+          - paragraph [ref=e1149]: Deep dive into Kubernetes architecture and design patterns
+          - list [ref=e1150]:
+            - listitem [ref=e1151]:
+              - img [ref=e1152]
+              - text: Live sessions
+            - listitem [ref=e1154]:
+              - img [ref=e1155]
+              - text: Assignments
+            - listitem [ref=e1157]:
+              - img [ref=e1158]
+              - text: Mentorship
+          - generic [ref=e1160]:
+            - generic [ref=e1161]: $233.83
+            - generic [ref=e1162]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1163]
+      - generic [ref=e1164] [cursor=pointer]:
+        - img [ref=e1167]
+        - generic [ref=e1169]:
+          - 'heading "Node.js Training Program #30" [level=3] [ref=e1170]'
+          - paragraph [ref=e1171]: Deep dive into Node.js architecture and design patterns
+          - list [ref=e1172]:
+            - listitem [ref=e1173]:
+              - img [ref=e1174]
+              - text: Video lectures
+            - listitem [ref=e1176]:
+              - img [ref=e1177]
+              - text: Hands-on projects
+            - listitem [ref=e1179]:
+              - img [ref=e1180]
+              - text: Certificate of completion
+          - generic [ref=e1182]:
+            - generic [ref=e1183]: $360.81
+            - generic [ref=e1184]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1185]
+      - generic [ref=e1186] [cursor=pointer]:
+        - img [ref=e1189]
+        - generic [ref=e1191]:
+          - 'heading "Kubernetes Training Program #31" [level=3] [ref=e1192]'
+          - paragraph [ref=e1193]: Learn Kubernetes from industry experts with real-world examples
+          - list [ref=e1194]:
+            - listitem [ref=e1195]:
+              - img [ref=e1196]
+              - text: Interactive exercises
+            - listitem [ref=e1198]:
+              - img [ref=e1199]
+              - text: Quizzes
+            - listitem [ref=e1201]:
+              - img [ref=e1202]
+              - text: Final project
+          - generic [ref=e1204]:
+            - generic [ref=e1205]: $120.4
+            - generic [ref=e1206]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1207]
+      - generic [ref=e1208] [cursor=pointer]:
+        - img [ref=e1211]
+        - generic [ref=e1213]:
+          - 'heading "DevOps Training Program #32" [level=3] [ref=e1214]'
+          - paragraph [ref=e1215]: Advanced DevOps concepts and best practices
+          - list [ref=e1216]:
+            - listitem [ref=e1217]:
+              - img [ref=e1218]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1220]:
+              - img [ref=e1221]
+              - text: Practice tests
+            - listitem [ref=e1223]:
+              - img [ref=e1224]
+              - text: Code reviews
+          - generic [ref=e1226]:
+            - generic [ref=e1227]: $424.13
+            - generic [ref=e1228]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1229]
+      - generic [ref=e1230] [cursor=pointer]:
+        - img [ref=e1233]
+        - generic [ref=e1235]:
+          - 'heading "Terraform Training Program #33" [level=3] [ref=e1236]'
+          - paragraph [ref=e1237]: Deep dive into Terraform architecture and design patterns
+          - list [ref=e1238]:
+            - listitem [ref=e1239]:
+              - img [ref=e1240]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1242]:
+              - img [ref=e1243]
+              - text: Practice tests
+            - listitem [ref=e1245]:
+              - img [ref=e1246]
+              - text: Code reviews
+          - generic [ref=e1248]:
+            - generic [ref=e1249]: $421.69
+            - generic [ref=e1250]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1251]
+      - generic [ref=e1252] [cursor=pointer]:
+        - img [ref=e1255]
+        - generic [ref=e1257]:
+          - 'heading "Data Science Training Program #34" [level=3] [ref=e1258]'
+          - paragraph [ref=e1259]: Master the fundamentals of Data Science with hands-on projects
+          - list [ref=e1260]:
+            - listitem [ref=e1261]:
+              - img [ref=e1262]
+              - text: Live sessions
+            - listitem [ref=e1264]:
+              - img [ref=e1265]
+              - text: Assignments
+            - listitem [ref=e1267]:
+              - img [ref=e1268]
+              - text: Mentorship
+          - generic [ref=e1270]:
+            - generic [ref=e1271]: $472.67
+            - generic [ref=e1272]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1273]
+      - generic [ref=e1274] [cursor=pointer]:
+        - img [ref=e1277]
+        - generic [ref=e1279]:
+          - 'heading "GraphQL Training Program #35" [level=3] [ref=e1280]'
+          - paragraph [ref=e1281]: Master the fundamentals of GraphQL with hands-on projects
+          - list [ref=e1282]:
+            - listitem [ref=e1283]:
+              - img [ref=e1284]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1286]:
+              - img [ref=e1287]
+              - text: Practice tests
+            - listitem [ref=e1289]:
+              - img [ref=e1290]
+              - text: Code reviews
+          - generic [ref=e1292]:
+            - generic [ref=e1293]: $119.46
+            - generic [ref=e1294]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1295]
+      - generic [ref=e1296] [cursor=pointer]:
+        - img [ref=e1299]
+        - generic [ref=e1301]:
+          - 'heading "Kotlin Training Program #36" [level=3] [ref=e1302]'
+          - paragraph [ref=e1303]: Master the fundamentals of Kotlin with hands-on projects
+          - list [ref=e1304]:
+            - listitem [ref=e1305]:
+              - img [ref=e1306]
+              - text: Live sessions
+            - listitem [ref=e1308]:
+              - img [ref=e1309]
+              - text: Assignments
+            - listitem [ref=e1311]:
+              - img [ref=e1312]
+              - text: Mentorship
+          - generic [ref=e1314]:
+            - generic [ref=e1315]: $181.12
+            - generic [ref=e1316]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1317]
+      - generic [ref=e1318] [cursor=pointer]:
+        - img [ref=e1321]
+        - generic [ref=e1323]:
+          - 'heading "MongoDB Training Program #37" [level=3] [ref=e1324]'
+          - paragraph [ref=e1325]: Build production-ready applications with MongoDB
+          - list [ref=e1326]:
+            - listitem [ref=e1327]:
+              - img [ref=e1328]
+              - text: Live sessions
+            - listitem [ref=e1330]:
+              - img [ref=e1331]
+              - text: Assignments
+            - listitem [ref=e1333]:
+              - img [ref=e1334]
+              - text: Mentorship
+          - generic [ref=e1336]:
+            - generic [ref=e1337]: $217
+            - generic [ref=e1338]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1339]
+      - generic [ref=e1340] [cursor=pointer]:
+        - img [ref=e1343]
+        - generic [ref=e1345]:
+          - 'heading "Jenkins Training Program #38" [level=3] [ref=e1346]'
+          - paragraph [ref=e1347]: Advanced Jenkins concepts and best practices
+          - list [ref=e1348]:
+            - listitem [ref=e1349]:
+              - img [ref=e1350]
+              - text: Interactive exercises
+            - listitem [ref=e1352]:
+              - img [ref=e1353]
+              - text: Quizzes
+            - listitem [ref=e1355]:
+              - img [ref=e1356]
+              - text: Final project
+          - generic [ref=e1358]:
+            - generic [ref=e1359]: $311.03
+            - generic [ref=e1360]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1361]
+      - generic [ref=e1362] [cursor=pointer]:
+        - img [ref=e1365]
+        - generic [ref=e1367]:
+          - 'heading "Kubernetes Training Program #39" [level=3] [ref=e1368]'
+          - paragraph [ref=e1369]: Learn Kubernetes from industry experts with real-world examples
+          - list [ref=e1370]:
+            - listitem [ref=e1371]:
+              - img [ref=e1372]
+              - text: Self-paced learning
+            - listitem [ref=e1374]:
+              - img [ref=e1375]
+              - text: Downloadable resources
+            - listitem [ref=e1377]:
+              - img [ref=e1378]
+              - text: Mobile access
+          - generic [ref=e1380]:
+            - generic [ref=e1381]: $250.34
+            - generic [ref=e1382]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1383]
+      - generic [ref=e1384] [cursor=pointer]:
+        - img [ref=e1387]
+        - generic [ref=e1389]:
+          - 'heading "Docker Training Program #40" [level=3] [ref=e1390]'
+          - paragraph [ref=e1391]: Comprehensive Docker training for beginners and professionals
+          - list [ref=e1392]:
+            - listitem [ref=e1393]:
+              - img [ref=e1394]
+              - text: Video lectures
+            - listitem [ref=e1396]:
+              - img [ref=e1397]
+              - text: Hands-on projects
+            - listitem [ref=e1399]:
+              - img [ref=e1400]
+              - text: Certificate of completion
+          - generic [ref=e1402]:
+            - generic [ref=e1403]: $336.66
+            - generic [ref=e1404]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1405]
+      - generic [ref=e1406] [cursor=pointer]:
+        - img [ref=e1409]
+        - generic [ref=e1411]:
+          - 'heading "Linux Training Program #41" [level=3] [ref=e1412]'
+          - paragraph [ref=e1413]: Build production-ready applications with Linux
+          - list [ref=e1414]:
+            - listitem [ref=e1415]:
+              - img [ref=e1416]
+              - text: Live sessions
+            - listitem [ref=e1418]:
+              - img [ref=e1419]
+              - text: Assignments
+            - listitem [ref=e1421]:
+              - img [ref=e1422]
+              - text: Mentorship
+          - generic [ref=e1424]:
+            - generic [ref=e1425]: $182.59
+            - generic [ref=e1426]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1427]
+      - generic [ref=e1428] [cursor=pointer]:
+        - img [ref=e1431]
+        - generic [ref=e1433]:
+          - 'heading "Azure Training Program #42" [level=3] [ref=e1434]'
+          - paragraph [ref=e1435]: Learn Azure from industry experts with real-world examples
+          - list [ref=e1436]:
+            - listitem [ref=e1437]:
+              - img [ref=e1438]
+              - text: Video lectures
+            - listitem [ref=e1440]:
+              - img [ref=e1441]
+              - text: Hands-on projects
+            - listitem [ref=e1443]:
+              - img [ref=e1444]
+              - text: Certificate of completion
+          - generic [ref=e1446]:
+            - generic [ref=e1447]: $130.64
+            - generic [ref=e1448]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1449]
+      - generic [ref=e1450] [cursor=pointer]:
+        - img [ref=e1453]
+        - generic [ref=e1455]:
+          - 'heading "Flutter Training Program #43" [level=3] [ref=e1456]'
+          - paragraph [ref=e1457]: Complete Flutter developer course with certification
+          - list [ref=e1458]:
+            - listitem [ref=e1459]:
+              - img [ref=e1460]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1462]:
+              - img [ref=e1463]
+              - text: Practice tests
+            - listitem [ref=e1465]:
+              - img [ref=e1466]
+              - text: Code reviews
+          - generic [ref=e1468]:
+            - generic [ref=e1469]: $201.54
+            - generic [ref=e1470]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1471]
+      - generic [ref=e1472] [cursor=pointer]:
+        - img [ref=e1475]
+        - generic [ref=e1477]:
+          - 'heading "Machine Learning Training Program #44" [level=3] [ref=e1478]'
+          - paragraph [ref=e1479]: Complete Machine Learning developer course with certification
+          - list [ref=e1480]:
+            - listitem [ref=e1481]:
+              - img [ref=e1482]
+              - text: Live sessions
+            - listitem [ref=e1484]:
+              - img [ref=e1485]
+              - text: Assignments
+            - listitem [ref=e1487]:
+              - img [ref=e1488]
+              - text: Mentorship
+          - generic [ref=e1490]:
+            - generic [ref=e1491]: $495.38
+            - generic [ref=e1492]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1493]
+      - generic [ref=e1494] [cursor=pointer]:
+        - img [ref=e1497]
+        - generic [ref=e1499]:
+          - 'heading "Ansible Training Program #45" [level=3] [ref=e1500]'
+          - paragraph [ref=e1501]: Deep dive into Ansible architecture and design patterns
+          - list [ref=e1502]:
+            - listitem [ref=e1503]:
+              - img [ref=e1504]
+              - text: Live sessions
+            - listitem [ref=e1506]:
+              - img [ref=e1507]
+              - text: Assignments
+            - listitem [ref=e1509]:
+              - img [ref=e1510]
+              - text: Mentorship
+          - generic [ref=e1512]:
+            - generic [ref=e1513]: $175.38
+            - generic [ref=e1514]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1515]
+      - generic [ref=e1516] [cursor=pointer]:
+        - img [ref=e1519]
+        - generic [ref=e1521]:
+          - 'heading "Python Training Program #46" [level=3] [ref=e1522]'
+          - paragraph [ref=e1523]: Deep dive into Python architecture and design patterns
+          - list [ref=e1524]:
+            - listitem [ref=e1525]:
+              - img [ref=e1526]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1528]:
+              - img [ref=e1529]
+              - text: Practice tests
+            - listitem [ref=e1531]:
+              - img [ref=e1532]
+              - text: Code reviews
+          - generic [ref=e1534]:
+            - generic [ref=e1535]: $393.82
+            - generic [ref=e1536]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1537]
+      - generic [ref=e1538] [cursor=pointer]:
+        - img [ref=e1541]
+        - generic [ref=e1543]:
+          - 'heading "Data Science Training Program #47" [level=3] [ref=e1544]'
+          - paragraph [ref=e1545]: Build production-ready applications with Data Science
+          - list [ref=e1546]:
+            - listitem [ref=e1547]:
+              - img [ref=e1548]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1550]:
+              - img [ref=e1551]
+              - text: Practice tests
+            - listitem [ref=e1553]:
+              - img [ref=e1554]
+              - text: Code reviews
+          - generic [ref=e1556]:
+            - generic [ref=e1557]: $186.24
+            - generic [ref=e1558]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1559]
+      - generic [ref=e1560] [cursor=pointer]:
+        - img [ref=e1563]
+        - generic [ref=e1565]:
+          - 'heading "Python Training Program #48" [level=3] [ref=e1566]'
+          - paragraph [ref=e1567]: Complete Python developer course with certification
+          - list [ref=e1568]:
+            - listitem [ref=e1569]:
+              - img [ref=e1570]
+              - text: Live sessions
+            - listitem [ref=e1572]:
+              - img [ref=e1573]
+              - text: Assignments
+            - listitem [ref=e1575]:
+              - img [ref=e1576]
+              - text: Mentorship
+          - generic [ref=e1578]:
+            - generic [ref=e1579]: $288.24
+            - generic [ref=e1580]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1581]
+      - generic [ref=e1582] [cursor=pointer]:
+        - img [ref=e1585]
+        - generic [ref=e1587]:
+          - 'heading "Ruby Training Program #49" [level=3] [ref=e1588]'
+          - paragraph [ref=e1589]: Advanced Ruby concepts and best practices
+          - list [ref=e1590]:
+            - listitem [ref=e1591]:
+              - img [ref=e1592]
+              - text: Self-paced learning
+            - listitem [ref=e1594]:
+              - img [ref=e1595]
+              - text: Downloadable resources
+            - listitem [ref=e1597]:
+              - img [ref=e1598]
+              - text: Mobile access
+          - generic [ref=e1600]:
+            - generic [ref=e1601]: $157.37
+            - generic [ref=e1602]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1603]
+      - generic [ref=e1604] [cursor=pointer]:
+        - img [ref=e1607]
+        - generic [ref=e1609]:
+          - 'heading "Cybersecurity Training Program #50" [level=3] [ref=e1610]'
+          - paragraph [ref=e1611]: Build production-ready applications with Cybersecurity
+          - list [ref=e1612]:
+            - listitem [ref=e1613]:
+              - img [ref=e1614]
+              - text: Self-paced learning
+            - listitem [ref=e1616]:
+              - img [ref=e1617]
+              - text: Downloadable resources
+            - listitem [ref=e1619]:
+              - img [ref=e1620]
+              - text: Mobile access
+          - generic [ref=e1622]:
+            - generic [ref=e1623]: $404
+            - generic [ref=e1624]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1625]
+      - generic [ref=e1626] [cursor=pointer]:
+        - img [ref=e1629]
+        - generic [ref=e1631]:
+          - 'heading "DevOps Training Program #51" [level=3] [ref=e1632]'
+          - paragraph [ref=e1633]: Complete DevOps developer course with certification
+          - list [ref=e1634]:
+            - listitem [ref=e1635]:
+              - img [ref=e1636]
+              - text: Video lectures
+            - listitem [ref=e1638]:
+              - img [ref=e1639]
+              - text: Hands-on projects
+            - listitem [ref=e1641]:
+              - img [ref=e1642]
+              - text: Certificate of completion
+          - generic [ref=e1644]:
+            - generic [ref=e1645]: $349.83
+            - generic [ref=e1646]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1647]
+      - generic [ref=e1648] [cursor=pointer]:
+        - img [ref=e1651]
+        - generic [ref=e1653]:
+          - 'heading "Python Training Program #52" [level=3] [ref=e1654]'
+          - paragraph [ref=e1655]: Deep dive into Python architecture and design patterns
+          - list [ref=e1656]:
+            - listitem [ref=e1657]:
+              - img [ref=e1658]
+              - text: Video lectures
+            - listitem [ref=e1660]:
+              - img [ref=e1661]
+              - text: Hands-on projects
+            - listitem [ref=e1663]:
+              - img [ref=e1664]
+              - text: Certificate of completion
+          - generic [ref=e1666]:
+            - generic [ref=e1667]: $125.17
+            - generic [ref=e1668]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1669]
+      - generic [ref=e1670] [cursor=pointer]:
+        - img [ref=e1673]
+        - generic [ref=e1675]:
+          - 'heading "JavaScript Training Program #53" [level=3] [ref=e1676]'
+          - paragraph [ref=e1677]: Master the fundamentals of JavaScript with hands-on projects
+          - list [ref=e1678]:
+            - listitem [ref=e1679]:
+              - img [ref=e1680]
+              - text: Video lectures
+            - listitem [ref=e1682]:
+              - img [ref=e1683]
+              - text: Hands-on projects
+            - listitem [ref=e1685]:
+              - img [ref=e1686]
+              - text: Certificate of completion
+          - generic [ref=e1688]:
+            - generic [ref=e1689]: $460
+            - generic [ref=e1690]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1691]
+      - generic [ref=e1692] [cursor=pointer]:
+        - img [ref=e1695]
+        - generic [ref=e1697]:
+          - 'heading "Angular Training Program #54" [level=3] [ref=e1698]'
+          - paragraph [ref=e1699]: Advanced Angular concepts and best practices
+          - list [ref=e1700]:
+            - listitem [ref=e1701]:
+              - img [ref=e1702]
+              - text: Video lectures
+            - listitem [ref=e1704]:
+              - img [ref=e1705]
+              - text: Hands-on projects
+            - listitem [ref=e1707]:
+              - img [ref=e1708]
+              - text: Certificate of completion
+          - generic [ref=e1710]:
+            - generic [ref=e1711]: $380.66
+            - generic [ref=e1712]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1713]
+      - generic [ref=e1714] [cursor=pointer]:
+        - img [ref=e1717]
+        - generic [ref=e1719]:
+          - 'heading "Git Training Program #55" [level=3] [ref=e1720]'
+          - paragraph [ref=e1721]: Complete Git developer course with certification
+          - list [ref=e1722]:
+            - listitem [ref=e1723]:
+              - img [ref=e1724]
+              - text: Self-paced learning
+            - listitem [ref=e1726]:
+              - img [ref=e1727]
+              - text: Downloadable resources
+            - listitem [ref=e1729]:
+              - img [ref=e1730]
+              - text: Mobile access
+          - generic [ref=e1732]:
+            - generic [ref=e1733]: $469.42
+            - generic [ref=e1734]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1735]
+      - generic [ref=e1736] [cursor=pointer]:
+        - img [ref=e1739]
+        - generic [ref=e1741]:
+          - 'heading "Ansible Training Program #56" [level=3] [ref=e1742]'
+          - paragraph [ref=e1743]: Build production-ready applications with Ansible
+          - list [ref=e1744]:
+            - listitem [ref=e1745]:
+              - img [ref=e1746]
+              - text: Interactive exercises
+            - listitem [ref=e1748]:
+              - img [ref=e1749]
+              - text: Quizzes
+            - listitem [ref=e1751]:
+              - img [ref=e1752]
+              - text: Final project
+          - generic [ref=e1754]:
+            - generic [ref=e1755]: $415.59
+            - generic [ref=e1756]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1757]
+      - generic [ref=e1758] [cursor=pointer]:
+        - img [ref=e1761]
+        - generic [ref=e1763]:
+          - 'heading "DevOps Training Program #57" [level=3] [ref=e1764]'
+          - paragraph [ref=e1765]: Master the fundamentals of DevOps with hands-on projects
+          - list [ref=e1766]:
+            - listitem [ref=e1767]:
+              - img [ref=e1768]
+              - text: Self-paced learning
+            - listitem [ref=e1770]:
+              - img [ref=e1771]
+              - text: Downloadable resources
+            - listitem [ref=e1773]:
+              - img [ref=e1774]
+              - text: Mobile access
+          - generic [ref=e1776]:
+            - generic [ref=e1777]: $485.99
+            - generic [ref=e1778]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1779]
+      - generic [ref=e1780] [cursor=pointer]:
+        - img [ref=e1783]
+        - generic [ref=e1785]:
+          - 'heading "PostgreSQL Training Program #58" [level=3] [ref=e1786]'
+          - paragraph [ref=e1787]: Learn PostgreSQL from industry experts with real-world examples
+          - list [ref=e1788]:
+            - listitem [ref=e1789]:
+              - img [ref=e1790]
+              - text: Live sessions
+            - listitem [ref=e1792]:
+              - img [ref=e1793]
+              - text: Assignments
+            - listitem [ref=e1795]:
+              - img [ref=e1796]
+              - text: Mentorship
+          - generic [ref=e1798]:
+            - generic [ref=e1799]: $531.72
+            - generic [ref=e1800]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1801]
+      - generic [ref=e1802] [cursor=pointer]:
+        - img [ref=e1805]
+        - generic [ref=e1807]:
+          - 'heading "REST API Training Program #59" [level=3] [ref=e1808]'
+          - paragraph [ref=e1809]: Master the fundamentals of REST API with hands-on projects
+          - list [ref=e1810]:
+            - listitem [ref=e1811]:
+              - img [ref=e1812]
+              - text: Live sessions
+            - listitem [ref=e1814]:
+              - img [ref=e1815]
+              - text: Assignments
+            - listitem [ref=e1817]:
+              - img [ref=e1818]
+              - text: Mentorship
+          - generic [ref=e1820]:
+            - generic [ref=e1821]: $482.07
+            - generic [ref=e1822]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1823]
+      - generic [ref=e1824] [cursor=pointer]:
+        - img [ref=e1827]
+        - generic [ref=e1829]:
+          - 'heading "Jenkins Training Program #60" [level=3] [ref=e1830]'
+          - paragraph [ref=e1831]: Complete Jenkins developer course with certification
+          - list [ref=e1832]:
+            - listitem [ref=e1833]:
+              - img [ref=e1834]
+              - text: Interactive exercises
+            - listitem [ref=e1836]:
+              - img [ref=e1837]
+              - text: Quizzes
+            - listitem [ref=e1839]:
+              - img [ref=e1840]
+              - text: Final project
+          - generic [ref=e1842]:
+            - generic [ref=e1843]: $335.48
+            - generic [ref=e1844]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1845]
+      - generic [ref=e1846] [cursor=pointer]:
+        - img [ref=e1849]
+        - generic [ref=e1851]:
+          - 'heading "MongoDB Training Program #61" [level=3] [ref=e1852]'
+          - paragraph [ref=e1853]: Master the fundamentals of MongoDB with hands-on projects
+          - list [ref=e1854]:
+            - listitem [ref=e1855]:
+              - img [ref=e1856]
+              - text: Video lectures
+            - listitem [ref=e1858]:
+              - img [ref=e1859]
+              - text: Hands-on projects
+            - listitem [ref=e1861]:
+              - img [ref=e1862]
+              - text: Certificate of completion
+          - generic [ref=e1864]:
+            - generic [ref=e1865]: $274.3
+            - generic [ref=e1866]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1867]
+      - generic [ref=e1868] [cursor=pointer]:
+        - img [ref=e1871]
+        - generic [ref=e1873]:
+          - 'heading "Swift Training Program #62" [level=3] [ref=e1874]'
+          - paragraph [ref=e1875]: Comprehensive Swift training for beginners and professionals
+          - list [ref=e1876]:
+            - listitem [ref=e1877]:
+              - img [ref=e1878]
+              - text: Self-paced learning
+            - listitem [ref=e1880]:
+              - img [ref=e1881]
+              - text: Downloadable resources
+            - listitem [ref=e1883]:
+              - img [ref=e1884]
+              - text: Mobile access
+          - generic [ref=e1886]:
+            - generic [ref=e1887]: $161.07
+            - generic [ref=e1888]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1889]
+      - generic [ref=e1890] [cursor=pointer]:
+        - img [ref=e1893]
+        - generic [ref=e1895]:
+          - 'heading "TypeScript Training Program #63" [level=3] [ref=e1896]'
+          - paragraph [ref=e1897]: Complete TypeScript developer course with certification
+          - list [ref=e1898]:
+            - listitem [ref=e1899]:
+              - img [ref=e1900]
+              - text: Interactive exercises
+            - listitem [ref=e1902]:
+              - img [ref=e1903]
+              - text: Quizzes
+            - listitem [ref=e1905]:
+              - img [ref=e1906]
+              - text: Final project
+          - generic [ref=e1908]:
+            - generic [ref=e1909]: $165.96
+            - generic [ref=e1910]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1911]
+      - generic [ref=e1912] [cursor=pointer]:
+        - img [ref=e1915]
+        - generic [ref=e1917]:
+          - 'heading "JavaScript Training Program #64" [level=3] [ref=e1918]'
+          - paragraph [ref=e1919]: Learn JavaScript from industry experts with real-world examples
+          - list [ref=e1920]:
+            - listitem [ref=e1921]:
+              - img [ref=e1922]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1924]:
+              - img [ref=e1925]
+              - text: Practice tests
+            - listitem [ref=e1927]:
+              - img [ref=e1928]
+              - text: Code reviews
+          - generic [ref=e1930]:
+            - generic [ref=e1931]: $424.85
+            - generic [ref=e1932]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1933]
+      - generic [ref=e1934] [cursor=pointer]:
+        - img [ref=e1937]
+        - generic [ref=e1939]:
+          - 'heading "DevOps Training Program #65" [level=3] [ref=e1940]'
+          - paragraph [ref=e1941]: Deep dive into DevOps architecture and design patterns
+          - list [ref=e1942]:
+            - listitem [ref=e1943]:
+              - img [ref=e1944]
+              - text: Live sessions
+            - listitem [ref=e1946]:
+              - img [ref=e1947]
+              - text: Assignments
+            - listitem [ref=e1949]:
+              - img [ref=e1950]
+              - text: Mentorship
+          - generic [ref=e1952]:
+            - generic [ref=e1953]: $239.58
+            - generic [ref=e1954]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1955]
+      - generic [ref=e1956] [cursor=pointer]:
+        - img [ref=e1959]
+        - generic [ref=e1961]:
+          - 'heading "Kubernetes Training Program #66" [level=3] [ref=e1962]'
+          - paragraph [ref=e1963]: Advanced Kubernetes concepts and best practices
+          - list [ref=e1964]:
+            - listitem [ref=e1965]:
+              - img [ref=e1966]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1968]:
+              - img [ref=e1969]
+              - text: Practice tests
+            - listitem [ref=e1971]:
+              - img [ref=e1972]
+              - text: Code reviews
+          - generic [ref=e1974]:
+            - generic [ref=e1975]: $546.67
+            - generic [ref=e1976]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1977]
+      - generic [ref=e1978] [cursor=pointer]:
+        - img [ref=e1981]
+        - generic [ref=e1983]:
+          - 'heading "JavaScript Training Program #67" [level=3] [ref=e1984]'
+          - paragraph [ref=e1985]: Advanced JavaScript concepts and best practices
+          - list [ref=e1986]:
+            - listitem [ref=e1987]:
+              - img [ref=e1988]
+              - text: Comprehensive curriculum
+            - listitem [ref=e1990]:
+              - img [ref=e1991]
+              - text: Practice tests
+            - listitem [ref=e1993]:
+              - img [ref=e1994]
+              - text: Code reviews
+          - generic [ref=e1996]:
+            - generic [ref=e1997]: $369.49
+            - generic [ref=e1998]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e1999]
+      - generic [ref=e2000] [cursor=pointer]:
+        - img [ref=e2003]
+        - generic [ref=e2005]:
+          - 'heading "Linux Training Program #68" [level=3] [ref=e2006]'
+          - paragraph [ref=e2007]: Master the fundamentals of Linux with hands-on projects
+          - list [ref=e2008]:
+            - listitem [ref=e2009]:
+              - img [ref=e2010]
+              - text: Interactive exercises
+            - listitem [ref=e2012]:
+              - img [ref=e2013]
+              - text: Quizzes
+            - listitem [ref=e2015]:
+              - img [ref=e2016]
+              - text: Final project
+          - generic [ref=e2018]:
+            - generic [ref=e2019]: $445.95
+            - generic [ref=e2020]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2021]
+      - generic [ref=e2022] [cursor=pointer]:
+        - img [ref=e2025]
+        - generic [ref=e2027]:
+          - 'heading "Ansible Training Program #69" [level=3] [ref=e2028]'
+          - paragraph [ref=e2029]: Master the fundamentals of Ansible with hands-on projects
+          - list [ref=e2030]:
+            - listitem [ref=e2031]:
+              - img [ref=e2032]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2034]:
+              - img [ref=e2035]
+              - text: Practice tests
+            - listitem [ref=e2037]:
+              - img [ref=e2038]
+              - text: Code reviews
+          - generic [ref=e2040]:
+            - generic [ref=e2041]: $212.53
+            - generic [ref=e2042]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2043]
+      - generic [ref=e2044] [cursor=pointer]:
+        - img [ref=e2047]
+        - generic [ref=e2049]:
+          - 'heading "Node.js Training Program #70" [level=3] [ref=e2050]'
+          - paragraph [ref=e2051]: Comprehensive Node.js training for beginners and professionals
+          - list [ref=e2052]:
+            - listitem [ref=e2053]:
+              - img [ref=e2054]
+              - text: Interactive exercises
+            - listitem [ref=e2056]:
+              - img [ref=e2057]
+              - text: Quizzes
+            - listitem [ref=e2059]:
+              - img [ref=e2060]
+              - text: Final project
+          - generic [ref=e2062]:
+            - generic [ref=e2063]: $551.33
+            - generic [ref=e2064]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2065]
+      - generic [ref=e2066] [cursor=pointer]:
+        - img [ref=e2069]
+        - generic [ref=e2071]:
+          - 'heading "Kubernetes Training Program #71" [level=3] [ref=e2072]'
+          - paragraph [ref=e2073]: Comprehensive Kubernetes training for beginners and professionals
+          - list [ref=e2074]:
+            - listitem [ref=e2075]:
+              - img [ref=e2076]
+              - text: Interactive exercises
+            - listitem [ref=e2078]:
+              - img [ref=e2079]
+              - text: Quizzes
+            - listitem [ref=e2081]:
+              - img [ref=e2082]
+              - text: Final project
+          - generic [ref=e2084]:
+            - generic [ref=e2085]: $438.03
+            - generic [ref=e2086]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2087]
+      - generic [ref=e2088] [cursor=pointer]:
+        - img [ref=e2091]
+        - generic [ref=e2093]:
+          - 'heading "Linux Training Program #72" [level=3] [ref=e2094]'
+          - paragraph [ref=e2095]: Advanced Linux concepts and best practices
+          - list [ref=e2096]:
+            - listitem [ref=e2097]:
+              - img [ref=e2098]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2100]:
+              - img [ref=e2101]
+              - text: Practice tests
+            - listitem [ref=e2103]:
+              - img [ref=e2104]
+              - text: Code reviews
+          - generic [ref=e2106]:
+            - generic [ref=e2107]: $454.38
+            - generic [ref=e2108]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2109]
+      - generic [ref=e2110] [cursor=pointer]:
+        - img [ref=e2113]
+        - generic [ref=e2115]:
+          - 'heading "Java Training Program #73" [level=3] [ref=e2116]'
+          - paragraph [ref=e2117]: Comprehensive Java training for beginners and professionals
+          - list [ref=e2118]:
+            - listitem [ref=e2119]:
+              - img [ref=e2120]
+              - text: Self-paced learning
+            - listitem [ref=e2122]:
+              - img [ref=e2123]
+              - text: Downloadable resources
+            - listitem [ref=e2125]:
+              - img [ref=e2126]
+              - text: Mobile access
+          - generic [ref=e2128]:
+            - generic [ref=e2129]: $397.21
+            - generic [ref=e2130]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2131]
+      - generic [ref=e2132] [cursor=pointer]:
+        - img [ref=e2135]
+        - generic [ref=e2137]:
+          - 'heading "Node.js Training Program #74" [level=3] [ref=e2138]'
+          - paragraph [ref=e2139]: Comprehensive Node.js training for beginners and professionals
+          - list [ref=e2140]:
+            - listitem [ref=e2141]:
+              - img [ref=e2142]
+              - text: Self-paced learning
+            - listitem [ref=e2144]:
+              - img [ref=e2145]
+              - text: Downloadable resources
+            - listitem [ref=e2147]:
+              - img [ref=e2148]
+              - text: Mobile access
+          - generic [ref=e2150]:
+            - generic [ref=e2151]: $136.02
+            - generic [ref=e2152]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2153]
+      - generic [ref=e2154] [cursor=pointer]:
+        - img [ref=e2157]
+        - generic [ref=e2159]:
+          - 'heading "Swift Training Program #75" [level=3] [ref=e2160]'
+          - paragraph [ref=e2161]: Build production-ready applications with Swift
+          - list [ref=e2162]:
+            - listitem [ref=e2163]:
+              - img [ref=e2164]
+              - text: Self-paced learning
+            - listitem [ref=e2166]:
+              - img [ref=e2167]
+              - text: Downloadable resources
+            - listitem [ref=e2169]:
+              - img [ref=e2170]
+              - text: Mobile access
+          - generic [ref=e2172]:
+            - generic [ref=e2173]: $474.53
+            - generic [ref=e2174]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2175]
+      - generic [ref=e2176] [cursor=pointer]:
+        - img [ref=e2179]
+        - generic [ref=e2181]:
+          - 'heading "TypeScript Training Program #76" [level=3] [ref=e2182]'
+          - paragraph [ref=e2183]: Deep dive into TypeScript architecture and design patterns
+          - list [ref=e2184]:
+            - listitem [ref=e2185]:
+              - img [ref=e2186]
+              - text: Self-paced learning
+            - listitem [ref=e2188]:
+              - img [ref=e2189]
+              - text: Downloadable resources
+            - listitem [ref=e2191]:
+              - img [ref=e2192]
+              - text: Mobile access
+          - generic [ref=e2194]:
+            - generic [ref=e2195]: $135.04
+            - generic [ref=e2196]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2197]
+      - generic [ref=e2198] [cursor=pointer]:
+        - img [ref=e2201]
+        - generic [ref=e2203]:
+          - 'heading "TypeScript Training Program #77" [level=3] [ref=e2204]'
+          - paragraph [ref=e2205]: Master the fundamentals of TypeScript with hands-on projects
+          - list [ref=e2206]:
+            - listitem [ref=e2207]:
+              - img [ref=e2208]
+              - text: Video lectures
+            - listitem [ref=e2210]:
+              - img [ref=e2211]
+              - text: Hands-on projects
+            - listitem [ref=e2213]:
+              - img [ref=e2214]
+              - text: Certificate of completion
+          - generic [ref=e2216]:
+            - generic [ref=e2217]: $346.64
+            - generic [ref=e2218]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2219]
+      - generic [ref=e2220] [cursor=pointer]:
+        - img [ref=e2223]
+        - generic [ref=e2225]:
+          - 'heading "C# Training Program #78" [level=3] [ref=e2226]'
+          - paragraph [ref=e2227]: Advanced C# concepts and best practices
+          - list [ref=e2228]:
+            - listitem [ref=e2229]:
+              - img [ref=e2230]
+              - text: Live sessions
+            - listitem [ref=e2232]:
+              - img [ref=e2233]
+              - text: Assignments
+            - listitem [ref=e2235]:
+              - img [ref=e2236]
+              - text: Mentorship
+          - generic [ref=e2238]:
+            - generic [ref=e2239]: $386.45
+            - generic [ref=e2240]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2241]
+      - generic [ref=e2242] [cursor=pointer]:
+        - img [ref=e2245]
+        - generic [ref=e2247]:
+          - 'heading "AWS Training Program #79" [level=3] [ref=e2248]'
+          - paragraph [ref=e2249]: Complete AWS developer course with certification
+          - list [ref=e2250]:
+            - listitem [ref=e2251]:
+              - img [ref=e2252]
+              - text: Live sessions
+            - listitem [ref=e2254]:
+              - img [ref=e2255]
+              - text: Assignments
+            - listitem [ref=e2257]:
+              - img [ref=e2258]
+              - text: Mentorship
+          - generic [ref=e2260]:
+            - generic [ref=e2261]: $179.7
+            - generic [ref=e2262]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2263]
+      - generic [ref=e2264] [cursor=pointer]:
+        - img [ref=e2267]
+        - generic [ref=e2269]:
+          - 'heading "GCP Training Program #80" [level=3] [ref=e2270]'
+          - paragraph [ref=e2271]: Deep dive into GCP architecture and design patterns
+          - list [ref=e2272]:
+            - listitem [ref=e2273]:
+              - img [ref=e2274]
+              - text: Self-paced learning
+            - listitem [ref=e2276]:
+              - img [ref=e2277]
+              - text: Downloadable resources
+            - listitem [ref=e2279]:
+              - img [ref=e2280]
+              - text: Mobile access
+          - generic [ref=e2282]:
+            - generic [ref=e2283]: $285.69
+            - generic [ref=e2284]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2285]
+      - generic [ref=e2286] [cursor=pointer]:
+        - img [ref=e2289]
+        - generic [ref=e2291]:
+          - 'heading "Terraform Training Program #81" [level=3] [ref=e2292]'
+          - paragraph [ref=e2293]: Master the fundamentals of Terraform with hands-on projects
+          - list [ref=e2294]:
+            - listitem [ref=e2295]:
+              - img [ref=e2296]
+              - text: Self-paced learning
+            - listitem [ref=e2298]:
+              - img [ref=e2299]
+              - text: Downloadable resources
+            - listitem [ref=e2301]:
+              - img [ref=e2302]
+              - text: Mobile access
+          - generic [ref=e2304]:
+            - generic [ref=e2305]: $382.95
+            - generic [ref=e2306]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2307]
+      - generic [ref=e2308] [cursor=pointer]:
+        - img [ref=e2311]
+        - generic [ref=e2313]:
+          - 'heading "Terraform Training Program #82" [level=3] [ref=e2314]'
+          - paragraph [ref=e2315]: Advanced Terraform concepts and best practices
+          - list [ref=e2316]:
+            - listitem [ref=e2317]:
+              - img [ref=e2318]
+              - text: Live sessions
+            - listitem [ref=e2320]:
+              - img [ref=e2321]
+              - text: Assignments
+            - listitem [ref=e2323]:
+              - img [ref=e2324]
+              - text: Mentorship
+          - generic [ref=e2326]:
+            - generic [ref=e2327]: $498.85
+            - generic [ref=e2328]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2329]
+      - generic [ref=e2330] [cursor=pointer]:
+        - img [ref=e2333]
+        - generic [ref=e2335]:
+          - 'heading "Docker Training Program #83" [level=3] [ref=e2336]'
+          - paragraph [ref=e2337]: Master the fundamentals of Docker with hands-on projects
+          - list [ref=e2338]:
+            - listitem [ref=e2339]:
+              - img [ref=e2340]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2342]:
+              - img [ref=e2343]
+              - text: Practice tests
+            - listitem [ref=e2345]:
+              - img [ref=e2346]
+              - text: Code reviews
+          - generic [ref=e2348]:
+            - generic [ref=e2349]: $374.48
+            - generic [ref=e2350]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2351]
+      - generic [ref=e2352] [cursor=pointer]:
+        - img [ref=e2355]
+        - generic [ref=e2357]:
+          - 'heading "Kubernetes Training Program #84" [level=3] [ref=e2358]'
+          - paragraph [ref=e2359]: Build production-ready applications with Kubernetes
+          - list [ref=e2360]:
+            - listitem [ref=e2361]:
+              - img [ref=e2362]
+              - text: Video lectures
+            - listitem [ref=e2364]:
+              - img [ref=e2365]
+              - text: Hands-on projects
+            - listitem [ref=e2367]:
+              - img [ref=e2368]
+              - text: Certificate of completion
+          - generic [ref=e2370]:
+            - generic [ref=e2371]: $323.1
+            - generic [ref=e2372]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2373]
+      - generic [ref=e2374] [cursor=pointer]:
+        - img [ref=e2377]
+        - generic [ref=e2379]:
+          - 'heading "Data Science Training Program #85" [level=3] [ref=e2380]'
+          - paragraph [ref=e2381]: Advanced Data Science concepts and best practices
+          - list [ref=e2382]:
+            - listitem [ref=e2383]:
+              - img [ref=e2384]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2386]:
+              - img [ref=e2387]
+              - text: Practice tests
+            - listitem [ref=e2389]:
+              - img [ref=e2390]
+              - text: Code reviews
+          - generic [ref=e2392]:
+            - generic [ref=e2393]: $245.4
+            - generic [ref=e2394]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2395]
+      - generic [ref=e2396] [cursor=pointer]:
+        - img [ref=e2399]
+        - generic [ref=e2401]:
+          - 'heading "REST API Training Program #86" [level=3] [ref=e2402]'
+          - paragraph [ref=e2403]: Deep dive into REST API architecture and design patterns
+          - list [ref=e2404]:
+            - listitem [ref=e2405]:
+              - img [ref=e2406]
+              - text: Interactive exercises
+            - listitem [ref=e2408]:
+              - img [ref=e2409]
+              - text: Quizzes
+            - listitem [ref=e2411]:
+              - img [ref=e2412]
+              - text: Final project
+          - generic [ref=e2414]:
+            - generic [ref=e2415]: $353.89
+            - generic [ref=e2416]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2417]
+      - generic [ref=e2418] [cursor=pointer]:
+        - img [ref=e2421]
+        - generic [ref=e2423]:
+          - 'heading "Terraform Training Program #87" [level=3] [ref=e2424]'
+          - paragraph [ref=e2425]: Deep dive into Terraform architecture and design patterns
+          - list [ref=e2426]:
+            - listitem [ref=e2427]:
+              - img [ref=e2428]
+              - text: Interactive exercises
+            - listitem [ref=e2430]:
+              - img [ref=e2431]
+              - text: Quizzes
+            - listitem [ref=e2433]:
+              - img [ref=e2434]
+              - text: Final project
+          - generic [ref=e2436]:
+            - generic [ref=e2437]: $415.19
+            - generic [ref=e2438]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2439]
+      - generic [ref=e2440] [cursor=pointer]:
+        - img [ref=e2443]
+        - generic [ref=e2445]:
+          - 'heading "Data Science Training Program #88" [level=3] [ref=e2446]'
+          - paragraph [ref=e2447]: Comprehensive Data Science training for beginners and professionals
+          - list [ref=e2448]:
+            - listitem [ref=e2449]:
+              - img [ref=e2450]
+              - text: Live sessions
+            - listitem [ref=e2452]:
+              - img [ref=e2453]
+              - text: Assignments
+            - listitem [ref=e2455]:
+              - img [ref=e2456]
+              - text: Mentorship
+          - generic [ref=e2458]:
+            - generic [ref=e2459]: $319.02
+            - generic [ref=e2460]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2461]
+      - generic [ref=e2462] [cursor=pointer]:
+        - img [ref=e2465]
+        - generic [ref=e2467]:
+          - 'heading "Flutter Training Program #89" [level=3] [ref=e2468]'
+          - paragraph [ref=e2469]: Comprehensive Flutter training for beginners and professionals
+          - list [ref=e2470]:
+            - listitem [ref=e2471]:
+              - img [ref=e2472]
+              - text: Interactive exercises
+            - listitem [ref=e2474]:
+              - img [ref=e2475]
+              - text: Quizzes
+            - listitem [ref=e2477]:
+              - img [ref=e2478]
+              - text: Final project
+          - generic [ref=e2480]:
+            - generic [ref=e2481]: $224.5
+            - generic [ref=e2482]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2483]
+      - generic [ref=e2484] [cursor=pointer]:
+        - img [ref=e2487]
+        - generic [ref=e2489]:
+          - 'heading "Dart Training Program #90" [level=3] [ref=e2490]'
+          - paragraph [ref=e2491]: Comprehensive Dart training for beginners and professionals
+          - list [ref=e2492]:
+            - listitem [ref=e2493]:
+              - img [ref=e2494]
+              - text: Interactive exercises
+            - listitem [ref=e2496]:
+              - img [ref=e2497]
+              - text: Quizzes
+            - listitem [ref=e2499]:
+              - img [ref=e2500]
+              - text: Final project
+          - generic [ref=e2502]:
+            - generic [ref=e2503]: $104.45
+            - generic [ref=e2504]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2505]
+      - generic [ref=e2506] [cursor=pointer]:
+        - img [ref=e2509]
+        - generic [ref=e2511]:
+          - 'heading "JavaScript Training Program #91" [level=3] [ref=e2512]'
+          - paragraph [ref=e2513]: Deep dive into JavaScript architecture and design patterns
+          - list [ref=e2514]:
+            - listitem [ref=e2515]:
+              - img [ref=e2516]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2518]:
+              - img [ref=e2519]
+              - text: Practice tests
+            - listitem [ref=e2521]:
+              - img [ref=e2522]
+              - text: Code reviews
+          - generic [ref=e2524]:
+            - generic [ref=e2525]: $265.52
+            - generic [ref=e2526]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2527]
+      - generic [ref=e2528] [cursor=pointer]:
+        - img [ref=e2531]
+        - generic [ref=e2533]:
+          - 'heading "Docker Training Program #92" [level=3] [ref=e2534]'
+          - paragraph [ref=e2535]: Comprehensive Docker training for beginners and professionals
+          - list [ref=e2536]:
+            - listitem [ref=e2537]:
+              - img [ref=e2538]
+              - text: Self-paced learning
+            - listitem [ref=e2540]:
+              - img [ref=e2541]
+              - text: Downloadable resources
+            - listitem [ref=e2543]:
+              - img [ref=e2544]
+              - text: Mobile access
+          - generic [ref=e2546]:
+            - generic [ref=e2547]: $203.45
+            - generic [ref=e2548]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2549]
+      - generic [ref=e2550] [cursor=pointer]:
+        - img [ref=e2553]
+        - generic [ref=e2555]:
+          - 'heading "Angular Training Program #93" [level=3] [ref=e2556]'
+          - paragraph [ref=e2557]: Build production-ready applications with Angular
+          - list [ref=e2558]:
+            - listitem [ref=e2559]:
+              - img [ref=e2560]
+              - text: Interactive exercises
+            - listitem [ref=e2562]:
+              - img [ref=e2563]
+              - text: Quizzes
+            - listitem [ref=e2565]:
+              - img [ref=e2566]
+              - text: Final project
+          - generic [ref=e2568]:
+            - generic [ref=e2569]: $100.74
+            - generic [ref=e2570]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2571]
+      - generic [ref=e2572] [cursor=pointer]:
+        - img [ref=e2575]
+        - generic [ref=e2577]:
+          - 'heading "Swift Training Program #94" [level=3] [ref=e2578]'
+          - paragraph [ref=e2579]: Master the fundamentals of Swift with hands-on projects
+          - list [ref=e2580]:
+            - listitem [ref=e2581]:
+              - img [ref=e2582]
+              - text: Interactive exercises
+            - listitem [ref=e2584]:
+              - img [ref=e2585]
+              - text: Quizzes
+            - listitem [ref=e2587]:
+              - img [ref=e2588]
+              - text: Final project
+          - generic [ref=e2590]:
+            - generic [ref=e2591]: $190.61
+            - generic [ref=e2592]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2593]
+      - generic [ref=e2594] [cursor=pointer]:
+        - img [ref=e2597]
+        - generic [ref=e2599]:
+          - 'heading "AWS Training Program #95" [level=3] [ref=e2600]'
+          - paragraph [ref=e2601]: Learn AWS from industry experts with real-world examples
+          - list [ref=e2602]:
+            - listitem [ref=e2603]:
+              - img [ref=e2604]
+              - text: Self-paced learning
+            - listitem [ref=e2606]:
+              - img [ref=e2607]
+              - text: Downloadable resources
+            - listitem [ref=e2609]:
+              - img [ref=e2610]
+              - text: Mobile access
+          - generic [ref=e2612]:
+            - generic [ref=e2613]: $143.92
+            - generic [ref=e2614]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2615]
+      - generic [ref=e2616] [cursor=pointer]:
+        - img [ref=e2619]
+        - generic [ref=e2621]:
+          - 'heading "Flutter Training Program #96" [level=3] [ref=e2622]'
+          - paragraph [ref=e2623]: Deep dive into Flutter architecture and design patterns
+          - list [ref=e2624]:
+            - listitem [ref=e2625]:
+              - img [ref=e2626]
+              - text: Comprehensive curriculum
+            - listitem [ref=e2628]:
+              - img [ref=e2629]
+              - text: Practice tests
+            - listitem [ref=e2631]:
+              - img [ref=e2632]
+              - text: Code reviews
+          - generic [ref=e2634]:
+            - generic [ref=e2635]: $492.56
+            - generic [ref=e2636]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2637]
+      - generic [ref=e2638] [cursor=pointer]:
+        - img [ref=e2641]
+        - generic [ref=e2643]:
+          - 'heading "GCP Training Program #97" [level=3] [ref=e2644]'
+          - paragraph [ref=e2645]: Advanced GCP concepts and best practices
+          - list [ref=e2646]:
+            - listitem [ref=e2647]:
+              - img [ref=e2648]
+              - text: Self-paced learning
+            - listitem [ref=e2650]:
+              - img [ref=e2651]
+              - text: Downloadable resources
+            - listitem [ref=e2653]:
+              - img [ref=e2654]
+              - text: Mobile access
+          - generic [ref=e2656]:
+            - generic [ref=e2657]: $562.45
+            - generic [ref=e2658]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2659]
+      - generic [ref=e2660] [cursor=pointer]:
+        - img [ref=e2663]
+        - generic [ref=e2665]:
+          - 'heading "PHP Training Program #98" [level=3] [ref=e2666]'
+          - paragraph [ref=e2667]: Deep dive into PHP architecture and design patterns
+          - list [ref=e2668]:
+            - listitem [ref=e2669]:
+              - img [ref=e2670]
+              - text: Self-paced learning
+            - listitem [ref=e2672]:
+              - img [ref=e2673]
+              - text: Downloadable resources
+            - listitem [ref=e2675]:
+              - img [ref=e2676]
+              - text: Mobile access
+          - generic [ref=e2678]:
+            - generic [ref=e2679]: $594.02
+            - generic [ref=e2680]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2681]
+      - generic [ref=e2682] [cursor=pointer]:
+        - img [ref=e2685]
+        - generic [ref=e2687]:
+          - 'heading "Vue Training Program #99" [level=3] [ref=e2688]'
+          - paragraph [ref=e2689]: Build production-ready applications with Vue
+          - list [ref=e2690]:
+            - listitem [ref=e2691]:
+              - img [ref=e2692]
+              - text: Video lectures
+            - listitem [ref=e2694]:
+              - img [ref=e2695]
+              - text: Hands-on projects
+            - listitem [ref=e2697]:
+              - img [ref=e2698]
+              - text: Certificate of completion
+          - generic [ref=e2700]:
+            - generic [ref=e2701]: $188.59
+            - generic [ref=e2702]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2703]
+      - generic [ref=e2704] [cursor=pointer]:
+        - img [ref=e2707]
+        - generic [ref=e2709]:
+          - 'heading "Machine Learning Training Program #100" [level=3] [ref=e2710]'
+          - paragraph [ref=e2711]: Build production-ready applications with Machine Learning
+          - list [ref=e2712]:
+            - listitem [ref=e2713]:
+              - img [ref=e2714]
+              - text: Live sessions
+            - listitem [ref=e2716]:
+              - img [ref=e2717]
+              - text: Assignments
+            - listitem [ref=e2719]:
+              - img [ref=e2720]
+              - text: Mentorship
+          - generic [ref=e2722]:
+            - generic [ref=e2723]: $132.33
+            - generic [ref=e2724]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e2725]
