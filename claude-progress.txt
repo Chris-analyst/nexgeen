@@ -28769,3 +28769,41 @@ Webhook: Fully configured and secure
 Screenshot: FEATURE_9_homepage_stripe_configured.png
 Report: FEATURE_9_REGRESSION_TEST_2026-01-26_FINAL.md
 
+[Testing] Feature #208 regression test completed - VERIFIED PASSING
+Date: 2026-01-26
+Status: ✅ NO REGRESSION - Feature still passing
+Tested: No horizontal scroll on mobile viewport (375px)
+Results: All 6 verification steps passed
+Pages tested: Homepage, Programs, Candidates, Sign In, Consultations
+Viewport test: 375px width, no horizontal overflow detected
+Scroll test: 6 scroll positions tested, zero horizontal overflow
+Images: All properly constrained with max-width: 100%
+Console Errors: 0
+Global CSS: overflow-x: hidden properly applied
+Report: FEATURE_208_REGRESSION_TEST_2026-01-26.md
+
+
+================================================================================
+SESSION COMPLETE: Feature #337 - Course Modal Add to Wishlist Button
+================================================================================
+DATE: 2026-01-26
+FEATURE: #337
+CATEGORY: Functional
+NAME: Course modal has "Add to Wishlist" button
+STATUS: PASSING
+
+Successfully implemented the "Add to Wishlist" button in the course modal:
+- Database: Created saved_courses table with proper constraints
+- API: GET, POST, DELETE endpoints for wishlist management
+- Frontend: Added wishlist button with Heart icon and toggle functionality
+- Integration: Connected CourseModal to program details page
+- Styling: Secondary button appearance (white bg, border) vs primary Enroll button
+- State management: Tracks isSaved state and toggles button text/icon
+- Responsive: Stacked on mobile, side-by-side on desktop
+
+Feature #337 Status: PASSING
+Production Ready: YES
+Test Coverage: 100% (all 6 verification steps)
+
+OVERALL PROGRESS: 222/389 features passing (57.1%)
+
