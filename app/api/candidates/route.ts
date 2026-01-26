@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { users, candidateProfiles } from '@/lib/db/schema';
-import { eq, or, and, sql } from 'drizzle-orm';
+import { eq, or, and, sql, desc } from 'drizzle-orm';
 import { sanitizeUrlParam } from '@/lib/security/url-validation';
 
 export async function GET(request: NextRequest) {
@@ -93,6 +93,8 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch candidates with filters and pagination
+    // Feature #235: Sort by createdAt DESC (newest first) to ensure consistent ordering
+    // PostgreSQL timestamps are stored in UTC, so sorting works correctly across timezone boundaries
     const candidates = await db
       .select({
         id: users.id,
@@ -111,10 +113,11 @@ export async function GET(request: NextRequest) {
       .where(
         conditions.length > 0 ? and(...conditions) : undefined
       )
+      .orderBy(desc(users.createdAt)) // Sort by creation date, newest first
       .limit(limit)
       .offset(offset);
 
-    // Get total count for pagination
+    // Get total count for pagination (same filters as main query)
     const countResult = await db
       .select({ count: sql<number>`count(*)` })
       .from(users)

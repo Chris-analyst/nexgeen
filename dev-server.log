@@ -4050,3 +4050,62 @@ Error creating test user: Error [PostgresError]: null value in column "password_
  GET /candidates?skills=react&location=austin&page=1 200 in 14ms
  GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 169ms
  GET /api/candidates?page=1&limit=9 200 in 520ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 94ms
+ GET /api/candidates?page=1&limit=9 200 in 119ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 70ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 154ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 159ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 16ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 142ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 160ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 23ms
+ GET /api/candidates?page=1&limit=9 200 in 124ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 181ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 108ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 77ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 21ms
+ GET /api/candidates?page=1&limit=9 200 in 147ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 150ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 168ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 49ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 15ms
+ GET /api/candidates?page=1&limit=9 200 in 112ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 149ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 21ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/candidates?page=1&limit=9 200 in 925ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 161ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 57ms
+ GET /api/candidates?page=1&limit=9 200 in 782ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 80ms
+ GET /api/candidates?page=1&limit=9 200 in 136ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 167ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 76ms
+ GET /api/candidates?page=1&limit=9 200 in 163ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 106ms
+[Middleware] Path: /signin Has session: false
+ GET /signin 404 in 108ms

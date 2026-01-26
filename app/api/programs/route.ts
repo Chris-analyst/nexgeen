@@ -2,12 +2,16 @@ import { NextResponse, NextRequest } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { programs } from '@/lib/db/schema';
 import { verifyToken } from '@/lib/auth/session';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, desc } from 'drizzle-orm';
 import { createHash } from 'crypto';
 
 export async function GET() {
   try {
-    const allPrograms = await db.query.programs.findMany();
+    // Feature #235: Sort programs by createdAt DESC (newest first)
+    // PostgreSQL timestamps are stored in UTC, ensuring correct ordering across timezone boundaries
+    const allPrograms = await db.query.programs.findMany({
+      orderBy: [desc(programs.createdAt)],
+    });
     return NextResponse.json(allPrograms);
   } catch (error) {
     console.error('Failed to fetch programs:', error);
