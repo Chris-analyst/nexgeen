@@ -1,0 +1,54 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 134ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 555ms
+[Middleware] Path: /consultations Has session: false
+ ○ Compiling /consultations ...
+ ✓ Compiled /consultations in 1350ms
+ GET /consultations 200 in 1663ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 223ms
+ GET /courses 200 in 1223ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 354ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 252ms
+ GET /test-thumbnail.jpg 404 in 353ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled in 95ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 63ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 1051ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 44ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 317ms
+ GET /sign-in 200 in 462ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 49ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 63ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 99ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 62ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
