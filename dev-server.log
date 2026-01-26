@@ -15568,3 +15568,8 @@ Timeout duration was set to 1.
  POST /api/candidate-profile 401 in 145ms
  ✓ Compiled /api/test/cleanup-user-241 in 43ms
  GET /api/test/cleanup-user-241?userId=a3fe5dd2-3814-41c3-88b6-3e2dd259e23c 200 in 204ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 165ms
+[Middleware] Path: /pricing Has session: false
+ GET /pricing 200 in 591ms
+ GET /api/user 200 in 9ms
