@@ -118,3 +118,53 @@ Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise 
 [Middleware] Token does not need refresh
  GET /dashboard 200 in 219ms
  GET /api/user 200 in 72ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 116ms
+ GET /sign-up 200 in 189ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: test-doubleclick-149-1769386370341@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QtZG91YmxlY2xpY2stMTQ5LTE3NjkzODYzNzAzNDFAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiJlYjFlZmQzZC1mZjcyLTQxYmItODA2Zi1jMjI2MDgzN2NhZjkiLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5Mzg2MzkxLCJleHAiOjE3Njk0NzI3OTF9.CJm1ZMNp6mXSK1J4u60WsFNU4CXzE6VIW-VOJNKYhqI
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:13:11.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:13:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 165ms
+ POST /sign-up 303 in 454ms
+ GET /api/user 200 in 70ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 68ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:14:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:14:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 167ms
+ POST /sign-in 303 in 378ms
+ GET /api/user 200 in 71ms
