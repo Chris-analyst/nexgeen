@@ -14,6 +14,8 @@ interface CourseCardProps {
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;
+  programDiscountPercentage?: number | null;
+  programDiscountValidUntil?: string | null;
   onViewCourse: (id: string) => void;
 }
 
@@ -34,9 +36,21 @@ export default function CourseCard({
   programTitle,
   programThumbnailUrl,
   programSelfPacedPrice,
+  programDiscountPercentage,
+  programDiscountValidUntil,
   onViewCourse,
 }: CourseCardProps) {
   const price = parseFloat(programSelfPacedPrice);
+
+  // Calculate discounted price if discount is valid
+  const hasValidDiscount = programDiscountPercentage &&
+    programDiscountPercentage > 0 &&
+    (!programDiscountValidUntil || new Date(programDiscountValidUntil) > new Date());
+
+  const originalPrice = price;
+  const discountedPrice = hasValidDiscount
+    ? price * (1 - programDiscountPercentage / 100)
+    : null;
 
   // Helper function to get level badge color
   const getLevelBadgeColor = (level: string) => {
@@ -125,8 +139,24 @@ export default function CourseCard({
         </div>
 
         {/* Price */}
-        <div className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          ${price}
+        <div className="mb-4">
+          {hasValidDiscount && discountedPrice !== null ? (
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg text-gray-500 dark:text-gray-400 line-through">
+                ${originalPrice.toFixed(2)}
+              </span>
+              <span className="text-2xl font-bold text-green-600 dark:text-green-400">
+                ${discountedPrice.toFixed(2)}
+              </span>
+              <span className="text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 px-2 py-1 rounded">
+                Save {programDiscountPercentage}%
+              </span>
+            </div>
+          ) : (
+            <div className="text-2xl font-bold text-gray-900 dark:text-white">
+              ${price.toFixed(2)}
+            </div>
+          )}
         </div>
 
         {/* View Course Button */}

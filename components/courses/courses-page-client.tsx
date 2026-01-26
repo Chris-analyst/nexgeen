@@ -16,6 +16,8 @@ interface Course {
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;
+  programDiscountPercentage: number | null;
+  programDiscountValidUntil: string | null;
 }
 
 interface CourseDetail extends Course {

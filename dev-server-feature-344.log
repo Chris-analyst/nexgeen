@@ -163,3 +163,24 @@
 [Middleware] Path: /programs Has session: false
  ✓ Compiled /programs in 256ms
  GET /programs 200 in 500ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ ✓ Compiled /programs/[id] in 283ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 667ms
+ ✓ Compiled /api/programs/[id] in 73ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 791ms
+ ✓ Compiled /api/auth/check in 47ms
+ GET /api/auth/check 401 in 72ms
+ ✓ Compiled /_error in 334ms
+ GET /api/courses/af46f8e1-96fb-41cb-8988-b84ec8f8e043 404 in 380ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 22ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 31ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 80ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 90ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

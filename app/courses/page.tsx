@@ -20,6 +20,8 @@ interface Course {
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;
+  programDiscountPercentage: number | null;
+  programDiscountValidUntil: string | null;
 }
 
 export default async function CoursesPage() {
@@ -36,6 +38,8 @@ export default async function CoursesPage() {
       programTitle: programs.title,
       programThumbnailUrl: programs.thumbnailUrl,
       programSelfPacedPrice: programs.selfPacedPrice,
+      programDiscountPercentage: programs.discountPercentage,
+      programDiscountValidUntil: programs.discountValidUntil,
     })
     .from(courses)
     .innerJoin(programs, eq(courses.programId, programs.id))
@@ -60,6 +64,8 @@ export default async function CoursesPage() {
         programTitle: course.programTitle,
         programThumbnailUrl: course.programThumbnailUrl,
         programSelfPacedPrice: String(course.programSelfPacedPrice),
+        programDiscountPercentage: course.programDiscountPercentage,
+        programDiscountValidUntil: course.programDiscountValidUntil ? String(course.programDiscountValidUntil) : null,
       };
     })
   );
