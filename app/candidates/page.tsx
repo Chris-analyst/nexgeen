@@ -51,21 +51,27 @@ export default function CandidatesPage() {
   // Feature #136: Restore filters from localStorage when page loads
   // Only use localStorage if URL params are empty (user manually navigated back)
   useEffect(() => {
-    const hasUrlParams = Object.values(filters).some((v) => v !== '');
+    // Check if searchParams has any filter values (not page)
+    const hasUrlParams = ['skills', 'location', 'employmentType', 'availabilityStatus', 'isStudent']
+      .some(key => searchParams.get(key));
+
     if (!hasUrlParams) {
       try {
         const savedFilters = localStorage.getItem('candidates-filters');
         if (savedFilters) {
           const parsedFilters = JSON.parse(savedFilters);
+          const savedPage = localStorage.getItem('candidates-page') || '1';
+
+          // Update state
           setFilters(parsedFilters);
-          setCurrentPage(parseInt(localStorage.getItem('candidates-page') || '1', 10));
+          setCurrentPage(parseInt(savedPage, 10));
 
           // Update URL with restored filters
           const params = new URLSearchParams();
           Object.entries(parsedFilters).forEach(([k, v]) => {
             if (v) params.set(k, v);
           });
-          params.set('page', localStorage.getItem('candidates-page') || '1');
+          params.set('page', savedPage);
           const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
           router.push(newUrl, { scroll: false });
         }
@@ -73,7 +79,7 @@ export default function CandidatesPage() {
         console.error('Error restoring filters from localStorage:', error);
       }
     }
-  }, []); // Run once on mount
+  }, [searchParams, pathname, router]); // Run when searchParams change
 
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
