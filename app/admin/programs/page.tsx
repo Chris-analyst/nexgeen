@@ -79,6 +79,10 @@ export default function AdminProgramsPage() {
       return;
     }
 
+    // Set deleting state IMMEDIATELY to prevent double-clicks
+    // This happens BEFORE confirmation dialog
+    setDeletingProgramId(programId);
+
     // Show confirmation dialog
     setDeleteConfirmation({
       isOpen: true,
@@ -97,8 +101,7 @@ export default function AdminProgramsPage() {
       programTitle: '',
     });
 
-    // Set deleting state
-    setDeletingProgramId(programId);
+    // Note: deletingProgramId is already set in handleDeleteClick
 
     try {
       const response = await fetch(`/api/programs/${programId}`, {
@@ -130,6 +133,9 @@ export default function AdminProgramsPage() {
       programId: '',
       programTitle: '',
     });
+
+    // Clear deleting state if user cancels
+    setDeletingProgramId(null);
   };
 
   if (loading) {
