@@ -201,7 +201,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                   autoComplete="name"
                   defaultValue={state.name}
                   maxLength={100}
-                  className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
+                  className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]"
                   placeholder="Enter your name"
                 />
                 {state.fieldErrors?.name && (
@@ -230,12 +230,12 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 ref={mode === 'signup' ? emailInputRef : undefined}
                 onChange={mode === 'signup' ? handleEmailChange : undefined}
                 onBlur={mode === 'signup' ? handleEmailBlur : undefined}
-                className={`appearance-none rounded-full relative block w-full px-3 py-2 pr-10 border placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:z-10 sm:text-sm ${
+                className={`appearance-none rounded-full relative block w-full px-3 py-2 pr-10 border placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]${
                   emailTouched && emailError
-                    ? 'border-red-500 focus:border-red-500'
+                    ? ' border-red-500 focus:border-red-500'
                     : emailTouched && emailValid
-                    ? 'border-green-500 focus:border-green-500'
-                    : 'border-gray-300 focus:border-[#00E5FF]'
+                    ? ' border-green-500 focus:border-green-500'
+                    : ' border-gray-300 focus:border-[#00E5FF]'
                 }`}
                 placeholder="Enter your email"
               />
@@ -285,7 +285,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 required
                 minLength={8}
                 maxLength={100}
-                className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
+                className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]"
                 placeholder={mode === 'signup' ? 'Password (min. 8 characters)' : 'Enter your password'}
               />
               {state.fieldErrors?.password && (
@@ -349,7 +349,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
               }${safeReturnTo ? `&returnTo=${encodeURIComponent(safeReturnTo)}` : ''}${
                 priceId ? `&priceId=${priceId}` : ''
               }`}
-              className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-full shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E5FF]"
+              className="w-full flex justify-center items-center min-h-[44px] py-3 px-4 border border-gray-300 rounded-full shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00E5FF]"
             >
               {mode === 'signin'
                 ? 'Create an account'

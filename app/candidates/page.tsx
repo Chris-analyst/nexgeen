@@ -152,7 +152,7 @@ export default function CandidatesPage() {
                 value={filters.skills}
                 onChange={(e) => updateFilters('skills', e.target.value)}
                 placeholder="e.g., react, python"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               />
             </div>
 
@@ -168,7 +168,7 @@ export default function CandidatesPage() {
                 value={filters.location}
                 onChange={(e) => updateFilters('location', e.target.value)}
                 placeholder="e.g., Austin, TX"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               />
             </div>
 
@@ -181,7 +181,7 @@ export default function CandidatesPage() {
                 id="employmentType"
                 value={filters.employmentType}
                 onChange={(e) => updateFilters('employmentType', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               >
                 <option value="">All Types</option>
                 <option value="full_time">Full-time</option>
@@ -200,7 +200,7 @@ export default function CandidatesPage() {
                 id="availabilityStatus"
                 value={filters.availabilityStatus}
                 onChange={(e) => updateFilters('availabilityStatus', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               >
                 <option value="">All</option>
                 <option value="available">Available</option>
@@ -218,7 +218,7 @@ export default function CandidatesPage() {
                 id="isStudent"
                 value={filters.isStudent}
                 onChange={(e) => updateFilters('isStudent', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               >
                 <option value="">All</option>
                 <option value="true">Students Only</option>
@@ -243,7 +243,7 @@ export default function CandidatesPage() {
                   setCurrentPage(1); // Reset to page 1
                   router.push(pathname);
                 }}
-                className="text-sm text-blue-600 hover:text-blue-800"
+                className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
                 Clear all filters
               </button>
@@ -355,7 +355,7 @@ export default function CandidatesPage() {
                 setCurrentPage(1); // Reset to page 1
                 router.push(pathname);
               }}
-              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center"
+              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center min-h-[44px]"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -457,7 +457,7 @@ export default function CandidatesPage() {
                     e.stopPropagation();
                     setSelectedCandidate(candidate);
                   }}
-                  className="w-full mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+                  className="w-full mt-2 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium min-h-[44px] flex items-center justify-center"
                 >
                   View Profile
                 </button>
@@ -474,7 +474,7 @@ export default function CandidatesPage() {
               <button
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors"
+                className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px]"
               >
                 Previous
               </button>
@@ -497,10 +497,10 @@ export default function CandidatesPage() {
                     <button
                       key={pageNum}
                       onClick={() => goToPage(pageNum)}
-                      className={`min-w-[2.5rem] px-3 py-2 border rounded-md text-sm font-medium transition-colors ${
+                      className={`min-w-[44px] px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px]${
                         currentPage === pageNum
-                          ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                          ? ' border-blue-600 bg-blue-600 text-white'
+                          : ' border-gray-300 text-gray-700 hover:bg-gray-50'
                       }`}
                     >
                       {pageNum}
@@ -513,7 +513,7 @@ export default function CandidatesPage() {
               <button
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors"
+                className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px]"
               >
                 Next
               </button>
@@ -641,10 +641,10 @@ export default function CandidatesPage() {
 
                 {/* Actions */}
                 <div className="flex gap-3 mt-6 pt-6 border-t border-gray-200">
-                  <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium">
+                  <button className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium min-h-[44px]">
                     Contact Candidate
                   </button>
-                  <button className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium">
+                  <button className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium min-h-[44px]">
                     Save to Favorites
                   </button>
                 </div>
