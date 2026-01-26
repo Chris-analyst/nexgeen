@@ -263,3 +263,9 @@ If you did not create an account, please ignore this email.
  GET /sign-in 200 in 63ms
 [Middleware] Path: /sign-up Has session: false
  GET /sign-up 200 in 178ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 88ms
+ ✓ Compiled in 51ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
