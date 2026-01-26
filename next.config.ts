@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '**.unsplash.com',
       },
+      // Feature #318: Allow instructor avatars from DiceBear
+      {
+        protocol: 'https',
+        hostname: 'api.dicebear.com',
+      },
     ],
     minimumCacheTTL: 60,
   },

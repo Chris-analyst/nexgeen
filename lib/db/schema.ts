@@ -100,10 +100,25 @@ export const courses = pgTable('courses', {
   languageIdx: index('courses_language_idx').on(table.language),
 }));
 
+// Modules table (Feature #319)
+export const modules = pgTable('modules', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  orderIndex: integer('order_index').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  courseIdIdx: index('modules_course_id_idx').on(table.courseId),
+  orderIdx: index('modules_order_idx').on(table.orderIndex),
+}));
+
 // Lessons table
 export const lessons = pgTable('lessons', {
   id: uuid('id').defaultRandom().primaryKey(),
   courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  moduleId: uuid('module_id').references(() => modules.id, { onDelete: 'set null' }),
   title: varchar('title', { length: 255 }).notNull(),
   content: text('content').notNull(),
   videoUrl: varchar('video_url', { length: 500 }),
@@ -114,6 +129,7 @@ export const lessons = pgTable('lessons', {
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({
   courseIdIdx: index('lessons_course_id_idx').on(table.courseId),
+  moduleIdIdx: index('lessons_module_id_idx').on(table.moduleId),
   orderIdx: index('lessons_order_idx').on(table.orderIndex),
 }));
 
@@ -376,6 +392,15 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
     fields: [courses.programId],
     references: [programs.id],
   }),
+  modules: many(modules),
+  lessons: many(lessons),
+}));
+
+export const modulesRelations = relations(modules, ({ one, many }) => ({
+  course: one(courses, {
+    fields: [modules.courseId],
+    references: [courses.id],
+  }),
   lessons: many(lessons),
 }));
 
@@ -383,6 +408,10 @@ export const lessonsRelations = relations(lessons, ({ one, many }) => ({
   course: one(courses, {
     fields: [lessons.courseId],
     references: [courses.id],
+  }),
+  module: one(modules, {
+    fields: [lessons.moduleId],
+    references: [modules.id],
   }),
   progress: many(lessonProgress),
 }));
@@ -503,6 +532,8 @@ export type Program = typeof programs.$inferSelect;
 export type NewProgram = typeof programs.$inferInsert;
 export type Course = typeof courses.$inferSelect;
 export type NewCourse = typeof courses.$inferInsert;
+export type Module = typeof modules.$inferSelect;
+export type NewModule = typeof modules.$inferInsert;
 export type Lesson = typeof lessons.$inferSelect;
 export type NewLesson = typeof lessons.$inferInsert;
 export type Cohort = typeof cohorts.$inferSelect;

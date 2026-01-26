@@ -41,6 +41,7 @@ export async function GET(
         programTitle: programs.title,
         programDescription: programs.description,
         programThumbnailUrl: programs.thumbnailUrl,
+        programInstructorAvatarUrl: programs.instructorAvatarUrl, // Feature #318: Instructor avatar
         programSelfPacedPrice: programs.selfPacedPrice,
         programInstructorLedPrice: programs.instructorLedPrice,
         programType: programs.type,
@@ -91,6 +92,7 @@ export async function GET(
       programTitle: String(course.programTitle),
       programDescription: String(course.programDescription),
       programThumbnailUrl: course.programThumbnailUrl,
+      programInstructorAvatarUrl: course.programInstructorAvatarUrl, // Feature #318: Instructor avatar
       programSelfPacedPrice: String(course.programSelfPacedPrice),
       programInstructorLedPrice: String(course.programInstructorLedPrice),
       programType: String(course.programType),

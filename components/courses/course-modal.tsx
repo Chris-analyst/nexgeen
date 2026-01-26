@@ -26,6 +26,7 @@ interface Course {
   programTitle: string;
   programDescription: string;
   programThumbnailUrl: string | null;
+  programInstructorAvatarUrl: string | null; // Feature #318: Instructor avatar
   programSelfPacedPrice: string;
   programInstructorLedPrice: string;
   programType: string;
@@ -174,6 +175,17 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
 
           {/* Scrollable Content */}
           <div className="flex-1 overflow-y-auto p-6">
+            {/* Feature #318: Instructor Avatar (circular, 80px, with subtle border) */}
+            {course.programInstructorAvatarUrl && (
+              <div className="mb-6">
+                <img
+                  src={course.programInstructorAvatarUrl}
+                  alt="Instructor"
+                  className="w-20 h-20 rounded-full border-2 border-gray-200 object-cover"
+                />
+              </div>
+            )}
+
             {/* Description */}
             <p className="text-gray-700 mb-6">
               {course.description}

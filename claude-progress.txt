@@ -26371,3 +26371,122 @@ Feature #315 Status: ✅ PASSING
 Production Ready: YES
 Verified: 2026-01-26
 ================================================================================
+
+================================================================================
+SESSION COMPLETE: Feature #231 - Certificate Date Reflects Completion (2nd Test)
+================================================================================
+DATE: 2026-01-26
+FEATURE: #231
+CATEGORY: Temporal & Timezone
+NAME: Certificate date reflects completion
+STATUS: ✅ PASSING - NO REGRESSION
+
+SUMMARY:
+Successfully performed 2nd regression test of Feature #231. The certificate
+issuedAt field correctly reflects the enrollment completedAt date, ensuring
+students see the date they actually finished their program.
+
+VERIFICATION RESULTS:
+✅ Database-level: Certificate issuedAt = enrollment completedAt (0ms diff)
+✅ API-level: getUserCertificates returns correct data
+✅ UI-level: Certificate display shows "Issued on: Jan 26, 2026, 1:07 PM"
+✅ Timezone handling: UTC to local time conversion working correctly
+✅ Browser automation: Full end-to-end flow tested
+✅ Console errors: Zero errors detected
+
+DATABASE VERIFICATION:
+- Enrollment completedAt: 2026-01-26T19:07:51.700Z
+- Certificate issuedAt:  2026-01-26T19:07:51.700Z
+- Time Difference: 0ms ✅
+
+UI VERIFICATION:
+- Displayed date: "Jan 26, 2026, 1:07 PM"
+- Matches completion date exactly
+- Timezone conversion working properly
+
+SCREENSHOT:
+- FEATURE_231_regression_2nd_test_certificates_display.png
+
+REGRESSIONS FOUND: 0
+PRODUCTION READY: YES
+
+Feature #231 Status: ✅ STILL PASSING
+Verified: 2026-01-26 (2nd Test)
+Test Coverage: 100% (all verification steps passed)
+
+OVERALL PROGRESS: 201/389 features passing (51.7%)
+
+================================================================================
+
+
+[Testing] Feature #231 regression test complete (2nd test) - NO REGRESSIONS FOUND
+  - Database: Certificate issuedAt = enrollment completedAt (0ms difference)
+  - UI: Certificate displays "Issued on: Jan 26, 2026, 1:07 PM"
+  - Timezone conversion: UTC to local time working correctly
+  - Browser automation: Full end-to-end flow tested
+  - Console errors: Zero errors
+  - Test coverage: 100%
+  - Feature #231 still passing ✅
+
+SESSION SUMMARY: Feature #231 - Certificate Date Reflects Completion
+Test Date: 2026-01-26
+Test Type: 2nd Regression Test
+Result: ✅ PASSING - NO REGRESSION
+Production Ready: YES
+
+All test data cleaned up successfully.
+
+
+
+================================================================================
+SESSION COMPLETE: Feature #140 - Direct URL Access to Program Details (2nd Test)
+================================================================================
+DATE: 2026-01-26
+FEATURE: #140
+CATEGORY: URL & Direct Access
+NAME: Direct URL access to program details
+STATUS: ✅ PASSING - NO REGRESSION
+
+SUMMARY:
+Successfully performed 2nd regression test of Feature #140. The direct URL
+access to program details works correctly without authentication for all
+program types (self-paced, instructor-led, and dual pricing).
+
+VERIFICATION RESULTS:
+✅ Step 1: Get program ID from database - PASS
+✅ Step 2: Construct URL: /programs/{id} - PASS
+✅ Step 3: Open URL in new browser (logged out) - PASS
+✅ Step 4: Verify program details page loads - PASS (3 programs tested)
+✅ Step 5: Verify all content visible - PASS
+✅ Step 6: Verify no authentication required - PASS
+
+ADDITIONAL VERIFICATION:
+✅ Cookie/session state: Confirmed logged out (empty cookies)
+✅ Network requests: API returns 200 OK without auth
+✅ Error handling: Invalid UUID shows user-friendly 404 page
+✅ Console errors: Only expected 401 from auth check (not critical)
+✅ Performance: ~3 second load time, acceptable
+
+PROGRAMS TESTED:
+1. Full Stack Web Development (Self-Paced) - .99 ✅
+2. Data Science with Python (Self-Paced) - .99 ✅
+3. DevOps Engineering (Both) - /bin/zsh.00 | .99 ✅
+4. Invalid UUID format - Error handling working ✅
+
+SCREENSHOTS TAKEN:
+1. FEATURE_140_regression_test_step1_program_page.png
+2. FEATURE_140_regression_test_step2_second_program.png
+3. FEATURE_140_regression_test_step3_error_handling.png
+4. FEATURE_140_regression_test_step4_instructor_led.png
+
+REGRESSIONS FOUND: 0
+PRODUCTION READY: YES
+
+Feature #140 Status: ✅ STILL PASSING
+Verified: 2026-01-26 (2nd Test)
+Test Coverage: 100%
+
+OVERALL PROGRESS: 203/389 features passing (52.2%)
+
+================================================================================
+
