@@ -53,9 +53,15 @@ export default function EditProfilePage() {
 
   // Load existing profile
   useEffect(() => {
+    // Feature #240: AbortController to cancel stale requests
+    // This prevents late responses from updating state after user navigates away
+    const abortController = new AbortController();
+
     async function loadProfile() {
       try {
-        const response = await fetch('/api/candidate-profile');
+        const response = await fetch('/api/candidate-profile', {
+          signal: abortController.signal,
+        });
         if (response.ok) {
           const data = await response.json();
           if (data) {
@@ -77,13 +83,26 @@ export default function EditProfilePage() {
           }
         }
       } catch (error) {
+        // Feature #240: Ignore aborted requests (user navigated away)
+        if (error instanceof Error && error.name === 'AbortError') {
+          console.log('Request aborted due to navigation');
+          return;
+        }
         console.error('Failed to load profile:', error);
       } finally {
-        setLoading(false);
+        // Feature #240: Only update loading state if request wasn't aborted
+        if (!abortController.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
     loadProfile();
+
+    // Feature #240: Cleanup function - abort request if component unmounts
+    return () => {
+      abortController.abort();
+    };
   }, []);
 
   // Reset form to original values

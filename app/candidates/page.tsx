@@ -148,6 +148,10 @@ export default function CandidatesPage() {
 
   // Fetch candidates when filters or page changes
   useEffect(() => {
+    // Feature #240: AbortController to cancel stale requests
+    // This prevents late responses from updating state after user navigates away
+    const abortController = new AbortController();
+
     const fetchCandidates = async () => {
       setLoading(true);
       try {
@@ -158,20 +162,36 @@ export default function CandidatesPage() {
         params.set('page', currentPage.toString());
         params.set('limit', '9'); // 9 candidates per page (3x3 grid)
 
-        const response = await fetch(`/api/candidates?${params.toString()}`);
+        const response = await fetch(`/api/candidates?${params.toString()}`, {
+          signal: abortController.signal,
+        });
         if (!response.ok) throw new Error('Failed to fetch candidates');
         const data: PaginatedResponse = await response.json();
         setCandidates(data.candidates);
         setTotalCount(data.pagination.totalCount);
         setTotalPages(data.pagination.totalPages);
       } catch (error) {
+        // Feature #240: Ignore aborted requests (user navigated away)
+        if (error instanceof Error && error.name === 'AbortError') {
+          console.log('Request aborted due to navigation');
+          return;
+        }
         console.error('Error fetching candidates:', error);
       } finally {
-        setLoading(false);
+        // Feature #240: Only update loading state if request wasn't aborted
+        if (!abortController.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchCandidates();
+
+    // Feature #240: Cleanup function - abort request if component unmounts
+    // or if filters/page changes (triggers new effect)
+    return () => {
+      abortController.abort();
+    };
   }, [filters, currentPage]);
 
   // Feature #223: Focus trap and keyboard handling for modal

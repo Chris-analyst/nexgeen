@@ -13495,3 +13495,115 @@ Error: Route "/lessons/[id]" used `params.id`. `params` is a Promise and must be
 [Middleware] Path: /candidates Has session: false
  GET /candidates?page=2 200 in 29ms
  GET /api/candidates?page=2&limit=9 200 in 111ms
+ GET /api/candidates?page=1&limit=9 200 in 188ms
+ GET /api/candidates?page=2&limit=9 200 in 118ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 284ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 241ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 119ms
+ GET /api/candidates?page=1&limit=9 200 in 174ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 114ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 79ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 65ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 198ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 73ms
+[Middleware] Path: /auth/login Has session: false
+ GET /auth/login 404 in 124ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 109ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+(node:69615) TimeoutNegativeWarning: -497603.4162196433 is a negative number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:13:39.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:13:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:13:39.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:13:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 530ms
+ POST /sign-in 303 in 1675ms
+ GET /api/user 200 in 464ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 101ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 1024ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 Has session: false
+ GET /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 139ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 645ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/4b4f7b5d-2ea2-4538-bdb9-f9da17b7888c 200 in 274ms
+[Middleware] Path: /programs/84fe014b-60d6-4aa3-b30c-e49886c84052 Has session: false
+ GET /programs/84fe014b-60d6-4aa3-b30c-e49886c84052 200 in 22ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/84fe014b-60d6-4aa3-b30c-e49886c84052 200 in 136ms
+[Middleware] Path: /programs/ca0ffa75-ae95-4bf9-aa32-35608fd5d4b6 Has session: false
+ GET /programs/ca0ffa75-ae95-4bf9-aa32-35608fd5d4b6 200 in 26ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/ca0ffa75-ae95-4bf9-aa32-35608fd5d4b6 200 in 136ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 199ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 332ms
+ GET /api/candidates?page=1&limit=9 200 in 129ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/b7380288-bf84-4f07-a9d3-0e4c808c2858 200 in 271ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 30ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 170ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 204ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 71ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 16ms
+ GET /candidates?skills=react&page=1 200 in 21ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 498ms
+[Middleware] Path: /programs/2716b0af-4235-4256-85f0-ba5c8c3ee506 Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /programs/2716b0af-4235-4256-85f0-ba5c8c3ee506 200 in 143ms
+ GET /candidates 200 in 43ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates?page=1&limit=9 200 in 152ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/2716b0af-4235-4256-85f0-ba5c8c3ee506 200 in 273ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?location=austin&page=1 200 in 25ms
+ GET /api/candidates?location=austin&page=1&limit=9 200 in 150ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 184ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 74ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 16ms
+ GET /candidates?location=austin&page=1 200 in 21ms
+ GET /api/candidates?location=austin&page=1&limit=9 200 in 205ms

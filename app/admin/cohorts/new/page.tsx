@@ -43,20 +43,40 @@ export default function NewCohortPage() {
 
   // Load programs (only instructor-led programs can have cohorts)
   useEffect(() => {
+    // Feature #240: AbortController to cancel stale requests
+    // This prevents late responses from updating state after user navigates away
+    const abortController = new AbortController();
+
     async function loadPrograms() {
       try {
-        const response = await fetch('/api/programs?type=instructor_led');
+        const response = await fetch('/api/programs?type=instructor_led', {
+          signal: abortController.signal,
+        });
         if (response.ok) {
           const data = await response.json();
           setPrograms(data);
         }
       } catch (err) {
+        // Feature #240: Ignore aborted requests (user navigated away)
+        if (err instanceof Error && err.name === 'AbortError') {
+          console.log('Request aborted due to navigation');
+          return;
+        }
         console.error('Failed to load programs:', err);
       } finally {
-        setLoading(false);
+        // Feature #240: Only update loading state if request wasn't aborted
+        if (!abortController.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
+
     loadPrograms();
+
+    // Feature #240: Cleanup function - abort request if component unmounts
+    return () => {
+      abortController.abort();
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {

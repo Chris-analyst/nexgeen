@@ -38,9 +38,15 @@ export default function ProgramDetailsPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Feature #240: AbortController to cancel stale requests
+    // This prevents late responses from updating state after user navigates away
+    const abortController = new AbortController();
+
     async function fetchProgram() {
       try {
-        const response = await fetch(`/api/programs/${params.id}`);
+        const response = await fetch(`/api/programs/${params.id}`, {
+          signal: abortController.signal,
+        });
         if (!response.ok) {
           if (response.status === 404 || response.status === 400) {
             notFound();
@@ -50,15 +56,28 @@ export default function ProgramDetailsPage() {
         const data = await response.json();
         setProgram(data);
       } catch (err) {
+        // Feature #240: Ignore aborted requests (user navigated away)
+        if (err instanceof Error && err.name === 'AbortError') {
+          console.log('Request aborted due to navigation');
+          return;
+        }
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        setLoading(false);
+        // Feature #240: Only update loading state if request wasn't aborted
+        if (!abortController.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
     if (params.id) {
       fetchProgram();
     }
+
+    // Feature #240: Cleanup function - abort request if component unmounts or programId changes
+    return () => {
+      abortController.abort();
+    };
   }, [params.id]);
 
   if (loading) {
