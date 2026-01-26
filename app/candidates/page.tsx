@@ -910,10 +910,10 @@ function CandidatesPageContent() {
               </div>
 
               {/* Modal Body */}
-              <div className="px-6 py-4">
-                {/* Contact Information Section */}
-                <div className="mb-4">
-                  <h3 className="text-sm font-semibold text-gray-900 mb-2">Contact Information</h3>
+              <div className="px-6 py-5">
+                {/* Feature #310: Contact Information Section - now includes location */}
+                <div className="mb-5">
+                  <h3 className="text-sm font-semibold text-gray-900 mb-3">Contact Information</h3>
 
                   {/* Email */}
                   <div className="mb-2">
@@ -931,24 +931,25 @@ function CandidatesPageContent() {
                       </p>
                     </div>
                   )}
+
+                  {/* Feature #310: Location moved to Contact Information section */}
+                  {selectedCandidate.location && (
+                    <div className="mb-2">
+                      <p className="text-sm text-gray-600 flex items-center truncate" title={selectedCandidate.location}>
+                        <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span className="truncate">{selectedCandidate.location}</span>
+                      </p>
+                    </div>
+                  )}
                 </div>
 
-                {/* Location */}
-                {selectedCandidate.location && (
-                  <div className="mb-4">
-                    <p className="text-sm text-gray-600 flex items-center truncate" title={selectedCandidate.location}>
-                      <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                      <span className="truncate">{selectedCandidate.location}</span>
-                    </p>
-                  </div>
-                )}
-
-                {/* Feature #306: Experience & Rate section */}
+                {/* Feature #310: Experience & Rate section with proper section title */}
                 {totalYearsExperience > 0 && (
-                  <div className="mb-4">
+                  <div className="mb-5">
+                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Experience & Rate</h3>
                     <p className="text-sm text-gray-600 flex items-center">
                       <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -958,57 +959,18 @@ function CandidatesPageContent() {
                   </div>
                 )}
 
-                {/* Badges */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
-                    selectedCandidate.availabilityStatus === 'available'
-                      ? 'bg-green-100 text-green-800'
-                      : selectedCandidate.availabilityStatus === 'employed'
-                      ? 'bg-gray-100 text-gray-800'
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}>
-                    {selectedCandidate.availabilityStatus === 'available'
-                      ? 'Available'
-                      : selectedCandidate.availabilityStatus === 'employed'
-                      ? 'Employed'
-                      : 'Not Available'}
-                  </span>
-
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-                    {selectedCandidate.employmentType === 'full_time'
-                      ? 'Full-time'
-                      : selectedCandidate.employmentType === 'contract'
-                      ? 'Contract'
-                      : selectedCandidate.employmentType === 'freelance'
-                      ? 'Freelance'
-                      : 'Open to All'}
-                  </span>
-
-                  {selectedCandidate.isStudent && (
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
-                      Student
-                    </span>
-                  )}
-
-                  {selectedCandidate.isGraduate && (
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
-                      Graduate
-                    </span>
-                  )}
-                </div>
-
-                {/* About */}
+                {/* Feature #310: About section with improved spacing */}
                 {selectedCandidate.about && (
-                  <div className="mb-4">
-                    <h3 className="text-sm font-semibold text-gray-900 mb-2">About</h3>
+                  <div className="mb-5">
+                    <h3 className="text-sm font-semibold text-gray-900 mb-3">About</h3>
                     <p className="text-sm text-gray-600">{selectedCandidate.about}</p>
                   </div>
                 )}
 
-                {/* Skills */}
+                {/* Feature #310: Skills section with improved spacing */}
                 {selectedCandidate.skills && selectedCandidate.skills.length > 0 && (
-                  <div className="mb-4">
-                    <h3 className="text-sm font-semibold text-gray-900 mb-2">Skills</h3>
+                  <div className="mb-5">
+                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Skills</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedCandidate.skills.map((skill) => (
                         <span

@@ -234,3 +234,37 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 157ms
  GET /api/candidates?page=1&limit=9 200 in 152ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 108ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 114ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 154ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 15ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 182ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 82ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 205ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 149ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 264ms
+ GET /api/candidates?page=1&limit=9 200 in 112ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 113ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 100ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 376ms
+ GET /api/candidates?page=1&limit=9 200 in 118ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 306ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 205ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 215ms
