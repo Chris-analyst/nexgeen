@@ -33,3 +33,10 @@
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 138ms
+ ✓ Compiled middleware in 17ms
+ ✓ Compiled in 129ms
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 88ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.

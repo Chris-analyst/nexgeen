@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { X, Clock, BookOpen, PlayCircle } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -20,6 +20,8 @@ interface Course {
   durationMinutes: number;
   level: string;
   category: string;
+  language: string;
+  hasCertificate: boolean;
   programId: string;
   programTitle: string;
   programDescription: string;
@@ -177,15 +179,47 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               {course.description}
             </p>
 
-            {/* Stats */}
-            <div className="flex items-center gap-6 text-sm text-gray-600 mb-6">
+            {/* Course Metadata */}
+            <div className="space-y-4 mb-6">
+              {/* Duration formatted as hours and minutes */}
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Clock className="w-4 h-4" />
+                <span>
+                  {Math.floor(course.durationMinutes / 60) > 0
+                    ? `${Math.floor(course.durationMinutes / 60)}h `
+                    : ''}
+                  {course.durationMinutes % 60 > 0
+                    ? `${course.durationMinutes % 60}m`
+                    : ''}
+                  {course.durationMinutes === 0 ? '0m' : ''}
+                </span>
+              </div>
+
+              {/* Language */}
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Globe className="w-4 h-4" />
+                <span className="capitalize">{course.language}</span>
+              </div>
+
+              {/* Certificate Badge */}
               <div className="flex items-center gap-2">
+                {course.hasCertificate ? (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Award className="w-4 h-4 text-green-600" />
+                    <span className="text-green-700 font-medium">Certificate Available</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Award className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-500">No Certificate</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Lesson Count */}
+              <div className="flex items-center gap-2 text-sm text-gray-600">
                 <BookOpen className="w-4 h-4" />
                 <span>{course.lessonCount} lessons</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                <span>{course.durationMinutes} minutes</span>
               </div>
             </div>
 

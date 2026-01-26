@@ -30,6 +30,7 @@ export const visibilityEnum = pgEnum('visibility', ['public', 'private', 'employ
 export const cohortStatusEnum = pgEnum('cohort_status', ['upcoming', 'active', 'completed']);
 export const courseLevelEnum = pgEnum('course_level', ['beginner', 'intermediate', 'advanced']);
 export const courseCategoryEnum = pgEnum('course_category', ['cad', 'fea_analysis', 'design', 'programming', 'management', 'other']);
+export const courseLanguageEnum = pgEnum('course_language', ['english', 'spanish', 'french', 'german', 'other']);
 export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
 export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
 
@@ -86,6 +87,8 @@ export const courses = pgTable('courses', {
   orderIndex: integer('order_index').notNull().default(0),
   level: courseLevelEnum('level').notNull().default('beginner'),
   category: courseCategoryEnum('category').notNull().default('other'),
+  language: courseLanguageEnum('language').notNull().default('english'),
+  hasCertificate: boolean('has_certificate').notNull().default(true),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({
@@ -93,6 +96,7 @@ export const courses = pgTable('courses', {
   orderIdx: index('courses_order_idx').on(table.orderIndex),
   levelIdx: index('courses_level_idx').on(table.level),
   categoryIdx: index('courses_category_idx').on(table.category),
+  languageIdx: index('courses_language_idx').on(table.language),
 }));
 
 // Lessons table

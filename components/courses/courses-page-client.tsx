@@ -19,11 +19,15 @@ interface Course {
 interface CourseDetail extends Course {
   level: string;
   category: string;
+  language: string;
+  hasCertificate: boolean;
   programId: string;
   programDescription: string;
   programInstructorLedPrice: string;
   programType: string;
   programWhatsIncluded: string[] | null;
+  programDiscountPercentage: number;
+  programDiscountValidUntil: string | null;
   lessons: Array<{
     id: string;
     title: string;
