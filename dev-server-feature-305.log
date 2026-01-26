@@ -54,3 +54,42 @@
 [Middleware] Path: / Has session: false
  GET / 200 in 105ms
  GET /api/candidates?page=1&limit=1 200 in 119ms
+ GET /api/candidates?page=1&limit=10 200 in 158ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 95ms
+ GET /api/candidates?page=1&limit=9 200 in 131ms
+ GET /api/candidates?page=1&limit=10 200 in 145ms
+[Middleware] Path: /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 Has session: false
+ ✓ Compiled /candidates/[id] in 149ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/candidates/[id] in 92ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 634ms
+ GET /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 200 in 1165ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 124ms
+ GET /api/candidates?page=1&limit=9 200 in 130ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 179ms
+ GET /api/candidates?page=1&limit=9 200 in 125ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=C%2B%2B&page=1 200 in 16ms
+ GET /api/candidates?skills=C%2B%2B&page=1&limit=9 200 in 185ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=C%23&page=1 200 in 65ms
+ GET /api/candidates?skills=C%23&page=1&limit=9 200 in 157ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=node.js&page=1 200 in 39ms
+ GET /api/candidates?skills=node.js&page=1&limit=9 200 in 192ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=%22react%22&page=1 200 in 38ms
+ GET /api/candidates?skills=%22react%22&page=1&limit=9 200 in 151ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=%27%3B+DROP+TABLE+users%3B+--&page=1 200 in 29ms
+ GET /api/candidates?skills=%27%3B+DROP+TABLE+users%3B+--&page=1&limit=9 200 in 151ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 158ms
+ GET /api/candidates?page=1&limit=9 200 in 147ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E&page=1 200 in 36ms
+ GET /api/candidates?skills=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E&page=1&limit=9 200 in 115ms
