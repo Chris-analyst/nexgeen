@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Toast, useToast } from '@/components/ui/toast';
 import { useEffect, useRef, useState } from 'react';
-import type { User, Enrollment, Program } from '@/lib/db/schema';
+import type { User, Enrollment, Program, Cohort } from '@/lib/db/schema';
 import { formatDateWithTimezone } from '@/lib/utils/date-format';
 import { CertificatesDisplay } from '@/components/certificates-display';
+import { Users } from 'lucide-react';
 
 interface DashboardContentProps {
   user: User;
-  userEnrollments: Array<{ enrollment: Enrollment; program: Program }>;
+  userEnrollments: Array<{ enrollment: Enrollment; program: Program; cohort: Cohort | null }>;
   showRegistrationSuccess?: boolean;
   showProfileUpdated?: boolean;
 }
@@ -133,7 +134,7 @@ export function DashboardContent({
           {/* Enrollments List */}
           {userEnrollments.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {userEnrollments.map(({ enrollment, program }) => (
+              {userEnrollments.map(({ enrollment, program, cohort }) => (
                 <Card
                   key={enrollment.id}
                   className="hover:shadow-lg transition-shadow duration-200"
@@ -153,6 +154,12 @@ export function DashboardContent({
 
                   <CardHeader>
                     <CardTitle className="text-lg">{program.title}</CardTitle>
+                    {cohort && (
+                      <p className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1">
+                        <Users className="h-3 w-3" />
+                        {cohort.name}
+                      </p>
+                    )}
                   </CardHeader>
 
                   <CardContent>
@@ -178,13 +185,23 @@ export function DashboardContent({
                         Enrolled on {formatDateWithTimezone(enrollment.enrolledAt)}
                       </p>
 
-                      {/* Continue Learning Button */}
-                      <Link
-                        href={`/programs/${program.id}`}
-                        className="block w-full text-center bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
-                      >
-                        {enrollment.progressPercentage > 0 ? 'Continue Learning' : 'Start Learning'}
-                      </Link>
+                      {/* Action Buttons */}
+                      <div className="space-y-2">
+                        {cohort && (
+                          <Link
+                            href={`/cohort/${cohort.id}`}
+                            className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                          >
+                            View Cohort
+                          </Link>
+                        )}
+                        <Link
+                          href={`/programs/${program.id}`}
+                          className="block w-full text-center bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                        >
+                          {enrollment.progressPercentage > 0 ? 'Continue Learning' : 'Start Learning'}
+                        </Link>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

@@ -1,5 +1,5 @@
 import { db } from '@/lib/db/drizzle';
-import { enrollments, programs } from '@/lib/db/schema';
+import { enrollments, programs, cohorts } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import { eq } from 'drizzle-orm';
 import Link from 'next/link';
@@ -24,14 +24,16 @@ export default async function DashboardPage({
     );
   }
 
-  // Get user's enrollments with program details
+  // Get user's enrollments with program and cohort details
   const userEnrollments = await db
     .select({
       enrollment: enrollments,
       program: programs,
+      cohort: cohorts,
     })
     .from(enrollments)
     .innerJoin(programs, eq(enrollments.programId, programs.id))
+    .leftJoin(cohorts, eq(enrollments.cohortId, cohorts.id))
     .where(eq(enrollments.userId, user.id))
     .limit(10);
 

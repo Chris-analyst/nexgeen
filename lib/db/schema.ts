@@ -29,6 +29,7 @@ export const availabilityStatusEnum = pgEnum('availability_status', ['available'
 export const visibilityEnum = pgEnum('visibility', ['public', 'private', 'employers_only']);
 export const cohortStatusEnum = pgEnum('cohort_status', ['upcoming', 'active', 'completed']);
 export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
+export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {
@@ -309,6 +310,24 @@ export const passwordResetTokens = pgTable('password_reset_tokens', {
   consumedIdx: index('password_reset_tokens_consumed_idx').on(table.consumed),
 }));
 
+// Live Sessions table
+export const liveSessions = pgTable('live_sessions', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  cohortId: uuid('cohort_id').notNull().references(() => cohorts.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  sessionDate: timestamp('session_date').notNull(),
+  durationMinutes: integer('duration_minutes').notNull().default(60),
+  meetingUrl: varchar('meeting_url', { length: 500 }),
+  status: liveSessionStatusEnum('status').notNull().default('upcoming'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  cohortIdIdx: index('live_sessions_cohort_id_idx').on(table.cohortId),
+  sessionDateIdx: index('live_sessions_session_date_idx').on(table.sessionDate),
+  statusIdx: index('live_sessions_status_idx').on(table.status),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -355,6 +374,7 @@ export const cohortsRelations = relations(cohorts, ({ one, many }) => ({
   }),
   applications: many(applications),
   enrollments: many(enrollments),
+  liveSessions: many(liveSessions),
 }));
 
 export const enrollmentsRelations = relations(enrollments, ({ one, many }) => ({
@@ -449,6 +469,13 @@ export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
   }),
 }));
 
+export const liveSessionsRelations = relations(liveSessions, ({ one }) => ({
+  cohort: one(cohorts, {
+    fields: [liveSessions.cohortId],
+    references: [cohorts.id],
+  }),
+}));
+
 // Types
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -484,3 +511,5 @@ export type SuccessToken = typeof successTokens.$inferSelect;
 export type NewSuccessToken = typeof successTokens.$inferInsert;
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type NewPasswordResetToken = typeof passwordResetTokens.$inferInsert;
+export type LiveSession = typeof liveSessions.$inferSelect;
+export type NewLiveSession = typeof liveSessions.$inferInsert;

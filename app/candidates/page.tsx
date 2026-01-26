@@ -48,6 +48,33 @@ export default function CandidatesPage() {
     isStudent: searchParams.get('isStudent') || '',
   });
 
+  // Feature #136: Restore filters from localStorage when page loads
+  // Only use localStorage if URL params are empty (user manually navigated back)
+  useEffect(() => {
+    const hasUrlParams = Object.values(filters).some((v) => v !== '');
+    if (!hasUrlParams) {
+      try {
+        const savedFilters = localStorage.getItem('candidates-filters');
+        if (savedFilters) {
+          const parsedFilters = JSON.parse(savedFilters);
+          setFilters(parsedFilters);
+          setCurrentPage(parseInt(localStorage.getItem('candidates-page') || '1', 10));
+
+          // Update URL with restored filters
+          const params = new URLSearchParams();
+          Object.entries(parsedFilters).forEach(([k, v]) => {
+            if (v) params.set(k, v);
+          });
+          params.set('page', localStorage.getItem('candidates-page') || '1');
+          const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
+          router.push(newUrl, { scroll: false });
+        }
+      } catch (error) {
+        console.error('Error restoring filters from localStorage:', error);
+      }
+    }
+  }, []); // Run once on mount
+
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
     // Feature #177: Trim whitespace from filter values
@@ -79,6 +106,14 @@ export default function CandidatesPage() {
     // Update URL without causing a full navigation
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: false });
+
+    // Feature #136: Save filters to localStorage for persistence
+    try {
+      localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
+      localStorage.setItem('candidates-page', '1');
+    } catch (error) {
+      console.error('Error saving filters to localStorage:', error);
+    }
   };
 
   // Update page number and URL
@@ -96,6 +131,13 @@ export default function CandidatesPage() {
     // Update URL
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: true }); // Scroll to top when changing pages
+
+    // Feature #136: Save page number to localStorage
+    try {
+      localStorage.setItem('candidates-page', page.toString());
+    } catch (error) {
+      console.error('Error saving page to localStorage:', error);
+    }
   };
 
   // Fetch candidates when filters or page changes
@@ -318,6 +360,14 @@ export default function CandidatesPage() {
                   setFilters(clearedFilters);
                   setCurrentPage(1); // Reset to page 1
                   router.push(pathname);
+
+                  // Feature #136: Clear filters from localStorage
+                  try {
+                    localStorage.removeItem('candidates-filters');
+                    localStorage.removeItem('candidates-page');
+                  } catch (error) {
+                    console.error('Error clearing filters from localStorage:', error);
+                  }
                 }}
                 className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
@@ -431,6 +481,14 @@ export default function CandidatesPage() {
                 setFilters(clearedFilters);
                 setCurrentPage(1); // Reset to page 1
                 router.push(pathname);
+
+                // Feature #136: Clear filters from localStorage
+                try {
+                  localStorage.removeItem('candidates-filters');
+                  localStorage.removeItem('candidates-page');
+                } catch (error) {
+                  console.error('Error clearing filters from localStorage:', error);
+                }
               }}
               className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center min-h-[44px]"
             >
