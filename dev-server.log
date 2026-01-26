@@ -4109,3 +4109,7 @@ Error creating test user: Error [PostgresError]: null value in column "password_
  GET / 200 in 106ms
 [Middleware] Path: /signin Has session: false
  GET /signin 404 in 108ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 152ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 86ms

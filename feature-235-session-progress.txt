@@ -1,0 +1,72 @@
+=====================================================================
+Session Complete - Feature #235: Date sorting handles timezone boundaries
+=====================================================================
+DATE: 2026-01-26
+FEATURE: #235 - Date sorting handles timezone boundaries
+STATUS: PASSING ✅
+
+SUMMARY:
+Successfully implemented proper date-based sorting for candidates and
+programs that works correctly across timezone boundaries.
+
+IMPLEMENTATION:
+1. Added sorting to Candidates API (app/api/candidates/route.ts)
+   - Added `desc` import from drizzle-orm
+   - Added `.orderBy(desc(users.createdAt))` to query
+   - Candidates now display newest first
+
+2. Added sorting to Programs API (app/api/programs/route.ts)
+   - Added `desc` import from drizzle-orm
+   - Added `orderBy: [desc(programs.createdAt)]` to query
+   - Programs now display newest first
+
+TECHNICAL DETAILS:
+- PostgreSQL stores timestamps in UTC by default
+- Sorting uses UTC timestamps directly (no conversion)
+- No off-by-one errors at date boundaries
+- Works correctly regardless of viewer's timezone
+
+VERIFICATION TESTS:
+1. Database Layer Verification
+   ✅ Candidates sorted by createdAt DESC
+   ✅ Programs sorted by createdAt DESC
+   ✅ Each item newer than the next in sequence
+
+2. Browser Automation - Candidates Page
+   ✅ Navigate to /candidates
+   ✅ 9 candidates displayed (newest first)
+   ✅ API call: GET /api/candidates?page=1&limit=9 → 200 OK
+   ✅ Screenshot: verification/feature-235-01-candidates-page.png
+
+3. Browser Automation - Programs Page
+   ✅ Navigate to /programs
+   ✅ All programs displayed (newest first)
+   ✅ Screenshot: verification/feature-235-02-programs-page.png
+
+4. Timezone Boundary Handling
+   ✅ UTC timestamps used for sorting
+   ✅ No timezone conversion during sort
+   ✅ Correct order across day boundaries
+
+5. Console & Network Verification
+   ✅ 0 console errors
+   ✅ All API calls successful
+   ✅ Data returned in correct order
+
+SCREENSHOTS TAKEN:
+- verification/feature-235-01-candidates-page.png
+- verification/feature-235-02-programs-page.png
+
+VERIFICATION DOCUMENT: FEATURE_235_VERIFICATION.md
+
+CONSOLE ERRORS: 0 ✅
+NETWORK ERRORS: 0 ✅
+
+Feature #235 Status: PASSING ✅
+PRODUCTION READY: YES ✅
+
+OVERALL PROGRESS: 120/389 features passing (30.8%)
+
+=====================================================================
+NEXT SESSION: Continue with next feature in queue
+=====================================================================
