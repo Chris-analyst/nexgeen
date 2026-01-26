@@ -39,7 +39,7 @@ async function recreateEnrollment() {
     id: crypto.randomUUID(),
     userId: user.id,
     programId: program.id,
-    status: 'active',
+    status: 'active' as const,
     progress: 0,
     progressPercentage: 0,
     enrolledAt: new Date(),

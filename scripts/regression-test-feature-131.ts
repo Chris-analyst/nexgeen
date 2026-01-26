@@ -51,7 +51,7 @@ async function setupTestUser(): Promise<TestUser> {
     id: testUser.id,
     email: testUser.email,
     passwordHash: hashedPassword,
-    role: testUser.role,
+    role: testUser.role as 'student' | 'admin' | 'public',
     createdAt: new Date(),
     updatedAt: new Date()
   });

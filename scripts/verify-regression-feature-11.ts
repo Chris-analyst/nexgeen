@@ -78,15 +78,15 @@ async function verifyRegressionTest() {
   // Check activity log
   console.log('\n' + '-'.repeat(50));
   console.log('Activity Log Check:');
-  const activityLogs = await db
+  const userActivityLogs = await db
     .select()
     .from(activityLogs)
     .where(eq(activityLogs.entityId, user.id))
     .limit(5);
 
-  if (activityLogs.length > 0) {
-    console.log('✅ Activity log entries found:', activityLogs.length);
-    const signUpLog = activityLogs.find(log => log.action === 'SIGN_UP');
+  if (userActivityLogs.length > 0) {
+    console.log('✅ Activity log entries found:', userActivityLogs.length);
+    const signUpLog = userActivityLogs.find(log => log.action === 'SIGN_UP');
     if (signUpLog) {
       console.log('✅ SIGN_UP action logged');
       console.log('- Log ID:', signUpLog.id);

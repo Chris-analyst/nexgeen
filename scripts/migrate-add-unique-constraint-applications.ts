@@ -8,7 +8,6 @@
  */
 
 import { db } from './lib/db/drizzle';
-import { migrations } from './lib/db/migrations/schema';
 import { sql } from 'drizzle-orm';
 
 async function runMigration() {

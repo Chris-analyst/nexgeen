@@ -3,6 +3,7 @@ import { verifyToken } from '@/lib/auth/session';
 import { db } from '@/lib/db/drizzle';
 import { programs, courses, lessons } from '@/lib/db/schema';
 import { eq, asc } from 'drizzle-orm';
+import { logAdminAction } from '@/lib/utils/activity-log';
 
 export async function GET(
   request: NextRequest,
@@ -223,6 +224,8 @@ export async function DELETE(
       );
     }
 
+    const adminUserId = payload.user.id;
+
     // Check if program exists
     const [program] = await db
       .select()
@@ -236,6 +239,19 @@ export async function DELETE(
         { status: 404 }
       );
     }
+
+    // Log the deletion before performing it (for audit trail)
+    await logAdminAction(
+      adminUserId,
+      'program_deleted',
+      'program',
+      id,
+      {
+        programTitle: program.title,
+        programType: program.type,
+        deletedAt: new Date().toISOString(),
+      }
+    );
 
     // Delete program (cascade will handle courses and lessons via database constraints)
     await db.delete(programs).where(eq(programs.id, id));
