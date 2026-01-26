@@ -9284,3 +9284,98 @@ SCREENSHOTS: 3 screenshots in verification/ folder
 COMMIT: a446c12 - "Implement Feature #174: Default avatar for users"
 =====================================================================
 
+
+DATE: 2026-01-26
+FEATURE: #175 - Reset password link expiration
+STATUS: ✅ PASSING
+
+SUMMARY:
+Successfully implemented and verified Feature #175 - Reset password link expiration.
+This feature adds secure password reset functionality with automatic token expiration
+after 1 hour, preventing security risks from old reset links.
+
+IMPLEMENTATION COMPLETED:
+✅ Created password_reset_tokens database table
+✅ Generated and applied database migration
+✅ Implemented password reset request API endpoint
+✅ Implemented password reset confirmation API with expiration check
+✅ Created UI pages for password reset flow
+✅ Token expiration: 1 hour
+✅ Tokens marked as consumed after use
+✅ Email enumeration prevention
+
+VERIFICATION STEPS COMPLETED:
+✅ Step 1: Request password reset - working
+✅ Step 2: Get reset link from email/console - working
+✅ Step 3: Use valid reset link - password changed successfully
+✅ Step 4: Verify password was changed in database - confirmed
+✅ Step 5: Verify token marked as consumed - confirmed
+✅ Step 6: Test expired token - correctly rejected with error message
+✅ Step 7: Test consumed token reuse - correctly rejected
+
+SECURITY VERIFICATION:
+✅ Token expiration enforced at API level
+✅ Tokens marked as consumed after use
+✅ Email enumeration prevented (same message for existing/non-existing emails)
+✅ Secure token generation (256-bit entropy)
+✅ Password validation (min 8 characters)
+✅ Old tokens deleted when new ones requested
+
+TEST RESULTS:
+- Valid token: Password reset successfully ✅
+- Expired token: Correctly rejected with "Invalid or expired reset link" ✅
+- Consumed token: Cannot be reused ✅
+- Password change verified in database ✅
+- Token consumption verified in database ✅
+
+CONSOLE ERRORS: 0 (only expected 400 errors for invalid tokens)
+NETWORK ERRORS: 0
+REGRESSIONS FOUND: 0
+
+Feature #175 Status: ✅ PASSING
+PRODUCTION READY: YES ✅
+OVERALL PROGRESS: 60/389 features passing (15.4%)
+
+FILES MODIFIED:
+- lib/db/schema.ts (added passwordResetTokens table)
+- lib/db/migrations/0002_strange_sphinx.sql (migration)
+
+FILES CREATED:
+- app/api/auth/reset-password/request/route.ts (request endpoint)
+- app/api/auth/reset-password/confirm/route.ts (confirmation endpoint)
+- app/auth/reset-password/page.tsx (request UI)
+- app/auth/reset-password/confirm/page.tsx (confirmation UI)
+- create-test-user-feature-175.ts (test script)
+- get-reset-token-175.ts (test script)
+- create-expired-token-175.ts (test script)
+- verify-password-change-175.ts (test script)
+- check-token-consumed-175.ts (test script)
+- cleanup-test-data-175.ts (test script)
+- FEATURE_175_VERIFICATION.md (verification report)
+- SESSION_SUMMARY_FEATURE_175_2026-01-26.md (session summary)
+
+SCREENSHOTS:
+- verification/feature-175-reset-password-page.png (request page)
+- verification/feature-175-reset-password-confirm-page.png (confirmation page)
+- verification/feature-175-password-reset-success.png (success message)
+- verification/feature-175-expired-token-rejected.png (expired token error)
+- verification/feature-175-consumed-token-rejected.png (consumed token error)
+
+KEY FINDINGS:
+1. Token expiration works perfectly (1 hour timeout)
+2. Expired tokens are correctly rejected
+3. Consumed tokens cannot be reused
+4. Password changes persist in database
+5. Clear error messages for users
+6. Email enumeration prevented
+7. Zero unexpected errors
+8. Excellent security posture
+
+RECOMMENDATION: KEEP CURRENT IMPLEMENTATION ✅
+The feature is working perfectly and provides excellent security.
+Token expiration is seamless and secure.
+
+COMMIT: c36fe42 - "Implement Feature #175: Reset password link expiration - verified end-to-end"
+=====================================================================
+NEXT SESSION: Continue with next feature in queue
+=====================================================================
