@@ -1,0 +1,30 @@
+﻿Name,Email,Location,Skills,Employment Type,Availability,Student,Graduate,About
+Yuki Sato,yuki.sato246@example.com,"Tokyo, Japan",Swift; iOS; Objective-C; React Native,Open to All,Available,Yes,No,Mobile developer passionate about iOS development
+Emma Johnson,emma.johnson246@example.com,"New York, NY",Ruby; Rails; JavaScript; PostgreSQL,Freelance,Available,No,Yes,Full-stack developer available for freelance projects
+李伟 (Li Wei),li.wei246@example.com,"Beijing, China",Python; TensorFlow; PyTorch; Machine Learning,Contract,Available,Yes,No,AI/ML enthusiast working on computer vision projects
+Maria García,maria.garcia246@example.com,"Madrid, Spain",Java; Spring Boot; Kubernetes; Docker,Open to All,Available,Yes,Yes,Full-stack developer seeking new opportunities
+John Smith,john.smith246@example.com,"Austin, TX",JavaScript; React; Node.js; TypeScript,Full-time,Available,Yes,No,Passionate developer with 3 years of experience
+Available Candidate Three,candidate247_available3@example.com,"New York, NY",java; spring; microservices,Freelance,Available,No,No,Test candidate for Feature #247. available and freelance.
+Available Candidate Two,candidate247_available2@example.com,"San Francisco, CA",python; django; postgresql,Contract,Available,Yes,No,Test candidate for Feature #247. available and contract.
+Available Candidate One,candidate247_available1@example.com,"Austin, TX",javascript; react; node.js,Full-time,Available,Yes,No,Test candidate for Feature #247. available and full_time.
+Test User 197,testuser197@example.com,Regression Test City 197,,Open to All,Available,No,No,Regression test for Feature 197 - 
+Test Candidate 46,test_candidate_46_1769387567785@example.com,"Seattle, WA",Java; PHP; Git; JavaScript; Terraform,Contract,Available,No,No,"Experienced professional with expertise in Java, PHP, Git. Looking for contract roles."
+Test Candidate 45,test_candidate_45_1769387567624@example.com,"New York, NY",Rust; Java; Terraform,Contract,Available,No,No,"Experienced professional with expertise in Rust, Java, Terraform. Looking for contract roles."
+Test Candidate 43,test_candidate_43_1769387567305@example.com,"Miami, FL",Go; JavaScript; Rust; Terraform; CI/CD; TypeScript,Full-time,Available,No,No,"Experienced professional with expertise in Go, JavaScript, Rust. Looking for full_time roles."
+Test Candidate 38,test_candidate_38_1769387566501@example.com,"Seattle, WA",TypeScript; Node.js; C++; Go; Git,Full-time,Available,No,No,"Experienced professional with expertise in TypeScript, Node.js, C++. Looking for full_time roles."
+Test Candidate 37,test_candidate_37_1769387566346@example.com,"San Francisco, CA",SQL; Docker; Agile,Full-time,Available,No,No,"Experienced professional with expertise in SQL, Docker, Agile. Looking for full_time roles."
+Test Candidate 36,test_candidate_36_1769387566185@example.com,"Miami, FL",Docker; JavaScript; Rust; CI/CD; PostgreSQL,Freelance,Available,Yes,Yes,"Experienced professional with expertise in Docker, JavaScript, Rust. Looking for freelance roles."
+Test Candidate 30,test_candidate_30_1769387565220@example.com,"Seattle, WA",Docker; PostgreSQL; Redis; Go; Java,Full-time,Available,No,No,"Experienced professional with expertise in Docker, PostgreSQL, Redis. Looking for full_time roles."
+Test Candidate 26,test_candidate_26_1769387564590@example.com,"Denver, CO",Terraform; PostgreSQL; TypeScript; Node.js,Freelance,Available,Yes,Yes,"Experienced professional with expertise in Terraform, PostgreSQL, TypeScript. Looking for freelance roles."
+Test Candidate 25,test_candidate_25_1769387564434@example.com,"New York, NY",Terraform; AWS; Kubernetes; Node.js,Freelance,Available,Yes,No,"Experienced professional with expertise in Terraform, AWS, Kubernetes. Looking for freelance roles."
+Test Candidate 22,test_candidate_22_1769387563933@example.com,"Portland, OR",Redis; JavaScript; TypeScript; Rust; Node.js; Agile,Open to All,Available,Yes,Yes,"Experienced professional with expertise in Redis, JavaScript, TypeScript. Looking for opportunities roles."
+Test Candidate 19,test_candidate_19_1769387563456@example.com,"Seattle, WA",Java; Scrum; Go; JavaScript; Python,Full-time,Available,No,No,"Experienced professional with expertise in Java, Scrum, Go. Looking for full_time roles."
+Test Candidate 14,test_candidate_14_1769387562660@example.com,"Austin, TX",Agile; Kubernetes,Full-time,Available,Yes,Yes,"Experienced professional with expertise in Agile, Kubernetes. Looking for full_time roles."
+Test Candidate 7,test_candidate_7_1769387561544@example.com,"Chicago, IL",Docker; Kubernetes; Git; C++; TypeScript,Contract,Available,No,No,"Experienced professional with expertise in Docker, Kubernetes, Git. Looking for contract roles."
+Test User 169,test169@example.com,"Austin, TX",,Full-time,Available,No,No,
+Test Candidate 146,testcandidate146@example.com,"Test City, TC",javascript; typescript; testing,Full-time,Available,Yes,No,
+Test Candidate e5d4c3b2,candidate-e5d4c3b2@nexgeen.test,"Austin, TX",node.js; express; mongodb; react,Full-time,Available,No,Yes,MERN stack developer looking for opportunities
+Test Candidate f1e2d3c4,candidate-f1e2d3c4@nexgeen.test,"Austin, TX",python; react; fastapi; sql,Freelance,Available,Yes,No,Freelance developer specializing in React and Python
+Test Candidate a1b2c3d4,candidate-a1b2c3d4@nexgeen.test,"Seattle, WA",react; next.js; tailwind; prisma,Open to All,Available,Yes,No,Full-stack developer passionate about React ecosystem
+Regression Test Feature 22,regression-test-22@example.com,"San Francisco, CA",vue.js; python; django; aws,Contract,Available,Yes,No,Backend engineer specializing in Python
+Feature 132 Success User,feature132-success@example.com,"Austin, TX",react; typescript; node.js; postgresql,Full-time,Available,Yes,No,Full-stack developer with 5 years of experience

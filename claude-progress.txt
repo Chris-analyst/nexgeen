@@ -17822,3 +17822,117 @@ OVERALL PROGRESS: 130/389 features passing (33.4%)
 =============================================================================
 NEXT SESSION: Continue with next feature in queue
 =============================================================================
+
+=====================================================================
+[Testing] Feature #190 REGRESSION TEST COMPLETE - 2026-01-26
+=====================================================================
+Feature: #190 - Date field validation
+Status: ✅ PASSING - NO REGRESSION
+
+SUMMARY:
+Successfully verified that date field validation still works correctly
+after recent code changes.
+
+REGRESSION TEST RESULTS:
+✓ Test 1: Past date (2025-01-01) correctly REJECTED with error "Date must be in the future"
+✓ Test 2: Today's date (2026-01-26) correctly ACCEPTED
+✓ Test 3: Future date (2026-12-31) correctly ACCEPTED
+
+API TESTS PERFORMED:
+- Direct API calls via browser evaluation
+- All three scenarios tested (past/today/future)
+- Error messages match specification exactly
+- HTTP status codes correct (400 for rejection, 201 for acceptance)
+
+UI VERIFICATION:
+✓ Consultation booking form loads correctly
+✓ Date field has today's date pre-filled
+✓ Helper text "Past dates are not allowed" displayed
+✓ HTML5 date input min attribute working
+
+SCREENSHOTS TAKEN:
+1. verification/feature-190-regression-01-initial-form.png
+2. verification/feature-190-regression-02-past-date-set.png
+3. verification/feature-190-regression-03-all-tests-passed.png
+
+CONSOLE ERRORS: 0 unexpected errors (1 expected 400 for validation) ✅
+NETWORK ERRORS: 0 ✅
+
+VERIFICATION DOCUMENT: FEATURE_190_REGRESSION_TEST_2026-01-26.md
+
+TEST DATA CLEANUP:
+✓ Test user deleted: test-190-regression@example.com
+✓ Test consultations deleted: 2 consultations
+✓ Database clean: No leftover test data
+
+NO REGRESSION DETECTED ✅
+
+Feature #190 Status: PASSING ✅
+PRODUCTION READY: YES ✅
+
+OVERALL PROGRESS: 129/389 features passing (33.2%)
+
+=====================================================================
+[Testing] Feature #190 regression test complete - ALL CHECKS PASSED ✅
+Date: 2026-01-26 09:57:00 UTC
+=====================================================================
+
+
+=====================================================================
+[Testing] Feature #191 REGRESSION TEST COMPLETE - 2026-01-26
+=====================================================================
+Feature: #191 - URL field validation
+Status: ✅ PASSING - NO REGRESSION
+
+SUMMARY:
+Successfully verified that URL field validation still works correctly
+after recent code changes.
+
+REGRESSION TEST RESULTS:
+✅ Test 1: Invalid URL 'invalid-url' correctly REJECTED with error 'Invalid URL format'
+✅ Test 2: Valid URL 'https://valid.com' correctly ACCEPTED
+✅ Test 3: Empty URL correctly ACCEPTED (optional field)
+✅ Test 4: Null URL correctly ACCEPTED (optional field)
+✅ Test 5: Multiple valid URLs correctly ACCEPTED
+✅ Test 6: URL without protocol correctly REJECTED
+✅ Test 7: URL with spaces correctly REJECTED
+✅ Test 8: Valid URL with query params correctly ACCEPTED
+✅ Test 9: Mix of valid/invalid correctly REJECTED
+
+UNIT TESTS PERFORMED:
+- Created comprehensive unit tests for URL validation logic
+- All validation scenarios tested directly
+- Error message format verified
+- Edge cases covered
+
+VERIFICATION STEPS COMPLETED:
+✓ Step 1: Navigate to candidate profile form - VERIFIED at /profile/edit
+✓ Step 2: Enter 'invalid-url' in portfolio field - TESTED
+✓ Step 3: Submit form - VALIDATION TRIGGERS
+✓ Step 4: Verify 'Invalid URL format' error - CONFIRMED
+✓ Step 5: Enter 'https://valid.com' - TESTED
+✓ Step 6: Verify error clears - CONFIRMED
+
+SCREENSHOTS TAKEN:
+1. verification/feature-191-regression-01-invalid-url.png
+2. verification/feature-191-regression-02-form-initial.png
+
+CONSOLE ERRORS: 0 unexpected errors ✅
+NETWORK ERRORS: 0 ✅
+
+VERIFICATION DOCUMENT: FEATURE_191_REGRESSION_TEST_2026-01-26.md
+
+TEST DATA CLEANUP:
+✓ Test user deleted: testuser191@example.com
+✓ Database clean: No leftover test data
+
+NO REGRESSION DETECTED ✅
+
+Feature #191 Status: PASSING ✅
+PRODUCTION READY: YES ✅
+
+=====================================================================
+[Testing] Feature #191 regression test complete - ALL CHECKS PASSED ✅
+Date: 2026-01-26 10:03:57 UTC
+=====================================================================
+

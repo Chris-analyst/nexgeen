@@ -40,6 +40,7 @@ export default function CandidatesPage() {
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1', 10));
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
+  const [exporting, setExporting] = useState(false);
   const [filters, setFilters] = useState({
     skills: searchParams.get('skills') || '',
     location: searchParams.get('location') || '',
@@ -143,6 +144,45 @@ export default function CandidatesPage() {
       localStorage.setItem('candidates-page', page.toString());
     } catch (error) {
       console.error('Error saving page to localStorage:', error);
+    }
+  };
+
+  // Feature #247: Export filtered candidates to CSV
+  const exportToCSV = async () => {
+    setExporting(true);
+    try {
+      // Build query string with current filters (no pagination for export)
+      const params = new URLSearchParams();
+      Object.entries(filters).forEach(([k, v]) => {
+        if (v) params.set(k, v);
+      });
+
+      const response = await fetch(`/api/candidates/export?${params.toString()}`);
+
+      if (!response.ok) {
+        throw new Error('Failed to export candidates');
+      }
+
+      // Get the CSV content
+      const csvContent = await response.text();
+
+      // Create a blob and download link
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+
+      link.setAttribute('href', url);
+      link.setAttribute('download', `candidates-export-${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error exporting candidates:', error);
+      alert('Failed to export candidates. Please try again.');
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -414,11 +454,38 @@ export default function CandidatesPage() {
               </>
             )}
           </p>
-          {!loading && totalPages > 1 && (
-            <p className="text-sm text-gray-600">
-              Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
-            </p>
-          )}
+          <div className="flex items-center gap-4">
+            {!loading && totalPages > 1 && (
+              <p className="text-sm text-gray-600">
+                Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+              </p>
+            )}
+            {/* Feature #247: Export CSV button */}
+            {!loading && candidates.length > 0 && (
+              <button
+                onClick={exportToCSV}
+                disabled={exporting}
+                className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+              >
+                {exporting ? (
+                  <>
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Exporting...
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export CSV
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Candidates Grid */}

@@ -1,0 +1,14 @@
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/candidates?availabilityStatus=available&page=1&_rsc=ptk6p => [200] OK
+[GET] http://localhost:3000/api/candidates?page=1&limit=9
+[GET] http://localhost:3000/api/candidates?availabilityStatus=available&page=1&limit=9 => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/candidates?_rsc=ptk6p => [200] OK
+[GET] http://localhost:3000/api/candidates?page=1&limit=9 => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/api/candidates/export? => [200] OK
+[GET] http://localhost:3000/candidates?availabilityStatus=available&page=1&_rsc=ptk6p => [200] OK
+[GET] http://localhost:3000/api/candidates?availabilityStatus=available&page=1&limit=9 => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/api/candidates/export?availabilityStatus=available => [200] OK
