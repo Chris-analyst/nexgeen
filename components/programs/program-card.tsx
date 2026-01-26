@@ -181,7 +181,7 @@ export function ProgramCard({
               <button
                 onClick={handleAddToCart}
                 disabled={isAdding || isNavigating}
-                className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-md transition-colors duration-200 ease-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isAdding ? (
                   <>
@@ -197,7 +197,7 @@ export function ProgramCard({
                 <button
                   onClick={handleRemoveFromCart}
                   disabled={isNavigating || isRemoving}
-                  className="flex-1 border-2 border-[#001A33] text-[#001A33] hover:bg-[#001A33] hover:text-[#F8FF00] font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 border-2 border-[#001A33] text-[#001A33] hover:bg-[#001A33] hover:text-[#F8FF00] font-semibold py-3 px-6 rounded-md transition-colors duration-200 ease-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isRemoving ? (
                     <>
@@ -214,7 +214,7 @@ export function ProgramCard({
                     e.stopPropagation();
                     window.location.href = '/cart';
                   }}
-                  className="flex-1 bg-[#00E5FF] text-[#001A33] hover:bg-[#00E5FF]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                  className="flex-1 bg-[#00E5FF] text-[#001A33] hover:bg-[#00E5FF]/90 font-semibold py-3 px-6 rounded-md transition-colors duration-200 ease-out"
                 >
                   View Cart
                 </button>
@@ -228,7 +228,7 @@ export function ProgramCard({
               e.stopPropagation();
               window.location.href = '/sign-in?redirect=/programs';
             }}
-            className="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+            className="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-md transition-colors duration-200"
           >
             Sign In to Enroll
           </button>

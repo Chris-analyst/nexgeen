@@ -24,13 +24,13 @@ export default function HomePage() {
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/programs">
-                <button className="min-h-[44px] bg-[#001A33] text-[#F8FF00] px-8 py-3 rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors flex items-center gap-2">
+                <button className="min-h-[44px] bg-[#001A33] text-[#F8FF00] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors flex items-center gap-2">
                   Explore Programs
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
               <Link href="/placement">
-                <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors">
+                <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors">
                   Become a Candidate
                 </button>
               </Link>
@@ -89,12 +89,12 @@ export default function HomePage() {
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link href="/sign-up">
-              <button className="min-h-[44px] bg-[#00E5FF] text-[#001A33] px-8 py-3 rounded-lg font-semibold hover:bg-[#00E5FF]/90 transition-colors">
+              <button className="min-h-[44px] bg-[#00E5FF] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#00E5FF]/90 transition-colors">
                 Get Started Free
               </button>
             </Link>
             <Link href="/employers">
-              <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors">
+              <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors">
                 Hire Talent
               </button>
             </Link>
