@@ -219,7 +219,6 @@ export default function NewProgramPage() {
                 label="Featured program"
               />
             </div>
-            </div>
             <p className="mt-1 text-xs text-gray-500">Default: Draft (not published)</p>
 
             {/* Error Message */}
