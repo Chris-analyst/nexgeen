@@ -6,6 +6,7 @@ import { users, type NewUser } from '@/lib/db/schema';
 import { hashPassword } from '@/lib/auth/session';
 import { generateEmailVerificationToken, generateVerificationUrl, logVerificationEmail } from '@/lib/auth/email-verification';
 import { rateLimiters } from '@/lib/api/rate-limiter';
+import { handleCORSPreflight, validateCORS, withCORS } from '@/lib/api/cors';
 
 // Zod schema for server-side validation (defense in depth)
 const registerSchema = z.object({
@@ -24,7 +25,18 @@ const registerSchema = z.object({
     .optional()
 });
 
+// Handle preflight OPTIONS request for CORS
+export async function OPTIONS(request: NextRequest) {
+  return handleCORSPreflight(request);
+}
+
 export async function POST(request: NextRequest) {
+  // Validate CORS before processing
+  const corsError = validateCORS(request);
+  if (corsError) {
+    return corsError;
+  }
+
   // Apply rate limiting (5 requests per 15 minutes)
   return rateLimiters.auth(request, async () => {
     try {
@@ -41,13 +53,14 @@ export async function POST(request: NextRequest) {
         message: err.message
       }));
 
-      return NextResponse.json(
+      const response = NextResponse.json(
         {
           error: 'Validation failed',
           details: errors
         },
         { status: 400 }
       );
+      return withCORS(response, request);
     }
 
     const { email, password, name } = validationResult.data;
@@ -60,13 +73,14 @@ export async function POST(request: NextRequest) {
       .limit(1);
 
     if (existingUser.length > 0) {
-      return NextResponse.json(
+      const response = NextResponse.json(
         {
           error: 'User already exists',
           message: 'A user with this email already exists. Please sign in.'
         },
         { status: 400 }
       );
+      return withCORS(response, request);
     }
 
     // Hash password
@@ -87,25 +101,27 @@ export async function POST(request: NextRequest) {
     } catch (error: any) {
       // Handle concurrent registration attempts (race condition)
       if (error.code === '23505') {
-        return NextResponse.json(
+        const response = NextResponse.json(
           {
             error: 'User already exists',
             message: 'A user with this email already exists. Please sign in.'
           },
           { status: 400 }
         );
+        return withCORS(response, request);
       }
       throw error;
     }
 
     if (!createdUser) {
-      return NextResponse.json(
+      const response = NextResponse.json(
         {
           error: 'Failed to create user',
           message: 'An error occurred while creating your account. Please try again.'
         },
         { status: 500 }
       );
+      return withCORS(response, request);
     }
 
     // Generate email verification token and log to console
