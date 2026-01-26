@@ -6,16 +6,20 @@ import { useCart } from '@/lib/cart/cart-context';
 export function CartIcon() {
   const { cart } = useCart();
 
+  const itemCount = cart.items.length;
+
   return (
     <Link
       href="/cart"
       className="relative p-2 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors"
+      aria-label={`Shopping cart${itemCount > 0 ? ` with ${itemCount} item${itemCount !== 1 ? 's' : ''}` : ''}`}
     >
       <svg
         className="w-6 h-6"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
+        aria-hidden="true"
       >
         <path
           strokeLinecap="round"
@@ -25,9 +29,9 @@ export function CartIcon() {
         />
       </svg>
 
-      {cart.items.length > 0 && (
-        <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-          {cart.items.length}
+      {itemCount > 0 && (
+        <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center" aria-label={`${itemCount} items in cart`}>
+          {itemCount}
         </span>
       )}
     </Link>

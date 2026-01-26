@@ -1,5 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, Code, Users, Zap } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Home - NexGeen',
+  description: 'Transform your tech career with expert-led training programs and connect with top employers.'
+};
 
 export default function HomePage() {
   return (

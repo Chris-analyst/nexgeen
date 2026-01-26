@@ -3,6 +3,12 @@ import { programs } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import { eq } from 'drizzle-orm';
 import { ProgramsPageClient } from '@/components/programs/programs-page-client';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Training Programs - NexGeen',
+  description: 'Browse our comprehensive training programs and master in-demand tech skills.'
+};
 
 export default async function ProgramsPage({
   searchParams,
