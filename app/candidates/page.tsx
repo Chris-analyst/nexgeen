@@ -409,7 +409,15 @@ export default function CandidatesPage() {
                       : 'Not Available'}
                   </span>
 
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 truncate max-w-[120px]" title={
+                    candidate.employmentType === 'full_time'
+                      ? 'Full-time'
+                      : candidate.employmentType === 'contract'
+                      ? 'Contract'
+                      : candidate.employmentType === 'freelance'
+                      ? 'Freelance'
+                      : 'Open to All'
+                  }>
                     {candidate.employmentType === 'full_time'
                       ? 'Full-time'
                       : candidate.employmentType === 'contract'
@@ -564,7 +572,7 @@ export default function CandidatesPage() {
               <div className="px-6 py-4">
                 {/* Email */}
                 <div className="mb-4">
-                  <p className="text-sm text-gray-600">{selectedCandidate.email}</p>
+                  <p className="text-sm text-gray-600 truncate" title={selectedCandidate.email}>{selectedCandidate.email}</p>
                 </div>
 
                 {/* Location */}
