@@ -209,10 +209,91 @@ The implementation correctly:
 
 ---
 
-## Test Metadata
+## Regression Test #2 - 2026-01-26 (Later Session)
+
+**Additional verification performed to confirm continued functionality**
+
+### Test Environment
+- **Tester:** Regression Testing Agent
+- **Test Date:** 2026-01-26 09:45 UTC
+- **Test Duration:** ~15 minutes
+- **Browser:** Playwright (Chromium)
+- **Test Environment:** Development (localhost:3000)
+- **Test User:** admin@nexgeen.com
+- **Test Program:** TEST_244_Program (ID: b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f)
+
+### Additional Verification Steps
+
+#### Step 1: Login as admin
+✅ **PASSED**
+- Successfully logged in as admin@nexgeen.com
+- Navigated to admin programs page
+
+#### Step 2: Edit program and make changes
+✅ **PASSED**
+- Opened edit page for TEST_244_Program
+- Changed title to "TEST_244_Program - MODIFIED"
+- "Unsaved Changes" warning appeared
+- Save button enabled
+
+#### Step 3: Test warning dialog - Cancel option
+✅ **PASSED**
+- Clicked "Programs List" link
+- Native confirm dialog appeared: "You have unsaved changes to this program. Are you sure you want to leave? Your changes will be lost."
+- Clicked Cancel
+- Stayed on edit page with changes intact
+- Screenshot: verification/feature-135-regression-04-still-on-page.png
+
+#### Step 4: Test warning dialog - Accept option
+✅ **PASSED**
+- Clicked "Programs List" link again
+- Dialog appeared
+- Clicked OK to accept
+- Navigated away to programs list
+- Returned to edit page
+- Original title "TEST_244_Program" restored (not "TEST_244_Program - MODIFIED")
+- Screenshot: verification/feature-135-regression-05-original-values-intact.png
+
+#### Step 5: Save changes and verify no warning
+✅ **PASSED**
+- Changed title to "TEST_244_Program - SAVED"
+- Clicked Save Changes button
+- Successfully saved and redirected to programs list
+- Returned to edit page (no changes made)
+- Clicked "Programs List" link
+- **NO WARNING APPEARED** - navigation completed immediately
+- Confirmed: No warning when there are no unsaved changes
+
+### Screenshots from This Test
+1. verification/feature-135-regression-01-edit-page.png
+2. verification/feature-135-regression-02-unsaved-changes.png
+3. verification/feature-135-regression-04-still-on-page.png
+4. verification/feature-135-regression-05-original-values-intact.png
+
+### Console Errors
+✅ **NO FEATURE-RELATED ERRORS**
+- Only 404 errors for missing test-thumbnail.jpg (unrelated)
+
+### Conclusion
+**Feature #135 is PASSING with NO REGRESSION** ✅
+
+All functionality works correctly:
+- Warning dialog appears when navigating with unsaved changes ✅
+- Cancel keeps user on page with changes intact ✅
+- Accept discards changes and navigates away ✅
+- No warning when there are no unsaved changes ✅
+- Original values preserved after discarding changes ✅
+
+**Feature Status:** ✅ PASSING (CONFIRMED TWICE)
+**Production Ready:** ✅ YES
+**Overall Progress:** 128/389 features passing (32.9%)
+
+---
+
+## Test Metadata - Original Test
 
 - **Tester:** Regression Testing Agent
-- **Test Date:** 2026-01-26
+- **Test Date:** 2026-01-26 02:19 UTC
 - **Test Duration:** ~10 minutes
 - **Browser:** Playwright (Chromium)
 - **Test Environment:** Development (localhost:3000)

@@ -33,7 +33,6 @@ export async function POST(request: Request) {
         status: 'pending',
         reviewedAt: null,
         notes: null,
-        updatedAt: new Date(),
       })
       .where(eq(applications.id, applicationId))
       .returning();

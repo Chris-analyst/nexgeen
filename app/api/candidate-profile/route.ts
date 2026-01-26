@@ -78,6 +78,11 @@ export async function POST(request: NextRequest) {
     });
 
     if (existingProfile) {
+      // Feature #245: Handle concurrent updates with conflict detection
+      // If both tabs upload different resumes, the last one wins but we clean up orphaned files
+      const oldResumeUrl = existingProfile.resumeUrl;
+      const newResumeUrl = body.resumeUrl;
+
       // Update existing profile (apply defaults if empty string from placeholder)
       const [updated] = await db
         .update(candidateProfiles)
@@ -102,6 +107,28 @@ export async function POST(request: NextRequest) {
         })
         .where(eq(candidateProfiles.userId, user.id))
         .returning();
+
+      // Feature #245: Clean up orphaned resume files after concurrent updates
+      // If a new resume URL was provided and it's different from the old one
+      if (newResumeUrl && newResumeUrl !== oldResumeUrl && oldResumeUrl) {
+        // Check if the old file was NOT the one we just saved (concurrent upload scenario)
+        // This prevents deleting the file we just uploaded
+        try {
+          const { deleteResume } = await import('@/lib/utils/resume-upload');
+
+          // Only delete if:
+          // 1. Old resume URL exists
+          // 2. New resume URL is different
+          // 3. The old URL is not in the current updated profile (it was replaced)
+          if (updated.resumeUrl !== oldResumeUrl) {
+            await deleteResume(oldResumeUrl);
+            console.log(`✅ Feature #245: Cleaned up orphaned resume: ${oldResumeUrl}`);
+          }
+        } catch (error) {
+          // Log but don't fail - cleanup is best-effort
+          console.error('⚠️  Feature #245: Failed to cleanup orphaned resume:', error);
+        }
+      }
 
       return NextResponse.json(updated);
     } else {

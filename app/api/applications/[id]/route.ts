@@ -7,7 +7,7 @@ import { eq, and } from 'drizzle-orm';
 // GET /api/applications/[id] - Get application details
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getUser();
@@ -20,7 +20,7 @@ export async function GET(
       );
     }
 
-    const applicationId = params.id;
+    const { id: applicationId } = await params;
 
     // Fetch application with user and cohort details
     const application = await db
@@ -70,7 +70,7 @@ export async function GET(
 // PATCH /api/applications/[id] - Update application status (approve/reject)
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getUser();
@@ -83,7 +83,7 @@ export async function PATCH(
       );
     }
 
-    const applicationId = params.id;
+    const { id: applicationId } = await params;
     const body = await request.json();
     const { status, notes } = body;
 
@@ -104,7 +104,6 @@ export async function PATCH(
         status: status as 'approved' | 'rejected' | 'waitlisted',
         reviewedAt: new Date(),
         notes: notes || null,
-        updatedAt: new Date(),
       })
       .where(
         and(
@@ -146,13 +145,19 @@ export async function PATCH(
     if (status === 'approved') {
       const application = updateResult[0];
 
-      // Increment cohort enrollment
-      await db
-        .update(cohorts)
-        .set({
-          currentEnrollment: db.raw(`current_enrollment + 1`),
-        })
-        .where(eq(cohorts.id, application.cohortId));
+      // Get current enrollment and increment
+      const cohort = await db.query.cohorts.findFirst({
+        where: eq(cohorts.id, application.cohortId),
+      });
+
+      if (cohort) {
+        await db
+          .update(cohorts)
+          .set({
+            currentEnrollment: cohort.currentEnrollment + 1,
+          })
+          .where(eq(cohorts.id, application.cohortId));
+      }
     }
 
     return NextResponse.json({

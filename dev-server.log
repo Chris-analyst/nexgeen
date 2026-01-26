@@ -22716,3 +22716,224 @@ If you did not create an account, please ignore this email.
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f 200 in 538ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:47:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 59ms
+ GET /api/programs 200 in 81ms
+[Middleware] Path: /test-thumbnail.jpg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604751, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:47:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /test-thumbnail.jpg 404 in 128ms
+[Middleware] Path: /admin/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604724, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:47:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f/edit 200 in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f 200 in 142ms
+ PATCH /api/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f 200 in 91ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604710, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:47:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 17ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs 200 in 74ms
+[Middleware] Path: /test-thumbnail.jpg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604710, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:47:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /test-thumbnail.jpg 404 in 48ms
+[Middleware] Path: /admin/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604704, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:48:05.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f/edit 200 in 23ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/b52fbb4d-1d08-4ba1-8af4-365b2f3aff7f 200 in 137ms
+ GET /api/applications?status=pending 200 in 177ms
+ ✓ Compiled /api/applications/[id] in 81ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 401 in 642ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 401 in 651ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 401 in 657ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 401 in 656ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 401 in 656ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604690, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:48:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 122ms
+ GET /api/programs 200 in 69ms
+[Middleware] Path: /test-thumbnail.jpg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604690, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:46:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:48:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /test-thumbnail.jpg 404 in 38ms
+Error: Route "/api/applications/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at PATCH (app/api/applications/[id]/route.ts:86:34)
+  84 |     }
+  85 |
+> 86 |     const applicationId = params.id;
+     |                                  ^
+  87 |     const body = await request.json();
+  88 |     const { status, notes } = body;
+  89 |
+Error updating application: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 248ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Error: Route "/api/applications/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at PATCH (app/api/applications/[id]/route.ts:86:34)
+  84 |     }
+  85 |
+> 86 |     const applicationId = params.id;
+     |                                  ^
+  87 |     const body = await request.json();
+  88 |     const { status, notes } = body;
+  89 |
+Error updating application: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 664ms
+Error: Route "/api/applications/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at PATCH (app/api/applications/[id]/route.ts:86:34)
+  84 |     }
+  85 |
+> 86 |     const applicationId = params.id;
+     |                                  ^
+  87 |     const body = await request.json();
+  88 |     const { status, notes } = body;
+  89 |
+Error updating application: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 712ms
+Error: Route "/api/applications/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at PATCH (app/api/applications/[id]/route.ts:86:34)
+  84 |     }
+  85 |
+> 86 |     const applicationId = params.id;
+     |                                  ^
+  87 |     const body = await request.json();
+  88 |     const { status, notes } = body;
+  89 |
+Error updating application: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 733ms
+Error: Route "/api/applications/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at PATCH (app/api/applications/[id]/route.ts:86:34)
+  84 |     }
+  85 |
+> 86 |     const applicationId = params.id;
+     |                                  ^
+  87 |     const body = await request.json();
+  88 |     const { status, notes } = body;
+  89 |
+Error updating application: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 805ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Error updating application: TypeError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$db$2f$drizzle$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__.db.raw is not a function
+    at PATCH (app/api/applications/[id]/route.ts:152:33)
+  150 |         .update(cohorts)
+  151 |         .set({
+> 152 |           currentEnrollment: db.raw(`current_enrollment + 1`),
+      |                                 ^
+  153 |         })
+  154 |         .where(eq(cohorts.id, application.cohortId));
+  155 |     }
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 500 in 636ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 613ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 702ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 737ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 735ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled /api/test/reset-application-243 in 69ms
+ POST /api/test/reset-application-243 200 in 242ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 779ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 799ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 798ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 808ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 200 in 879ms
+ POST /api/test/reset-application-243 200 in 163ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 200 in 180ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 235ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 242ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 260ms
+ PATCH /api/applications/e39b1e02-a656-4a58-a6fd-9bd647316b3e 409 in 540ms
+[Middleware] Path: /admin/applications Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604348, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:42:59.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:50:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/applications 200 in 131ms
+ GET /api/applications?status=pending 200 in 105ms
+ GET /api/applications?status=rejected 200 in 140ms
