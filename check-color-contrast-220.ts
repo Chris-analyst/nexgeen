@@ -63,6 +63,9 @@ const brandColors: Record<string, [number, number, number]> = {
   'navy': hexToRgb('#001A33'),
   'yellow': hexToRgb('#F8FF00'),
   'cyan': hexToRgb('#00E5FF'),
+  'cyan-600': hexToRgb('#0891B2'), // Test
+  'cyan-700': hexToRgb('#0E7490'), // Test
+  'cyan-800': hexToRgb('#155E75'), // Test
   'blue-500': hexToRgb('#3B82F6'),
   'blue-600': hexToRgb('#2563EB'),
   'blue-700': hexToRgb('#1D4ED8'),
@@ -124,12 +127,52 @@ const tests: Array<{
     description: 'Yellow text on navy background (CTA buttons)',
   },
 
-  // Cyan on white
+  // Cyan on white (OLD - fails)
   {
-    name: 'Cyan text on white',
+    name: 'Cyan text on white (OLD)',
     foreground: 'cyan',
     background: 'white',
-    description: 'Cyan accent text on white',
+    description: 'OLD Cyan accent text on white (FAILS)',
+  },
+
+  // Cyan-600 on white (test)
+  {
+    name: 'Cyan-600 text on white',
+    foreground: 'cyan-600',
+    background: 'white',
+    description: 'Cyan-600 accent text on white',
+  },
+
+  // Cyan-700 on white (test)
+  {
+    name: 'Cyan-700 text on white',
+    foreground: 'cyan-700',
+    background: 'white',
+    description: 'Cyan-700 accent text on white',
+  },
+
+  // Cyan-800 on white (test)
+  {
+    name: 'Cyan-800 text on white',
+    foreground: 'cyan-800',
+    background: 'white',
+    description: 'Cyan-800 accent text on white',
+  },
+
+  // Navy text on cyan background
+  {
+    name: 'Navy text on cyan background',
+    foreground: 'navy',
+    background: 'cyan',
+    description: 'Navy text on cyan button (CTA)',
+  },
+
+  // Navy text on cyan-700 background
+  {
+    name: 'Navy text on cyan-700 background',
+    foreground: 'navy',
+    background: 'cyan-700',
+    description: 'Navy text on cyan-700 button (CTA)',
   },
 
   // Cyan on navy

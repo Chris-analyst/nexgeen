@@ -23,3 +23,49 @@
  GET / 200 in 49ms
 [Middleware] Path: / Has session: false
  GET / 200 in 71ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 3ms
+ GET / 200 in 68ms
+ GET / 200 in 67ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 3ms
+ GET / 200 in 66ms
+ GET / 200 in 67ms
+[Middleware] Path: /programs/ee408a97-8617-4366-97a4-855bcae67b3c Has session: false
+ ✓ Compiled /programs/[id] in 168ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/ee408a97-8617-4366-97a4-855bcae67b3c 200 in 514ms
+ ✓ Compiled /api/programs/[id] in 172ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/ee408a97-8617-4366-97a4-855bcae67b3c 200 in 1080ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 66ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 390ms
+ GET /candidates 200 in 463ms
+ ✓ Compiled /api/candidates in 81ms
+ GET /api/candidates?page=1&limit=9 200 in 232ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 159ms
+ GET /programs 200 in 655ms
+[Middleware] Path: /programs/ee408a97-8617-4366-97a4-855bcae67b3c Has session: false
+ GET /programs/ee408a97-8617-4366-97a4-855bcae67b3c 200 in 61ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/ee408a97-8617-4366-97a4-855bcae67b3c 404 in 74ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/ff552118-5600-480a-995c-42aae3913db1 Has session: false
+ ✓ Compiled /candidates/[id] in 112ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/candidates/[id] in 53ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/ff552118-5600-480a-995c-42aae3913db1 404 in 543ms
+ GET /candidates/ff552118-5600-480a-995c-42aae3913db1 404 in 967ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 28ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 171ms
+ GET /sign-up 200 in 271ms

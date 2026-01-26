@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight mb-6">
               Transform Your Tech Career
-              <span className="block text-[#00E5FF]">With NexGeen</span>
+              <span className="block text-[#0E7490]">With NexGeen</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Expert-led training programs, hands-on projects, and direct connections to top employers.
