@@ -1,14 +1,23 @@
 import { db } from './drizzle';
-import { courseReviews, courses } from './schema';
+import { courseReviews, courses, users } from './schema';
 import { eq } from 'drizzle-orm';
 
 async function addTestRatings() {
   console.log('Adding test course ratings...');
 
   try {
-    // Get all courses
+    // Get all courses and users
     const allCourses = await db.select().from(courses);
-    console.log(`Found ${allCourses.length} courses`);
+    const allUsers = await db.select().from(users);
+
+    console.log(`Found ${allCourses.length} courses and ${allUsers.length} users`);
+
+    if (allUsers.length === 0) {
+      console.log('⚠️  No users found. Creating a test user first...');
+      // This would require creating a user, but for now let's just skip
+      console.log('❌ Cannot add ratings without users. Please create a user first.');
+      return;
+    }
 
     // Add ratings to the first 3 courses
     for (const course of allCourses.slice(0, 3)) {
@@ -21,11 +30,11 @@ async function addTestRatings() {
         { rating: 5, comment: 'Highly recommend this course.' },
       ];
 
-      // Add reviews for this course
-      for (let i = 0; i < ratings.length; i++) {
+      // Add reviews for this course using different users
+      for (let i = 0; i < Math.min(ratings.length, allUsers.length); i++) {
         await db.insert(courseReviews).values({
           courseId: course.id,
-          userId: course.id, // Using course ID as placeholder user ID
+          userId: allUsers[i].id,
           rating: ratings[i].rating,
           comment: ratings[i].comment,
           isVerified: true,
@@ -40,11 +49,11 @@ async function addTestRatings() {
         .update(courses)
         .set({
           averageRating: avgRating.toString(),
-          reviewCount: ratings.length,
+          reviewCount: Math.min(ratings.length, allUsers.length),
         })
         .where(eq(courses.id, course.id));
 
-      console.log(`✓ Added ${ratings.length} reviews to "${course.title}" (Average: ${avgRating.toFixed(1)})`);
+      console.log(`✓ Added ${Math.min(ratings.length, allUsers.length)} reviews to "${course.title}" (Average: ${avgRating.toFixed(1)})`);
     }
 
     console.log('\n✅ Test ratings added successfully!');

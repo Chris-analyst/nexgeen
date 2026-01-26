@@ -168,3 +168,10 @@
  ✓ Compiled in 83ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 10ms
+ ✓ Compiled in 109ms
+ ✓ Compiled middleware in 5ms
+ ✓ Compiled in 79ms
+ ✓ Compiled middleware in 3ms
+ ✓ Compiled in 78ms
+ ✓ Compiled middleware in 5ms

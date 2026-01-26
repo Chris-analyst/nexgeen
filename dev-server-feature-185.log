@@ -152,3 +152,47 @@
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 84ms
  ✓ Compiled in 156ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1132ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 65ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:29:22.881Z
+[Feature #321] API called for course: b0a39a8d-2bf3-411d-96c1-3fc315e50701
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:29:23.378Z
+ GET /api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 200 in 1014ms
+[Feature #321] API called for course: 731d2d8e-2b42-4ca9-baf7-d037490411a7
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 296ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:29:36.792Z
+ GET /api/health 404 in 60ms
+[Feature #321] API called for course: e3a37de8-a922-4908-9614-81ef88261594
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/e3a37de8-a922-4908-9614-81ef88261594 200 in 302ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:30:04.831Z
+ ✓ Compiled middleware in 18ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 6ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 897ms
+ GET /courses 200 in 1115ms
+ GET /courses 200 in 1055ms
+ ✓ Compiled middleware in 6ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 3ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 870ms
+ GET /courses 200 in 847ms
+ GET /courses 200 in 933ms
+ ✓ Compiled middleware in 4ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 3ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 940ms
+ GET /courses 200 in 874ms
+ GET /courses 200 in 1001ms
+ ✓ Compiled middleware in 3ms

@@ -301,6 +301,16 @@ export const savedCandidates = pgTable('saved_candidates', {
   employerCandidateUnique: uniqueIndex('saved_candidates_employer_candidate_unique').on(table.employerId, table.candidateId),
 }));
 
+// Saved Courses table (wishlist)
+export const savedCourses = pgTable('saved_courses', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  userCourseUnique: uniqueIndex('saved_courses_user_course_unique').on(table.userId, table.courseId),
+}));
+
 // Employer Inquiries table
 export const employerInquiries = pgTable('employer_inquiries', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -394,6 +404,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   orders: many(orders),
   certificates: many(certificates),
   savedCandidates: many(savedCandidates),
+  savedCourses: many(savedCourses), // Feature #337
   activityLogs: many(activityLogs),
   successTokens: many(successTokens),
   passwordResetTokens: many(passwordResetTokens),
@@ -416,6 +427,7 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
   modules: many(modules),
   lessons: many(lessons),
   reviews: many(courseReviews), // Feature #336
+  savedCourses: many(savedCourses), // Feature #337
 }));
 
 export const courseReviewsRelations = relations(courseReviews, ({ one }) => ({
@@ -541,6 +553,17 @@ export const savedCandidatesRelations = relations(savedCandidates, ({ one }) => 
   candidate: one(users, {
     fields: [savedCandidates.candidateId],
     references: [users.id],
+  }),
+}));
+
+export const savedCoursesRelations = relations(savedCourses, ({ one }) => ({
+  user: one(users, {
+    fields: [savedCourses.userId],
+    references: [users.id],
+  }),
+  course: one(courses, {
+    fields: [savedCourses.courseId],
+    references: [courses.id],
   }),
 }));
 
