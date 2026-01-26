@@ -477,3 +477,5 @@ Webhook signature verification failed. Error: No stripe-signature header value w
  ✓ Compiled /candidates in 103ms
  GET /candidates 200 in 273ms
  GET /api/candidates?page=1&limit=9 200 in 122ms
+[Middleware] Path: /signin Has session: false
+ GET /signin 404 in 58ms
