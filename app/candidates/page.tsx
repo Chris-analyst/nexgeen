@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -35,6 +35,8 @@ export default function CandidatesPage() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1', 10));
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
@@ -123,6 +125,72 @@ export default function CandidatesPage() {
 
     fetchCandidates();
   }, [filters, currentPage]);
+
+  // Feature #223: Focus trap and keyboard handling for modal
+  useEffect(() => {
+    if (!selectedCandidate || !modalRef.current) return;
+
+    // Store the element that opened the modal
+    const activeElement = document.activeElement as HTMLElement;
+    if (activeElement && activeElement.tagName === 'BUTTON') {
+      triggerRef.current = activeElement;
+    }
+
+    // Focus the modal
+    modalRef.current.focus();
+
+    // Handle Tab key to trap focus within modal
+    const handleTabKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+
+      const modal = modalRef.current;
+      if (!modal) return;
+
+      // Get all focusable elements within the modal
+      const focusableElements = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      const firstFocusable = focusableElements[0] as HTMLElement;
+      const lastFocusable = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+      // If Shift+Tab on first element, move to last
+      if (e.shiftKey && document.activeElement === firstFocusable) {
+        e.preventDefault();
+        lastFocusable.focus();
+      }
+      // If Tab on last element, move to first
+      else if (!e.shiftKey && document.activeElement === lastFocusable) {
+        e.preventDefault();
+        firstFocusable.focus();
+      }
+    };
+
+    // Handle ESC key to close modal
+    const handleEscapeKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedCandidate(null);
+      }
+    };
+
+    // Add event listeners
+    document.addEventListener('keydown', handleTabKey);
+    document.addEventListener('keydown', handleEscapeKey);
+
+    // Prevent body scroll when modal is open
+    document.body.style.overflow = 'hidden';
+
+    // Cleanup: return focus to trigger element and restore scroll
+    return () => {
+      document.removeEventListener('keydown', handleTabKey);
+      document.removeEventListener('keydown', handleEscapeKey);
+      document.body.style.overflow = '';
+
+      // Return focus to the trigger element
+      if (triggerRef.current) {
+        triggerRef.current.focus();
+      }
+    };
+  }, [selectedCandidate]);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -380,7 +448,14 @@ export default function CandidatesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
                 className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer"
-                onClick={() => setSelectedCandidate(candidate)}
+                onClick={() => {
+                  // Store reference via the first View Profile button we find
+                  const viewButton = document.activeElement as HTMLElement;
+                  if (viewButton && viewButton.tagName === 'BUTTON') {
+                    triggerRef.current = viewButton;
+                  }
+                  setSelectedCandidate(candidate);
+                }}
               >
                 {/* Name and Location */}
                 <div className="mb-3">
@@ -475,6 +550,8 @@ export default function CandidatesPage() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
+                    // Store reference to this button for focus return
+                    triggerRef.current = e.currentTarget;
                     setSelectedCandidate(candidate);
                   }}
                   className="w-full mt-2 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium min-h-[44px] flex items-center justify-center"
@@ -553,16 +630,25 @@ export default function CandidatesPage() {
             onClick={() => setSelectedCandidate(null)}
           >
             <motion.div
+              ref={modalRef}
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.15 }}
               className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto m-0 sm:m-4"
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`modal-title-${selectedCandidate.id}`}
+              tabIndex={-1}
             >
               {/* Modal Header */}
               <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-gray-900 truncate pr-4" title={selectedCandidate.name}>
+                <h2
+                  id={`modal-title-${selectedCandidate.id}`}
+                  className="text-2xl font-bold text-gray-900 truncate pr-4"
+                  title={selectedCandidate.name}
+                >
                   {selectedCandidate.name}
                 </h2>
                 <button
