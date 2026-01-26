@@ -23,11 +23,28 @@ interface CourseDetail extends Course {
   hasCertificate: boolean;
   programId: string;
   programDescription: string;
+  programInstructorAvatarUrl: string | null;
   programInstructorLedPrice: string;
   programType: string;
   programWhatsIncluded: string[] | null;
   programDiscountPercentage: number;
   programDiscountValidUntil: string | null;
+  // Feature #319: Modules support
+  modules: Array<{
+    id: string;
+    title: string;
+    description: string | null;
+    orderIndex: number;
+    lessons: Array<{
+      id: string;
+      title: string;
+      content: string;
+      videoUrl: string | null;
+      durationMinutes: number;
+      orderIndex: number;
+      resources: Array<{ name: string; url: string }> | null;
+    }>;
+  }>;
   lessons: Array<{
     id: string;
     title: string;

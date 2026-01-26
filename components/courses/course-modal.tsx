@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -11,6 +11,15 @@ interface Lesson {
   durationMinutes: number;
   orderIndex: number;
   resources: Array<{ name: string; url: string }> | null;
+}
+
+// Feature #319: Module interface
+interface Module {
+  id: string;
+  title: string;
+  description: string | null;
+  orderIndex: number;
+  lessons: Lesson[];
 }
 
 interface Course {
@@ -35,7 +44,9 @@ interface Course {
   programDiscountPercentage: number;
   programDiscountValidUntil: string | null;
   lessonCount: number;
-  lessons: Lesson[];
+  // Feature #319: Modules and unassigned lessons
+  modules: Module[];
+  lessons: Lesson[]; // Unassigned lessons not in any module
 }
 
 interface CourseModalProps {
@@ -56,6 +67,55 @@ interface CourseModalProps {
  * - Responsive design for mobile
  */
 export default function CourseModal({ course, isOpen, onClose }: CourseModalProps) {
+  // Feature #319: State for expanded modules
+  const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
+
+  // Feature #320: Helper function to determine lesson content type
+  const getLessonType = (lesson: Lesson): 'video' | 'quiz' | 'assignment' | 'text' => {
+    // If lesson has a video URL, it's a video lesson
+    if (lesson.videoUrl) {
+      return 'video';
+    }
+    // If lesson title contains keywords, use those
+    const title = lesson.title.toLowerCase();
+    if (title.includes('quiz') || title.includes('test') || title.includes('assessment')) {
+      return 'quiz';
+    }
+    if (title.includes('assignment') || title.includes('project') || title.includes('exercise')) {
+      return 'assignment';
+    }
+    // Default to text/content
+    return 'text';
+  };
+
+  // Feature #320: Get icon for lesson type
+  const getLessonIcon = (lesson: Lesson) => {
+    const type = getLessonType(lesson);
+    switch (type) {
+      case 'video':
+        return <Video className="w-5 h-5 text-blue-500 flex-shrink-0" />;
+      case 'quiz':
+        return <HelpCircle className="w-5 h-5 text-purple-500 flex-shrink-0" />;
+      case 'assignment':
+        return <FileText className="w-5 h-5 text-orange-500 flex-shrink-0" />;
+      default:
+        return <PlayCircle className="w-5 h-5 text-gray-400 flex-shrink-0" />;
+    }
+  };
+
+  // Toggle module expansion
+  const toggleModule = (moduleId: string) => {
+    setExpandedModules(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(moduleId)) {
+        newSet.delete(moduleId);
+      } else {
+        newSet.add(moduleId);
+      }
+      return newSet;
+    });
+  };
+
   // Feature #314: Prevent background scrolling when modal is open
   // and restore scroll position when closed
   useEffect(() => {
@@ -235,31 +295,97 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               </div>
             </div>
 
-            {/* Lessons List */}
+            {/* Feature #319: Course Content / Curriculum */}
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                Lessons
+                Course Content
               </h3>
-              <div className="space-y-2">
-                {course.lessons.map((lesson, index) => (
-                  <div
-                    key={lesson.id}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
-                  >
-                    <span className="text-sm font-medium text-gray-500 w-6">
-                      {index + 1}
-                    </span>
-                    <PlayCircle className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                    <span className="flex-1 text-gray-900">
-                      {lesson.title}
-                    </span>
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
-                      <Clock className="w-3 h-3" />
-                      <span>{lesson.durationMinutes}m</span>
+
+              {/* Modules with expandable cards */}
+              {course.modules && course.modules.length > 0 ? (
+                <div className="space-y-3">
+                  {course.modules.map((module) => (
+                    <div
+                      key={module.id}
+                      className="border border-gray-200 rounded-lg overflow-hidden"
+                    >
+                      {/* Module Header (clickable to expand/collapse) */}
+                      <button
+                        onClick={() => toggleModule(module.id)}
+                        className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors"
+                      >
+                        <div className="flex items-center gap-3 flex-1">
+                          <div className="flex-shrink-0">
+                            {expandedModules.has(module.id) ? (
+                              <ChevronDown className="w-5 h-5 text-gray-600" />
+                            ) : (
+                              <ChevronRight className="w-5 h-5 text-gray-600" />
+                            )}
+                          </div>
+                          <div className="flex-1 text-left">
+                            <h4 className="font-semibold text-gray-900 text-sm">
+                              {module.title}
+                            </h4>
+                            <p className="text-xs text-gray-500 mt-0.5">
+                              {module.lessons.length} lesson{module.lessons.length !== 1 ? 's' : ''}
+                            </p>
+                          </div>
+                        </div>
+                      </button>
+
+                      {/* Module Lessons (expandable) */}
+                      {expandedModules.has(module.id) && (
+                        <div className="p-3 space-y-2 bg-white">
+                          {module.lessons.map((lesson, index) => (
+                            <div
+                              key={lesson.id}
+                              className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+                            >
+                              <span className="text-sm font-medium text-gray-500 w-6">
+                                {index + 1}
+                              </span>
+                              {/* Feature #320: Content type icon based on lesson type */}
+                              {getLessonIcon(lesson)}
+                              <span className="flex-1 text-gray-900 text-sm">
+                                {lesson.title}
+                              </span>
+                              <div className="flex items-center gap-1 text-sm text-gray-500">
+                                <Clock className="w-3 h-3" />
+                                <span>{lesson.durationMinutes}m</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
+                  ))}
+                </div>
+              ) : (
+                /* Fallback: Show unassigned lessons if no modules */
+                course.lessons && course.lessons.length > 0 && (
+                  <div className="space-y-2">
+                    {course.lessons.map((lesson, index) => (
+                      <div
+                        key={lesson.id}
+                        className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+                      >
+                        <span className="text-sm font-medium text-gray-500 w-6">
+                          {index + 1}
+                        </span>
+                        {/* Feature #320: Content type icon based on lesson type */}
+                        {getLessonIcon(lesson)}
+                        <span className="flex-1 text-gray-900">
+                          {lesson.title}
+                        </span>
+                        <div className="flex items-center gap-1 text-sm text-gray-500">
+                          <Clock className="w-3 h-3" />
+                          <span>{lesson.durationMinutes}m</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                )
+              )}
             </div>
 
             {/* Program Info */}

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
-import { courses, programs, lessons } from '@/lib/db/schema';
-import { eq, asc } from 'drizzle-orm';
+import { courses, programs, lessons, modules } from '@/lib/db/schema';
+import { eq, asc, isNull } from 'drizzle-orm';
 
 /**
  * GET /api/courses/[id]
@@ -63,8 +63,20 @@ export async function GET(
       );
     }
 
-    // Get lessons for this course
-    const courseLessons = await db
+    // Feature #319: Get modules with their lessons for this course
+    const courseModules = await db
+      .select({
+        id: modules.id,
+        title: modules.title,
+        description: modules.description,
+        orderIndex: modules.orderIndex,
+      })
+      .from(modules)
+      .where(eq(modules.courseId, id))
+      .orderBy(asc(modules.orderIndex));
+
+    // Get all lessons for this course (both in modules and not in modules)
+    const allLessons = await db
       .select({
         id: lessons.id,
         title: lessons.title,
@@ -73,10 +85,43 @@ export async function GET(
         durationMinutes: lessons.durationMinutes,
         orderIndex: lessons.orderIndex,
         resources: lessons.resources,
+        moduleId: lessons.moduleId,
       })
       .from(lessons)
       .where(eq(lessons.courseId, id))
       .orderBy(asc(lessons.orderIndex));
+
+    // Organize lessons by module
+    const modulesWithLessons = courseModules.map(module => ({
+      id: String(module.id),
+      title: String(module.title),
+      description: module.description ? String(module.description) : null,
+      orderIndex: Number(module.orderIndex),
+      lessons: allLessons
+        .filter(l => l.moduleId === module.id)
+        .map(l => ({
+          id: String(l.id),
+          title: String(l.title),
+          content: String(l.content),
+          videoUrl: l.videoUrl,
+          durationMinutes: Number(l.durationMinutes),
+          orderIndex: Number(l.orderIndex),
+          resources: l.resources,
+        })),
+    }));
+
+    // Lessons not in any module (backwards compatibility)
+    const unassignedLessons = allLessons
+      .filter(l => l.moduleId === null)
+      .map(l => ({
+        id: String(l.id),
+        title: String(l.title),
+        content: String(l.content),
+        videoUrl: l.videoUrl,
+        durationMinutes: Number(l.durationMinutes),
+        orderIndex: Number(l.orderIndex),
+        resources: l.resources,
+      }));
 
     const responseData = {
       id: String(course.id),
@@ -101,16 +146,11 @@ export async function GET(
       // Feature #315: Discount information
       programDiscountPercentage: Number(course.programDiscountPercentage || 0),
       programDiscountValidUntil: course.programDiscountValidUntil ? String(course.programDiscountValidUntil) : null,
-      lessonCount: courseLessons.length,
-      lessons: courseLessons.map(l => ({
-        id: String(l.id),
-        title: String(l.title),
-        content: String(l.content),
-        videoUrl: l.videoUrl,
-        durationMinutes: Number(l.durationMinutes),
-        orderIndex: Number(l.orderIndex),
-        resources: l.resources,
-      })),
+      lessonCount: allLessons.length,
+      // Feature #319: Modules with lessons
+      modules: modulesWithLessons,
+      // Unassigned lessons (backwards compatibility)
+      lessons: unassignedLessons,
     };
 
     return NextResponse.json(responseData);
