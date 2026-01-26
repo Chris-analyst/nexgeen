@@ -293,6 +293,22 @@ export const successTokens = pgTable('success_tokens', {
   expiresAtIdx: index('success_tokens_expires_at_idx').on(table.expiresAt),
 }));
 
+// Password reset tokens table
+export const passwordResetTokens = pgTable('password_reset_tokens', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  token: varchar('token', { length: 255 }).notNull().unique(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  expiresAt: timestamp('expires_at').notNull(),
+  consumed: boolean('consumed').notNull().default(false),
+  consumedAt: timestamp('consumed_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  tokenIdx: uniqueIndex('password_reset_tokens_token_unique').on(table.token),
+  userIdIdx: index('password_reset_tokens_user_id_idx').on(table.userId),
+  expiresAtIdx: index('password_reset_tokens_expires_at_idx').on(table.expiresAt),
+  consumedIdx: index('password_reset_tokens_consumed_idx').on(table.consumed),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -305,6 +321,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   savedCandidates: many(savedCandidates),
   activityLogs: many(activityLogs),
   successTokens: many(successTokens),
+  passwordResetTokens: many(passwordResetTokens),
 }));
 
 export const programsRelations = relations(programs, ({ many }) => ({
@@ -465,3 +482,5 @@ export type ActivityLog = typeof activityLogs.$inferSelect;
 export type NewActivityLog = typeof activityLogs.$inferInsert;
 export type SuccessToken = typeof successTokens.$inferSelect;
 export type NewSuccessToken = typeof successTokens.$inferInsert;
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type NewPasswordResetToken = typeof passwordResetTokens.$inferInsert;
