@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { X, Upload, FileText, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface ValidationError {
   row: number;
@@ -47,8 +48,6 @@ export function ImportProgramsDialog({
   const [importResult, setImportResult] = useState<{ created: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  if (!isOpen) return null;
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -142,26 +141,42 @@ export function ImportProgramsDialog({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b">
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900">Import Programs from CSV</h2>
-            <p className="mt-1 text-sm text-gray-600">
-              {step === 'upload' && 'Upload a CSV file to bulk import programs'}
-              {step === 'preview' && 'Review programs before importing'}
-              {step === 'importing' && 'Import complete'}
-            </p>
-          </div>
-          <button
-            onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-            disabled={importing}
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="w-6 h-6" />
-          </button>
-        </div>
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Import Programs from CSV</h2>
+                <p className="mt-1 text-sm text-gray-600">
+                  {step === 'upload' && 'Upload a CSV file to bulk import programs'}
+                  {step === 'preview' && 'Review programs before importing'}
+                  {step === 'importing' && 'Import complete'}
+                </p>
+              </div>
+              <button
+                onClick={handleClose}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+                disabled={importing}
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6">
@@ -374,7 +389,9 @@ export function ImportProgramsDialog({
             </button>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

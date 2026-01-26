@@ -679,3 +679,39 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 19ms
  ✓ Compiled in 70ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 77ms
+ GET /api/candidates?page=1&limit=9 200 in 120ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=xyz123nonexistent&page=1 200 in 21ms
+ GET /api/candidates?skills=xyz123nonexistent&page=1&limit=9 200 in 154ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 15ms
+ GET /api/candidates?page=1&limit=9 200 in 484ms
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 85ms
+ GET /candidates 200 in 43ms
+ GET /candidates 200 in 57ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 81ms
+ GET /api/candidates?page=1&limit=9 200 in 116ms
+[Middleware] Path: /admin/consultations Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fconsultations 200 in 154ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:26:34.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:26:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/consultations in 372ms
+ GET /admin/consultations 200 in 898ms
+ POST /sign-in?redirect=%2Fadmin%2Fconsultations 303 in 1114ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 260ms
