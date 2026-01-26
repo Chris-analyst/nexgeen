@@ -2,6 +2,7 @@ import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { existsSync } from 'fs';
 import { scanFileForViruses } from './virus-scan';
+import { randomBytes } from 'crypto';
 
 const RESUME_DIR = join(process.cwd(), 'storage', 'resumes');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -122,10 +123,12 @@ export async function uploadResume(file: File): Promise<ResumeUploadResult> {
       await mkdir(RESUME_DIR, { recursive: true });
     }
 
-    // Generate unique filename
+    // Generate cryptographically unique filename (Feature #245: Fix race condition)
+    // Use crypto.randomBytes instead of Math.random() + Date.now() to prevent collisions
+    // in concurrent uploads. 16 bytes = 32 hex chars = statistically impossible to collide
     const timestamp = Date.now();
-    const randomString = Math.random().toString(36).substring(2, 15);
-    const filename = `resume-${timestamp}-${randomString}.pdf`;
+    const uniqueId = randomBytes(16).toString('hex');
+    const filename = `resume-${timestamp}-${uniqueId}.pdf`;
     const filepath = join(RESUME_DIR, filename);
 
     // Write buffer to disk

@@ -3137,3 +3137,189 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
   digest: '4023202162'
 }
  GET /courses 500 in 544ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /admin/enrollments Has session: true
+[Middleware] Path: /candidates Has session: false
+[Middleware] Token verified successfully
+ ✓ Compiled /courses in 34ms
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604730, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:51:03.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:52:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /candidates 200 in 206ms
+ GET /admin/enrollments 200 in 98ms
+ GET /courses 200 in 1018ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 462ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 156ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled /api/courses/[id] in 79ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 825ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 71ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 150ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 306ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 185ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:53:21.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:53:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:53:21.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:53:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 267ms
+ POST /sign-in 303 in 587ms
+ GET /api/user 200 in 89ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:53:21.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:53:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ○ Compiling /profile/edit ...
+ ✓ Compiled /profile/edit in 727ms
+ GET /profile/edit 200 in 991ms
+ ✓ Compiled /api/candidate-profile in 89ms
+ GET /api/candidate-profile 200 in 290ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604767, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T18:53:21.000Z
+[shouldRefreshSession] Current time: 2026-01-26T18:53:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ GET /profile/edit 500 in 119ms
+ GET /profile/edit 500 in 40ms
+[Middleware] Path: /courses Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ GET /courses 500 in 99ms
+ GET /courses 500 in 20ms
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /var/folders/rx/4x06_qkx7y1_szr0049_bdtw0000gn/T/next-panic-211dfa1f9d2fa34a4506bbdd5d3a800d.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20%5Bproject%5D%2Fapp%2Fglobals.css%20%5Bapp-client%5D%20%28css%29&body=Turbopack%20version%3A%20%60v15.6.0-canary.57-6-g460e0f674%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20%5Bproject%5D%2Fapp%2Fglobals.css%20%5Bapp-client%5D%20%28css%29%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+ ✓ Compiled in 105ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 3ms
+ ✓ Compiled in 10ms
+ ✓ Compiled middleware in 4ms
+ ✓ Compiled in 19ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.

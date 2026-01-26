@@ -197,6 +197,12 @@ export default function EditProfilePage() {
 
       if (!response.ok) {
         const errorData = await response.json();
+
+        // Feature #245: Handle concurrent upload rejection (429 status)
+        if (response.status === 429) {
+          throw new Error(errorData.error || 'Another upload is already in progress. Please wait.');
+        }
+
         throw new Error(errorData.error || 'Failed to upload resume');
       }
 

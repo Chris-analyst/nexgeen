@@ -1,19 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getUser } from '@/lib/db/queries';
 import { uploadResume, deleteResume } from '@/lib/utils/resume-upload';
+import { acquireUploadLock, releaseUploadLock } from '@/lib/utils/upload-lock';
 import { db } from '@/lib/db/drizzle';
 import { candidateProfiles } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 
 // POST - Upload resume file
 export async function POST(request: NextRequest) {
+  let user: Awaited<ReturnType<typeof getUser>> | null = null;
+  let lockAcquired = false;
+
   try {
-    const user = await getUser();
+    user = await getUser();
 
     if (!user) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
+      );
+    }
+
+    // Feature #245: Acquire upload lock to prevent concurrent uploads
+    // This prevents race conditions where two uploads overwrite each other
+    lockAcquired = acquireUploadLock(user.id);
+
+    if (!lockAcquired) {
+      return NextResponse.json(
+        { error: 'An upload is already in progress. Please wait for it to complete.' },
+        { status: 429 } // 429 Too Many Requests
       );
     }
 
@@ -35,7 +50,7 @@ export async function POST(request: NextRequest) {
 
     const oldResumeUrl = existingProfile?.resumeUrl;
 
-    // Upload the new file
+    // Upload the new file (now with cryptographically unique filename)
     const result = await uploadResume(file);
 
     if (!result.success) {
@@ -67,5 +82,10 @@ export async function POST(request: NextRequest) {
       { error: 'Failed to upload resume' },
       { status: 500 }
     );
+  } finally {
+    // Feature #245: Always release the lock, even on error
+    if (lockAcquired && user) {
+      releaseUploadLock(user.id);
+    }
   }
 }

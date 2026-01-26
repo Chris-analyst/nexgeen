@@ -28,6 +28,8 @@ export const employmentTypeEnum = pgEnum('employment_type', ['full_time', 'contr
 export const availabilityStatusEnum = pgEnum('availability_status', ['available', 'not_available', 'employed']);
 export const visibilityEnum = pgEnum('visibility', ['public', 'private', 'employers_only']);
 export const cohortStatusEnum = pgEnum('cohort_status', ['upcoming', 'active', 'completed']);
+export const courseLevelEnum = pgEnum('course_level', ['beginner', 'intermediate', 'advanced']);
+export const courseCategoryEnum = pgEnum('course_category', ['cad', 'fea_analysis', 'design', 'programming', 'management', 'other']);
 export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
 export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
 
@@ -79,11 +81,15 @@ export const courses = pgTable('courses', {
   description: text('description').notNull(),
   durationMinutes: integer('duration_minutes').notNull().default(0),
   orderIndex: integer('order_index').notNull().default(0),
+  level: courseLevelEnum('level').notNull().default('beginner'),
+  category: courseCategoryEnum('category').notNull().default('other'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({
   programIdIdx: index('courses_program_id_idx').on(table.programId),
   orderIdx: index('courses_order_idx').on(table.orderIndex),
+  levelIdx: index('courses_level_idx').on(table.level),
+  categoryIdx: index('courses_category_idx').on(table.category),
 }));
 
 // Lessons table
