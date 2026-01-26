@@ -192,14 +192,64 @@ export async function POST(request: NextRequest) {
         })
         .returning();
 
-      // Increment current enrollment using atomic operation to prevent race conditions
-      await db
+      // Increment current enrollment ONLY if capacity not exceeded (atomic operation)
+      // This ensures that even with concurrent requests, enrollment never exceeds capacity
+      const updateResult = await db
         .update(cohorts)
         .set({
           currentEnrollment: sql`${cohorts.currentEnrollment} + 1`,
           updatedAt: new Date(),
         })
-        .where(eq(cohorts.id, cohortId));
+        .where(and(
+          eq(cohorts.id, cohortId),
+          sql`${cohorts.currentEnrollment} < ${cohorts.capacity}` // Only increment if under capacity
+        ))
+        .returning();
+
+      // Check if the update actually happened (row was returned)
+      if (updateResult.length === 0) {
+        // Capacity was reached during the race condition
+        // Delete the application we just created and add to waitlist instead
+        await db
+          .delete(applications)
+          .where(eq(applications.id, application.id));
+
+        // Try to create waitlisted application
+        try {
+          const [waitlistedApplication] = await db
+            .insert(applications)
+            .values({
+              userId: user.id,
+              cohortId,
+              status: 'waitlisted',
+              appliedAt: new Date(),
+            })
+            .returning();
+
+          return NextResponse.json({
+            success: true,
+            application: waitlistedApplication,
+            message: 'Cohort just filled up. You have been added to the waitlist.',
+            waitlisted: true,
+          }, { status: 201 });
+        } catch (waitlistError: any) {
+          // Application was created by another concurrent request
+          if (waitlistError.code === '23505') {
+            const finalApplication = await db.query.applications.findFirst({
+              where: and(
+                eq(applications.userId, user.id),
+                eq(applications.cohortId, cohortId)
+              ),
+            });
+
+            return NextResponse.json({
+              error: 'You already have an application for this cohort',
+              existingApplication: finalApplication,
+            }, { status: 409 });
+          }
+          throw waitlistError;
+        }
+      }
 
       return NextResponse.json({
         success: true,
