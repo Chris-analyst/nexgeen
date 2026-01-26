@@ -2,7 +2,7 @@ import { db } from '@/lib/db/drizzle';
 import { programs } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import { eq } from 'drizzle-orm';
-import { ProgramsList } from '@/components/programs/programs-list';
+import { ProgramsPageClient } from '@/components/programs/programs-page-client';
 
 export default async function ProgramsPage({
   searchParams,
@@ -25,7 +25,7 @@ export default async function ProgramsPage({
   );
 
   return (
-    <ProgramsList
+    <ProgramsPageClient
       programs={programsWithPrices}
       isAuthenticated={!!user}
       error={searchParams.error}

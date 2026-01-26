@@ -4,6 +4,7 @@ import { useCart } from '@/lib/cart/cart-context';
 import { CartItem } from '@/lib/types/cart';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
 interface ProgramCardProps {
   id: string;
@@ -31,6 +32,7 @@ export function ProgramCard({
   const router = useRouter();
   const { addToCart, removeFromCart, isInCart } = useCart();
   const [isAdding, setIsAdding] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
   const navigationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inCart = isInCart(id);
@@ -71,7 +73,12 @@ export function ProgramCard({
       return;
     }
 
+    setIsRemoving(true);
     removeFromCart(id);
+
+    setTimeout(() => {
+      setIsRemoving(false);
+    }, 500);
   };
 
   const handleCardClick = () => {
@@ -164,18 +171,32 @@ export function ProgramCard({
               <button
                 onClick={handleAddToCart}
                 disabled={isAdding || isNavigating}
-                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                {isAdding ? 'Adding...' : 'Add to Cart'}
+                {isAdding ? (
+                  <>
+                    <LoadingSpinner size="sm" className="border-white border-t-transparent" />
+                    Processing...
+                  </>
+                ) : (
+                  'Add to Cart'
+                )}
               </button>
             ) : (
               <>
                 <button
                   onClick={handleRemoveFromCart}
-                  disabled={isNavigating}
-                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={isNavigating || isRemoving}
+                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  Remove
+                  {isRemoving ? (
+                    <>
+                      <LoadingSpinner size="sm" className="border-gray-700 border-t-transparent" />
+                      Removing...
+                    </>
+                  ) : (
+                    'Remove'
+                  )}
                 </button>
                 <button
                   onClick={(e) => {
