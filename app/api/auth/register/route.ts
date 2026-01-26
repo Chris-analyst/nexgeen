@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
     logVerificationEmail(createdUser.email, verificationUrl);
 
     // Return success response (exclude sensitive data)
-    return NextResponse.json(
+    const response = NextResponse.json(
       {
         success: true,
         message: 'User registered successfully',
@@ -149,16 +149,18 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
+    return withCORS(response, request);
 
   } catch (error) {
     console.error('Registration API error:', error);
-    return NextResponse.json(
+    const response = NextResponse.json(
       {
         error: 'Internal server error',
         message: 'An unexpected error occurred. Please try again later.'
       },
       { status: 500 }
     );
+    return withCORS(response, request);
   }
   });
 }
