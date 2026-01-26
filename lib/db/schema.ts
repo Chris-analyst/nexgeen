@@ -186,6 +186,8 @@ export const applications = pgTable('applications', {
   userIdIdx: index('applications_user_id_idx').on(table.userId),
   cohortIdIdx: index('applications_cohort_id_idx').on(table.cohortId),
   statusIdx: index('applications_status_idx').on(table.status),
+  // Unique constraint to prevent duplicate applications (race condition protection)
+  userCohortUnique: uniqueIndex('applications_user_cohort_unique').on(table.userId, table.cohortId),
 }));
 
 // Consultations table

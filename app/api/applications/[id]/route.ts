@@ -1,0 +1,170 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getUser } from '@/lib/db/queries';
+import { db } from '@/lib/db/drizzle';
+import { applications, users, cohorts } from '@/lib/db/schema';
+import { eq, and } from 'drizzle-orm';
+
+// GET /api/applications/[id] - Get application details
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const user = await getUser();
+
+    // Check if user is admin
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Unauthorized. Admin access required.' },
+        { status: 401 }
+      );
+    }
+
+    const applicationId = params.id;
+
+    // Fetch application with user and cohort details
+    const application = await db
+      .select({
+        id: applications.id,
+        status: applications.status,
+        appliedAt: applications.appliedAt,
+        reviewedAt: applications.reviewedAt,
+        notes: applications.notes,
+        user: {
+          id: users.id,
+          name: users.name,
+          email: users.email,
+        },
+        cohort: {
+          id: cohorts.id,
+          name: cohorts.name,
+          startDate: cohorts.startDate,
+          endDate: cohorts.endDate,
+          capacity: cohorts.capacity,
+          currentEnrollment: cohorts.currentEnrollment,
+        },
+      })
+      .from(applications)
+      .leftJoin(users, eq(applications.userId, users.id))
+      .leftJoin(cohorts, eq(applications.cohortId, cohorts.id))
+      .where(eq(applications.id, applicationId))
+      .limit(1);
+
+    if (!application || application.length === 0) {
+      return NextResponse.json(
+        { error: 'Application not found' },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json(application[0]);
+  } catch (error) {
+    console.error('Error fetching application:', error);
+    return NextResponse.json(
+      { error: 'Failed to fetch application' },
+      { status: 500 }
+    );
+  }
+}
+
+// PATCH /api/applications/[id] - Update application status (approve/reject)
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const user = await getUser();
+
+    // Check if user is admin
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Unauthorized. Admin access required.' },
+        { status: 401 }
+      );
+    }
+
+    const applicationId = params.id;
+    const body = await request.json();
+    const { status, notes } = body;
+
+    // Validate status
+    if (!['approved', 'rejected', 'waitlisted'].includes(status)) {
+      return NextResponse.json(
+        { error: 'Invalid status. Must be approved, rejected, or waitlisted.' },
+        { status: 400 }
+      );
+    }
+
+    // RACE CONDITION PREVENTION:
+    // Use a single atomic UPDATE with a WHERE clause that checks the current status
+    // This ensures that only one request can update from "pending" to a final state
+    const updateResult = await db
+      .update(applications)
+      .set({
+        status: status as 'approved' | 'rejected' | 'waitlisted',
+        reviewedAt: new Date(),
+        notes: notes || null,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(applications.id, applicationId),
+          // CRITICAL: Only update if still pending (race condition protection)
+          eq(applications.status, 'pending')
+        )
+      )
+      .returning();
+
+    // If no rows were updated, it means the application was already processed
+    if (!updateResult || updateResult.length === 0) {
+      // Fetch the current application to see what happened
+      const existingApplication = await db
+        .select()
+        .from(applications)
+        .where(eq(applications.id, applicationId))
+        .limit(1);
+
+      if (existingApplication && existingApplication.length > 0) {
+        const currentStatus = existingApplication[0].status;
+        return NextResponse.json(
+          {
+            error: `Application already ${currentStatus}`,
+            message: `This application was already ${currentStatus} by another admin.`,
+            currentStatus,
+          },
+          { status: 409 } // 409 Conflict - someone else already processed it
+        );
+      }
+
+      return NextResponse.json(
+        { error: 'Application not found' },
+        { status: 404 }
+      );
+    }
+
+    // If status is approved, update cohort enrollment
+    if (status === 'approved') {
+      const application = updateResult[0];
+
+      // Increment cohort enrollment
+      await db
+        .update(cohorts)
+        .set({
+          currentEnrollment: db.raw(`current_enrollment + 1`),
+        })
+        .where(eq(cohorts.id, application.cohortId));
+    }
+
+    return NextResponse.json({
+      success: true,
+      application: updateResult[0],
+      message: `Application ${status} successfully`,
+    });
+  } catch (error) {
+    console.error('Error updating application:', error);
+    return NextResponse.json(
+      { error: 'Failed to update application' },
+      { status: 500 }
+    );
+  }
+}
