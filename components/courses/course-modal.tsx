@@ -195,7 +195,7 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       <div
         className={`fixed inset-0 bg-black/50 z-50 ${
           isClosing
-            ? 'animate-out fade-out duration-200'
+            ? 'animate-out fade-out duration-200 pointer-events-none'
             : 'animate-in fade-in duration-200'
         }`}
         onClick={isClosing ? undefined : handleClose}
@@ -206,10 +206,10 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 pointer-events-none">
         {/* Modal Content - white background, rounded corners */}
         <div
-          className={`bg-white rounded-lg shadow-2xl pointer-events-auto w-full max-w-[95vw] sm:max-w-[600px] ${
+          className={`bg-white rounded-lg shadow-2xl w-full max-w-[95vw] sm:max-w-[600px] ${
             isClosing
-              ? 'animate-out zoom-out-95 fade-out duration-200'
-              : 'animate-in zoom-in-95 fade-in duration-200'
+              ? 'animate-out zoom-out-95 fade-out duration-200 pointer-events-none'
+              : 'animate-in zoom-in-95 fade-in duration-200 pointer-events-auto'
           }`}
           style={{
             maxHeight: '80vh',
