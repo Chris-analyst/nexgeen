@@ -42,3 +42,113 @@
 [Middleware] Path: /candidates Has session: false
  GET /candidates?skills=react&location=austin&page=1 200 in 20ms
  GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 643ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&employmentType=full_time&page=1 200 in 17ms
+ GET /api/candidates?skills=react&location=austin&employmentType=full_time&page=1&limit=9 200 in 181ms
+ ✓ Compiled in 199ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 490ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 117ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 26ms
+ GET /api/candidates?page=1&limit=9 200 in 119ms
+ ✓ Compiled /api/courses/[id] in 127ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:26:16.702Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:26:17.260Z
+[Feature #321] API called for course: 332db101-a2a8-4c8d-92b2-17335950e96e
+ GET /api/courses/332db101-a2a8-4c8d-92b2-17335950e96e 200 in 1016ms
+ ✓ Compiled /api/courses in 63ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 37ms
+ GET /api/courses 200 in 597ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 180ms
+[Feature #321] API called for course: af46f8e1-96fb-41cb-8988-b84ec8f8e043
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/af46f8e1-96fb-41cb-8988-b84ec8f8e043 200 in 273ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:26:28.213Z
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 346ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 96ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Feature #321] API called for course: 332db101-a2a8-4c8d-92b2-17335950e96e
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/332db101-a2a8-4c8d-92b2-17335950e96e 200 in 304ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:26:34.371Z
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 23ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 192ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&employmentType=full_time&page=1 200 in 22ms
+ GET /api/candidates?skills=react&location=austin&employmentType=full_time&page=1&limit=9 200 in 138ms
+ ✓ Compiled in 105ms
+[Feature #321] API called for course: 332db101-a2a8-4c8d-92b2-17335950e96e
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/332db101-a2a8-4c8d-92b2-17335950e96e 200 in 277ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:27:02.962Z
+[Feature #321] API called for course: af46f8e1-96fb-41cb-8988-b84ec8f8e043
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/af46f8e1-96fb-41cb-8988-b84ec8f8e043 200 in 292ms
+ ✓ Compiled middleware in 11ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:27:11.144Z
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 8ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 834ms
+ GET /courses 200 in 1026ms
+ GET /courses 200 in 1017ms
+ ✓ Compiled middleware in 11ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 3ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 811ms
+ GET /courses 200 in 775ms
+ GET /courses 200 in 870ms
+ ✓ Compiled middleware in 7ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 5ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 808ms
+ GET /courses 200 in 961ms
+ GET /courses 200 in 983ms
+ ✓ Compiled middleware in 6ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 3ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 897ms
+ GET /courses 200 in 891ms
+ GET /courses 200 in 989ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 400ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 8ms
+ GET /test-thumbnail.jpg 404 in 176ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:27:29.263Z
+[Feature #321] API called for course: af46f8e1-96fb-41cb-8988-b84ec8f8e043
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:27:29.764Z
+ GET /api/courses/af46f8e1-96fb-41cb-8988-b84ec8f8e043 200 in 710ms
+[Feature #321] API called for course: 1fb85d6c-adc6-463d-9d90-c985302bf12c
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/1fb85d6c-adc6-463d-9d90-c985302bf12c 200 in 312ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:27:54.577Z
+[Feature #321] API called for course: 332db101-a2a8-4c8d-92b2-17335950e96e
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/332db101-a2a8-4c8d-92b2-17335950e96e 200 in 309ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:28:07.038Z
+[Feature #321] API called for course: af46f8e1-96fb-41cb-8988-b84ec8f8e043
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:28:17.590Z
+ GET /api/courses/af46f8e1-96fb-41cb-8988-b84ec8f8e043 200 in 611ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 84ms
+ ✓ Compiled in 156ms

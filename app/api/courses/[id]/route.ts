@@ -55,6 +55,9 @@ export async function GET(
         // Feature #315: Discount fields
         programDiscountPercentage: programs.discountPercentage,
         programDiscountValidUntil: programs.discountValidUntil,
+        // Feature #336: Rating fields
+        averageRating: courses.averageRating,
+        reviewCount: courses.reviewCount,
       })
       .from(courses)
       .innerJoin(programs, eq(courses.programId, programs.id))
@@ -160,6 +163,9 @@ export async function GET(
       // Feature #315: Discount information
       programDiscountPercentage: Number(course.programDiscountPercentage || 0),
       programDiscountValidUntil: course.programDiscountValidUntil ? String(course.programDiscountValidUntil) : null,
+      // Feature #336: Rating information
+      averageRating: Number(course.averageRating || 0),
+      reviewCount: Number(course.reviewCount || 0),
       lessonCount: allLessons.length,
       // Feature #319: Modules with lessons
       modules: modulesWithLessons,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -44,6 +44,9 @@ interface Course {
   // Feature #315: Discount fields
   programDiscountPercentage: number;
   programDiscountValidUntil: string | null;
+  // Feature #336: Rating fields
+  averageRating: number;
+  reviewCount: number;
   lessonCount: number;
   // Feature #319: Modules and unassigned lessons
   modules: Module[];
@@ -357,6 +360,30 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                   <span>
                     {course.enrollmentCount.toLocaleString()} student
                     {course.enrollmentCount !== 1 ? 's' : ''} enrolled
+                  </span>
+                </div>
+              )}
+
+              {/* Feature #336: Course Rating */}
+              {course.averageRating > 0 && course.reviewCount > 0 && (
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-0.5">
+                    {[1, 2, 3, 4, 5].map((starNumber) => (
+                      <Star
+                        key={starNumber}
+                        className={`w-4 h-4 ${
+                          starNumber <= Math.round(course.averageRating)
+                            ? 'fill-yellow-400 text-yellow-400'
+                            : 'fill-gray-200 text-gray-200'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-medium text-gray-900">
+                    {course.averageRating.toFixed(1)}
+                  </span>
+                  <span className="text-gray-500">
+                    ({course.reviewCount} {course.reviewCount === 1 ? 'review' : 'reviews'})
                   </span>
                 </div>
               )}

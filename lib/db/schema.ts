@@ -91,6 +91,9 @@ export const courses = pgTable('courses', {
   language: courseLanguageEnum('language').notNull().default('english'),
   hasCertificate: boolean('has_certificate').notNull().default(true),
   learningOutcomes: jsonb('learning_outcomes').$type<string[]>(), // Feature #321: Learning outcomes for "What You Will Learn"
+  // Feature #336: Course rating fields (calculated from reviews)
+  averageRating: decimal('average_rating', { precision: 3, scale: 2 }).notNull().default('0'), // e.g., 4.50 out of 5
+  reviewCount: integer('review_count').notNull().default(0), // Number of reviews
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({
@@ -99,6 +102,22 @@ export const courses = pgTable('courses', {
   levelIdx: index('courses_level_idx').on(table.level),
   categoryIdx: index('courses_category_idx').on(table.category),
   languageIdx: index('courses_language_idx').on(table.language),
+}));
+
+// Course Reviews table (Feature #336)
+export const courseReviews = pgTable('course_reviews', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  rating: integer('rating').notNull(), // 1-5 stars
+  comment: text('comment'), // Optional review comment
+  isVerified: boolean('is_verified').notNull().default(false), // Whether user completed the course
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  courseIdIdx: index('course_reviews_course_id_idx').on(table.courseId),
+  userIdIdx: index('course_reviews_user_id_idx').on(table.userId),
+  userCourseUnique: uniqueIndex('course_reviews_user_course_unique').on(table.userId, table.courseId), // One review per user per course
 }));
 
 // Modules table (Feature #319)
@@ -378,6 +397,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   activityLogs: many(activityLogs),
   successTokens: many(successTokens),
   passwordResetTokens: many(passwordResetTokens),
+  courseReviews: many(courseReviews), // Feature #336
 }));
 
 export const programsRelations = relations(programs, ({ many }) => ({
@@ -395,6 +415,18 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
   }),
   modules: many(modules),
   lessons: many(lessons),
+  reviews: many(courseReviews), // Feature #336
+}));
+
+export const courseReviewsRelations = relations(courseReviews, ({ one }) => ({
+  course: one(courses, {
+    fields: [courseReviews.courseId],
+    references: [courses.id],
+  }),
+  user: one(users, {
+    fields: [courseReviews.userId],
+    references: [users.id],
+  }),
 }));
 
 export const modulesRelations = relations(modules, ({ one, many }) => ({
@@ -565,3 +597,5 @@ export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type NewPasswordResetToken = typeof passwordResetTokens.$inferInsert;
 export type LiveSession = typeof liveSessions.$inferSelect;
 export type NewLiveSession = typeof liveSessions.$inferInsert;
+export type CourseReview = typeof courseReviews.$inferSelect;
+export type NewCourseReview = typeof courseReviews.$inferInsert;

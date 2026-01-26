@@ -54,6 +54,8 @@ interface CourseDetail extends Course {
     orderIndex: number;
     resources: Array<{ name: string; url: string }> | null;
   }>;
+  // Feature #335: Enrollment count (social proof)
+  enrollmentCount: number;
 }
 
 interface CoursesPageClientProps {

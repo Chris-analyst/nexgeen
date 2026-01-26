@@ -1,6 +1,7 @@
 import { db } from './lib/db/drizzle';
 import { enrollments, users, programs } from './lib/db/schema';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
+import { eq, count } from 'drizzle-orm';
 
 async function createTestEnrollments() {
   console.log('Creating test enrollments for Feature #335...');
@@ -22,7 +23,7 @@ async function createTestEnrollments() {
   // Create test users and enrollments
   const testUserCount = 5;
   for (let i = 0; i < testUserCount; i++) {
-    const userId = uuidv4();
+    const userId = randomUUID();
 
     // Create test user
     await db.insert(users).values({
@@ -35,7 +36,7 @@ async function createTestEnrollments() {
 
     // Create enrollment
     await db.insert(enrollments).values({
-      id: uuidv4(),
+      id: randomUUID(),
       userId,
       programId: program.id,
       status: 'active',
@@ -45,9 +46,7 @@ async function createTestEnrollments() {
   }
 
   // Count total enrollments for this program
-  const { enrollments: enrollmentTable } = await import('./lib/db/schema');
-  const { count } = await import('drizzle-orm');
-  const [result] = await db.select({ count: count() }).from(enrollmentTable).where(eq(enrollments.programId, program.id));
+  const [result] = await db.select({ count: count() }).from(enrollments).where(eq(enrollments.programId, program.id));
 
   console.log(`\n✅ Created ${testUserCount} test enrollments`);
   console.log(`Total enrollments for program: ${result?.count || 0}`);
