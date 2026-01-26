@@ -5,11 +5,83 @@ import { verifyToken, shouldRefreshSession, createNewSessionToken } from '@/lib/
 const protectedRoutes = '/dashboard';
 const adminRoutes = '/admin';
 
+// Helper function to generate nonce for CSP (kept for future use)
+function generateNonce() {
+  return Buffer.from(crypto.randomUUID()).toString('base64');
+}
+
+// CSP policy to prevent XSS attacks
+const getCSPPolicy = () => {
+  const isDevelopment = process.env.NODE_ENV === 'development';
+
+  const policy = [
+    // Script sources: allow own domain
+    "script-src 'self'",
+    // In development, allow eval for Next.js hot reload
+    ...(isDevelopment ? ["'unsafe-eval'"] : []),
+    // Style sources: allow own domain, inline styles (for Tailwind CSS)
+    "style-src 'self' 'unsafe-inline'",
+    // Image sources: allow own domain, Unsplash, data URIs
+    "img-src 'self' data: https://images.unsplash.com https://*.unsplash.com",
+    // Font sources: allow own domain and Google Fonts
+    "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
+    // Connect sources: allow own domain for API calls
+    "connect-src 'self'",
+    // Frame sources: none (prevent clickjacking)
+    "frame-src 'none'",
+    // Object sources: none (prevent plugin vulnerabilities)
+    "object-src 'none'",
+    // Base URI: restrict to own domain
+    "base-uri 'self'",
+    // Form action: restrict to own domain
+    "form-action 'self'",
+    // Frame ancestors: prevent embedding in iframes
+    "frame-ancestors 'none'",
+    // Upgrade insecure requests
+    "upgrade-insecure-requests",
+    // Block all mixed content
+    "block-all-mixed-content",
+  ];
+
+  return policy.join('; ');
+};
+
+function applySecurityHeaders(response: NextResponse, nonce: string) {
+  // Content Security Policy to prevent XSS attacks
+  response.headers.set('Content-Security-Policy', getCSPPolicy());
+
+  // Prevent clickjacking attacks
+  response.headers.set('X-Frame-Options', 'DENY');
+
+  // Prevent MIME type sniffing
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+
+  // Enable XSS filtering (browser-side)
+  response.headers.set('X-XSS-Protection', '1; mode=block');
+
+  // Referrer policy
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  // Permissions policy (formerly Feature-Policy)
+  response.headers.set(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), interest-cohort=()'
+  );
+
+  // Strict-Transport-Security (only set in production with HTTPS)
+  // response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionCookie = request.cookies.get('session');
   const isProtectedRoute = pathname.startsWith(protectedRoutes);
   const isAdminRoute = pathname.startsWith(adminRoutes);
+
+  // Generate nonce for CSP
+  const nonce = generateNonce();
 
   console.log('[Middleware] Path:', pathname, 'Has session:', !!sessionCookie);
 
@@ -19,7 +91,8 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    return applySecurityHeaders(response, nonce);
   }
 
   // If trying to access admin route without session, redirect to login
@@ -28,7 +101,8 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    return applySecurityHeaders(response, nonce);
   }
 
   // If session exists, verify it's still valid and refresh if needed
@@ -46,7 +120,8 @@ export async function middleware(request: NextRequest) {
         // Add query parameter to show error message
         url.searchParams.set('error', 'access_denied');
         url.searchParams.set('message', 'Admin access required');
-        return NextResponse.redirect(url);
+        const response = NextResponse.redirect(url);
+        return applySecurityHeaders(response, nonce);
       }
 
       // Session is valid - check if we need to refresh it
@@ -78,7 +153,7 @@ export async function middleware(request: NextRequest) {
 
           // Log refresh for debugging (remove in production)
           console.log('[Session Refresh] SUCCESS - Token refreshed for user:', refreshCheck.userId);
-          return response;
+          return applySecurityHeaders(response, nonce);
         } else {
           console.log('[Middleware] Failed to create new token');
         }
@@ -89,7 +164,7 @@ export async function middleware(request: NextRequest) {
       // No refresh needed, continue normally
       const response = NextResponse.next();
       response.headers.set('x-session-refreshed', 'false');
-      return response;
+      return applySecurityHeaders(response, nonce);
     } catch (error) {
       console.log('[Middleware] Token verification failed:', error);
       // Session is expired or invalid
@@ -104,13 +179,14 @@ export async function middleware(request: NextRequest) {
         // Clear the invalid session cookie in the redirect response
         const response = NextResponse.redirect(url);
         response.cookies.delete('session');
-        return response;
+        return applySecurityHeaders(response, nonce);
       }
     }
   }
 
   // No session or public route, continue normally
-  return NextResponse.next();
+  const response = NextResponse.next();
+  return applySecurityHeaders(response, nonce);
 }
 
 export const config = {

@@ -7,7 +7,7 @@ interface PageProps {
 
 /**
  * Processing page - shown when payment is successful but webhook hasn't finished yet
- * This page auto-refreshes to check if enrollment is ready
+ * This page requires manual refresh to check if enrollment is ready
  */
 export default async function ProgramProcessingPage({ searchParams }: PageProps) {
   const sessionId = searchParams.session_id;
@@ -41,13 +41,13 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
             We're setting up your learning environment. This usually takes just a few seconds...
           </p>
 
-          {/* Auto-refresh info */}
+          {/* Manual refresh info */}
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6 mb-8">
             <p className="text-center text-gray-700 dark:text-gray-300">
-              This page will automatically check for your enrollment status.
+              Please click the button below to check if your enrollment is ready.
             </p>
             <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-2">
-              If you're not redirected within 30 seconds, please contact support.
+              This typically completes within 10-30 seconds.
             </p>
           </div>
 
@@ -72,25 +72,6 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
             </p>
           </div>
         </div>
-
-        {/* Auto-refresh script */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              // Auto-refresh every 3 seconds to check if enrollment is ready
-              let attempts = 0;
-              const maxAttempts = 10;
-              const refreshInterval = setInterval(() => {
-                attempts++;
-                if (attempts >= maxAttempts) {
-                  clearInterval(refreshInterval);
-                  return;
-                }
-                window.location.href = '/api/stripe/checkout?session_id=${sessionId}';
-              }, 3000);
-            `,
-          }}
-        />
       </div>
     </div>
   );
