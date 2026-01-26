@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { use, useState, Suspense } from 'react';
+import { use, useState, useEffect, Suspense } from 'react';
 import { Button } from '@/components/ui/button';
 import { CircleIcon, Home, LogOut, Menu, X } from 'lucide-react';
 import {
@@ -156,6 +156,20 @@ function UserMenu() {
 
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Handle ESC key to close mobile menu
+  useEffect(() => {
+    const handleEscapeKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleEscapeKey);
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="border-b border-gray-200 sticky top-0 bg-white z-50">

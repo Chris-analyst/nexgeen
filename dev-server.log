@@ -198,3 +198,244 @@ If you did not create an account, please ignore this email.
 [shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
 [Middleware] Refresh check: false User: undefined
 [Middleware] Token does not need refresh
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ GET / 200 in 78ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 63ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: test161regression@test.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QxNjFyZWdyZXNzaW9uQHRlc3QuY29tIiwidXNlcklkIjoiNGY2NzNmOWUtMzQ0YS00ZmU2LWE4ZmQtMzZjYTljOTIyMmFmIiwidHlwZSI6ImVtYWlsX3ZlcmlmaWNhdGlvbiIsImlhdCI6MTc2OTQwMjI5NSwiZXhwIjoxNzY5NDg4Njk1fQ.87v-5CBWIQraL9z349YjjoqdIuWWTcUBTsTGSYvQSAY
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:38:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:38:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 153ms
+ POST /sign-up 303 in 433ms
+ GET /api/user 200 in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /placement Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:38:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /_not-found/page in 121ms
+ GET /placement 404 in 254ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604788, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:38:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidates?page=1&limit=9 200 in 111ms
+ GET /candidates 200 in 729ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 36ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 69ms
+ GET /api/candidates?page=1&limit=9 200 in 102ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604752, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:39:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /candidates 200 in 121ms
+ GET /api/candidates?page=1&limit=9 200 in 135ms
+[Middleware] Path: /dashboard/security Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604742, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:39:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard/security in 172ms
+ GET /dashboard/security 200 in 361ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604741, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:39:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 70ms
+[Middleware] Path: /dashboard/security Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604737, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:38:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:39:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: false
+ GET / 200 in 19ms
+ POST /dashboard/security 303 in 315ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 57ms
+ GET /api/candidates?page=1&limit=9 200 in 102ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 171ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 58ms
+ GET /api/candidates?page=1&limit=9 200 in 130ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 54ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 48ms
+[Middleware] Path: /register Has session: false
+ GET /register 404 in 53ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 79ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 21ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 59ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 18ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 47ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 46ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 39ms
+ GET /candidates 200 in 118ms
+ GET /sign-in 200 in 119ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 121ms
+ GET /api/candidates?page=1&limit=9 200 in 517ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 46ms
+ GET /candidates 200 in 52ms
+ GET /sign-in 200 in 53ms
+ GET /candidates 200 in 54ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /candidates 200 in 45ms
+ ✓ Compiled in 43ms
+ GET /candidates 200 in 45ms
+ GET /sign-in 200 in 35ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 71ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 55ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-up Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 47ms
+ GET /candidates 200 in 38ms
+ GET /sign-up 200 in 38ms
+ GET / 200 in 41ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 57ms
+ GET /api/candidates?page=1&limit=9 200 in 106ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 61ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 588ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /candidates 200 in 38ms
+ GET /sign-in 200 in 15ms
+ ✓ Compiled in 66ms
+ GET /programs 200 in 176ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled in 56ms
+ GET /candidates 200 in 41ms
+ GET /sign-in 200 in 42ms
+ GET /programs 200 in 139ms
+[Middleware] Path: /pricing Has session: false
+ ✓ Compiled /pricing in 238ms
+ GET /pricing 200 in 726ms
+ GET /api/user 200 in 7ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 58ms
+ GET /api/candidates?page=1&limit=9 200 in 108ms
+ GET /api/user 200 in 7ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 179ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 48ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /api/user 200 in 5ms
+[Middleware] Path: /pricing Has session: false
+ ✓ Compiled in 59ms
+ GET /pricing 200 in 452ms
+ GET /api/user 200 in 7ms
+[Middleware] Path: /pricing Has session: false
+ GET /pricing 200 in 204ms
+ GET /api/user 200 in 6ms
+ GET /api/user 200 in 6ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 64ms
+ GET /api/candidates?page=1&limit=9 200 in 111ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 80ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 73ms
