@@ -42,21 +42,26 @@ export default async function LessonPage({ params }: LessonPageProps) {
   const course = courseResults[0];
   const programId = course.programId;
 
-  // Check if user is enrolled in the program
+  // Check if user is enrolled in the program or is an admin
   let isEnrolled = false;
   if (user) {
-    const enrollmentResults = await db
-      .select()
-      .from(enrollments)
-      .where(
-        and(
-          eq(enrollments.userId, user.id),
-          eq(enrollments.programId, programId)
+    // Admins have access to all lessons
+    if (user.role === 'admin') {
+      isEnrolled = true;
+    } else {
+      const enrollmentResults = await db
+        .select()
+        .from(enrollments)
+        .where(
+          and(
+            eq(enrollments.userId, user.id),
+            eq(enrollments.programId, programId)
+          )
         )
-      )
-      .limit(1);
+        .limit(1);
 
-    isEnrolled = enrollmentResults.length > 0;
+      isEnrolled = enrollmentResults.length > 0;
+    }
   }
 
   // If not enrolled, redirect to programs page with message

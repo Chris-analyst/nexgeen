@@ -1,0 +1,56 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 135ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 528ms
+[Middleware] Path: /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /candidates Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 1848ms
+ GET /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 200 in 1949ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 2017ms
+ GET /candidates 200 in 170ms
+ GET / 200 in 2166ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/candidates in 245ms
+ GET /api/candidates?page=1&limit=9 200 in 779ms
+[Middleware] Path: /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs Has session: false
+ GET /lessons/314f9448-a45b-41b1-9e6a-6a97d069fd61 307 in 227ms
+ ✓ Compiled /programs in 211ms
+ GET /programs?enrollmentRequired=true&programId=bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 438ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 120ms
+ GET /api/candidates?page=1&limit=9 200 in 156ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 42ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 132ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 114ms
+ GET /api/candidates?page=1&limit=9 200 in 125ms
+ GET /api/candidates?page=1&limit=1 200 in 438ms
+ GET /api/candidates?page=1&limit=50 200 in 155ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 209ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 138ms
+ GET /api/candidates?page=1&limit=9 200 in 164ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 105ms
+ GET /api/candidates?page=1&limit=1 200 in 119ms

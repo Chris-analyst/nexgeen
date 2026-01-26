@@ -17,6 +17,7 @@ interface Candidate {
   isStudent: boolean;
   isGraduate: boolean;
   about: string | null;
+  experience: Array<{ company: string; role: string; duration: string }> | null;
 }
 
 interface PaginatedResponse {
@@ -825,14 +826,25 @@ function CandidatesPageContent() {
                       )}
                     </div>
 
-                    {/* Name */}
-                    <h2
-                      id={`modal-title-${selectedCandidate.id}`}
-                      className="text-2xl font-bold text-gray-900 truncate"
-                      title={selectedCandidate.name}
-                    >
-                      {selectedCandidate.name}
-                    </h2>
+                    {/* Name and Job Title */}
+                    <div>
+                      <h2
+                        id={`modal-title-${selectedCandidate.id}`}
+                        className="text-2xl font-bold text-gray-900 truncate"
+                        title={selectedCandidate.name}
+                      >
+                        {selectedCandidate.name}
+                      </h2>
+                      {/* Feature #305: Display job title under name */}
+                      {selectedCandidate.experience && selectedCandidate.experience.length > 0 && (
+                        <p
+                          className="text-sm font-normal text-gray-600 truncate mt-1"
+                          title={selectedCandidate.experience[0].role}
+                        >
+                          {selectedCandidate.experience[0].role}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <button

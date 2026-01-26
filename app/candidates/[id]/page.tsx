@@ -118,6 +118,12 @@ export default async function CandidateProfilePage({ params }: PageProps) {
               <h1 className="text-3xl font-bold text-gray-900">
                 {candidate.name}
               </h1>
+              {/* Feature #305: Display job title under name */}
+              {candidate.experience && candidate.experience.length > 0 && (
+                <p className="mt-1 text-base font-normal text-gray-600" title={candidate.experience[0].role}>
+                  {candidate.experience[0].role}
+                </p>
+              )}
               {candidate.location && (
                 <p className="mt-2 text-gray-600 flex items-center">
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
