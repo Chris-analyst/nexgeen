@@ -4028,3 +4028,25 @@ Error creating test user: Error [PostgresError]: null value in column "password_
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 258ms
  GET /api/candidates?page=1&limit=9 200 in 157ms
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 67ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 19ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 145ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 163ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 156ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 66ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 16ms
+ GET /api/candidates?page=1&limit=9 200 in 139ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 167ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 171ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 58ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 14ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 169ms
+ GET /api/candidates?page=1&limit=9 200 in 520ms
