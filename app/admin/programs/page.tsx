@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ImportProgramsDialog } from '@/components/import-programs-dialog';
 import { Upload } from 'lucide-react';
+import { AdminProgramsPageSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Program {
   id: string;
@@ -139,11 +140,7 @@ export default function AdminProgramsPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-      </div>
-    );
+    return <AdminProgramsPageSkeleton />;
   }
 
   return (

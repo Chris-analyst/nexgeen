@@ -730,3 +730,92 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /sign-in Has session: false
  GET /sign-in 200 in 257ms
  ✓ Compiled in 90ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:28:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:28:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:28:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:28:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 529ms
+ POST /sign-in 303 in 1034ms
+ GET /api/user 200 in 77ms
+ ✓ Compiled in 80ms
+[Middleware] Path: /consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604791, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:28:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:28:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /consultations 200 in 409ms
+ ✓ Compiled in 69ms
+ ✓ Compiled in 81ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ POST /api/consultations 400 in 72ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[RateLimit] Cleaned up 1 expired entries
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ POST /api/consultations 201 in 145ms
+ POST /api/consultations 201 in 150ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 212ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 113ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 343ms
+ GET /api/candidates?page=1&limit=9 200 in 148ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 197ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 99ms
+ GET /api/candidates?page=1&limit=9 200 in 126ms
+[Middleware] Path: /admin/programs Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms 200 in 87ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 198ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 85ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 56ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 57ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 120ms
+ ✓ Compiled in 112ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 98ms
+ GET /api/candidates?page=1&limit=9 200 in 134ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 21ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 145ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 103ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 189ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 72ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 72ms
+[Middleware] Path: /consultations Has session: false
+ GET /consultations 200 in 74ms

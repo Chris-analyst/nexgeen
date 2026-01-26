@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { AdminStudentsPageSkeleton, AdminStudentsTableSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Enrollment {
   id: string;
@@ -223,13 +224,7 @@ function AdminStudentsPageContent() {
 
         {/* Students Table */}
         {loading ? (
-          <div className="bg-white rounded-lg shadow-sm p-6">
-            <div className="animate-pulse space-y-4">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-16 bg-gray-200 rounded"></div>
-              ))}
-            </div>
-          </div>
+          <AdminStudentsTableSkeleton />
         ) : students.length === 0 ? (
           <div className="text-center py-12">
             <h3 className="text-xl font-semibold text-gray-900 mb-2">No students found</h3>
