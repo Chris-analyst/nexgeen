@@ -44,6 +44,7 @@ function AccountForm({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const defaultAvatarUrl = '/default-avatar.svg';
 
   // Clear preview and selected file when update succeeds
   if (state.success && (previewUrl || selectedFile)) {
@@ -77,14 +78,14 @@ function AccountForm({
       .slice(0, 2);
   };
 
-  const displayAvatar = previewUrl || state.avatarUrl || avatarUrlValue;
+  const displayAvatar = previewUrl || state.avatarUrl || avatarUrlValue || defaultAvatarUrl;
 
   return (
     <>
       {/* Avatar Upload Section */}
       <div className="flex items-center space-x-4 mb-6">
         <Avatar className="h-20 w-20">
-          <AvatarImage src={displayAvatar} alt="Avatar" />
+          <AvatarImage src={displayAvatar} alt="User avatar" />
           <AvatarFallback className="bg-orange-100 text-orange-600 text-lg font-semibold">
             {nameValue ? getInitials(nameValue) : <UserIcon className="h-8 w-8" />}
           </AvatarFallback>
