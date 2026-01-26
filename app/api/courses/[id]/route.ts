@@ -59,6 +59,8 @@ export async function GET(
         // Feature #336: Rating fields
         averageRating: courses.averageRating,
         reviewCount: courses.reviewCount,
+        // Feature #339: Last updated date
+        updatedAt: courses.updatedAt,
       })
       .from(courses)
       .innerJoin(programs, eq(courses.programId, programs.id))
@@ -169,6 +171,8 @@ export async function GET(
       averageRating: Number(course.averageRating || 0),
       reviewCount: Number(course.reviewCount || 0),
       lessonCount: allLessons.length,
+      // Feature #339: Last updated date
+      updatedAt: course.updatedAt ? String(course.updatedAt) : null,
       // Feature #319: Modules with lessons
       modules: modulesWithLessons,
       // Unassigned lessons (backwards compatibility)

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart, Calendar } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -55,6 +55,8 @@ interface Course {
   enrollmentCount: number;
   // Feature #338: Course prerequisites (if any)
   prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
+  // Feature #339: Last updated date
+  updatedAt: string | null;
 }
 
 interface CourseModalProps {
@@ -114,6 +116,17 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       default:
         return <PlayCircle className="w-5 h-5 text-gray-400 flex-shrink-0" />;
     }
+  };
+
+  // Feature #339: Format date helper function
+  const formatDate = (dateString: string | null): string | null => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    // Format: "Jan 2026" or "Jan 15, 2026"
+    const month = date.toLocaleDateString('en-US', { month: 'short' });
+    const year = date.getFullYear();
+    const day = date.getDate();
+    return `${month} ${day}, ${year}`;
   };
 
   // Toggle module expansion
@@ -473,6 +486,14 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                   <span className="text-gray-500">
                     ({course.reviewCount} {course.reviewCount === 1 ? 'review' : 'reviews'})
                   </span>
+                </div>
+              )}
+
+              {/* Feature #339: Last Updated Date */}
+              {course.updatedAt && formatDate(course.updatedAt) && (
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <Calendar className="w-4 h-4" />
+                  <span>Last updated: {formatDate(course.updatedAt)}</span>
                 </div>
               )}
             </div>

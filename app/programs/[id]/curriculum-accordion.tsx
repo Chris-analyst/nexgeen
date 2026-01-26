@@ -20,6 +20,7 @@ interface Course {
 interface CurriculumAccordionProps {
   programId: string;
   courses: Course[];
+  onCourseClick?: (courseId: string) => void; // Feature #337: Click handler for course modal
 }
 
 /**
@@ -33,7 +34,7 @@ interface CurriculumAccordionProps {
  * - Restored on page load
  * - Unique key per program: `accordion-state-${programId}`
  */
-export default function CurriculumAccordion({ programId, courses }: CurriculumAccordionProps) {
+export default function CurriculumAccordion({ programId, courses, onCourseClick }: CurriculumAccordionProps) {
   // localStorage key for this program's accordion state
   const STORAGE_KEY = `accordion-state-${programId}`;
 
@@ -96,7 +97,14 @@ export default function CurriculumAccordion({ programId, courses }: CurriculumAc
           >
             {/* Course Header (Accordion Trigger) */}
             <button
-              onClick={() => toggleCourse(course.id)}
+              onClick={() => {
+                // Feature #337: If onCourseClick is provided, open modal instead of accordion
+                if (onCourseClick) {
+                  onCourseClick(course.id);
+                } else {
+                  toggleCourse(course.id);
+                }
+              }}
               className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
               aria-expanded={isExpanded}
             >

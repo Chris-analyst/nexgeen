@@ -1,0 +1,10 @@
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41?_rsc=1m5o5 => [200] OK
+[GET] http://localhost:3000/_next/image?url=%2Ftest-thumbnail.jpg&w=480&q=75 => [400] Bad Request
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41
+[GET] http://localhost:3000/api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 => [200] OK
+[GET] http://localhost:3000/api/auth/check => [401] Unauthorized
+[GET] http://localhost:3000/api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 => [200] OK
+[GET] http://localhost:3000/api/saved-courses?courseId=b0a39a8d-2bf3-411d-96c1-3fc315e50701 => [401] Unauthorized
+[GET] http://localhost:3000/api/saved-courses?courseId=b0a39a8d-2bf3-411d-96c1-3fc315e50701 => [401] Unauthorized

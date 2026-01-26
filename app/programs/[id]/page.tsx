@@ -7,6 +7,13 @@ import CurriculumAccordion from './curriculum-accordion';
 import { useCart } from '@/lib/cart/cart-context';
 import { CartItem } from '@/lib/types/cart';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import dynamic from 'next/dynamic';
+
+// Feature #337: Dynamically import CourseModal to avoid SSR issues
+const CourseModal = dynamic(() => import('@/components/courses/course-modal'), {
+  ssr: false,
+  loading: () => <div className="animate-pulse bg-gray-200 rounded-lg h-96" />,
+});
 
 interface Lesson {
   id: string;
@@ -46,6 +53,9 @@ export default function ProgramDetailsPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
+  // Feature #337: State for course modal
+  const [selectedCourse, setSelectedCourse] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -195,6 +205,26 @@ export default function ProgramDetailsPage() {
     setTimeout(() => {
       setIsRemoving(false);
     }, 500);
+  };
+
+  // Feature #337: Handle course click to open modal
+  const handleCourseClick = async (courseId: string) => {
+    try {
+      const response = await fetch(`/api/courses/${courseId}`);
+      if (response.ok) {
+        const courseData = await response.json();
+        setSelectedCourse(courseData);
+        setIsModalOpen(true);
+      }
+    } catch (error) {
+      console.error('Error fetching course details:', error);
+    }
+  };
+
+  // Feature #337: Close modal
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedCourse(null);
   };
 
   return (
@@ -381,8 +411,18 @@ export default function ProgramDetailsPage() {
           <CurriculumAccordion
             programId={program.id}
             courses={program.courses}
+            onCourseClick={handleCourseClick}
           />
         </div>
+
+        {/* Feature #337: Course Modal */}
+        {selectedCourse && (
+          <CourseModal
+            course={selectedCourse}
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+          />
+        )}
       </div>
     </div>
   );

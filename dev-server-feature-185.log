@@ -795,3 +795,13 @@
 [Middleware] Path: /test-thumbnail.jpg Has session: false
  GET /test-thumbnail.jpg 404 in 66ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: / Has session: false
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 541ms
+ GET / 404 in 614ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 35ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 36ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
