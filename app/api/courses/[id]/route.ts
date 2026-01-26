@@ -3,6 +3,9 @@ import { db } from '@/lib/db/drizzle';
 import { courses, programs, lessons, modules } from '@/lib/db/schema';
 import { eq, asc, isNull } from 'drizzle-orm';
 
+// Force rebuild
+console.log('[Feature #321] courses/[id]/route.ts loaded -', new Date().toISOString());
+
 /**
  * GET /api/courses/[id]
  *
@@ -15,6 +18,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
+    console.log('[Feature #321] API called for course:', id);
 
     // Validate UUID format
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -134,6 +138,7 @@ export async function GET(
       category: String(course.category),
       language: String(course.language),
       hasCertificate: Boolean(course.hasCertificate),
+      learningOutcomes: course.learningOutcomes, // Feature #321: Learning outcomes
       programId: String(course.programId),
       programTitle: String(course.programTitle),
       programDescription: String(course.programDescription),

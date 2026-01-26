@@ -235,6 +235,17 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                 <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-700">
                   {course.language.charAt(0).toUpperCase() + course.language.slice(1)}
                 </span>
+
+                {/* Feature #323: Certificate Availability Badge */}
+                <span
+                  className={`text-xs font-medium px-2.5 py-1 rounded-full ${
+                    course.hasCertificate
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  Certificate: {course.hasCertificate ? 'Yes' : 'No'}
+                </span>
               </div>
 
               <p className="text-sm text-gray-500">
@@ -290,21 +301,6 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
 
             {/* Course Metadata */}
             <div className="space-y-4 mb-6">
-              {/* Certificate Badge */}
-              <div className="flex items-center gap-2">
-                {course.hasCertificate ? (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Award className="w-4 h-4 text-green-600" />
-                    <span className="text-green-700 font-medium">Certificate Available</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Award className="w-4 h-4 text-gray-400" />
-                    <span className="text-gray-500">No Certificate</span>
-                  </div>
-                )}
-              </div>
-
               {/* Lesson Count */}
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <BookOpen className="w-4 h-4" />
