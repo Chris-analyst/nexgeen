@@ -70,6 +70,8 @@ interface CourseModalProps {
 export default function CourseModal({ course, isOpen, onClose }: CourseModalProps) {
   // Feature #319: State for expanded modules
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
+  // Feature #332: State for close animation
+  const [isClosing, setIsClosing] = useState(false);
 
   // Feature #320: Helper function to determine lesson content type
   const getLessonType = (lesson: Lesson): 'video' | 'quiz' | 'assignment' | 'text' => {
@@ -117,6 +119,23 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
     });
   };
 
+  // Feature #332: Handle close with animation
+  const handleClose = () => {
+    setIsClosing(true);
+    // Wait for animation to complete (200ms) before actually closing
+    setTimeout(() => {
+      setIsClosing(false);
+      onClose();
+    }, 200);
+  };
+
+  // Reset closing state when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setIsClosing(false);
+    }
+  }, [isOpen]);
+
   // Feature #314: Prevent background scrolling when modal is open
   // and restore scroll position when closed
   useEffect(() => {
@@ -145,16 +164,19 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
   // Close modal on Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
+      if (e.key === 'Escape' && isOpen && !isClosing) {
+        handleClose();
       }
     };
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [isOpen, onClose]);
+  }, [isOpen, isClosing]);
 
   if (!isOpen || !course) return null;
+
+  // Feature #332: Don't render if closing (animation handled in component)
+  // But we need to keep rendering during close animation
 
   // Feature #315: Calculate pricing with discount
   const originalPrice = parseFloat(course.programSelfPacedPrice);
@@ -171,8 +193,12 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
     <>
       {/* Backdrop - semi-transparent black */}
       <div
-        className="fixed inset-0 bg-black/50 z-50 animate-in fade-in duration-200"
-        onClick={onClose}
+        className={`fixed inset-0 bg-black/50 z-50 ${
+          isClosing
+            ? 'animate-out fade-out duration-200'
+            : 'animate-in fade-in duration-200'
+        }`}
+        onClick={isClosing ? undefined : handleClose}
         aria-hidden="true"
       />
 
@@ -180,7 +206,11 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 pointer-events-none">
         {/* Modal Content - white background, rounded corners */}
         <div
-          className="bg-white rounded-lg shadow-2xl pointer-events-auto animate-in zoom-in-95 fade-in duration-200 w-full max-w-[95vw] sm:max-w-[600px]"
+          className={`bg-white rounded-lg shadow-2xl pointer-events-auto w-full max-w-[95vw] sm:max-w-[600px] ${
+            isClosing
+              ? 'animate-out zoom-out-95 fade-out duration-200'
+              : 'animate-in zoom-in-95 fade-in duration-200'
+          }`}
           style={{
             maxHeight: '80vh',
             overflow: 'hidden',
@@ -251,9 +281,10 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               </p>
             </div>
             <button
-              onClick={onClose}
+              onClick={handleClose}
               className="text-gray-400 hover:text-gray-600 transition-colors"
               aria-label="Close modal"
+              disabled={isClosing}
             >
               <X className="w-6 h-6" />
             </button>

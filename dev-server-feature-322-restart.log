@@ -72,3 +72,5 @@
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 218ms
 [Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:15:05.167Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
