@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -53,6 +53,8 @@ interface Course {
   lessons: Lesson[]; // Unassigned lessons not in any module
   // Feature #335: Enrollment count (social proof)
   enrollmentCount: number;
+  // Feature #338: Course prerequisites (if any)
+  prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
 }
 
 interface CourseModalProps {
@@ -77,6 +79,9 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
   // Feature #332: State for close animation
   const [isClosing, setIsClosing] = useState(false);
+  // Feature #337: State for wishlist (saved courses)
+  const [isSaved, setIsSaved] = useState(false);
+  const [isLoadingWishlist, setIsLoadingWishlist] = useState(false);
 
   // Feature #320: Helper function to determine lesson content type
   const getLessonType = (lesson: Lesson): 'video' | 'quiz' | 'assignment' | 'text' => {
@@ -177,6 +182,56 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isOpen, isClosing]);
+
+  // Feature #337: Check if course is in wishlist when modal opens
+  useEffect(() => {
+    if (isOpen && course) {
+      checkWishlistStatus();
+    }
+  }, [isOpen, course]);
+
+  // Feature #337: Check if course is saved to wishlist
+  const checkWishlistStatus = async () => {
+    try {
+      const response = await fetch(`/api/saved-courses?courseId=${course.id}`);
+      if (response.ok) {
+        const data = await response.json();
+        setIsSaved(data.isSaved);
+      }
+    } catch (error) {
+      console.error('Error checking wishlist status:', error);
+    }
+  };
+
+  // Feature #337: Toggle wishlist status (add/remove)
+  const toggleWishlist = async () => {
+    setIsLoadingWishlist(true);
+    try {
+      if (isSaved) {
+        // Remove from wishlist
+        const response = await fetch(`/api/saved-courses?courseId=${course.id}`, {
+          method: 'DELETE',
+        });
+        if (response.ok) {
+          setIsSaved(false);
+        }
+      } else {
+        // Add to wishlist
+        const response = await fetch('/api/saved-courses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ courseId: course.id }),
+        });
+        if (response.ok) {
+          setIsSaved(true);
+        }
+      }
+    } catch (error) {
+      console.error('Error toggling wishlist:', error);
+    } finally {
+      setIsLoadingWishlist(false);
+    }
+  };
 
   if (!isOpen || !course) return null;
 
@@ -324,6 +379,39 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
             <p className="text-gray-700 mb-6">
               {course.description}
             </p>
+
+            {/* Feature #338: Prerequisites Section */}
+            {course.prerequisites && course.prerequisites.length > 0 && (
+              <div className="mb-4 sm:mb-6 bg-amber-50 border border-amber-200 rounded-lg p-3 sm:p-4">
+                <div className="flex items-start gap-2 mb-2">
+                  <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <h3 className="text-sm sm:text-base font-semibold text-gray-900">
+                    Prerequisites
+                  </h3>
+                </div>
+                <ul className="space-y-1.5 sm:space-y-2 ml-6 sm:ml-7">
+                  {course.prerequisites.map((prereq, index) => {
+                    // Check if it's a course reference or text requirement
+                    if ('courseId' in prereq) {
+                      // This would be a clickable link to another course
+                      // For now, display as course ID placeholder
+                      return (
+                        <li key={index} className="text-xs sm:text-sm text-gray-700">
+                          <span className="font-medium">Course:</span> {prereq.courseId}
+                        </li>
+                      );
+                    } else {
+                      // Text requirement
+                      return (
+                        <li key={index} className="text-xs sm:text-sm text-gray-700">
+                          {prereq.requirement}
+                        </li>
+                      );
+                    }
+                  })}
+                </ul>
+              </div>
+            )}
 
             {/* Feature #321: What You Will Learn Section */}
             {course.learningOutcomes && course.learningOutcomes.length > 0 && (
@@ -539,16 +627,35 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
             </div>
           </div>
 
-          {/* Footer - Enroll button */}
+          {/* Footer - Enroll button and Wishlist button */}
           <div className="border-t border-gray-200 p-4 sm:p-6">
-            <button
-              onClick={() => {
-                window.location.href = `/programs/${course.programId}`;
-              }}
-              className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200"
-            >
-              Enroll Now
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              {/* Enroll Now button (primary) */}
+              <button
+                onClick={() => {
+                  window.location.href = `/programs/${course.programId}`;
+                }}
+                className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200"
+              >
+                Enroll Now
+              </button>
+
+              {/* Feature #337: Add to Wishlist button (secondary) */}
+              <button
+                onClick={toggleWishlist}
+                disabled={isLoadingWishlist}
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 font-semibold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 ${
+                  isSaved
+                    ? 'bg-red-50 text-red-600 hover:bg-red-100 border-2 border-red-200'
+                    : 'bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-300'
+                } ${isLoadingWishlist ? 'opacity-50 cursor-not-allowed' : ''}`}
+              >
+                <Heart
+                  className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`}
+                />
+                {isSaved ? 'Saved' : 'Add to Wishlist'}
+              </button>
+            </div>
           </div>
         </div>
       </div>

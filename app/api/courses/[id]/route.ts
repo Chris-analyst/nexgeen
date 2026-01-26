@@ -42,6 +42,7 @@ export async function GET(
         language: courses.language,
         hasCertificate: courses.hasCertificate,
         learningOutcomes: courses.learningOutcomes, // Feature #321
+        prerequisites: courses.prerequisites, // Feature #338: Course prerequisites
         programId: courses.programId,
         programTitle: programs.title,
         programDescription: programs.description,
@@ -150,6 +151,7 @@ export async function GET(
       language: String(course.language),
       hasCertificate: Boolean(course.hasCertificate),
       learningOutcomes: course.learningOutcomes, // Feature #321: Learning outcomes
+      prerequisites: course.prerequisites, // Feature #338: Course prerequisites
       programId: String(course.programId),
       programTitle: String(course.programTitle),
       programDescription: String(course.programDescription),

@@ -196,3 +196,602 @@
  GET /courses 200 in 874ms
  GET /courses 200 in 1001ms
  ✓ Compiled middleware in 3ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 2ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 908ms
+ GET /courses 200 in 867ms
+ GET /courses 200 in 912ms
+ ✓ Compiled middleware in 7ms
+ ✓ Compiled in 75ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 228ms
+ GET / 200 in 508ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 158ms
+ GET /programs 200 in 661ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ ✓ Compiled /programs/[id] in 141ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 468ms
+ ✓ Compiled /api/programs/[id] in 86ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 985ms
+ ✓ Compiled /api/auth/check in 38ms
+ GET /api/auth/check 401 in 62ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 202ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 32ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 542ms
+ GET /api/auth/check 401 in 5ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 1ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 205ms
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 290ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 26ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 26ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ ✓ Compiled in 1ms
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 41ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 26ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 27ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 37ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 52ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 54ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 70ms
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 38ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 35ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 33ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 60ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 46ms
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 26ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 29ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 28ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 23ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 32ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 28ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 28ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 34ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 25ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 20ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 25ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 22ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 24ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 15ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 15ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 16ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 21ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 18ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 17ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 19ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 15ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 192ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:34:44.588Z
+[Feature #321] API called for course: 018f053d-82b8-71d5-8000-10ddb575b63a
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/018f053d-82b8-71d5-8000-10ddb575b63a 404 in 478ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:34:45.094Z
+ ✓ Compiled in 206ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 182ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 665ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 88ms
+ GET /courses 200 in 1072ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 27ms
+ GET /test-thumbnail.jpg 404 in 246ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Feature #321] API called for course: e3a37de8-a922-4908-9614-81ef88261594
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/e3a37de8-a922-4908-9614-81ef88261594 200 in 285ms
+ ✓ Compiled /api/saved-courses in 97ms
+ GET /api/saved-courses?courseId=e3a37de8-a922-4908-9614-81ef88261594 401 in 129ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:35:17.576Z
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 395ms
+ GET /sign-in 200 in 655ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:35:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 377ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:35:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 912ms
+ POST /sign-in 303 in 1497ms
+ ✓ Compiled /api/user in 65ms
+[Feature #321] API called for course: b0a39a8d-2bf3-411d-96c1-3fc315e50701
+ GET /api/user 200 in 166ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:35:27.380Z
+ GET /api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 200 in 642ms
+ GET /api/saved-courses?courseId=b0a39a8d-2bf3-411d-96c1-3fc315e50701 401 in 5ms
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 297ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 6ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:35:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:35:35.748Z
+ GET /programs 200 in 621ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604781, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:35:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 82ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 177ms
+ GET /api/auth/check 200 in 98ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:35:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 433ms
+ ✓ Compiled in 266ms
+[Middleware] Path: /programs/e1855f75-bd05-42b4-8e7d-a3d9647ddd0d Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604763, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:35:25.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:36:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /programs/e1855f75-bd05-42b4-8e7d-a3d9647ddd0d 200 in 76ms
+ GET /test-thumbnail.jpg 404 in 184ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/e1855f75-bd05-42b4-8e7d-a3d9647ddd0d 200 in 237ms
+ GET /api/auth/check 200 in 83ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 66ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null

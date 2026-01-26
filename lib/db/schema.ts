@@ -91,6 +91,8 @@ export const courses = pgTable('courses', {
   language: courseLanguageEnum('language').notNull().default('english'),
   hasCertificate: boolean('has_certificate').notNull().default(true),
   learningOutcomes: jsonb('learning_outcomes').$type<string[]>(), // Feature #321: Learning outcomes for "What You Will Learn"
+  // Feature #338: Course prerequisites (array of prerequisite course IDs or text requirements)
+  prerequisites: jsonb('prerequisites').$type<Array<{ courseId: string } | { requirement: string }>>(),
   // Feature #336: Course rating fields (calculated from reviews)
   averageRating: decimal('average_rating', { precision: 3, scale: 2 }).notNull().default('0'), // e.g., 4.50 out of 5
   reviewCount: integer('review_count').notNull().default(0), // Number of reviews
@@ -610,6 +612,8 @@ export type Certificate = typeof certificates.$inferSelect;
 export type NewCertificate = typeof certificates.$inferInsert;
 export type SavedCandidate = typeof savedCandidates.$inferSelect;
 export type NewSavedCandidate = typeof savedCandidates.$inferInsert;
+export type SavedCourse = typeof savedCourses.$inferSelect; // Feature #337
+export type NewSavedCourse = typeof savedCourses.$inferInsert; // Feature #337
 export type EmployerInquiry = typeof employerInquiries.$inferSelect;
 export type NewEmployerInquiry = typeof employerInquiries.$inferInsert;
 export type ActivityLog = typeof activityLogs.$inferSelect;
