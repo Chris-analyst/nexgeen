@@ -76,8 +76,15 @@
 }
 
 @layer utilities {
-  body {
-    font-family: "Manrope", Arial, Helvetica, sans-serif;
+  /* Typography: Outfit for headings, Inter for body */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit), 'Outfit', sans-serif;
+    font-weight: 700;
+  }
+
+  body, p, span, div, li, td, th, input, textarea, select, button {
+    font-family: var(--font-inter), 'Inter', sans-serif;
+    font-weight: 400;
   }
 }
 
