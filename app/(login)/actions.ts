@@ -192,8 +192,12 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     setSession(createdUser)
   ]);
 
-  // Redirect to safeReturnTo if present, otherwise safeRedirectTo, otherwise default to /dashboard
-  redirect(safeReturnTo || safeRedirectTo || '/dashboard');
+  // Add registration success parameter to redirect URL
+  const baseUrl = safeReturnTo || safeRedirectTo || '/dashboard';
+  const separator = baseUrl.includes('?') ? '&' : '?';
+  const redirectUrl = `${baseUrl}${separator}registration=success`;
+
+  redirect(redirectUrl);
 });
 
 export async function signOut() {

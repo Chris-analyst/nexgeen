@@ -8,6 +8,12 @@ import { z } from 'zod';
 // URL validation schema
 const urlSchema = z.string().url('Invalid URL format').nullable().optional();
 
+// Phone validation schema - accepts common international formats
+const phoneSchema = z.string().regex(
+  /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,4}[-\s\.]?[0-9]{1,9}$/,
+  'Invalid phone format'
+).nullable().optional();
+
 // GET - Retrieve user's candidate profile
 export async function GET(request: NextRequest) {
   try {
@@ -49,10 +55,19 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
 
     // Validate URL fields if provided
-    const validationResult = validateUrls(body);
-    if (validationResult !== true) {
+    const urlValidationResult = validateUrls(body);
+    if (urlValidationResult !== true) {
       return NextResponse.json(
-        { error: validationResult },
+        { error: urlValidationResult },
+        { status: 400 }
+      );
+    }
+
+    // Validate phone field if provided
+    const phoneValidationResult = validatePhone(body);
+    if (phoneValidationResult !== true) {
+      return NextResponse.json(
+        { error: phoneValidationResult },
         { status: 400 }
       );
     }
@@ -146,4 +161,28 @@ function validateUrls(data: any): true | string {
   }
 
   return true;
+}
+
+// Helper function to validate phone field
+function validatePhone(data: any): true | string {
+  const phone = data.phone;
+
+  // Allow empty phone (optional field)
+  if (!phone || phone === '') {
+    return true;
+  }
+
+  try {
+    // Zod phone validation
+    phoneSchema.parse(phone);
+    return true;
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      const phoneError = error.errors.find(e => e.path.length === 0);
+      if (phoneError) {
+        return phoneError.message;
+      }
+    }
+    return 'Invalid phone format';
+  }
 }
