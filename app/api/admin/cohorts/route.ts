@@ -68,8 +68,8 @@ export async function POST(request: NextRequest) {
       .values({
         programId,
         name,
-        startDate: start,
-        endDate: end,
+        startDate: startDate, // Use string, not Date object
+        endDate: endDate,     // Use string, not Date object
         capacity,
         currentEnrollment: 0,
         status: 'upcoming',
