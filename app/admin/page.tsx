@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
                 <CardTitle className="text-sm font-medium text-gray-600">
                   Total Users
                 </CardTitle>
-                <Users className="h-5 w-5 text-blue-600" />
+                <Users className="h-5 w-5 text-[#00E5FF]" />
               </div>
             </CardHeader>
             <CardContent>
@@ -113,7 +113,7 @@ export default async function AdminDashboardPage() {
                 <CardTitle className="text-sm font-medium text-gray-600">
                   Programs
                 </CardTitle>
-                <BookOpen className="h-5 w-5 text-purple-600" />
+                <BookOpen className="h-5 w-5 text-[#FF00FF]" />
               </div>
             </CardHeader>
             <CardContent>
@@ -164,7 +164,7 @@ export default async function AdminDashboardPage() {
             <CardContent className="space-y-2">
               <Link
                 href="/admin/programs"
-                className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
               >
                 Manage Programs
               </Link>
@@ -176,7 +176,7 @@ export default async function AdminDashboardPage() {
               </Link>
               <Link
                 href="/admin/consultations"
-                className="block w-full text-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-[#00E5FF] hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
               >
                 Manage Consultations
               </Link>

@@ -10,7 +10,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/candidates"
-          className="inline-block px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+          className="inline-block px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
         >
           Browse All Candidates
         </Link>

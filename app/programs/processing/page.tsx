@@ -26,7 +26,7 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
             <div className="relative">
               <div className="w-20 h-20 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-8 h-8 text-[#00E5FF]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                 </svg>
               </div>
@@ -55,7 +55,7 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
           <div className="text-center mb-8">
             <Link
               href={`/api/stripe/checkout?session_id=${sessionId}`}
-              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
+              className="inline-block bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
             >
               Check Status
             </Link>
@@ -66,7 +66,7 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
             <p>Session ID: {sessionId}</p>
             <p className="mt-2">
               Need help?{' '}
-              <Link href="/contact" className="text-blue-600 hover:text-blue-700">
+              <Link href="/contact" className="text-[#00E5FF] hover:text-blue-700">
                 Contact Support
               </Link>
             </p>

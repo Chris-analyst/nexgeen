@@ -71,3 +71,186 @@ If you did not create an account, please ignore this email.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
 [Middleware] Path: / Has session: false
  GET / 200 in 74ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 239ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 184ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+   Reload env: .env
+[Middleware] Path: / Has session: false
+ GET / 200 in 80ms
+ ✓ Compiled in 63ms
+ ✓ Compiled /_not-found/page in 121ms
+ GET /api/health 404 in 189ms
+ ✓ Compiled in 65ms
+ ✓ Compiled /api/stripe/webhook in 138ms
+Webhook request missing API key
+ POST /api/stripe/webhook 401 in 175ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 87ms
+Invalid webhook API key provided
+ POST /api/stripe/webhook 401 in 29ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 143ms
+ GET /sign-in 200 in 245ms
+Webhook signature verification failed. Error: No stripe-signature header value was provided.
+    at POST (app/api/stripe/webhook/route.ts:184:29)
+  182 |
+  183 |   try {
+> 184 |     event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
+      |                             ^
+  185 |   } catch (err) {
+  186 |     console.error('Webhook signature verification failed.', err);
+  187 |     return NextResponse.json( {
+  type: 'StripeSignatureVerificationError',
+  raw: [Object],
+  rawType: undefined,
+  code: undefined,
+  doc_url: undefined,
+  param: undefined,
+  detail: undefined,
+  headers: undefined,
+  requestId: undefined,
+  statusCode: undefined,
+  userMessage: undefined,
+  charge: undefined,
+  decline_code: undefined,
+  payment_intent: undefined,
+  payment_method: undefined,
+  payment_method_type: undefined,
+  setup_intent: undefined,
+  source: undefined,
+  header: null,
+  payload: '{"test": "data"}'
+}
+ POST /api/stripe/webhook 400 in 94ms
+ ✓ Compiled in 74ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:14:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:14:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 584ms
+ POST /sign-in 303 in 1241ms
+ GET /api/user 200 in 449ms
+Webhook signature verification failed. Error: No stripe-signature header value was provided.
+    at POST (app/api/stripe/webhook/route.ts:184:29)
+  182 |
+  183 |   try {
+> 184 |     event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
+      |                             ^
+  185 |   } catch (err) {
+  186 |     console.error('Webhook signature verification failed.', err);
+  187 |     return NextResponse.json( {
+  type: 'StripeSignatureVerificationError',
+  raw: [Object],
+  rawType: undefined,
+  code: undefined,
+  doc_url: undefined,
+  param: undefined,
+  detail: undefined,
+  headers: undefined,
+  requestId: undefined,
+  statusCode: undefined,
+  userMessage: undefined,
+  charge: undefined,
+  decline_code: undefined,
+  payment_intent: undefined,
+  payment_method: undefined,
+  payment_method_type: undefined,
+  setup_intent: undefined,
+  source: undefined,
+  header: null,
+  payload: '{"test": "data"}'
+}
+ POST /api/stripe/webhook 400 in 67ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 41ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604797, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:14:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs in 219ms
+ GET /admin/programs 200 in 371ms
+ ✓ Compiled /api/programs in 103ms
+ GET /api/programs 200 in 200ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 28ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604787, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:14:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/new in 159ms
+ GET /admin/programs/new 200 in 186ms
+ ✓ Compiled in 76ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 59ms
+ ✓ Compiled in 71ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 71ms
+[API] Program created: caaf0484-032c-4a20-a0d4-b62b0f10add2
+ POST /api/programs 201 in 157ms
+[Middleware] Path: /admin/programs/caaf0484-032c-4a20-a0d4-b62b0f10add2/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604770, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:15:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/[id]/edit in 126ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/caaf0484-032c-4a20-a0d4-b62b0f10add2/edit 200 in 461ms
+ ✓ Compiled /api/programs/[id] in 45ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/caaf0484-032c-4a20-a0d4-b62b0f10add2 200 in 628ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 160ms
+ GET /programs 200 in 352ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604765, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:14:31.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:15:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 73ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 33ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /admin/programs 200 in 545ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 63ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 381ms
+ GET /candidates 200 in 467ms
+ ✓ Compiled /api/candidates in 60ms
+ GET /api/candidates?page=1&limit=9 200 in 187ms

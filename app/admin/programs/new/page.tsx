@@ -210,7 +210,7 @@ export default function NewProgramPage() {
                   type="checkbox"
                   checked={isPublished}
                   onChange={(e) => setIsPublished(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
                 />
                 <label htmlFor="isPublished" className="ml-2 block text-sm text-gray-700">
                   Publish immediately
@@ -223,7 +223,7 @@ export default function NewProgramPage() {
                   type="checkbox"
                   checked={isFeatured}
                   onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
                 />
                 <label htmlFor="isFeatured" className="ml-2 block text-sm text-gray-700">
                   Featured program

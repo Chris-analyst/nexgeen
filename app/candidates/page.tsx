@@ -444,7 +444,7 @@ function CandidatesPageContent() {
                     console.error('Error clearing filters from localStorage:', error);
                   }
                 }}
-                className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+                className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
                 Clear all filters
               </button>
@@ -544,25 +544,25 @@ function CandidatesPageContent() {
             <div className="max-w-md mx-auto text-left bg-gray-50 rounded-lg p-4 mb-6">
               <ul className="space-y-2 text-sm text-gray-700">
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg className="w-5 h-5 text-[#00E5FF] mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>Using fewer filters</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg className="w-5 h-5 text-[#00E5FF] mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>Searching for more general skills (e.g., "javascript" instead of "react hooks")</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg className="w-5 h-5 text-[#00E5FF] mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>Trying different keywords</span>
                 </li>
                 <li className="flex items-start">
-                  <svg className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg className="w-5 h-5 text-[#00E5FF] mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <span>Removing location or employment type restrictions</span>
@@ -592,7 +592,7 @@ function CandidatesPageContent() {
                   console.error('Error clearing filters from localStorage:', error);
                 }
               }}
-              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center min-h-[44px]"
+              className="px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center min-h-[44px]"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -715,7 +715,7 @@ function CandidatesPageContent() {
                     triggerRef.current = e.currentTarget;
                     setSelectedCandidate(candidate);
                   }}
-                  className="w-full mt-2 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium min-h-[44px] flex items-center justify-center"
+                  className="w-full mt-2 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium min-h-[44px] flex items-center justify-center"
                 >
                   View Profile
                 </button>
@@ -759,7 +759,7 @@ function CandidatesPageContent() {
                       onClick={() => goToPage(pageNum)}
                       className={`min-w-[44px] px-2 sm:px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px] flex-shrink-0${
                         currentPage === pageNum
-                          ? ' border-blue-600 bg-blue-600 text-white'
+                          ? ' border-blue-600 bg-[#001A33] text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
                       }`}
                     >
@@ -913,7 +913,7 @@ function CandidatesPageContent() {
 
                 {/* Actions */}
                 <div className="flex gap-3 mt-6 pt-6 border-t border-gray-200">
-                  <button className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium min-h-[44px]">
+                  <button className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium min-h-[44px]">
                     Contact Candidate
                   </button>
                   <button className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium min-h-[44px]">

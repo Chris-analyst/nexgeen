@@ -50,8 +50,8 @@ export function ConfirmDialog({
       iconBg: 'bg-yellow-100',
     },
     info: {
-      confirmBg: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
-      iconColor: 'text-blue-600',
+      confirmBg: 'bg-[#001A33] hover:bg-blue-700 focus:ring-blue-500',
+      iconColor: 'text-[#00E5FF]',
       iconBg: 'bg-blue-100',
     },
   };

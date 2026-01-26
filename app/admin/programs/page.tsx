@@ -181,7 +181,7 @@ export default function AdminProgramsPage() {
                 <div className="flex items-center justify-between">
                   {/* Thumbnail */}
                   <div className="flex-shrink-0 mr-6">
-                    <div className="w-32 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden flex items-center justify-center">
+                    <div className="w-32 h-24 bg-gradient-to-br from-[#001A33] to-[#00E5FF] rounded-lg overflow-hidden flex items-center justify-center">
                       {program.thumbnailUrl ? (
                         <Image
                           src={program.thumbnailUrl}

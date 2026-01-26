@@ -64,7 +64,7 @@ export function SessionCountdown({ sessionDate, status, className = '' }: Sessio
   const getTimeColor = () => {
     if (timeRemaining < 300) return 'text-red-600'; // Less than 5 minutes
     if (timeRemaining < 3600) return 'text-orange-600'; // Less than 1 hour
-    if (timeRemaining < 86400) return 'text-blue-600'; // Less than 1 day
+    if (timeRemaining < 86400) return 'text-[#00E5FF]'; // Less than 1 day
     return 'text-green-600'; // More than 1 day
   };
 

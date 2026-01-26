@@ -119,7 +119,7 @@ export function ProgramCard({
       className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer ${isNavigating ? 'pointer-events-none opacity-70' : ''}`}
     >
       {/* Thumbnail or Placeholder */}
-      <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
+      <div className="relative h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF] overflow-hidden">
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
@@ -139,7 +139,7 @@ export function ProgramCard({
           </div>
         )}
         {isFeatured && (
-          <div className="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
+          <div className="absolute top-4 right-4 bg-[#F8FF00] text-[#001A33] px-3 py-1 rounded-full text-sm font-semibold">
             Featured
           </div>
         )}
@@ -181,7 +181,7 @@ export function ProgramCard({
               <button
                 onClick={handleAddToCart}
                 disabled={isAdding || isNavigating}
-                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isAdding ? (
                   <>
@@ -197,11 +197,11 @@ export function ProgramCard({
                 <button
                   onClick={handleRemoveFromCart}
                   disabled={isNavigating || isRemoving}
-                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 border-2 border-[#001A33] text-[#001A33] hover:bg-[#001A33] hover:text-[#F8FF00] font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isRemoving ? (
                     <>
-                      <LoadingSpinner size="sm" className="border-gray-700 border-t-transparent" />
+                      <LoadingSpinner size="sm" className="border-[#001A33] border-t-transparent" />
                       Removing...
                     </>
                   ) : (
@@ -214,7 +214,7 @@ export function ProgramCard({
                     e.stopPropagation();
                     window.location.href = '/cart';
                   }}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+                  className="flex-1 bg-[#00E5FF] text-[#001A33] hover:bg-[#00E5FF]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
                 >
                   View Cart
                 </button>

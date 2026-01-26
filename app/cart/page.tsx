@@ -71,7 +71,7 @@ export default function CartPage() {
             </p>
             <a
               href="/programs"
-              className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
+              className="inline-block bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
             >
               Browse Programs
             </a>
@@ -87,7 +87,7 @@ export default function CartPage() {
                 >
                   {/* Thumbnail */}
                   {item.thumbnailUrl && (
-                    <div className="flex-shrink-0 w-32 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden">
+                    <div className="flex-shrink-0 w-32 h-24 bg-gradient-to-br from-[#001A33] to-[#00E5FF] rounded-lg overflow-hidden">
                       <img
                         src={item.thumbnailUrl}
                         alt={item.title}
@@ -121,7 +121,7 @@ export default function CartPage() {
                       <button
                         onClick={() => handleCheckout(item.programId, item.priceId, index)}
                         disabled={isCheckingOut && checkoutItemIndex === index}
-                        className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isCheckingOut && checkoutItemIndex === index ? 'Processing...' : 'Checkout'}
                       </button>
@@ -166,7 +166,7 @@ export default function CartPage() {
                     });
                   }}
                   disabled={isCheckingOut}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed mb-2"
+                  className="w-full bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed mb-2"
                 >
                   {isCheckingOut ? 'Processing...' : 'Checkout All'}
                 </button>

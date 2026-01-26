@@ -200,7 +200,7 @@ export function ImportProgramsDialog({
               {/* Selected File */}
               {file && (
                 <div className="flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  <FileText className="w-8 h-8 text-blue-600 flex-shrink-0" />
+                  <FileText className="w-8 h-8 text-[#00E5FF] flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">{file.name}</p>
                     <p className="text-xs text-gray-600">{(file.size / 1024).toFixed(2)} KB</p>
@@ -339,7 +339,7 @@ export function ImportProgramsDialog({
               <button
                 onClick={handleUpload}
                 disabled={!file || importing}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 bg-[#001A33] text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {importing ? 'Processing...' : 'Upload CSV'}
               </button>
@@ -358,7 +358,7 @@ export function ImportProgramsDialog({
               <button
                 onClick={handleConfirmImport}
                 disabled={importing || preview!.validCount === 0}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 bg-[#001A33] text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {importing ? 'Importing...' : `Import ${preview!.validCount} Program${preview!.validCount !== 1 ? 's' : ''}`}
               </button>
@@ -368,7 +368,7 @@ export function ImportProgramsDialog({
           {step === 'importing' && (
             <button
               onClick={handleClose}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"
+              className="px-4 py-2 bg-[#001A33] text-white rounded-lg text-sm font-medium hover:bg-blue-700"
             >
               Done
             </button>

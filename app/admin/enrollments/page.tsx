@@ -225,7 +225,7 @@ function AdminEnrollmentsPageContent() {
             <div className="mt-4">
               <button
                 onClick={() => updateFilters('', '', 1)}
-                className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+                className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
                 Clear filters
               </button>
@@ -311,7 +311,7 @@ function AdminEnrollmentsPageContent() {
                         <div className="flex items-center">
                           <div className="w-full bg-gray-200 rounded-full h-2.5 mr-2 max-w-[100px]">
                             <div
-                              className="bg-blue-600 h-2.5 rounded-full"
+                              className="bg-[#001A33] h-2.5 rounded-full"
                               style={{ width: `${enrollment.progressPercentage}%` }}
                             ></div>
                           </div>
@@ -367,7 +367,7 @@ function AdminEnrollmentsPageContent() {
                       onClick={() => goToPage(pageNum)}
                       className={`min-w-[44px] px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px]${
                         currentPage === pageNum
-                          ? ' border-blue-600 bg-blue-600 text-white'
+                          ? ' border-blue-600 bg-[#001A33] text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
                       }`}
                     >

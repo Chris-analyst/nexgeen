@@ -294,7 +294,7 @@ function AdminCandidatesPageContent() {
                   setCurrentPage(1);
                   router.push(pathname);
                 }}
-                className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+                className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
                 Clear all filters
               </button>
@@ -464,7 +464,7 @@ function AdminCandidatesPageContent() {
                       onClick={() => goToPage(pageNum)}
                       className={`min-w-[44px] px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px]${
                         currentPage === pageNum
-                          ? ' border-blue-600 bg-blue-600 text-white'
+                          ? ' border-blue-600 bg-[#001A33] text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
                       }`}
                     >

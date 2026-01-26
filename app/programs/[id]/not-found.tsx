@@ -36,7 +36,7 @@ export default function ProgramNotFound() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/programs"
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              className="px-6 py-3 bg-[#001A33] text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
               Browse All Programs
             </Link>

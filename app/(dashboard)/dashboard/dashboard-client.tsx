@@ -78,7 +78,7 @@ export function DashboardContent({
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                <div className="text-3xl font-bold text-[#00E5FF] dark:text-blue-400">
                   {userEnrollments.filter(e => e.enrollment.status === 'active').length}
                 </div>
               </CardContent>
@@ -105,7 +105,7 @@ export function DashboardContent({
                 onClick={() => setActiveTab('programs')}
                 className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
                   activeTab === 'programs'
-                    ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
+                    ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
                 }`}
               >
@@ -115,7 +115,7 @@ export function DashboardContent({
                 onClick={() => setActiveTab('certificates')}
                 className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
                   activeTab === 'certificates'
-                    ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
+                    ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
                 }`}
               >
@@ -140,7 +140,7 @@ export function DashboardContent({
                   className="hover:shadow-lg transition-shadow duration-200"
                 >
                   {program.thumbnailUrl && (
-                    <div className="relative h-40 bg-gradient-to-br from-blue-500 to-purple-600">
+                    <div className="relative h-40 bg-gradient-to-br from-[#001A33] to-[#00E5FF]">
                       <img
                         src={program.thumbnailUrl}
                         alt={program.title}
@@ -174,7 +174,7 @@ export function DashboardContent({
                         </div>
                         <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                           <div
-                            className="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full transition-all duration-300"
+                            className="bg-gradient-to-r bg-[#001A33] h-2 rounded-full transition-all duration-300"
                             style={{ width: `${enrollment.progressPercentage}%` }}
                           />
                         </div>
@@ -190,14 +190,14 @@ export function DashboardContent({
                         {cohort && (
                           <Link
                             href={`/cohort/${cohort.id}`}
-                            className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                            className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
                           >
                             View Cohort
                           </Link>
                         )}
                         <Link
                           href={`/programs/${program.id}`}
-                          className="block w-full text-center bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                          className="block w-full text-center bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
                         >
                           {enrollment.progressPercentage > 0 ? 'Continue Learning' : 'Start Learning'}
                         </Link>
@@ -215,7 +215,7 @@ export function DashboardContent({
                 </p>
                 <Link
                   href="/programs"
-                  className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200"
+                  className="inline-block bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200"
                 >
                   Browse Programs
                 </Link>

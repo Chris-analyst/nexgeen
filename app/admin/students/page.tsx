@@ -200,7 +200,7 @@ function AdminStudentsPageContent() {
             <div className="mt-4">
               <button
                 onClick={() => updateSearch('')}
-                className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+                className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
               >
                 Clear search
               </button>
@@ -282,7 +282,7 @@ function AdminStudentsPageContent() {
                         <div className="flex items-center">
                           <div className="w-full bg-gray-200 rounded-full h-2.5 mr-2 max-w-[100px]">
                             <div
-                              className="bg-blue-600 h-2.5 rounded-full"
+                              className="bg-[#001A33] h-2.5 rounded-full"
                               style={{ width: `${student.averageProgress}%` }}
                             ></div>
                           </div>
@@ -297,7 +297,7 @@ function AdminStudentsPageContent() {
                       <td className="px-6 py-4 whitespace-nowrap">
                         <button
                           onClick={() => viewEnrollments(student)}
-                          className="text-sm text-blue-600 hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+                          className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
                         >
                           View Details
                         </button>
@@ -341,7 +341,7 @@ function AdminStudentsPageContent() {
                       onClick={() => goToPage(pageNum)}
                       className={`min-w-[44px] px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px]${
                         currentPage === pageNum
-                          ? ' border-blue-600 bg-blue-600 text-white'
+                          ? ' border-blue-600 bg-[#001A33] text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
                       }`}
                     >
@@ -405,7 +405,7 @@ function AdminStudentsPageContent() {
                           <div className="flex-1 flex items-center">
                             <div className="w-full bg-gray-200 rounded-full h-2 mr-2">
                               <div
-                                className="bg-blue-600 h-2 rounded-full"
+                                className="bg-[#001A33] h-2 rounded-full"
                                 style={{ width: `${enrollment.progressPercentage}%` }}
                               ></div>
                             </div>

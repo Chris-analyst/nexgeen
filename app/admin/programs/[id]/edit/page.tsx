@@ -268,7 +268,7 @@ export default function EditProgramPage() {
               {/* Thumbnail Preview */}
               <div className="mt-3">
                 <p className="text-xs text-gray-500 mb-2">Preview:</p>
-                <div className="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden flex items-center justify-center">
+                <div className="w-full h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF] rounded-lg overflow-hidden flex items-center justify-center">
                   {thumbnailUrl ? (
                     <Image
                       src={thumbnailUrl}
@@ -396,13 +396,13 @@ export default function EditProgramPage() {
           <h3 className="text-sm font-medium text-blue-900 mb-2">Test Navigation (Feature #135)</h3>
           <p className="text-xs text-blue-700 mb-3">Click these links to test unsaved changes warning:</p>
           <div className="flex flex-wrap gap-2">
-            <a href="/admin/programs" className="text-sm text-blue-600 underline hover:text-blue-800">
+            <a href="/admin/programs" className="text-sm text-[#00E5FF] underline hover:text-blue-800">
               Programs List
             </a>
-            <a href="/dashboard" className="text-sm text-blue-600 underline hover:text-blue-800">
+            <a href="/dashboard" className="text-sm text-[#00E5FF] underline hover:text-blue-800">
               Dashboard
             </a>
-            <a href="/programs" className="text-sm text-blue-600 underline hover:text-blue-800">
+            <a href="/programs" className="text-sm text-[#00E5FF] underline hover:text-blue-800">
               Public Programs
             </a>
           </div>

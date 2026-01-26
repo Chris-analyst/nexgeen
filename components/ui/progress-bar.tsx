@@ -21,7 +21,7 @@ export function ProgressBar({ progress, message, className = '' }: ProgressBarPr
       )}
       <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
         <div
-          className="bg-blue-600 h-3 rounded-full transition-all duration-300 ease-out flex items-center justify-end pr-2"
+          className="bg-[#001A33] h-3 rounded-full transition-all duration-300 ease-out flex items-center justify-end pr-2"
           style={{ width: `${clampedProgress}%` }}
           role="progressbar"
           aria-valuenow={clampedProgress}

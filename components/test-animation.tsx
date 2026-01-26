@@ -65,7 +65,7 @@ export default function TestAnimation() {
         <div className="bg-white rounded-lg shadow-lg p-6">
           <button
             onClick={() => setIsVisible(!isVisible)}
-            className="mb-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+            className="mb-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-[#001A33] transition-colors"
           >
             {isVisible ? 'Hide' : 'Show'} Animated Box
           </button>

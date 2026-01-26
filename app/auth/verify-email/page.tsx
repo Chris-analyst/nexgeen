@@ -115,7 +115,7 @@ function VerifyEmailPageContent() {
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 mb-4">
                 <svg
-                  className="w-8 h-8 text-blue-600"
+                  className="w-8 h-8 text-[#00E5FF]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -181,7 +181,7 @@ function VerifyEmailPageContent() {
                   Need help? Contact support at{' '}
                   <a
                     href="mailto:support@nexgeen.com"
-                    className="text-blue-600 hover:underline"
+                    className="text-[#00E5FF] hover:underline"
                   >
                     support@nexgeen.com
                   </a>

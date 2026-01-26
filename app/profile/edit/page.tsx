@@ -448,7 +448,7 @@ export default function EditProfilePage() {
                       <button
                         type="button"
                         onClick={() => removeSkill(skill)}
-                        className="hover:text-blue-600"
+                        className="hover:text-[#00E5FF]"
                       >
                         ×
                       </button>
@@ -477,7 +477,7 @@ export default function EditProfilePage() {
                     href={resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-blue-600 hover:text-blue-800"
+                    className="text-sm text-[#00E5FF] hover:text-blue-800"
                   >
                     View current resume
                   </a>
@@ -501,7 +501,7 @@ export default function EditProfilePage() {
                   type="checkbox"
                   checked={isStudent}
                   onChange={(e) => setIsStudent(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
                 />
                 <label htmlFor="isStudent" className="ml-2 block text-sm text-gray-700">
                   I am a student
@@ -514,7 +514,7 @@ export default function EditProfilePage() {
                   type="checkbox"
                   checked={isGraduate}
                   onChange={(e) => setIsGraduate(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#00E5FF] focus:ring-blue-500"
                 />
                 <label htmlFor="isGraduate" className="ml-2 block text-sm text-gray-700">
                   I am a program graduate

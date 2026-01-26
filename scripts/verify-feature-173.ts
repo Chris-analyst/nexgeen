@@ -65,13 +65,13 @@ async function verifyFeature173() {
     console.log('\n✅ Step 3: Frontend placeholder behavior...');
     console.log('   The frontend should:');
     console.log('   1. Always render a thumbnail container (h-48 height)');
-    console.log('   2. Show gradient background (from-blue-500 to-purple-600)');
+    console.log('   2. Show gradient background (from-[#001A33] to-[#00E5FF])');
     console.log('   3. Show image icon when thumbnailUrl is null');
     console.log('   4. Show actual image when thumbnailUrl is provided');
 
     // Step 4: Verify visual consistency
     console.log('\n✅ Step 4: Placeholder visual consistency...');
-    console.log('   Gradient: bg-gradient-to-br from-blue-500 to-purple-600');
+    console.log('   Gradient: bg-gradient-to-br from-[#001A33] to-[#00E5FF]');
     console.log('   Icon: SVG image placeholder (path M4 16l4.586-4.586...)');
     console.log('   Styling: w-20 h-20 text-white opacity-50');
     console.log('   Layout: centered with flex items-center justify-center');
