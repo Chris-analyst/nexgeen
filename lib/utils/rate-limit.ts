@@ -55,7 +55,8 @@ export function cleanupExpiredEntries() {
   const now = Date.now();
   let cleaned = 0;
 
-  for (const [key, entry] of rateLimitStore.entries()) {
+  const entries = Array.from(rateLimitStore.entries());
+  for (const [key, entry] of entries) {
     if (entry.resetTime < now) {
       rateLimitStore.delete(key);
       cleaned++;
