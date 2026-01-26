@@ -7,7 +7,7 @@ import { ProgramsPageClient } from '@/components/programs/programs-page-client';
 export default async function ProgramsPage({
   searchParams,
 }: {
-  searchParams: { error?: string };
+  searchParams: Promise<{ error?: string }>;
 }) {
   const user = await getUser();
   const programList = await db.select().from(programs).where(eq(programs.isPublished, true));
@@ -24,11 +24,14 @@ export default async function ProgramsPage({
     })
   );
 
+  // Await searchParams for Next.js 15
+  const params = await searchParams;
+
   return (
     <ProgramsPageClient
       programs={programsWithPrices}
       isAuthenticated={!!user}
-      error={searchParams.error}
+      error={params.error}
     />
   );
 }
