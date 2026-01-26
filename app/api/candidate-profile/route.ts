@@ -50,14 +50,18 @@ export async function POST(request: NextRequest) {
     });
 
     if (existingProfile) {
-      // Update existing profile
+      // Update existing profile (apply defaults if empty string from placeholder)
       const [updated] = await db
         .update(candidateProfiles)
         .set({
           phone: body.phone || existingProfile.phone,
           location: body.location || existingProfile.location,
-          employmentType: body.employmentType || existingProfile.employmentType,
-          availabilityStatus: body.availabilityStatus || existingProfile.availabilityStatus,
+          employmentType: body.employmentType && body.employmentType !== ''
+            ? body.employmentType
+            : existingProfile.employmentType,
+          availabilityStatus: body.availabilityStatus && body.availabilityStatus !== ''
+            ? body.availabilityStatus
+            : existingProfile.availabilityStatus,
           about: body.about !== undefined ? body.about : existingProfile.about,
           skills: body.skills || existingProfile.skills,
           isStudent: body.isStudent !== undefined ? body.isStudent : existingProfile.isStudent,
@@ -69,15 +73,19 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json(updated);
     } else {
-      // Create new profile with defaults
+      // Create new profile with defaults (apply if empty string from placeholder)
       const [newProfile] = await db
         .insert(candidateProfiles)
         .values({
           userId: user.id,
           phone: body.phone || null,
           location: body.location || null,
-          employmentType: body.employmentType || 'open_to_all', // ✅ Default
-          availabilityStatus: body.availabilityStatus || 'available', // ✅ Default
+          employmentType: body.employmentType && body.employmentType !== ''
+            ? body.employmentType
+            : 'open_to_all', // ✅ Default
+          availabilityStatus: body.availabilityStatus && body.availabilityStatus !== ''
+            ? body.availabilityStatus
+            : 'available', // ✅ Default
           about: body.about || null,
           skills: body.skills || [],
           isStudent: body.isStudent || false,

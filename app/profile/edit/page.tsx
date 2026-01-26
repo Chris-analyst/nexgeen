@@ -27,8 +27,8 @@ export default function EditProfilePage() {
   // Form state with sensible defaults
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
-  const [employmentType, setEmploymentType] = useState<'full_time' | 'contract' | 'freelance' | 'open_to_all'>('open_to_all'); // ✅ Default: open_to_all
-  const [availabilityStatus, setAvailabilityStatus] = useState<'available' | 'not_available' | 'employed'>('available'); // ✅ Default: available
+  const [employmentType, setEmploymentType] = useState<'full_time' | 'contract' | 'freelance' | 'open_to_all' | ''>(''); // Placeholder: empty string
+  const [availabilityStatus, setAvailabilityStatus] = useState<'available' | 'not_available' | 'employed' | ''>(''); // Placeholder: empty string
   const [about, setAbout] = useState('');
   const [skills, setSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState('');
@@ -45,8 +45,8 @@ export default function EditProfilePage() {
           if (data) {
             setPhone(data.phone || '');
             setLocation(data.location || '');
-            setEmploymentType(data.employmentType || 'open_to_all');
-            setAvailabilityStatus(data.availabilityStatus || 'available');
+            setEmploymentType(data.employmentType || '');
+            setAvailabilityStatus(data.availabilityStatus || '');
             setAbout(data.about || '');
             setSkills(data.skills || []);
             setIsStudent(data.isStudent || false);
@@ -171,12 +171,13 @@ export default function EditProfilePage() {
                 className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
                 required
               >
+                <option value="" disabled>Select employment type</option>
                 <option value="full_time">Full-time</option>
                 <option value="contract">Contract</option>
                 <option value="freelance">Freelance</option>
                 <option value="open_to_all">Open to All</option>
               </select>
-              <p className="mt-1 text-xs text-gray-500">Default: Open to All</p>
+              <p className="mt-1 text-xs text-gray-500">Choose your preferred employment type</p>
             </div>
 
             {/* Availability Status */}
@@ -191,11 +192,12 @@ export default function EditProfilePage() {
                 className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
                 required
               >
+                <option value="" disabled>Select availability status</option>
                 <option value="available">Available</option>
                 <option value="not_available">Not Available</option>
                 <option value="employed">Employed</option>
               </select>
-              <p className="mt-1 text-xs text-gray-500">Default: Available</p>
+              <p className="mt-1 text-xs text-gray-500">Indicate your current availability</p>
             </div>
 
             {/* About */}

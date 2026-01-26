@@ -923,3 +923,364 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /sign-in Has session: false
  GET /test-animation 200 in 19ms
  GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 147ms
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 57ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 16ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 11ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 13ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 10ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 17ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 20ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 36ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 12ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 6ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 14ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 7ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 53ms
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /consultations Has session: false
+ ✓ Compiled /consultations in 99ms
+ GET /consultations 200 in 224ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 79ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 79ms
+[Middleware] Path: /sign-up Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature7-test-2026@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImZlYXR1cmU3LXRlc3QtMjAyNkBleGFtcGxlLmNvbSIsInVzZXJJZCI6IjMyMmJhYWY2LTBhMmItNGEzYy04ZWU1LTI2ZGIwNjMzYzM2OSIsInR5cGUiOiJlbWFpbF92ZXJpZmljYXRpb24iLCJpYXQiOjE3NjkzODY4NTgsImV4cCI6MTc2OTQ3MzI1OH0.qCvYKg75ktrRQ-fS8e5u0d_Uou5fiLE_ysLS4sl2AJA
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:20:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-in Has session: false
+ GET /dashboard 200 in 537ms
+ POST /sign-up 303 in 1133ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:20:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 164ms
+ POST /sign-in 303 in 746ms
+ GET /api/user 200 in 457ms
+ GET /api/user 200 in 424ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/cohorts/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604795, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/cohorts/new in 118ms
+ GET /admin/cohorts/new 200 in 239ms
+ GET /api/programs?type=instructor_led 200 in 124ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604788, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+Error: Route "/programs" used `searchParams.error`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ProgramsPage (app/programs/page.tsx:31:27)
+  29 |       programs={programsWithPrices}
+  30 |       isAuthenticated={!!user}
+> 31 |       error={searchParams.error}
+     |                           ^
+  32 |     />
+  33 |   );
+  34 | }
+ GET /programs 200 in 271ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /dashboard/security Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604780, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard/security in 149ms
+ GET /dashboard/security 200 in 324ms
+ GET /api/user 200 in 86ms
+[Middleware] Path: /dashboard/security Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604770, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:20:58.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: false
+ GET / 200 in 26ms
+ POST /dashboard/security 303 in 297ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 77ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 71ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: test169@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6InRlc3QxNjlAZXhhbXBsZS5jb20iLCJ1c2VySWQiOiJiYmQwNWZhOC04M2JmLTRjOWQtYWY5ZC1lODY0NjRiNDFjYzciLCJ0eXBlIjoiZW1haWxfdmVyaWZpY2F0aW9uIiwiaWF0IjoxNzY5Mzg2OTEzLCJleHAiOjE3Njk0NzMzMTN9.9c0Fgdpbl5AXF_exysQM0Iw-ZqHKmZP4GXabKax3090
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:21:53.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 150ms
+ POST /sign-up 303 in 428ms
+ GET /api/user 200 in 78ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604795, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:21:53.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:21:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /profile/edit in 132ms
+ GET /profile/edit 200 in 256ms
+ ✓ Compiled /api/candidate-profile in 82ms
+ GET /api/candidate-profile 200 in 243ms
+ POST /api/candidate-profile 201 in 234ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604768, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:21:53.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:22:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 157ms
+ GET /api/user 200 in 84ms
