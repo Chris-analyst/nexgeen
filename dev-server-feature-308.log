@@ -110,3 +110,127 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
   syscall: 'open',
   path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
 }
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 279ms
+ GET /sign-in 200 in 384ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 162ms
+ ✓ Compiled /api/candidates in 48ms
+ GET /api/candidates?page=1&limit=9 200 in 218ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 15ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 156ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 207ms
+ GET /api/candidates?page=1&limit=9 200 in 124ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 23ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 200ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 217ms
+ GET /programs 200 in 803ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 126ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 23ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 29ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 470ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 151ms
+ GET /api/candidates?page=1&limit=9 200 in 148ms
+[Middleware] Path: /candidates/e55aa5c6-ecc3-45d2-9454-39f23b1a1180 Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/candidates/[id]/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/candidates/[id]/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/candidates/[id]/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/candidates/[id]/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 107ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 273ms
+ GET /api/candidates?page=1&limit=9 200 in 113ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 140ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 20ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 26ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 161ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 221ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 138ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 20ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 30ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 204ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 110ms
+ GET /api/candidates?page=1&limit=9 200 in 106ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 183ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 235ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 262ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 7ms
+ GET /api/candidates?page=1&limit=9 200 in 16ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 160ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 82ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 88ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 210ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 243ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 15ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 18ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 198ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 109ms
+ GET /api/candidates?page=1&limit=9 200 in 123ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 146ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 93ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 77ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 229ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 259ms
+ GET /api/candidates?page=1&limit=9 200 in 137ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 157ms
+ GET /api/candidates?page=1&limit=9 200 in 152ms

@@ -97,38 +97,23 @@ function CandidatesPageContent() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Feature #136: Restore filters from localStorage when page loads
-  // Only use localStorage if URL params are empty (user manually navigated back)
+  // Feature #171: Filter reset on context change
+  // DISABLED localStorage filter restoration to prevent filters persisting across different pages
+  // Filters now ONLY persist in URL query params (Feature #136 partially disabled for Feature #171)
+  // When user navigates to a different page (programs, dashboard, etc.) and returns to candidates,
+  // filters will be cleared because there are no URL params and no localStorage restoration
   useEffect(() => {
     // Check if searchParams has any filter values (not page)
     const hasUrlParams = ['skills', 'location', 'employmentType', 'availabilityStatus', 'isStudent']
       .some(key => searchParams.get(key));
 
     if (!hasUrlParams) {
-      try {
-        const savedFilters = localStorage.getItem('candidates-filters');
-        if (savedFilters) {
-          const parsedFilters = JSON.parse(savedFilters);
-          const savedPage = localStorage.getItem('candidates-page') || '1';
-
-          // Update state
-          setFilters(parsedFilters);
-          setCurrentPage(parseInt(savedPage, 10));
-
-          // Update URL with restored filters
-          const params = new URLSearchParams();
-          Object.entries(parsedFilters).forEach(([k, v]) => {
-            if (v) params.set(k, String(v));
-          });
-          params.set('page', savedPage);
-          const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
-          router.push(newUrl, { scroll: false });
-        }
-      } catch (error) {
-        console.error('Error restoring filters from localStorage:', error);
-      }
+      // Feature #171: No URL params means user navigated from different context
+      // or navigated directly to candidates page. Start with empty filters.
+      console.log('Feature #171: No URL params - starting with empty filters');
+      // Filters remain empty (no localStorage restoration)
     }
-  }, [searchParams, pathname, router]); // Run when searchParams change
+  }, [searchParams]);
 
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
@@ -162,13 +147,8 @@ function CandidatesPageContent() {
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: false });
 
-    // Feature #136: Save filters to localStorage for persistence
-    try {
-      localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
-      localStorage.setItem('candidates-page', '1');
-    } catch (error) {
-      console.error('Error saving filters to localStorage:', error);
-    }
+    // Feature #171: DISABLED localStorage saving (filters only persist in URL now)
+    // This allows filters to reset when navigating to different pages
   };
 
   // Update page number and URL
@@ -187,12 +167,7 @@ function CandidatesPageContent() {
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: true }); // Scroll to top when changing pages
 
-    // Feature #136: Save page number to localStorage
-    try {
-      localStorage.setItem('candidates-page', page.toString());
-    } catch (error) {
-      console.error('Error saving page to localStorage:', error);
-    }
+    // Feature #171: DISABLED localStorage saving (filters only persist in URL now)
   };
 
   // Feature #247: Export filtered candidates to CSV
@@ -837,7 +812,7 @@ function CandidatesPageContent() {
               tabIndex={-1}
             >
               {/* Modal Header */}
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4">
+              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-5">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-4">
                     {/* Avatar */}
@@ -862,8 +837,8 @@ function CandidatesPageContent() {
                       )}
                     </div>
 
-                    {/* Name and Job Title */}
-                    <div>
+                    {/* Name, Job Title, and Badges */}
+                    <div className="flex-1">
                       <h2
                         id={`modal-title-${selectedCandidate.id}`}
                         className="text-2xl font-bold text-gray-900 truncate"
@@ -880,12 +855,51 @@ function CandidatesPageContent() {
                           {selectedCandidate.experience[0].role}
                         </p>
                       )}
+
+                      {/* Badges - moved to header for better layout */}
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                          selectedCandidate.availabilityStatus === 'available'
+                            ? 'bg-green-100 text-green-800'
+                            : selectedCandidate.availabilityStatus === 'employed'
+                            ? 'bg-gray-100 text-gray-800'
+                            : 'bg-yellow-100 text-yellow-800'
+                        }`}>
+                          {selectedCandidate.availabilityStatus === 'available'
+                            ? 'Available'
+                            : selectedCandidate.availabilityStatus === 'employed'
+                            ? 'Employed'
+                            : 'Not Available'}
+                        </span>
+
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                          {selectedCandidate.employmentType === 'full_time'
+                            ? 'Full-time'
+                            : selectedCandidate.employmentType === 'contract'
+                            ? 'Contract'
+                            : selectedCandidate.employmentType === 'freelance'
+                            ? 'Freelance'
+                            : 'Open to All'}
+                        </span>
+
+                        {selectedCandidate.isStudent && (
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                            Student
+                          </span>
+                        )}
+
+                        {selectedCandidate.isGraduate && (
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+                            Graduate
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 
                   <button
                     onClick={() => setSelectedCandidate(null)}
-                    className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
+                    className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
                     aria-label="Close modal"
                   >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
