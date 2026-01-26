@@ -57,13 +57,18 @@ export function releaseUploadLock(userId: string): void {
  */
 function cleanupExpiredLocks(): void {
   const now = Date.now();
-  for (const [userId, timestamp] of activeUploads.entries()) {
+  const keysToDelete: string[] = [];
+
+  activeUploads.forEach((timestamp, userId) => {
     const age = now - timestamp;
     if (age > LOCK_TIMEOUT) {
       console.log(`🧹 Cleaning up expired upload lock for user ${userId} (age: ${Math.floor(age / 1000)}s)`);
-      activeUploads.delete(userId);
+      keysToDelete.push(userId);
     }
-  }
+  });
+
+  // Delete expired locks
+  keysToDelete.forEach(userId => activeUploads.delete(userId));
 }
 
 /**
