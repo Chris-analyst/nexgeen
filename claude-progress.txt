@@ -15705,3 +15705,141 @@ PRODUCTION READY: YES ✅
 OVERALL PROGRESS: 112/389 features passing (28.8%)
 =====================================================================
 
+
+
+=====================================================================
+REGRESSION TEST FEATURE #165 COMPLETE - 2026-01-26
+=====================================================================
+
+Feature: #165 - Certificate handling on program deletion
+Status: ✅ PASSING - NO REGRESSION DETECTED
+
+VERIFICATION SUMMARY:
+--------------------
+✅ Schema verification - CASCADE constraint present
+✅ Test data creation - User, program, enrollment, certificate
+✅ Pre-deletion check - Certificate exists
+✅ UI deletion - Program deleted via admin interface
+✅ Cascade verification - Certificate deleted via CASCADE
+✅ Console check - 0 errors
+✅ Network check - DELETE request returned 200 OK
+
+CASCADE BEHAVIOR:
+----------------
+When a program is deleted, certificates are automatically deleted
+via PostgreSQL foreign key constraint with onDelete: 'cascade'
+
+Schema: certificates.programId references programs.id with cascade
+
+DATABASE TEST RESULTS:
+---------------------
+Before deletion:
+  - Program ID: 81d75a18-8f27-49da-a65e-606f69f7fae8
+  - Certificate ID: e6b27ed8-08f1-41fa-8816-649f5a84d10f
+  - Certificate exists: ✓
+
+After deletion:
+  - Program deleted: ✓
+  - Certificate deleted: ✓ (via CASCADE)
+  - Test user cleaned up: ✓
+
+UI TEST:
+--------
+1. Logged in as admin (admin@nexgeen.com)
+2. Navigated to /admin/programs
+3. Found test program: FEATURE_165_TEST_PROGRAM_UI
+4. Clicked Delete button
+5. Confirmed deletion in dialog
+6. Program removed from list
+7. Certificate automatically deleted
+
+SCREENSHOTS:
+-----------
+- verification/feature-165-01-delete-confirmation.png
+- verification/feature-165-02-after-deletion.png
+
+REGRESSION ANALYSIS:
+-------------------
+Previous: CASCADE works correctly
+Current: CASCADE works correctly
+NO REGRESSION DETECTED ✅
+
+CONCLUSION:
+----------
+Feature #165 continues to work as designed. Certificates are properly
+deleted when their associated program is deleted, thanks to the
+database cascade constraint.
+
+Feature #165 Status: PASSING
+Production Ready: YES ✅
+
+OVERALL PROGRESS: 112/389 features passing (28.8%)
+
+=====================================================================
+
+
+=====================================================================
+Session Complete - Feature #228: Course duration calculated correctly
+=====================================================================
+DATE: 2026-01-26
+FEATURE: #228 - Course duration calculated correctly
+STATUS: PASSING ✅
+
+SUMMARY:
+Successfully implemented dynamic course duration calculation. Course 
+durations are now calculated as the SUM of all lesson durations instead 
+of using a static database value.
+
+IMPLEMENTATION:
+- Modified app/api/programs/[id]/route.ts
+- Added lesson duration summation logic in the GET endpoint
+- Course duration now calculated dynamically: sum(lesson.durationMinutes)
+- Frontend displays formatted duration (e.g., "135m" or "2h 15min")
+
+TESTING PERFORMED:
+1. Created test program with 2 courses:
+   - Course 1: 3 lessons (30 + 45 + 60 = 135 min = 2h 15min) ✓
+   - Course 2: 2 lessons (20 + 40 = 60 min = 1h) ✓
+
+2. Verified via API:
+   - GET /api/programs/{id} returns correct durations ✓
+   - Course duration matches sum of lesson durations ✓
+
+3. Verified via Browser:
+   - Program page shows correct total: 195 minutes ✓
+   - Each course shows correct duration ✓
+   - Expanded accordion shows individual lesson durations ✓
+
+4. Tested existing programs:
+   - FEATURE_138_TEST: 5 courses, 60min each ✓
+   - All lessons visible with correct durations ✓
+
+VERIFICATION CHECKLIST:
+✓ Course duration calculated as sum of lesson durations
+✓ Multiple courses with different durations tested
+✓ Individual lesson durations visible in UI
+✓ Total program duration accurate
+✓ No console errors
+✓ No network errors
+✓ Existing programs unaffected (no regression)
+
+SCREENSHOTS:
+- feature-228-program-overview.png: Program with 2 courses
+- feature-228-course1-expanded.png: Course 1 with 3 lessons
+- feature-228-both-courses-expanded.png: Both courses expanded
+- feature-228-existing-program.png: Existing program verification
+- feature-228-existing-program-expanded.png: Existing course expanded
+
+FEATURE TEST STEPS COMPLETED:
+✓ Create course with 3 lessons
+✓ Set lesson durations: 30, 45, 60 minutes
+✓ View course details
+✓ Verify total duration: 2h 15min (135 minutes)
+✓ Verify calculation accurate
+✓ Check another course
+✓ Verify different duration (60 minutes = 1h)
+
+Feature #228 Status: PASSING ✅
+OVERALL PROGRESS: 113/389 features passing (29.0%)
+
+=====================================================================
