@@ -41,6 +41,7 @@ export default function CandidatesPage() {
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [exporting, setExporting] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [filters, setFilters] = useState({
     skills: searchParams.get('skills') || '',
     location: searchParams.get('location') || '',
@@ -48,6 +49,14 @@ export default function CandidatesPage() {
     availabilityStatus: searchParams.get('availabilityStatus') || '',
     isStudent: searchParams.get('isStudent') || '',
   });
+
+  // Detect mobile screen size for responsive pagination
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Feature #136: Restore filters from localStorage when page loads
   // Only use localStorage if URL params are empty (user manually navigated back)
@@ -718,35 +727,37 @@ export default function CandidatesPage() {
         {/* Pagination */}
         {!loading && totalPages > 1 && (
           <div className="mt-8 flex items-center justify-center">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-1 sm:gap-2 overflow-x-auto max-w-full">
               {/* Previous Button */}
               <button
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px]"
+                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px] flex-shrink-0"
               >
-                Previous
+                <span className="hidden sm:inline">Previous</span>
+                <span className="sm:hidden">‹</span>
               </button>
 
-              {/* Page Numbers */}
-              <div className="flex items-center gap-1">
-                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+              {/* Page Numbers - Show fewer on mobile */}
+              <div className="flex items-center gap-1 overflow-x-auto">
+                {Array.from({ length: Math.min(totalPages, isMobile ? 3 : 5) }, (_, i) => {
                   let pageNum: number;
-                  if (totalPages <= 5) {
+                  const maxPages = isMobile ? 3 : 5;
+                  if (totalPages <= maxPages) {
                     pageNum = i + 1;
-                  } else if (currentPage <= 3) {
+                  } else if (currentPage <= 2) {
                     pageNum = i + 1;
-                  } else if (currentPage >= totalPages - 2) {
-                    pageNum = totalPages - 4 + i;
+                  } else if (currentPage >= totalPages - 1) {
+                    pageNum = totalPages - maxPages + 1 + i;
                   } else {
-                    pageNum = currentPage - 2 + i;
+                    pageNum = currentPage - 1 + i;
                   }
 
                   return (
                     <button
                       key={pageNum}
                       onClick={() => goToPage(pageNum)}
-                      className={`min-w-[44px] px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px]${
+                      className={`min-w-[44px] px-2 sm:px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px] flex-shrink-0${
                         currentPage === pageNum
                           ? ' border-blue-600 bg-blue-600 text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
@@ -762,9 +773,10 @@ export default function CandidatesPage() {
               <button
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px]"
+                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px] flex-shrink-0"
               >
-                Next
+                <span className="hidden sm:inline">Next</span>
+                <span className="sm:hidden">›</span>
               </button>
             </div>
           </div>
