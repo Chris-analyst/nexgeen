@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getUser } from '@/lib/db/queries';
 import { db } from '@/lib/db/drizzle';
 import { applications, users, cohorts, programs } from '@/lib/db/schema';
-import { eq, desc, and } from 'drizzle-orm';
+import { eq, desc, and, sql } from 'drizzle-orm';
 
 // GET /api/applications - List all applications (admin only)
 export async function GET(request: NextRequest) {
@@ -192,11 +192,11 @@ export async function POST(request: NextRequest) {
         })
         .returning();
 
-      // Increment current enrollment
+      // Increment current enrollment using atomic operation to prevent race conditions
       await db
         .update(cohorts)
         .set({
-          currentEnrollment: cohort.currentEnrollment + 1,
+          currentEnrollment: sql`${cohorts.currentEnrollment} + 1`,
           updatedAt: new Date(),
         })
         .where(eq(cohorts.id, cohortId));

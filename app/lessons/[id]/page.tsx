@@ -1,6 +1,6 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { db } from '@/lib/db/drizzle';
-import { lessons, lessonProgress } from '@/lib/db/schema';
+import { lessons, lessonProgress, courses, enrollments } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getUser } from '@/lib/db/queries';
 import { LessonCompleteButton } from '@/components/lesson-complete-button';
@@ -27,6 +27,42 @@ export default async function LessonPage({ params }: LessonPageProps) {
   }
 
   const lesson = lessonResults[0];
+
+  // Get course for this lesson
+  const courseResults = await db
+    .select()
+    .from(courses)
+    .where(eq(courses.id, lesson.courseId))
+    .limit(1);
+
+  if (courseResults.length === 0) {
+    notFound();
+  }
+
+  const course = courseResults[0];
+  const programId = course.programId;
+
+  // Check if user is enrolled in the program
+  let isEnrolled = false;
+  if (user) {
+    const enrollmentResults = await db
+      .select()
+      .from(enrollments)
+      .where(
+        and(
+          eq(enrollments.userId, user.id),
+          eq(enrollments.programId, programId)
+        )
+      )
+      .limit(1);
+
+    isEnrolled = enrollmentResults.length > 0;
+  }
+
+  // If not enrolled, redirect to programs page with message
+  if (!isEnrolled) {
+    redirect(`/programs?enrollmentRequired=true&programId=${programId}`);
+  }
 
   // Check if lesson is already completed by this user
   let isCompleted = false;

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function ProgramsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; enrollmentRequired?: string; programId?: string }>;
 }) {
   const user = await getUser();
   const programList = await db.select().from(programs).where(eq(programs.isPublished, true));
@@ -38,6 +38,8 @@ export default async function ProgramsPage({
       programs={programsWithPrices}
       isAuthenticated={!!user}
       error={params.error}
+      enrollmentRequired={params.enrollmentRequired === 'true'}
+      requiredProgramId={params.programId}
     />
   );
 }

@@ -19,9 +19,11 @@ interface ProgramsPageClientProps {
   programs: Program[];
   isAuthenticated: boolean;
   error?: string;
+  enrollmentRequired?: boolean;
+  requiredProgramId?: string;
 }
 
-export function ProgramsPageClient({ programs, isAuthenticated, error }: ProgramsPageClientProps) {
+export function ProgramsPageClient({ programs, isAuthenticated, error, enrollmentRequired, requiredProgramId }: ProgramsPageClientProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [displayPrograms, setDisplayPrograms] = useState<Program[]>([]);
 
@@ -44,6 +46,8 @@ export function ProgramsPageClient({ programs, isAuthenticated, error }: Program
       programs={displayPrograms}
       isAuthenticated={isAuthenticated}
       error={error}
+      enrollmentRequired={enrollmentRequired}
+      requiredProgramId={requiredProgramId}
     />
   );
 }
