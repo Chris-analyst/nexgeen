@@ -1048,3 +1048,36 @@ If you did not create an account, please ignore this email.
  ✓ Compiled in 54ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 50ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 37ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 56ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 152ms
+ GET /api/candidates?page=1&limit=9 200 in 107ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 38ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 163ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ ✓ Compiled /programs/[id] in 198ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 605ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 215ms
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 210ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 151ms
+ ✓ Compiled in 61ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 67ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 553ms
+[Middleware] Path: /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 Has session: false
+ GET /programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 85ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 215ms
+ GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 216ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 159ms

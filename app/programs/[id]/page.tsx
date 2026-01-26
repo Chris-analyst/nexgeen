@@ -135,11 +135,13 @@ export default function ProgramDetailsPage() {
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
             {/* Thumbnail */}
             {program.thumbnailUrl && (
-              <div className="relative h-64 bg-gradient-to-br from-blue-500 to-purple-600">
+              <div className="relative h-64 sm:h-80 md:h-96 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
                 <img
                   src={program.thumbnailUrl}
                   alt={program.title}
                   className="w-full h-full object-cover"
+                  loading="eager"
+                  style={{ aspectRatio: '16/9' }}
                 />
                 {program.isFeatured && (
                   <div className="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
