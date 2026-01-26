@@ -12,7 +12,13 @@ export async function GET() {
     const allPrograms = await db.query.programs.findMany({
       orderBy: [desc(programs.createdAt)],
     });
-    return NextResponse.json(allPrograms);
+
+    // Feature #265: Add HTTP caching headers for better performance under load
+    // Cache for 60 seconds (stale-while-revalidate allows serving stale content in background)
+    const response = NextResponse.json(allPrograms);
+    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    response.headers.set('CDN-Cache-Control', 'public, s-maxage=60');
+    return response;
   } catch (error) {
     console.error('Failed to fetch programs:', error);
     return NextResponse.json(

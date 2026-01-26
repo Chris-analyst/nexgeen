@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { users, enrollments, orders } from '@/lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 
 export async function POST(request: NextRequest) {
   try {
@@ -37,8 +37,10 @@ export async function POST(request: NextRequest) {
         const existingEnrollments = await db
           .select()
           .from(enrollments)
-          .where(eq(enrollments.userId, userId))
-          .where(eq(enrollments.programId, programId))
+          .where(and(
+            eq(enrollments.userId, userId),
+            eq(enrollments.programId, programId)
+          ))
           .limit(1);
 
         if (existingEnrollments.length > 0) {

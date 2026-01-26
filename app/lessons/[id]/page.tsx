@@ -105,13 +105,17 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <div className="mt-8 p-4 bg-blue-50 rounded-lg">
               <h3 className="font-semibold text-blue-900 mb-2">Lesson Resources</h3>
               <ul className="space-y-1 text-sm text-blue-800">
-                {Object.entries(lesson.resources).map(([key, value]) => (
-                  <li key={key}>
-                    <a href={value as string} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                      {key}
-                    </a>
-                  </li>
-                ))}
+                {Object.entries(lesson.resources).map(([key, value]) => {
+                  const url = typeof value === 'string' ? value : value.url;
+                  const label = typeof value === 'string' ? key : value.name || key;
+                  return (
+                    <li key={key}>
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

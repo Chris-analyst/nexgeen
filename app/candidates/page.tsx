@@ -79,7 +79,7 @@ export default function CandidatesPage() {
           // Update URL with restored filters
           const params = new URLSearchParams();
           Object.entries(parsedFilters).forEach(([k, v]) => {
-            if (v) params.set(k, v);
+            if (v) params.set(k, String(v));
           });
           params.set('page', savedPage);
           const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;

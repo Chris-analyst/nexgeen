@@ -14,10 +14,10 @@ export async function POST(request: NextRequest) {
     const [user] = await db
       .insert(users)
       .values({
-        name: userData.name,
+        name: userData.name || null,
         email: userData.email,
-        password: hashedPassword,
-        role: userData.role,
+        passwordHash: hashedPassword,
+        role: userData.role || 'public',
       })
       .returning();
 

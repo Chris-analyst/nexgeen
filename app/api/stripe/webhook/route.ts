@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import { stripe } from '@/lib/payments/stripe';
 import { NextRequest, NextResponse } from 'next/server';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
 import { users, orders, enrollments, programs, activityLogs, successTokens } from '@/lib/db/schema';
 import { randomBytes } from 'crypto';
@@ -71,8 +71,10 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
         const existingEnrollments = await db
           .select()
           .from(enrollments)
-          .where(eq(enrollments.userId, userId))
-          .where(eq(enrollments.programId, programId))
+          .where(and(
+            eq(enrollments.userId, userId),
+            eq(enrollments.programId, programId)
+          ))
           .limit(1);
 
         if (existingEnrollments.length > 0) {

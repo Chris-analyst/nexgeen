@@ -20,22 +20,13 @@ export default function CartPage() {
       formData.append('programId', programId);
       formData.append('priceId', priceId);
 
-      const result = await checkoutAction(formData);
+      // checkoutAction redirects to Stripe or error page
+      await checkoutAction(formData);
 
-      if (result?.error) {
-        alert(result.error);
-        setIsCheckingOut(false);
-        setCheckoutItemIndex(null);
-        return;
-      }
-
-      // Remove item from cart after successful checkout
-      removeFromCart(programId);
-
-      // Redirect to Stripe checkout
-      if (result?.url) {
-        window.location.href = result.url;
-      }
+      // If we get here, the redirect failed
+      alert('Checkout failed. Please try again.');
+      setIsCheckingOut(false);
+      setCheckoutItemIndex(null);
     } catch (error) {
       console.error('Checkout error:', error);
       alert('An error occurred during checkout. Please try again.');

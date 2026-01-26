@@ -26,7 +26,8 @@ export async function GET(request: NextRequest) {
     const conditions = [];
 
     if (status) {
-      conditions.push(eq(applications.status, status));
+      // Cast to proper enum type to satisfy TypeScript
+      conditions.push(eq(applications.status, status as 'pending' | 'approved' | 'rejected' | 'waitlisted'));
     }
 
     if (cohortId) {

@@ -7,8 +7,9 @@ import { getUser } from '@/lib/db/queries';
 /**
  * Initiate checkout for a program purchase
  * @param formData - Contains programId and priceId
+ * @returns Promise that redirects to Stripe or error page
  */
-export const checkoutAction = async (formData: FormData) => {
+export const checkoutAction = async (formData: FormData): Promise<never> => {
   const programId = formData.get('programId') as string;
   const priceId = formData.get('priceId') as string;
 

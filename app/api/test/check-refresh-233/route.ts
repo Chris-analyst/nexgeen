@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { shouldRefreshSession, verifyToken } from '@/lib/auth/session';
+import { shouldRefreshSession } from '@/lib/auth/session';
+
+interface JWTPayload {
+  user?: {
+    id: string;
+    role: string;
+  };
+  exp?: number;
+  iat?: number;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -8,17 +17,23 @@ export async function POST(request: NextRequest) {
     // Check if token should be refreshed
     const refreshCheck = await shouldRefreshSession(token);
 
-    // Get token info
-    const payload = await verifyToken(token);
+    // Get token info by verifying JWT directly
+    const key = new TextEncoder().encode(process.env.AUTH_SECRET);
+    const { jwtVerify } = await import('jose');
+    const { payload } = await jwtVerify(token, key, {
+      algorithms: ['HS256'],
+    });
+
+    const typedPayload = payload as JWTPayload;
     const now = Math.floor(Date.now() / 1000);
-    const secondsUntilExpiry = payload.exp! - now;
+    const secondsUntilExpiry = (typedPayload.exp || 0) - now;
     const hoursUntilExpiry = Math.floor(secondsUntilExpiry / 3600);
     const daysUntilExpiry = Math.floor(hoursUntilExpiry / 24);
 
     return NextResponse.json({
       shouldRefresh: refreshCheck.shouldRefresh,
       tokenInfo: {
-        expiresAt: new Date(payload.exp! * 1000).toISOString(),
+        expiresAt: typedPayload.exp ? new Date(typedPayload.exp * 1000).toISOString() : 'unknown',
         daysUntilExpiry,
         hoursUntilExpiry,
         secondsUntilExpiry
