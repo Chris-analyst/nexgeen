@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Users, Calendar, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { formatDateRange } from '@/lib/utils/date-format';
 
 export default async function CohortsListPage() {
   const user = await getUser();
@@ -89,7 +90,7 @@ export default async function CohortsListPage() {
                   <div className="flex items-center gap-2 text-sm">
                     <Calendar className="h-4 w-4 text-gray-500" />
                     <span>
-                      {new Date(cohort.startDate).toLocaleDateString()} - {new Date(cohort.endDate).toLocaleDateString()}
+                      {formatDateRange(cohort.startDate, cohort.endDate)}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">

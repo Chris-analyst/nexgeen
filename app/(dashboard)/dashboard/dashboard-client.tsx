@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Toast, useToast } from '@/components/ui/toast';
 import { useEffect, useRef } from 'react';
 import type { User, Enrollment, Program } from '@/lib/db/schema';
+import { formatDateWithTimezone } from '@/lib/utils/date-format';
 
 interface DashboardContentProps {
   user: User;
@@ -146,7 +147,7 @@ export function DashboardContent({
 
                       {/* Enrolled Date */}
                       <p className="text-sm text-gray-500 dark:text-gray-400">
-                        Enrolled on {new Date(enrollment.enrolledAt).toLocaleDateString()}
+                        Enrolled on {formatDateWithTimezone(enrollment.enrolledAt)}
                       </p>
 
                       {/* Continue Learning Button */}

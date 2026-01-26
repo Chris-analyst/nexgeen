@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { getActivityLogs } from '@/lib/db/queries';
+import { formatRelativeTime } from '@/lib/utils/date-format';
 
 const iconMap: Record<string, LucideIcon> = {
   'SIGN_UP': UserPlus,
@@ -18,20 +19,6 @@ const iconMap: Record<string, LucideIcon> = {
   'DELETE_ACCOUNT': UserCog,
   'UPDATE_ACCOUNT': Settings,
 };
-
-function getRelativeTime(date: Date) {
-  const now = new Date();
-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-
-  if (diffInSeconds < 60) return 'just now';
-  if (diffInSeconds < 3600)
-    return `${Math.floor(diffInSeconds / 60)} minutes ago`;
-  if (diffInSeconds < 86400)
-    return `${Math.floor(diffInSeconds / 3600)} hours ago`;
-  if (diffInSeconds < 604800)
-    return `${Math.floor(diffInSeconds / 86400)} days ago`;
-  return date.toLocaleDateString();
-}
 
 function formatAction(action: string): string {
   switch (action) {
@@ -81,7 +68,7 @@ export default async function ActivityPage() {
                         {formattedAction}
                       </p>
                       <p className="text-xs text-gray-500">
-                        {getRelativeTime(new Date(log.createdAt))}
+                        {formatRelativeTime(log.createdAt)}
                       </p>
                     </div>
                   </li>
