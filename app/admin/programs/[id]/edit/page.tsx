@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -269,7 +270,15 @@ export default function EditProgramPage() {
                 <p className="text-xs text-gray-500 mb-2">Preview:</p>
                 <div className="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg overflow-hidden flex items-center justify-center">
                   {thumbnailUrl ? (
-                    <img src={thumbnailUrl} alt="Thumbnail preview" className="w-full h-full object-cover" />
+                    <Image
+                      src={thumbnailUrl}
+                      alt="Thumbnail preview"
+                      width={800}
+                      height={450}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 800px"
+                    />
                   ) : (
                     <div className="text-center">
                       <svg className="w-16 h-16 text-white opacity-50 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">

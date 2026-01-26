@@ -12,8 +12,8 @@ async function getTableStats(tableName: string) {
   const result = await db.execute(
     sql`
       SELECT
-        pg_size_pretty(pg_total_relation_size(${sql.identifier(true, tableName)})) as size,
-        (SELECT COUNT(*) FROM ${sql.identifier(true, tableName)}) as row_count
+        pg_size_pretty(pg_total_relation_size(${sql.identifier(tableName)})) as size,
+        (SELECT COUNT(*) FROM ${sql.identifier(tableName)}) as row_count
     `
   );
   return result[0];

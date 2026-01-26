@@ -42,7 +42,8 @@ export async function GET(request: NextRequest) {
     // Build status condition
     let statusCondition = undefined;
     if (status) {
-      statusCondition = eq(enrollments.status, status);
+      // Cast to proper enum type to satisfy TypeScript
+      statusCondition = eq(enrollments.status, status as 'active' | 'completed' | 'cancelled');
     }
 
     // Build where clause
