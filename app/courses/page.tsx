@@ -1,7 +1,7 @@
 import { db } from '@/lib/db/drizzle';
 import { courses, lessons, programs } from '@/lib/db/schema';
 import { desc, eq } from 'drizzle-orm';
-import { CoursesPageClient } from '@/components/courses/courses-page-client';
+import CoursesPageClient from '@/components/courses/courses-page-client';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
