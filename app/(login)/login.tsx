@@ -38,6 +38,12 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const [emailValid, setEmailValid] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
 
+  // Generate unique IDs for error messages for accessibility
+  const nameErrorId = 'name-error';
+  const emailErrorId = 'email-error';
+  const passwordErrorId = 'password-error';
+  const generalErrorId = 'general-error';
+
   const validateEmail = (email: string): boolean => {
     // Basic email validation regex (same pattern as Zod uses)
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -201,11 +207,15 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                   autoComplete="name"
                   defaultValue={state.name}
                   maxLength={100}
+                  aria-invalid={!!state.fieldErrors?.name}
+                  aria-describedby={state.fieldErrors?.name ? nameErrorId : undefined}
                   className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]"
                   placeholder="Enter your name"
                 />
                 {state.fieldErrors?.name && (
-                  <div className="mt-1 text-red-500 text-xs font-bold">{state.fieldErrors.name}</div>
+                  <div id={nameErrorId} className="mt-1 text-red-500 text-xs font-bold" role="alert" aria-live="assertive" aria-atomic="true">
+                    {state.fieldErrors.name}
+                  </div>
                 )}
               </div>
             </div>
@@ -230,6 +240,8 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 ref={mode === 'signup' ? emailInputRef : undefined}
                 onChange={mode === 'signup' ? handleEmailChange : undefined}
                 onBlur={mode === 'signup' ? handleEmailBlur : undefined}
+                aria-invalid={!!(state.fieldErrors?.email || emailError)}
+                aria-describedby={((state.fieldErrors?.email || emailError) ? emailErrorId : undefined) || (mode === 'signup' && emailTouched && emailValid && !emailError && !state.fieldErrors?.email ? 'email-success' : undefined)}
                 className={`appearance-none rounded-full relative block w-full px-3 py-2 pr-10 border placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]${
                   emailTouched && emailError
                     ? ' border-red-500 focus:border-red-500'
@@ -251,15 +263,15 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
               )}
               {/* Show field-specific error from server validation OR client-side validation */}
               {(state.fieldErrors?.email || emailError) && (
-                <div className="mt-1 text-red-500 text-xs font-bold flex items-center gap-1">
-                  <AlertCircle className="h-3 w-3" />
+                <div id={emailErrorId} className="mt-1 text-red-500 text-xs font-bold flex items-center gap-1" role="alert" aria-live="assertive" aria-atomic="true">
+                  <AlertCircle className="h-3 w-3" aria-hidden="true" />
                   <span>{state.fieldErrors?.email || emailError}</span>
                 </div>
               )}
               {/* Show success message when email is valid */}
               {mode === 'signup' && emailTouched && emailValid && !emailError && !state.fieldErrors?.email && (
-                <div className="mt-1 text-green-600 text-xs font-medium flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3" />
+                <div id="email-success" className="mt-1 text-green-600 text-xs font-medium flex items-center gap-1" role="status" aria-live="polite">
+                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   <span>Valid email format</span>
                 </div>
               )}
@@ -285,25 +297,33 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 required
                 minLength={8}
                 maxLength={100}
+                aria-invalid={!!state.fieldErrors?.password}
+                aria-describedby={state.fieldErrors?.password ? passwordErrorId : (mode === 'signup' ? 'password-requirement' : undefined)}
                 className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm min-h-[44px]"
                 placeholder={mode === 'signup' ? 'Password (min. 8 characters)' : 'Enter your password'}
               />
               {state.fieldErrors?.password && (
-                <div className="mt-1 text-red-500 text-xs font-bold">{state.fieldErrors.password}</div>
+                <div id={passwordErrorId} className="mt-1 text-red-500 text-xs font-bold" role="alert" aria-live="assertive" aria-atomic="true">
+                  {state.fieldErrors.password}
+                </div>
               )}
             </div>
           </div>
 
           {state?.error && (
-            <div className="text-red-500 text-sm font-bold">{state.error}</div>
+            <div id={generalErrorId} className="text-red-500 text-sm font-bold" role="alert" aria-live="assertive" aria-atomic="true">
+              {state.error}
+            </div>
           )}
 
           {state?.success && (
-            <div className="text-green-500 text-sm">{state.success}</div>
+            <div className="text-green-500 text-sm" role="status" aria-live="polite">
+              {state.success}
+            </div>
           )}
 
           {mode === 'signup' && !state?.error && (
-            <div className="text-gray-500 text-xs">
+            <div id="password-requirement" className="text-gray-500 text-xs">
               Password must be at least 8 characters long
             </div>
           )}

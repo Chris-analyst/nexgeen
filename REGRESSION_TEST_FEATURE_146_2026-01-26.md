@@ -221,3 +221,79 @@ The feature continues to work correctly after two rounds of regression testing:
 
 **Total Tests:** 15 passed, 0 failed
 **Feature Status:** ✅ PASSING - NO REGRESSIONS DETECTED
+
+---
+
+## Third Regression Test - 2025-01-26 (This Session)
+
+**Test Date:** 2025-01-26
+**Testing Agent:** Regression testing agent
+**Test Method:** Full browser automation workflow
+
+### Verification Results
+
+#### Test 1: Program Deep Link After Deletion
+
+| Step | Action | Result | Evidence |
+|------|--------|--------|----------|
+| 1 | Created test program | ✅ PASS | ID: `ee408a97-8617-4366-97a4-855bcae67b3c` |
+| 2 | Verified program accessible | ✅ PASS | Page loaded with title "Regression Test Program 146" |
+| 3 | Deleted program from DB | ✅ PASS | Record removed successfully |
+| 4 | Accessed deleted program URL | ✅ PASS | 404 page displayed with "Unable to Load Program" |
+| 5 | Verified navigation options | ✅ PASS | "Browse All Programs" and "Go to Homepage" links present |
+
+**Screenshot:** `verification/feature-146-program-404.png`
+
+#### Test 2: Candidate Deep Link After Deletion
+
+| Step | Action | Result | Evidence |
+|------|--------|--------|----------|
+| 1 | Created test candidate | ✅ PASS | User ID: `ff552118-5600-480a-995c-42aae3913db1` |
+| 2 | Deleted user (cascade) | ✅ PASS | User and candidate profile deleted |
+| 3 | Accessed deleted candidate URL | ✅ PASS | "Candidate Not Found" page displayed |
+| 4 | Verified error message | ✅ PASS | Clear message: "The candidate profile you're looking for doesn't exist or has been removed." |
+| 5 | Verified navigation option | ✅ PASS | "Browse All Candidates" link present |
+
+**Screenshot:** `verification/feature-146-candidate-404.png`
+
+### Console Analysis
+
+**Expected 404 Errors:**
+```
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found)
+  @ http://localhost:3000/programs/ee408a97-8617-4366-97a4-855bcae67b3c
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found)
+  @ http://localhost:3000/candidates/ff552118-5600-480a-995c-42aae3913db1
+```
+
+**Unexpected Errors:** None ✅
+
+### Comparison with Previous Tests
+
+| Aspect | Test 1 (2025-01-25) | Test 2 (2026-01-26) | Test 3 (2025-01-26) | Consistency |
+|--------|---------------------|---------------------|---------------------|-------------|
+| Program 404 page | ✅ Working | ✅ Working | ✅ Working | ✅ 100% |
+| Candidate 404 page | ✅ Working | ✅ Working | ✅ Working | ✅ 100% |
+| Error messages | ✅ Clear | ✅ Clear | ✅ Clear | ✅ 100% |
+| Navigation links | ✅ Present | ✅ Present | ✅ Present | ✅ 100% |
+| Console behavior | ✅ Expected | ✅ Expected | ✅ Expected | ✅ 100% |
+
+### Final Assessment
+
+**Feature #146 Status: ✅ PASSING (NO REGRESSION - 3rd Confirmation)**
+
+Three independent regression tests have confirmed that Feature #146 continues to work correctly:
+- Deleted program URLs show proper 404 error pages
+- Deleted candidate URLs show proper "Candidate Not Found" pages
+- User experience is consistent and helpful across all tests
+- No regressions detected in any test round
+- Implementation is stable and production-ready
+
+**Confidence Level:** 🟢 VERY HIGH (3/3 tests passing)
+**Regression Risk:** 🟢 ZERO
+**Production Ready:** ✅ YES
+
+---
+
+**Session Complete:** 2025-01-26
+**Next Action:** Continue with next feature in queue
