@@ -169,6 +169,12 @@ export default async function AdminDashboardPage() {
                 Manage Programs
               </Link>
               <Link
+                href="/admin/enrollments"
+                className="block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+              >
+                Manage Enrollments
+              </Link>
+              <Link
                 href="/admin/consultations"
                 className="block w-full text-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
               >

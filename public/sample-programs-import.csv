@@ -1,0 +1,5 @@
+title,description,type,selfPacedPrice,instructorLedPrice,isPublished,isFeatured,whatsIncluded,thumbnailUrl
+Full Stack Web Development,"Learn modern web development with React, Node.js, and PostgreSQL",self_paced,299.99,499.99,true,true,"Video lessons,Coding exercises,Certificate",
+Data Science with Python,"Master data analysis, visualization, and machine learning with Python",self_paced,349.99,599.99,true,false,"Video lessons,Projects,Datasets",
+UX/UI Design Fundamentals,"Learn user experience and interface design principles",both,199.99,399.99,false,false,"Design templates,Case studies,Portfolio reviews",
+DevOps Engineering,"Learn CI/CD, Docker, Kubernetes, and cloud infrastructure",instructor_led,0,799.99,true,true,"Live sessions,Labs,Certification prep"

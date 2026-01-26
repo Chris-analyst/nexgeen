@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { ImportProgramsDialog } from '@/components/import-programs-dialog';
+import { Upload } from 'lucide-react';
 
 interface Program {
   id: string;
@@ -31,6 +33,7 @@ export default function AdminProgramsPage() {
     programId: '',
     programTitle: '',
   });
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
 
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -147,12 +150,22 @@ export default function AdminProgramsPage() {
               Manage your training programs
             </p>
           </div>
-          <Button
-            onClick={() => router.push('/admin/programs/new')}
-            disabled={deletingProgramId !== null}
-          >
-            Create Program
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => setImportDialogOpen(true)}
+              variant="outline"
+              disabled={deletingProgramId !== null}
+            >
+              <Upload className="w-4 h-4 mr-2" />
+              Import CSV
+            </Button>
+            <Button
+              onClick={() => router.push('/admin/programs/new')}
+              disabled={deletingProgramId !== null}
+            >
+              Create Program
+            </Button>
+          </div>
         </div>
 
         {/* Programs List */}
@@ -242,6 +255,16 @@ export default function AdminProgramsPage() {
         onConfirm={handleDeleteConfirm}
         onCancel={handleDeleteCancel}
         variant="danger"
+      />
+
+      {/* Import Dialog */}
+      <ImportProgramsDialog
+        isOpen={importDialogOpen}
+        onClose={() => setImportDialogOpen(false)}
+        onImportSuccess={() => {
+          // Reload programs to show newly imported ones
+          window.location.reload();
+        }}
       />
     </div>
   );
