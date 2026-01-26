@@ -15,6 +15,8 @@ interface Course {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  level: string;
+  category: string;
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;
@@ -28,6 +30,8 @@ export default async function CoursesPage() {
       title: courses.title,
       description: courses.description,
       durationMinutes: courses.durationMinutes,
+      level: courses.level,
+      category: courses.category,
       programId: courses.programId,
       programTitle: programs.title,
       programThumbnailUrl: programs.thumbnailUrl,
@@ -51,6 +55,8 @@ export default async function CoursesPage() {
         description: course.description,
         durationMinutes: Number(course.durationMinutes),
         lessonCount: courseLessons.length,
+        level: course.level,
+        category: course.category,
         programTitle: course.programTitle,
         programThumbnailUrl: course.programThumbnailUrl,
         programSelfPacedPrice: String(course.programSelfPacedPrice),

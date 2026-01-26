@@ -11,6 +11,8 @@ interface Course {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  level: string;
+  category: string;
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;

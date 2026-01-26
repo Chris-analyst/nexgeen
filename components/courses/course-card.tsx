@@ -9,6 +9,8 @@ interface CourseCardProps {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  level: string;
+  category: string;
   programTitle: string;
   programThumbnailUrl: string | null;
   programSelfPacedPrice: string;
@@ -27,12 +29,46 @@ export default function CourseCard({
   description,
   durationMinutes,
   lessonCount,
+  level,
+  category,
   programTitle,
   programThumbnailUrl,
   programSelfPacedPrice,
   onViewCourse,
 }: CourseCardProps) {
   const price = parseFloat(programSelfPacedPrice);
+
+  // Helper function to get level badge color
+  const getLevelBadgeColor = (level: string) => {
+    switch (level.toLowerCase()) {
+      case 'beginner':
+        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+      case 'intermediate':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
+      case 'advanced':
+        return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
+    }
+  };
+
+  // Helper function to get category badge color
+  const getCategoryBadgeColor = (category: string) => {
+    switch (category.toLowerCase()) {
+      case 'programming':
+        return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200';
+      case 'design':
+        return 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200';
+      case 'cad':
+        return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200';
+      case 'fea_analysis':
+        return 'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200';
+      case 'management':
+        return 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
+    }
+  };
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-200 flex flex-col">
@@ -55,6 +91,16 @@ export default function CourseCard({
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
           {programTitle}
         </p>
+
+        {/* Level and Category Badges */}
+        <div className="flex items-center gap-2 mb-3 flex-wrap">
+          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${getLevelBadgeColor(level)}`}>
+            {level.charAt(0).toUpperCase() + level.slice(1)}
+          </span>
+          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${getCategoryBadgeColor(category)}`}>
+            {category.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+          </span>
+        </div>
 
         {/* Title */}
         <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
