@@ -715,3 +715,18 @@ If you did not create an account, please ignore this email.
  POST /sign-in?redirect=%2Fadmin%2Fconsultations 303 in 1114ms
 [Middleware] Path: /sign-up Has session: false
  GET /sign-up 200 in 260ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled in 84ms
+ GET /sign-up 200 in 104ms
+[Middleware] Path: /consultations/book Has session: false
+ GET /consultations/book 404 in 67ms
+[Middleware] Path: /consultations Has session: false
+ ✓ Compiled /consultations in 167ms
+ GET /consultations 200 in 292ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 89ms
+ ✓ Compiled /api/consultations in 106ms
+ POST /api/consultations 401 in 137ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 257ms
+ ✓ Compiled in 90ms
