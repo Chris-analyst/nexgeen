@@ -183,3 +183,5 @@ If you did not create an account, please ignore this email.
  POST /dashboard?registration=success 200 in 139ms
 [Middleware] Path: /sign-up Has session: false
  GET /sign-up 200 in 77ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 195ms
