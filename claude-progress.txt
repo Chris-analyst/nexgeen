@@ -9507,3 +9507,64 @@ COMMIT: 166625e - "Implement Feature #177: Whitespace-only search trimmed - veri
 NEXT SESSION: Continue with next feature in queue
 =====================================================================
 
+[Testing] 2026-01-25 18:54:59 - Feature #146 regression test completed (second verification)
+
+=====================================================================
+Regression Test Complete - Feature #171: Filter reset on context change
+=====================================================================
+DATE: 2026-01-26
+FEATURE: #171 - Filter reset on context change
+STATUS: ✅ PASSING (NO REGRESSION)
+
+SUMMARY:
+Successfully verified Feature #171 through comprehensive regression testing.
+Filters correctly reset when navigating away from the candidates page
+and returning. The feature works exactly as designed.
+
+VERIFICATION STEPS COMPLETED:
+✅ Step 1: Navigate to candidates page - success
+✅ Step 2: Apply filters (skills='react', location='austin') - success
+✅ Step 3: Verify filtered results - success (0 candidates found)
+✅ Step 4: Navigate to programs page - success
+✅ Step 5: Return to candidates page - success
+✅ Step 6: Verify filters cleared - success
+✅ Step 7: Verify all candidates showing - success (9 of 58)
+
+ADDITIONAL TESTING:
+✅ Second verification cycle with different filters - success
+✅ Navigation to home page and back - success
+
+TECHNICAL VERIFICATION:
+✅ URL-based filter state management working correctly
+✅ Filters initialized from searchParams (lines 41-47)
+✅ Clean navigation behavior
+✅ No persistent state storage interfering
+✅ Automatic filter reset on context change
+
+CONSOLE ERRORS: 0 ✅
+NETWORK ERRORS: 0 ✅
+REGRESSIONS FOUND: 0 ✅
+
+PRODUCTION READY: YES ✅
+
+DOCUMENTATION CREATED:
+- REGRESSION_TEST_FEATURE_171_2026-01-26.md
+
+SCREENSHOTS:
+- verification/feature-171-initial-state.png
+- verification/feature-171-filters-applied.png
+- verification/feature-171-filters-cleared.png
+- verification/feature-171-regression-verification-final.png
+
+KEY FINDINGS:
+1. Filters reset perfectly when navigating away and back
+2. URL parameters properly cleared on context change
+3. Filter inputs reset to empty state automatically
+4. Default results restored (9 of 58 candidates)
+5. Seamless user experience with no manual intervention needed
+6. Zero errors or issues detected
+7. Excellent UX for browsing from different contexts
+
+Feature #171 Status: ✅ PASSING (VERIFIED - NO REGRESSION)
+=====================================================================
+
