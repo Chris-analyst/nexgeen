@@ -81,7 +81,7 @@ export async function uploadResume(file: File): Promise<ResumeUploadResult> {
       console.error(`🚨 SECURITY: File type spoofing detected: ${file.name}`);
       console.error(`   Claimed type: ${file.type}`);
       console.error(`   Actual magic number: ${buffer.slice(0, 4).toString('hex')}`);
-      console.error(`   Expected PDF magic: ${MAGIC_NUMBERS.pdf.toString('hex')}`);
+      console.error(`   Expected PDF magic: ${Buffer.from(MAGIC_NUMBERS.pdf).toString('hex')}`);
 
       return {
         success: false,

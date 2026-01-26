@@ -132,7 +132,7 @@ export function applyCORSHeaders(
   // Check if origin is trusted before allowing credentials
   const trusted = isTrustedOrigin(origin);
 
-  if (trusted) {
+  if (trusted && origin) {
     // TRUSTED ORIGIN: Set specific origin (not wildcard) with credentials
     response.headers.set('Access-Control-Allow-Origin', origin);
 
@@ -161,19 +161,20 @@ export function applyCORSHeaders(
   }
 
   // Set allowed methods (for preflight)
-  response.headers.set(
-    'Access-Control-Allow-Methods',
-    opts.allowedMethods.join(', ')
-  );
+  const methods = opts.allowedMethods ?? DEFAULT_CORS_OPTIONS.allowedMethods;
+  if (methods) {
+    response.headers.set('Access-Control-Allow-Methods', methods.join(', '));
+  }
 
   // Set allowed headers (for preflight)
-  response.headers.set(
-    'Access-Control-Allow-Headers',
-    opts.allowedHeaders.join(', ')
-  );
+  const headers = opts.allowedHeaders ?? DEFAULT_CORS_OPTIONS.allowedHeaders;
+  if (headers) {
+    response.headers.set('Access-Control-Allow-Headers', headers.join(', '));
+  }
 
   // Set preflight cache duration
-  response.headers.set('Access-Control-Max-Age', opts.maxAge.toString());
+  const maxAge = opts.maxAge ?? DEFAULT_CORS_OPTIONS.maxAge;
+  response.headers.set('Access-Control-Max-Age', String(maxAge));
 
   return response;
 }

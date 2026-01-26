@@ -4,7 +4,7 @@ interface EmptyStateProps {
   description?: string;
   action?: {
     label: string;
-    href: string;
+    href?: string;
     onClick?: () => void;
   };
   suggestions?: string[];

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense, useMemo } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CandidatesGridSkeleton } from '@/components/candidates/candidates-skeleton';
@@ -57,6 +57,23 @@ function CandidatesPageContent() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
+
+  // Feature #306: Calculate total years of experience for the selected candidate
+  const totalYearsExperience = useMemo(() => {
+    if (!selectedCandidate?.experience || selectedCandidate.experience.length === 0) {
+      return 0;
+    }
+
+    let total = 0;
+    for (const job of selectedCandidate.experience) {
+      const match = job.duration.match(/(\d+)\s*years?/i);
+      if (match) {
+        total += parseInt(match[1], 10);
+      }
+    }
+    return total;
+  }, [selectedCandidate]);
+
   const modalRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1', 10));
@@ -880,14 +897,6 @@ function CandidatesPageContent() {
 
               {/* Modal Body */}
               <div className="px-6 py-4">
-                {/* Feature #306: Calculate experience before rendering */}
-                {(() => {
-                  window.__tempTotalYears = selectedCandidate.experience && selectedCandidate.experience.length > 0
-                    ? calculateTotalYearsOfExperience(selectedCandidate.experience)
-                    : 0;
-                  return null;
-                })()}
-
                 {/* Contact Information Section */}
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold text-gray-900 mb-2">Contact Information</h3>
@@ -924,13 +933,13 @@ function CandidatesPageContent() {
                 )}
 
                 {/* Feature #306: Experience & Rate section */}
-                {(window as any).__tempTotalYears > 0 && (
+                {totalYearsExperience > 0 && (
                   <div className="mb-4">
                     <p className="text-sm text-gray-600 flex items-center">
                       <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
-                      <span>{(window as any).__tempTotalYears} {(window as any).__tempTotalYears === 1 ? 'year' : 'years'} experience</span>
+                      <span>{totalYearsExperience} {totalYearsExperience === 1 ? 'year' : 'years'} experience</span>
                     </p>
                   </div>
                 )}

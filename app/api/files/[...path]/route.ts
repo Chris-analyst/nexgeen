@@ -32,10 +32,11 @@ const STORAGE_DIR = join(process.cwd(), 'storage');
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const filePath = params.path.join('/');
+    const resolvedParams = await params;
+    const filePath = resolvedParams.path.join('/');
 
     // Security: Prevent directory traversal attacks
     if (filePath.includes('..') || filePath.includes('~') || filePath.startsWith('/')) {
