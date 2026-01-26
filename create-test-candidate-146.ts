@@ -11,8 +11,8 @@ async function createTestCandidate() {
     // Create user
     const [user] = await db.insert(users).values({
       id: userId,
-      name: 'Test Candidate 146',
-      email: 'testcandidate146@example.com',
+      name: 'Test Candidate 146 Regression',
+      email: `testcandidate146-${Date.now()}@example.com`,
       passwordHash: hashedPassword,
       role: 'student',
       createdAt: new Date(),
