@@ -1,6 +1,7 @@
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { existsSync } from 'fs';
+import { scanFileForViruses } from './virus-scan';
 
 const AVATAR_DIR = join(process.cwd(), 'public', 'avatars');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -10,10 +11,15 @@ export interface UploadAvatarResult {
   success: boolean;
   url?: string;
   error?: string;
+  scanResult?: {
+    scanned: boolean;
+    engine: string;
+    threatFound: string | null;
+  };
 }
 
 /**
- * Validates and uploads an avatar image
+ * Validates and uploads an avatar image with optional virus scanning
  * @param file The file to upload
  * @returns Upload result with URL or error
  */
@@ -35,6 +41,36 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResult> {
   }
 
   try {
+    // Convert file to buffer for scanning
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+
+    // Perform virus scan (optional - will pass if scanner not available)
+    const scanResult = await scanFileForViruses(buffer, file.name);
+
+    // Check if file is infected
+    if (!scanResult.isClean) {
+      console.error(`🚨 MALICIOUS FILE BLOCKED: ${file.name}`);
+      console.error(`   Threat: ${scanResult.threatFound}`);
+      console.error(`   Engine: ${scanResult.engine}`);
+      console.error(`   Scan time: ${scanResult.scanTime}ms`);
+
+      return {
+        success: false,
+        error: `File contains a virus: ${scanResult.threatFound}. Upload blocked for security reasons.`,
+        scanResult: {
+          scanned: true,
+          engine: scanResult.engine,
+          threatFound: scanResult.threatFound
+        }
+      };
+    }
+
+    // Log scan result
+    if (scanResult.engine !== 'disabled') {
+      console.log(`✅ Virus scan passed for ${file.name} (${scanResult.scanTime}ms, engine: ${scanResult.engine})`);
+    }
+
     // Ensure avatars directory exists
     if (!existsSync(AVATAR_DIR)) {
       await mkdir(AVATAR_DIR, { recursive: true });
@@ -47,16 +83,19 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResult> {
     const filename = `avatar-${timestamp}-${randomString}.${extension}`;
     const filepath = join(AVATAR_DIR, filename);
 
-    // Convert file to buffer and write to disk
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    // Write buffer to disk
     await writeFile(filepath, buffer);
 
     // Return public URL
     const url = `/avatars/${filename}`;
     return {
       success: true,
-      url
+      url,
+      scanResult: {
+        scanned: scanResult.engine !== 'disabled',
+        engine: scanResult.engine,
+        threatFound: null
+      }
     };
   } catch (error) {
     console.error('Error uploading avatar:', error);

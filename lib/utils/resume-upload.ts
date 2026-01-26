@@ -1,6 +1,7 @@
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { existsSync } from 'fs';
+import { scanFileForViruses } from './virus-scan';
 
 const RESUME_DIR = join(process.cwd(), 'public', 'resumes');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -10,10 +11,15 @@ export interface ResumeUploadResult {
   success: boolean;
   url?: string;
   error?: string;
+  scanResult?: {
+    scanned: boolean;
+    engine: string;
+    threatFound: string | null;
+  };
 }
 
 /**
- * Validates and uploads a resume PDF
+ * Validates and uploads a resume PDF with optional virus scanning
  * @param file The file to upload
  * @returns Upload result with URL or error
  */
@@ -35,6 +41,36 @@ export async function uploadResume(file: File): Promise<ResumeUploadResult> {
   }
 
   try {
+    // Convert file to buffer for scanning
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+
+    // Perform virus scan (optional - will pass if scanner not available)
+    const scanResult = await scanFileForViruses(buffer, file.name);
+
+    // Check if file is infected
+    if (!scanResult.isClean) {
+      console.error(`🚨 MALICIOUS FILE BLOCKED: ${file.name}`);
+      console.error(`   Threat: ${scanResult.threatFound}`);
+      console.error(`   Engine: ${scanResult.engine}`);
+      console.error(`   Scan time: ${scanResult.scanTime}ms`);
+
+      return {
+        success: false,
+        error: `File contains a virus: ${scanResult.threatFound}. Upload blocked for security reasons.`,
+        scanResult: {
+          scanned: true,
+          engine: scanResult.engine,
+          threatFound: scanResult.threatFound
+        }
+      };
+    }
+
+    // Log scan result
+    if (scanResult.engine !== 'disabled') {
+      console.log(`✅ Virus scan passed for ${file.name} (${scanResult.scanTime}ms, engine: ${scanResult.engine})`);
+    }
+
     // Ensure resumes directory exists
     if (!existsSync(RESUME_DIR)) {
       await mkdir(RESUME_DIR, { recursive: true });
@@ -46,16 +82,19 @@ export async function uploadResume(file: File): Promise<ResumeUploadResult> {
     const filename = `resume-${timestamp}-${randomString}.pdf`;
     const filepath = join(RESUME_DIR, filename);
 
-    // Convert file to buffer and write to disk
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    // Write buffer to disk
     await writeFile(filepath, buffer);
 
     // Return public URL
     const url = `/resumes/${filename}`;
     return {
       success: true,
-      url
+      url,
+      scanResult: {
+        scanned: scanResult.engine !== 'disabled',
+        engine: scanResult.engine,
+        threatFound: null
+      }
     };
   } catch (error) {
     console.error('Error uploading resume:', error);

@@ -28,6 +28,8 @@ export async function GET(request: NextRequest) {
         employmentType: 'full_time',
         availabilityStatus: 'available',
         skills: ['javascript', 'react'],
+        experience: [],
+        education: [],
       })
       .returning();
 

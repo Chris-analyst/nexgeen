@@ -49,7 +49,7 @@ export async function verifySessionTimeoutBehavior() {
   const expiresAt = expiresInSevenDays.toISOString();
 
   const testToken = await signToken({
-    user: { id: testUserId },
+    user: { id: testUserId, role: 'student' },
     expires: expiresAt
   });
 
@@ -64,12 +64,12 @@ export async function verifySessionTimeoutBehavior() {
     const decoded = await verifyToken(testToken);
     console.log('✅ Fresh token verified successfully');
     console.log('User ID:', decoded.user?.id);
-    console.log('Expiration:', decoded.exp ? new Date(decoded.exp * 1000).toISOString() : 'N/A');
+    console.log('Expiration:', (decoded as any).exp ? new Date((decoded as any).exp * 1000).toISOString() : 'N/A');
 
     // Calculate time until expiration
-    if (decoded.exp) {
+    if ((decoded as any).exp) {
       const now = Math.floor(Date.now() / 1000);
-      const secondsUntilExpiry = decoded.exp - now;
+      const secondsUntilExpiry = (decoded as any).exp - now;
       const daysUntilExpiry = Math.floor(secondsUntilExpiry / (24 * 60 * 60));
       console.log('Days until expiration:', daysUntilExpiry);
     }

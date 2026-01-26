@@ -15,10 +15,8 @@ const getCSPPolicy = () => {
   const isDevelopment = process.env.NODE_ENV === 'development';
 
   const policy = [
-    // Script sources: allow own domain
-    "script-src 'self'",
-    // In development, allow eval for Next.js hot reload
-    ...(isDevelopment ? ["'unsafe-eval'"] : []),
+    // Script sources: allow own domain, inline scripts (required for Next.js client components)
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
     // Style sources: allow own domain, inline styles (for Tailwind CSS)
     "style-src 'self' 'unsafe-inline'",
     // Image sources: allow own domain, Unsplash, data URIs

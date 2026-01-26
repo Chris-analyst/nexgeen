@@ -26,7 +26,7 @@ const results: TestResult[] = [];
 
 async function testDatabaseConnection(): Promise<TestResult> {
   try {
-    const { client } = await import('../lib/db/drizzle.ts');
+    const { client } = await import('../lib/db/drizzle');
 
     // Try to query the database
     const result = await client`SELECT 1 as test`;
@@ -61,7 +61,7 @@ async function testDatabaseConnection(): Promise<TestResult> {
 
 async function testStripeConfiguration(): Promise<TestResult> {
   try {
-    const stripeModule = await import('../lib/payments/stripe.ts');
+    const stripeModule = await import('../lib/payments/stripe');
 
     // Check if Stripe is configured
     const stripe = stripeModule.stripe;
@@ -79,11 +79,14 @@ async function testStripeConfiguration(): Promise<TestResult> {
     // Verify Stripe is working by making a simple API call
     // This confirms the API key is valid and properly loaded
     try {
-      const account = await stripe.accounts.retrieve();
+      const accountResponse = await stripe.accounts.retrieve();
+      // Stripe v15+ returns Response<Account>, need to access data
+      const account = (accountResponse as any).data || accountResponse;
+      const livemode = account.livemode;
 
       // livemode will be false for test keys, true for live keys, or undefined in some cases
       // If livemode is not true, we're in test mode (which is correct for development)
-      const isTestMode = account.livemode !== true;
+      const isTestMode = !livemode || livemode === false;
 
       if (isTestMode) {
         return {
@@ -91,7 +94,7 @@ async function testStripeConfiguration(): Promise<TestResult> {
           endpoint: 'lib/payments/stripe.ts',
           envVar: 'STRIPE_SECRET_KEY',
           status: 'pass',
-          message: `Stripe configured successfully with test key (Account: ${account.id})`,
+          message: `Stripe configured successfully with test key (Account: ${(account as any).id || 'unknown'})`,
         };
       }
 
@@ -125,7 +128,7 @@ async function testStripeConfiguration(): Promise<TestResult> {
 async function testAuthSecret(): Promise<TestResult> {
   try {
     // Import the auth session module to verify AUTH_SECRET is loaded
-    await import('../lib/auth/session.ts');
+    await import('../lib/auth/session');
 
     const secret = process.env.AUTH_SECRET;
 

@@ -69,7 +69,7 @@ console.log('=' .repeat(70));
 // Test database connection
 console.log('\n📦 Testing Database Module (lib/db/drizzle.ts)\n');
 try {
-  const dbModule = require('../lib/db/drizzle.ts');
+  const dbModule = require('../lib/db/drizzle');
   console.log('✅ Database module loaded successfully');
   console.log('   - POSTGRES_URL is accessible to the module');
   results.push({
@@ -93,7 +93,7 @@ try {
 // Test Stripe module
 console.log('\n💳 Testing Stripe Module (lib/payments/stripe.ts)\n');
 try {
-  const stripeModule = require('../lib/payments/stripe.ts');
+  const stripeModule = require('../lib/payments/stripe');
   console.log('✅ Stripe module loaded successfully');
   console.log('   - STRIPE_SECRET_KEY is accessible to the module');
   results.push({
@@ -117,7 +117,7 @@ try {
 // Test Auth module
 console.log('\n🔐 Testing Auth Module (lib/auth/session.ts)\n');
 try {
-  const authModule = require('../lib/auth/session.ts');
+  const authModule = require('../lib/auth/session');
   console.log('✅ Auth module loaded successfully');
   console.log('   - AUTH_SECRET is accessible to the module');
   results.push({

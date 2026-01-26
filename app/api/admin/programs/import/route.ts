@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { programs } from '@/lib/db/schema';
 import { verifyToken } from '@/lib/auth/session';
+import { scanFileForViruses } from '@/lib/utils/virus-scan';
 
 /**
  * CSV Import API for Programs
@@ -57,8 +58,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Read file content
-    const text = await file.text();
+    // Convert file to buffer for virus scanning
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+
+    // Perform virus scan (optional - will pass if scanner not available)
+    const scanResult = await scanFileForViruses(buffer, file.name);
+
+    // Check if file is infected
+    if (!scanResult.isClean) {
+      console.error(`🚨 MALICIOUS CSV FILE BLOCKED: ${file.name}`);
+      console.error(`   Threat: ${scanResult.threatFound}`);
+      console.error(`   Engine: ${scanResult.engine}`);
+
+      return NextResponse.json(
+        {
+          error: `File contains a virus: ${scanResult.threatFound}. Upload blocked for security reasons.`,
+          threatFound: scanResult.threatFound,
+          engine: scanResult.engine
+        },
+        { status: 400 }
+      );
+    }
+
+    // Log scan result
+    if (scanResult.engine !== 'disabled') {
+      console.log(`✅ Virus scan passed for ${file.name} (${scanResult.scanTime}ms, engine: ${scanResult.engine})`);
+    }
+
+    // Read file content from buffer
+    const text = buffer.toString('utf-8');
 
     // Parse CSV
     const { data, errors } = parseCSV(text);

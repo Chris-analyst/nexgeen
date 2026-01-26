@@ -1,0 +1,29 @@
+
+> build
+> next build
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled successfully in 2.3s
+   Running TypeScript ...
+Failed to compile.
+
+./lib/test-env-runtime.ts:29:37
+Type error: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+[0m [90m 27 |[39m [36masync[39m [36mfunction[39m testDatabaseConnection()[33m:[39m [33mPromise[39m[33m<[39m[33mTestResult[39m[33m>[39m {
+ [90m 28 |[39m   [36mtry[39m {
+[31m[1m>[22m[39m[90m 29 |[39m     [36mconst[39m { client } [33m=[39m [36mawait[39m [36mimport[39m([32m'../lib/db/drizzle.ts'[39m)[33m;[39m
+ [90m    |[39m                                     [31m[1m^[22m[39m
+ [90m 30 |[39m
+ [90m 31 |[39m     [90m// Try to query the database[39m
+ [90m 32 |[39m     [36mconst[39m result [33m=[39m [36mawait[39m client[32m`SELECT 1 as test`[39m[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

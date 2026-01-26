@@ -9,7 +9,7 @@
 
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
-import { db } from '@/lib/db';
+import { db } from '@/lib/db/drizzle';
 import { users } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 
@@ -147,8 +147,8 @@ async function testValidTokenAccepted() {
   try {
     const { payload } = await jwtVerify(validToken, key, { algorithms: ['HS256'] });
     console.log('\n✅ PASS: Valid token was accepted');
-    console.log('- User ID:', payload.user.id);
-    console.log('- Expires:', payload.expires);
+    console.log('- User ID:', (payload as any).user?.id);
+    console.log('- Expires:', (payload as any).expires);
     return { pass: true };
   } catch (error: any) {
     console.log('\n❌ FAIL: Valid token was rejected');
