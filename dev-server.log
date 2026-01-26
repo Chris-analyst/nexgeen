@@ -123,3 +123,78 @@ Error: aborted
 [Middleware] Token does not need refresh
  ✓ Compiled /admin/cohorts in 117ms
  GET /admin/cohorts 200 in 672ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 400ms
+ GET /candidates 200 in 491ms
+ ✓ Compiled /api/candidates in 54ms
+ GET /api/candidates?page=1&limit=9 200 in 173ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=cobol&page=1 200 in 17ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=cobol&location=moon&page=1 200 in 15ms
+ GET /api/candidates?skills=cobol&page=1&limit=9 200 in 137ms
+ GET /api/candidates?skills=cobol&location=moon&page=1&limit=9 200 in 566ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 17ms
+ GET /api/candidates?page=1&limit=9 200 in 133ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled /api/programs/[id] in 43ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/18594453-ed75-48a7-aabf-140959288342 200 in 727ms
+[Middleware] Path: /auth/signin Has session: false
+ GET /auth/signin 404 in 50ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/18594453-ed75-48a7-aabf-140959288342 200 in 263ms
+[Middleware] Path: /programs/18594453-ed75-48a7-aabf-140959288342 Has session: false
+ ✓ Compiled /programs/[id] in 150ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/18594453-ed75-48a7-aabf-140959288342 200 in 450ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/18594453-ed75-48a7-aabf-140959288342 200 in 271ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 76ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:54:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:54:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:54:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:54:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 164ms
+ POST /sign-in 303 in 396ms
+ GET /api/user 200 in 68ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604789, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T04:54:23.000Z
+[shouldRefreshSession] Current time: 2026-01-26T04:54:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs in 126ms
+ GET /admin/programs 200 in 254ms
+ ✓ Compiled /api/programs in 67ms
+ GET /api/programs 200 in 151ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ DELETE /api/programs/81d75a18-8f27-49da-a65e-606f69f7fae8 200 in 139ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 178ms
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 17ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 484ms
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 467ms

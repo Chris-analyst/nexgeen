@@ -56,7 +56,7 @@ export async function GET(
       .where(eq(courses.programId, id))
       .orderBy(asc(courses.orderIndex));
 
-    // Get lessons for each course
+    // Get lessons for each course and calculate course duration as sum of lesson durations
     const coursesWithLessons = [];
     for (const course of programCourses) {
       const courseLessons = await db
@@ -69,11 +69,17 @@ export async function GET(
         .where(eq(lessons.courseId, course.id))
         .orderBy(asc(lessons.orderIndex));
 
+      // Calculate course duration as sum of all lesson durations
+      const calculatedDurationMinutes = courseLessons.reduce(
+        (sum, lesson) => sum + Number(lesson.durationMinutes),
+        0
+      );
+
       coursesWithLessons.push({
         id: String(course.id),
         title: String(course.title),
         description: String(course.description),
-        durationMinutes: Number(course.durationMinutes),
+        durationMinutes: calculatedDurationMinutes, // Use calculated duration, not stored value
         lessons: courseLessons.map(l => ({
           id: String(l.id),
           title: String(l.title),
