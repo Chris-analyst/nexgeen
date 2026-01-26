@@ -86,6 +86,12 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
     };
   }
 
+  // Session Fixation Prevention:
+  // Explicitly delete any existing session cookie before creating a new one.
+  // This ensures the session ID changes on login, preventing session fixation attacks
+  // where an attacker sets a known session cookie before the user authenticates.
+  (await cookies()).delete('session');
+
   await Promise.all([
     setSession(foundUser),
     logActivity(foundUser.id, 'SIGN_IN', 'user', foundUser.id)
@@ -186,6 +192,11 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
 
   // Log the verification email (in production, this would send a real email)
   logVerificationEmail(createdUser.email, verificationUrl);
+
+  // Session Fixation Prevention:
+  // Explicitly delete any existing session cookie before creating a new one.
+  // This ensures the session ID changes on registration, preventing session fixation attacks.
+  (await cookies()).delete('session');
 
   await Promise.all([
     logActivity(createdUser.id, 'SIGN_UP', 'user', createdUser.id),
