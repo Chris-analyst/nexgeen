@@ -32,12 +32,44 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Add client-side email validation
+  const [emailError, setEmailError] = useState('');
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  const validateEmail = (email: string): boolean => {
+    // Basic email validation regex (same pattern as Zod uses)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const email = e.target.value;
+    setEmailError(''); // Clear error when user types
+
+    // Show error if email is invalid and not empty
+    if (email && !validateEmail(email)) {
+      setEmailError('Invalid email');
+    }
+  };
+
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     // Prevent double-click by checking if already submitting
     if (isSubmitting) {
       e.preventDefault();
       e.stopPropagation();
       return;
+    }
+
+    // Validate email before submission
+    const emailInput = emailInputRef.current;
+    if (emailInput && mode === 'signup') {
+      const email = emailInput.value;
+      if (email && !validateEmail(email)) {
+        e.preventDefault();
+        e.stopPropagation();
+        setEmailError('Invalid email');
+        return;
+      }
     }
 
     setIsSubmitting(true);
@@ -147,9 +179,14 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 defaultValue={state.email}
                 required
                 maxLength={255}
+                ref={mode === 'signup' ? emailInputRef : undefined}
+                onChange={mode === 'signup' ? handleEmailChange : undefined}
                 className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
                 placeholder="Enter your email"
               />
+              {emailError && (
+                <div className="mt-1 text-red-500 text-xs">{emailError}</div>
+              )}
             </div>
           </div>
 
@@ -179,7 +216,7 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
           </div>
 
           {state?.error && (
-            <div className="text-red-500 text-sm">{state.error}</div>
+            <div className="text-red-500 text-sm font-bold">{state.error}</div>
           )}
 
           {state?.success && (
