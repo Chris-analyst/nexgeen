@@ -762,3 +762,17 @@ If you did not create an account, please ignore this email.
  GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 505ms
 [Middleware] Path: /programs Has session: false
  GET /programs 200 in 127ms
+ PATCH /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 74ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604601, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T03:54:15.000Z
+[shouldRefreshSession] Current time: 2026-01-26T03:57:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 10ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs 200 in 72ms
+ GET /api/programs 200 in 76ms
