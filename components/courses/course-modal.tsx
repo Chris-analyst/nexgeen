@@ -31,6 +31,7 @@ interface Course {
   category: string;
   language: string;
   hasCertificate: boolean;
+  learningOutcomes: string[] | null; // Feature #321: Learning outcomes
   programId: string;
   programTitle: string;
   programDescription: string;
@@ -197,7 +198,7 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               </h2>
 
               {/* Feature #314: Course Badges */}
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center flex-wrap gap-2 mb-2">
                 {/* Level Badge */}
                 <span
                   className={`text-xs font-medium px-2.5 py-1 rounded-full ${
@@ -217,6 +218,22 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                     .split('_')
                     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
                     .join(' ')}
+                </span>
+
+                {/* Feature #322: Duration Badge */}
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">
+                  {Math.floor(course.durationMinutes / 60) > 0
+                    ? `${Math.floor(course.durationMinutes / 60)}h `
+                    : ''}
+                  {course.durationMinutes % 60 > 0
+                    ? `${course.durationMinutes % 60}m`
+                    : ''}
+                  {course.durationMinutes === 0 ? '0m' : ''}
+                </span>
+
+                {/* Feature #322: Language Badge */}
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-700">
+                  {course.language.charAt(0).toUpperCase() + course.language.slice(1)}
                 </span>
               </div>
 
@@ -251,28 +268,28 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               {course.description}
             </p>
 
+            {/* Feature #321: What You Will Learn Section */}
+            {course.learningOutcomes && course.learningOutcomes.length > 0 && (
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                  What You Will Learn
+                </h3>
+                <ul className="space-y-2">
+                  {course.learningOutcomes.map((outcome, index) => (
+                    <li key={index} className="flex items-start text-sm text-gray-700">
+                      {/* Checkmark icon */}
+                      <svg className="w-5 h-5 mr-3 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                      <span className="flex-1">{outcome}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Course Metadata */}
             <div className="space-y-4 mb-6">
-              {/* Duration formatted as hours and minutes */}
-              <div className="flex items-center gap-2 text-sm text-gray-600">
-                <Clock className="w-4 h-4" />
-                <span>
-                  {Math.floor(course.durationMinutes / 60) > 0
-                    ? `${Math.floor(course.durationMinutes / 60)}h `
-                    : ''}
-                  {course.durationMinutes % 60 > 0
-                    ? `${course.durationMinutes % 60}m`
-                    : ''}
-                  {course.durationMinutes === 0 ? '0m' : ''}
-                </span>
-              </div>
-
-              {/* Language */}
-              <div className="flex items-center gap-2 text-sm text-gray-600">
-                <Globe className="w-4 h-4" />
-                <span className="capitalize">{course.language}</span>
-              </div>
-
               {/* Certificate Badge */}
               <div className="flex items-center gap-2">
                 {course.hasCertificate ? (

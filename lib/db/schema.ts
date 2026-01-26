@@ -90,6 +90,7 @@ export const courses = pgTable('courses', {
   category: courseCategoryEnum('category').notNull().default('other'),
   language: courseLanguageEnum('language').notNull().default('english'),
   hasCertificate: boolean('has_certificate').notNull().default(true),
+  learningOutcomes: jsonb('learning_outcomes').$type<string[]>(), // Feature #321: Learning outcomes for "What You Will Learn"
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({

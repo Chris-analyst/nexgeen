@@ -37,6 +37,7 @@ export async function GET(
         category: courses.category,
         language: courses.language,
         hasCertificate: courses.hasCertificate,
+        learningOutcomes: courses.learningOutcomes, // Feature #321
         programId: courses.programId,
         programTitle: programs.title,
         programDescription: programs.description,
