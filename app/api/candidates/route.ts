@@ -3,10 +3,13 @@ import { db } from '@/lib/db/drizzle';
 import { users, candidateProfiles } from '@/lib/db/schema';
 import { eq, or, and, sql, desc } from 'drizzle-orm';
 import { sanitizeUrlParam } from '@/lib/security/url-validation';
+import { rateLimiters } from '@/lib/api/rate-limiter';
 
 export async function GET(request: NextRequest) {
-  try {
-    const searchParams = request.nextUrl.searchParams;
+  // Apply rate limiting (100 requests per 15 minutes for public endpoints)
+  return rateLimiters.public(request, async () => {
+    try {
+      const searchParams = request.nextUrl.searchParams;
     const skills = sanitizeUrlParam(searchParams.get('skills'));
     const location = sanitizeUrlParam(searchParams.get('location'));
     const employmentType = sanitizeUrlParam(searchParams.get('employmentType'));
@@ -163,4 +166,5 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
+  });
 }

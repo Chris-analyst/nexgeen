@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState, useRef, Suspense } from 'react';
+import { useActionState, useState, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import { signIn, signUp } from './actions';
 import { ActionState } from '@/lib/auth/middleware';
 import { isValidRedirectUrl } from '@/lib/security/url-validation';
 
-function LoginContent({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
+export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const searchParams = useSearchParams();
   const redirect = searchParams.get('redirect');
   const returnTo = searchParams.get('returnTo');
@@ -379,20 +379,5 @@ function LoginContent({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
         </div>
       </div>
     </div>
-  );
-}
-
-export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
-  return (
-    <Suspense fallback={
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
-        </div>
-      </div>
-    }>
-      <LoginContent mode={mode} />
-    </Suspense>
   );
 }

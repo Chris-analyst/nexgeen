@@ -5,6 +5,7 @@ import { db } from '@/lib/db/drizzle';
 import { users, type NewUser } from '@/lib/db/schema';
 import { hashPassword } from '@/lib/auth/session';
 import { generateEmailVerificationToken, generateVerificationUrl, logVerificationEmail } from '@/lib/auth/email-verification';
+import { rateLimiters } from '@/lib/api/rate-limiter';
 
 // Zod schema for server-side validation (defense in depth)
 const registerSchema = z.object({
@@ -24,9 +25,11 @@ const registerSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  try {
-    // Parse request body
-    const body = await request.json();
+  // Apply rate limiting (5 requests per 15 minutes)
+  return rateLimiters.auth(request, async () => {
+    try {
+      // Parse request body
+      const body = await request.json();
 
     // Validate input against schema (server-side validation - defense in depth)
     const validationResult = registerSchema.safeParse(body);
@@ -141,4 +144,5 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+  });
 }

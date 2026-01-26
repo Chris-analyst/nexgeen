@@ -4,28 +4,32 @@ import { programs } from '@/lib/db/schema';
 import { verifyToken } from '@/lib/auth/session';
 import { eq, and, desc } from 'drizzle-orm';
 import { createHash } from 'crypto';
+import { rateLimiters } from '@/lib/api/rate-limiter';
 
-export async function GET() {
-  try {
-    // Feature #235: Sort programs by createdAt DESC (newest first)
-    // PostgreSQL timestamps are stored in UTC, ensuring correct ordering across timezone boundaries
-    const allPrograms = await db.query.programs.findMany({
-      orderBy: [desc(programs.createdAt)],
-    });
+export async function GET(request: NextRequest) {
+  // Apply rate limiting (100 requests per 15 minutes for public endpoints)
+  return rateLimiters.public(request, async () => {
+    try {
+      // Feature #235: Sort programs by createdAt DESC (newest first)
+      // PostgreSQL timestamps are stored in UTC, ensuring correct ordering across timezone boundaries
+      const allPrograms = await db.query.programs.findMany({
+        orderBy: [desc(programs.createdAt)],
+      });
 
-    // Feature #265: Add HTTP caching headers for better performance under load
-    // Cache for 60 seconds (stale-while-revalidate allows serving stale content in background)
-    const response = NextResponse.json(allPrograms);
-    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-    response.headers.set('CDN-Cache-Control', 'public, s-maxage=60');
-    return response;
-  } catch (error) {
-    console.error('Failed to fetch programs:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch programs' },
-      { status: 500 }
-    );
-  }
+      // Feature #265: Add HTTP caching headers for better performance under load
+      // Cache for 60 seconds (stale-while-revalidate allows serving stale content in background)
+      const response = NextResponse.json(allPrograms);
+      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      response.headers.set('CDN-Cache-Control', 'public, s-maxage=60');
+      return response;
+    } catch (error) {
+      console.error('Failed to fetch programs:', error);
+      return NextResponse.json(
+        { error: 'Failed to fetch programs' },
+        { status: 500 }
+      );
+    }
+  });
 }
 
 /**
@@ -38,15 +42,17 @@ function generateIdempotencyKey(body: any): string {
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    // Verify authentication - must be admin
-    const sessionCookie = request.cookies.get('session');
-    if (!sessionCookie) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
-    }
+  // Apply rate limiting (200 requests per minute for admin endpoints)
+  return rateLimiters.admin(request, async () => {
+    try {
+      // Verify authentication - must be admin
+      const sessionCookie = request.cookies.get('session');
+      if (!sessionCookie) {
+        return NextResponse.json(
+          { error: 'Unauthorized' },
+          { status: 401 }
+        );
+      }
 
     const payload = await verifyToken(sessionCookie.value);
     if (!payload || !payload.user || payload.user.role !== 'admin') {
@@ -139,20 +145,21 @@ export async function POST(request: NextRequest) {
 
     console.log('[API] Program created:', newProgram.id);
     return NextResponse.json(newProgram, { status: 201 });
-  } catch (error) {
-    console.error('Failed to create program:', error);
+    } catch (error) {
+      console.error('Failed to create program:', error);
 
-    // Handle unique constraint violations
-    if (error instanceof Object && 'code' in error && error.code === '23505') {
+      // Handle unique constraint violations
+      if (error instanceof Object && 'code' in error && error.code === '23505') {
+        return NextResponse.json(
+          { error: 'A program with this title already exists' },
+          { status: 409 }
+        );
+      }
+
       return NextResponse.json(
-        { error: 'A program with this title already exists' },
-        { status: 409 }
+        { error: 'Failed to create program' },
+        { status: 500 }
       );
     }
-
-    return NextResponse.json(
-      { error: 'Failed to create program' },
-      { status: 500 }
-    );
-  }
+  });
 }

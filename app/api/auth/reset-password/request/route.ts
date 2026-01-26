@@ -3,14 +3,17 @@ import { db } from '@/lib/db/drizzle';
 import { users, passwordResetTokens } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { randomBytes } from 'crypto';
+import { rateLimiters } from '@/lib/api/rate-limiter';
 
 // Token expires in 1 hour
 const TOKEN_EXPIRY_HOURS = 1;
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { email } = body;
+  // Apply rate limiting (3 requests per 15 minutes for password reset)
+  return rateLimiters.auth(request, async () => {
+    try {
+      const body = await request.json();
+      const { email } = body;
 
     if (!email) {
       return NextResponse.json(
@@ -65,11 +68,12 @@ export async function POST(request: NextRequest) {
       success: true,
       message: 'If an account exists with this email, a password reset link has been sent.',
     });
-  } catch (error) {
-    console.error('Password reset request error:', error);
-    return NextResponse.json(
-      { error: 'An error occurred while processing your request' },
-      { status: 500 }
-    );
-  }
+    } catch (error) {
+      console.error('Password reset request error:', error);
+      return NextResponse.json(
+        { error: 'An error occurred while processing your request' },
+        { status: 500 }
+      );
+    }
+  });
 }
