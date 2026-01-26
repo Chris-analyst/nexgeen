@@ -5,8 +5,20 @@ import { eq, and } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
 import { users, orders, enrollments, programs, activityLogs, successTokens } from '@/lib/db/schema';
 import { randomBytes } from 'crypto';
+import { requireWebhookAuth } from '@/lib/api/webhook-auth';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+
+/**
+ * API Key Authentication for Webhooks
+ * All webhook requests must include a valid API key in the Authorization header
+ * Supported formats:
+ *   - Authorization: Bearer whk_your_api_key_here
+ *   - x-api-key: whk_your_api_key_here
+ *
+ * The API key is verified using timing-safe comparison against a hashed value
+ * This prevents timing attacks and ensures secure webhook authentication
+ */
 
 /**
  * Handle successful checkout session - create enrollment
@@ -156,6 +168,13 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
 }
 
 export async function POST(request: NextRequest) {
+  // Step 1: API Key Authentication (prevents unauthorized webhook requests)
+  const authError = await requireWebhookAuth(request);
+  if (authError) {
+    return authError; // Returns 401 Unauthorized
+  }
+
+  // Step 2: Stripe Signature Verification (prevents webhook spoofing)
   const payload = await request.text();
   const signature = request.headers.get('stripe-signature') as string;
 

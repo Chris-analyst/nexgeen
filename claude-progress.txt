@@ -22622,3 +22622,25 @@ OVERALL PROGRESS: 163/389 features passing (41.9%)
 ================================================================================
 NEXT SESSION: Continue with next feature in queue
 ================================================================================
+[Testing] Feature #11 Regression Test Complete - Mon Jan 26 08:15:00 CST 2026
+Feature #11: ✅ PASSING - User registration verified (after fixing missing migration)
+
+REGRESSION DETECTED AND FIXED:
+- Issue: column 'totp_secret' does not exist in database
+- Cause: Migration 0005_add_2fa_fields.sql not executed
+- Fix: Ran 'npx drizzle-kit migrate' to apply migration
+- Cleared Next.js cache (.next/) and restarted server
+
+VERIFICATION RESULTS:
+✅ Step 1: Navigate to registration page - PASS
+✅ Step 2: Enter valid email and password (8+ chars) - PASS
+✅ Step 3: Submit registration form - PASS
+✅ Step 4: Verify JWT token issued - PASS
+✅ Step 5: Verify redirect to dashboard - PASS
+✅ Step 6: Verify user record created in database - PASS
+
+Created files:
+- FEATURE_11_REGRESSION_TEST_2026-01-26.md - Detailed test report
+- FEATURE_11_REGRESSION_TEST_2026-01-26.png - Screenshot
+- verify-feature-11-registration.ts - Database verification script
+
