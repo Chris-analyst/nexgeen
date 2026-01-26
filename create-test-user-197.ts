@@ -1,6 +1,6 @@
 import { db } from './lib/db/drizzle';
 import { users } from './lib/db/schema';
-import { bcrypt } from './lib/db/auth';
+import { hashPassword } from './lib/auth/session';
 import { eq } from 'drizzle-orm';
 
 async function createTestUser197() {
@@ -23,14 +23,14 @@ async function createTestUser197() {
     }
 
     // Hash password
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await hashPassword(password);
 
     // Create user
     const [newUser] = await db
       .insert(users)
       .values({
         email,
-        password: hashedPassword,
+        passwordHash: hashedPassword,
         name,
       })
       .returning();
