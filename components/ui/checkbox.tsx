@@ -23,7 +23,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           <div
             className={cn(
               // Base styles
-              "h-5 w-5 rounded border-2 transition-all duration-200 ease-out",
+              "h-5 w-5 rounded border-2 transition-all duration-200 ease-in-out",
               "flex items-center justify-center",
               // Unchecked state
               "border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800",
@@ -40,7 +40,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           >
             <Check
               className={cn(
-                "h-3.5 w-3.5 text-white transition-all duration-200 ease-out",
+                "h-3.5 w-3.5 text-white transition-all duration-200 ease-in-out",
                 "opacity-0 scale-0 peer-checked:opacity-100 peer-checked:scale-100"
               )}
               strokeWidth={3}
@@ -52,7 +52,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             htmlFor={id}
             className={cn(
               "text-sm text-gray-700 dark:text-gray-300 cursor-pointer select-none",
-              "transition-colors duration-150",
+              "transition-colors duration-200 ease-in-out",
               "hover:text-[#00E5FF]",
               "peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
             )}

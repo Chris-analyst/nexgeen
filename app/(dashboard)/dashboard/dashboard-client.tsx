@@ -104,7 +104,7 @@ export function DashboardContent({
             <div className="flex space-x-4 border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => setActiveTab('programs')}
-                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ${
                   activeTab === 'programs'
                     ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
@@ -114,7 +114,7 @@ export function DashboardContent({
               </button>
               <button
                 onClick={() => setActiveTab('certificates')}
-                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ${
                   activeTab === 'certificates'
                     ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
@@ -191,14 +191,14 @@ export function DashboardContent({
                         {cohort && (
                           <Link
                             href={`/cohort/${cohort.id}`}
-                            className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                            className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
                           >
                             View Cohort
                           </Link>
                         )}
                         <Link
                           href={`/programs/${program.id}`}
-                          className="block w-full text-center bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                          className="block w-full text-center bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
                         >
                           {enrollment.progressPercentage > 0 ? 'Continue Learning' : 'Start Learning'}
                         </Link>

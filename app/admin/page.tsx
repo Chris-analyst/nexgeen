@@ -164,31 +164,31 @@ export default async function AdminDashboardPage() {
             <CardContent className="space-y-2">
               <Link
                 href="/admin/programs"
-                className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200"
               >
                 Manage Programs
               </Link>
               <Link
                 href="/admin/enrollments"
-                className="block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200"
               >
                 Manage Enrollments
               </Link>
               <Link
                 href="/admin/consultations"
-                className="block w-full text-center bg-[#00E5FF] hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-[#00E5FF] hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200"
               >
                 Manage Consultations
               </Link>
               <Link
                 href="/admin/orders"
-                className="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200"
               >
                 Manage Orders
               </Link>
               <Link
                 href="/admin/analytics"
-                className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+                className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200"
               >
                 View Analytics
               </Link>
@@ -200,7 +200,7 @@ export default async function AdminDashboardPage() {
         <div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition-colors"
+            className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
           >
             ← Back to Dashboard
           </Link>

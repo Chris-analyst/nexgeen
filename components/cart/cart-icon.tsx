@@ -11,7 +11,7 @@ export function CartIcon() {
   return (
     <Link
       href="/cart"
-      className="relative p-2 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors"
+      className="relative p-2 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
       aria-label={`Shopping cart${itemCount > 0 ? ` with ${itemCount} item${itemCount !== 1 ? 's' : ''}` : ''}`}
     >
       <svg

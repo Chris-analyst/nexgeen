@@ -171,7 +171,7 @@ export function ImportProgramsDialog({
               </div>
               <button
                 onClick={handleClose}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
                 disabled={importing}
               >
                 <X className="w-6 h-6" />
@@ -193,7 +193,7 @@ export function ImportProgramsDialog({
           {step === 'upload' && (
             <div className="space-y-6">
               {/* File Upload Area */}
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-gray-400 transition-colors">
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-gray-400 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out">
                 <input
                   ref={fileInputRef}
                   type="file"

@@ -97,7 +97,7 @@ export default function CurriculumAccordion({ programId, courses }: CurriculumAc
             {/* Course Header (Accordion Trigger) */}
             <button
               onClick={() => toggleCourse(course.id)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150"
+              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
               aria-expanded={isExpanded}
             >
               <div className="flex-1">
@@ -135,7 +135,7 @@ export default function CurriculumAccordion({ programId, courses }: CurriculumAc
                   {course.lessons.map((lesson) => (
                     <div
                       key={lesson.id}
-                      className="flex items-center justify-between py-2 px-3 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150"
+                      className="flex items-center justify-between py-2 px-3 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" />

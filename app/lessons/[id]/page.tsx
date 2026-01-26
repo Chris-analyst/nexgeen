@@ -96,7 +96,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
           )}
 
           {/* Lesson Content */}
-          <div className="prose max-w-none">
+          <div className="prose max-w-prose">
             <div className="whitespace-pre-wrap">{lesson.content}</div>
           </div>
 
@@ -129,7 +129,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </p>
             <a
               href={`/sign-in?returnTo=%2Flessons%2F${lessonId}`}
-              className="inline-block bg-yellow-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-700 transition-colors"
+              className="inline-block bg-yellow-600 text-white px-6 py-2 rounded-lg hover:bg-yellow-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out"
             >
               Sign In
             </a>

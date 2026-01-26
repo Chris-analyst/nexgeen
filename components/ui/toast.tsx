@@ -70,7 +70,7 @@ export function Toast({ message, variant = 'success', duration = 5000, onClose }
             setIsVisible(false);
             setTimeout(onClose, 300);
           }}
-          className="flex-shrink-0 inline-flex text-gray-400 hover:text-gray-500 focus:outline-none transition-colors duration-200"
+          className="flex-shrink-0 inline-flex text-gray-400 hover:text-gray-500 focus:outline-none transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
           aria-label="Close notification"
         >
           <X className="h-4 w-4" />

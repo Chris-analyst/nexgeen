@@ -165,7 +165,7 @@ export default async function CandidateProfilePage({ params }: PageProps) {
         {candidate.about && (
           <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">About</h2>
-            <p className="text-sm text-gray-600 leading-relaxed">{candidate.about}</p>
+            <p className="text-sm text-gray-600 leading-relaxed max-w-3xl">{candidate.about}</p>
           </div>
         )}
 
@@ -273,10 +273,10 @@ export default async function CandidateProfilePage({ params }: PageProps) {
         {/* Actions */}
         <div className="bg-white rounded-lg shadow-sm p-6">
           <div className="flex gap-4">
-            <button className="flex-1 px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium">
+            <button className="flex-1 px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium">
               Contact Candidate
             </button>
-            <button className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium">
+            <button className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium">
               Save to Favorites
             </button>
           </div>

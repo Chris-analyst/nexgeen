@@ -126,14 +126,14 @@ export default function ProgramDetailsPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="/programs"
-                className="px-6 py-3 bg-[#001A33] text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                className="px-6 py-3 bg-[#001A33] text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 ease-in-out font-medium"
               >
                 Browse All Programs
               </a>
 
               <a
                 href="/"
-                className="px-6 py-3 border border-gray-300 text-gray-700 dark:text-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
+                className="px-6 py-3 border border-gray-300 text-gray-700 dark:text-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 ease-in-out font-medium"
               >
                 Go to Homepage
               </a>
@@ -180,7 +180,7 @@ export default function ProgramDetailsPage() {
               <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 {program.title}
               </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
+              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 max-w-3xl">
                 {program.description}
               </p>
 

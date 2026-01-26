@@ -118,7 +118,7 @@ export default async function CohortsListPage() {
         <div className="mt-8">
           <Link
             href="/admin"
-            className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition-colors"
+            className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
           >
             ← Back to Admin Dashboard
           </Link>

@@ -102,14 +102,14 @@ export function EmptyState({
             <a
               href={action.href}
               onClick={action.onClick}
-              className="inline-flex items-center px-6 py-3 bg-[#001A33] hover:bg-blue-700 text-white font-medium rounded-md transition-colors duration-200 min-h-[44px]"
+              className="inline-flex items-center px-6 py-3 bg-[#001A33] hover:bg-blue-700 text-white font-medium rounded-md transition-colors duration-200 ease-in-out min-h-[44px]"
             >
               {action.label}
             </a>
           ) : (
             <button
               onClick={action.onClick}
-              className="inline-flex items-center px-6 py-3 bg-[#001A33] hover:bg-blue-700 text-white font-medium rounded-md transition-colors duration-200 min-h-[44px]"
+              className="inline-flex items-center px-6 py-3 bg-[#001A33] hover:bg-blue-700 text-white font-medium rounded-md transition-colors duration-200 ease-in-out min-h-[44px]"
             >
               {action.label}
             </button>

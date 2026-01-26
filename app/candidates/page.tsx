@@ -475,7 +475,7 @@ function CandidatesPageContent() {
               <button
                 onClick={exportToCSV}
                 disabled={exporting}
-                className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+                className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
               >
                 {exporting ? (
                   <>
@@ -584,7 +584,7 @@ function CandidatesPageContent() {
                   console.error('Error clearing filters from localStorage:', error);
                 }
               }}
-              className="px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium inline-flex items-center min-h-[44px]"
+              className="px-6 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium inline-flex items-center min-h-[44px]"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -707,7 +707,7 @@ function CandidatesPageContent() {
                     triggerRef.current = e.currentTarget;
                     setSelectedCandidate(candidate);
                   }}
-                  className="w-full mt-2 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium min-h-[44px] flex items-center justify-center"
+                  className="w-full mt-2 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out text-sm font-medium min-h-[44px] flex items-center justify-center"
                 >
                   View Profile
                 </button>
@@ -724,7 +724,7 @@ function CandidatesPageContent() {
               <button
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px] flex-shrink-0"
+                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out min-h-[44px] flex-shrink-0"
               >
                 <span className="hidden sm:inline">Previous</span>
                 <span className="sm:hidden">‹</span>
@@ -749,7 +749,7 @@ function CandidatesPageContent() {
                     <button
                       key={pageNum}
                       onClick={() => goToPage(pageNum)}
-                      className={`min-w-[44px] px-2 sm:px-3 py-3 border rounded-md text-sm font-medium transition-colors min-h-[44px] flex-shrink-0${
+                      className={`min-w-[44px] px-2 sm:px-3 py-3 border rounded-md text-sm font-medium transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out min-h-[44px] flex-shrink-0${
                         currentPage === pageNum
                           ? ' border-blue-600 bg-[#001A33] text-white'
                           : ' border-gray-300 text-gray-700 hover:bg-gray-50'
@@ -765,7 +765,7 @@ function CandidatesPageContent() {
               <button
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors min-h-[44px] flex-shrink-0"
+                className="px-2 sm:px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out min-h-[44px] flex-shrink-0"
               >
                 <span className="hidden sm:inline">Next</span>
                 <span className="sm:hidden">›</span>
@@ -809,7 +809,7 @@ function CandidatesPageContent() {
                 </h2>
                 <button
                   onClick={() => setSelectedCandidate(null)}
-                  className="text-gray-400 hover:text-gray-600 transition-colors p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
+                  className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
                   aria-label="Close modal"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -905,10 +905,10 @@ function CandidatesPageContent() {
 
                 {/* Actions */}
                 <div className="flex gap-3 mt-6 pt-6 border-t border-gray-200">
-                  <button className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors font-medium min-h-[44px]">
+                  <button className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium min-h-[44px]">
                     Contact Candidate
                   </button>
-                  <button className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors font-medium min-h-[44px]">
+                  <button className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out font-medium min-h-[44px]">
                     Save to Favorites
                   </button>
                 </div>

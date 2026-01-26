@@ -55,7 +55,7 @@ export default async function ProgramProcessingPage({ searchParams }: PageProps)
           <div className="text-center mb-8">
             <Link
               href={`/api/stripe/checkout?session_id=${sessionId}`}
-              className="inline-block bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
+              className="inline-block bg-[#001A33] hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 ease-in-out duration-200"
             >
               Check Status
             </Link>

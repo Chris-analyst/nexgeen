@@ -42,7 +42,7 @@ export function Terminal() {
           </div>
           <button
             onClick={copyToClipboard}
-            className="text-gray-400 hover:text-white transition-colors"
+            className="text-gray-400 hover:text-white transition-colors duration-200 ease-in-out duration-200 ease-in-out"
             aria-label="Copy to clipboard"
           >
             {copied ? (

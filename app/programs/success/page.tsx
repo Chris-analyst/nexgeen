@@ -77,13 +77,13 @@ export default async function ProgramSuccessPage({ searchParams }: PageProps) {
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href="/dashboard"
-              className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-3 px-6 rounded-lg text-center transition-colors duration-200"
+              className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-3 px-6 rounded-lg text-center transition-colors duration-200 ease-in-out duration-200"
             >
               Go to Dashboard
             </Link>
             <Link
               href="/programs"
-              className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg text-center transition-colors duration-200"
+              className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg text-center transition-colors duration-200 ease-in-out duration-200"
             >
               Browse More Programs
             </Link>
