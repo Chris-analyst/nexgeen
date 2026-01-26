@@ -1,0 +1,25 @@
+﻿Name,Email,Total Enrollments,Active Enrollments,Completed Enrollments,Average Progress,Enrollments,Joined Date
+Test Student 248-4,test-248-student4@example.com,1,0,1,100%,Test Program 248 (completed: 100%),1/26/2026
+Test Student 248-3,test-248-student3@example.com,1,1,0,75%,Test Program 248 (active: 75%),1/26/2026
+Test Student 248-2,test-248-student2@example.com,1,1,0,50%,Test Program 248 (active: 50%),1/26/2026
+Test Student 248-1,test-248-student1@example.com,1,1,0,25%,Test Program 248 (active: 25%),1/26/2026
+Yuki Sato,yuki.sato246@example.com,0,0,0,0%,,1/26/2026
+James Wilson,james.wilson246@example.com,0,0,0,0%,,1/26/2026
+Emma Johnson,emma.johnson246@example.com,0,0,0,0%,,1/26/2026
+李伟 (Li Wei),li.wei246@example.com,0,0,0,0%,,1/26/2026
+Ahmed Hassan,ahmed.hassan246@example.com,0,0,0,0%,,1/26/2026
+Maria García,maria.garcia246@example.com,0,0,0,0%,,1/26/2026
+Sakura Tanaka,sakura.tanaka246@example.com,0,0,0,0%,,1/26/2026
+John Smith,john.smith246@example.com,0,0,0,0%,,1/26/2026
+Test Student 2 - Feature 244,test_student_2_244@example.com,0,0,0,0%,,1/26/2026
+Test Student 1 - Feature 244,test_student_1_244@example.com,0,0,0,0%,,1/26/2026
+Test User 197,testuser197@example.com,0,0,0,0%,,1/26/2026
+Test User,test@example.com,0,0,0,0%,,1/26/2026
+Feature 236 Test User,feature_236_test@example.com,1,1,0,0%,Feature 236 Test Program (active),1/26/2026
+Browser Test User,browser231test1769415253870@nexgeen.test,0,0,0,0%,,1/26/2026
+Feature 231 Verification Student,feature-231-verify-1769403888519@nexgeen.test,1,0,1,100%,FEATURE_231_VERIFIED - Certificate Date 1769403888519 (completed: 100%),1/25/2026
+Feature 231 Test Student,feature-231-test-1769403758756@nexgeen.test,0,0,0,0%,,1/25/2026
+,regression-131-1769403698071@example.com,0,0,0,0%,,1/25/2026
+Timezone Test User,test226@example.com,1,1,0,0%,FEATURE_226_TIMEZONE_TEST (active),1/25/2026
+Regression Test User,regression-test-8@example.com,0,0,0,0%,,1/25/2026
+Dr. Alexander Maximilian Christopherson Van Der Berg III,test_long_name_1769400652063@example.com,0,0,0,0%,,1/25/2026

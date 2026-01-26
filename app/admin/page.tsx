@@ -3,7 +3,7 @@ import { users, programs, enrollments, candidateProfiles } from '@/lib/db/schema
 import { getUser } from '@/lib/db/queries';
 import { eq, and, isNull, count } from 'drizzle-orm';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, BookOpen, UserCheck, TrendingUp } from 'lucide-react';
+import { Users, BookOpen, UserCheck, TrendingUp, BarChart3 } from 'lucide-react';
 import Link from 'next/link';
 
 export default async function AdminDashboardPage() {
@@ -179,6 +179,12 @@ export default async function AdminDashboardPage() {
                 className="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
               >
                 Manage Orders
+              </Link>
+              <Link
+                href="/admin/analytics"
+                className="block w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+              >
+                View Analytics
               </Link>
             </CardContent>
           </Card>
