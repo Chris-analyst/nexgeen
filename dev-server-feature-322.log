@@ -12,13 +12,9 @@
      ✓ rdcForNavigations (enabled by `experimental.ppr`)
 
  ✓ Starting...
- ✓ Compiled middleware in 126ms
+ ✓ Compiled middleware in 136ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
- ✓ Ready in 529ms
-[Middleware] Path: /programs Has session: false
- ○ Compiling /programs ...
- ✓ Compiled /programs in 1360ms
- GET /programs 200 in 2039ms
-[Middleware] Path: / Has session: false
- ✓ Compiled / in 198ms
- GET / 200 in 304ms
+ ⨯ Unable to acquire lock at /Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/lock, is another instance of next dev running?
+   Suggestion: If you intended to restart next dev, terminate the other process, and then try again.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

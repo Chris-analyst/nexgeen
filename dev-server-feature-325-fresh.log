@@ -257,3 +257,81 @@ Timeout duration was set to 1.
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  ✓ Compiled in 108ms
  ✓ Compiled in 89ms
+ ✓ Compiled in 74ms
+ ✓ Compiled in 129ms
+ ✓ Compiled in 84ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:10:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:10:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 439ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:10:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:10:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 666ms
+ POST /sign-in 303 in 911ms
+ ✓ Compiled /api/user in 59ms
+ GET /api/user 200 in 152ms
+ ✓ Compiled in 86ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604788, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:10:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:10:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/students in 205ms
+ GET /admin/students 200 in 365ms
+ ✓ Compiled /api/admin/students in 56ms
+ ✓ Compiled in 95ms
+ GET /api/admin/students?page=1&limit=20 200 in 788ms
+ ✓ Compiled in 90ms
+ ✓ Compiled in 112ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 200ms
+ ✓ Compiled /api/admin/students/export in 61ms
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 28ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/admin/students/export? 200 in 8320ms
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 6371ms
+ GET /api/auth/check 401 in 5ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_error in 309ms
+ GET /courses 404 in 385ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604740, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:10:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:11:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/students?search=Test+User+160&page=1 404 in 22ms
+ GET /api/admin/students?page=1&limit=20&search=Test+User+160 404 in 28ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604740, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T23:10:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T23:11:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/students?search=Test+User+160&page=1 404 in 15ms
