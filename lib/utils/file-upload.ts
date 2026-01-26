@@ -3,9 +3,46 @@ import { join } from 'path';
 import { existsSync } from 'fs';
 import { scanFileForViruses } from './virus-scan';
 
-const AVATAR_DIR = join(process.cwd(), 'public', 'avatars');
+const AVATAR_DIR = join(process.cwd(), 'storage', 'avatars');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+
+// Magic numbers for image type validation
+// https://en.wikipedia.org/wiki/List_of_file_signatures
+const MAGIC_NUMBERS = {
+  // JPEG: FF D8 FF
+  jpeg: [0xFF, 0xD8, 0xFF],
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  png: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
+  // GIF: GIF8 (47 49 46 38)
+  gif: [0x47, 0x49, 0x46, 0x38],
+  // WebP: RIFF....WEBP
+  webp: [0x52, 0x49, 0x46, 0x46],
+} as const;
+
+/**
+ * Validates file type using magic numbers (prevents extension spoofing)
+ * @param buffer The file buffer to validate
+ * @param expectedType The expected file type ('jpeg', 'png', etc.)
+ * @returns true if file matches expected type, false otherwise
+ */
+function validateImageMagicNumber(buffer: Buffer, expectedType: keyof typeof MAGIC_NUMBERS): boolean {
+  const expectedMagic = MAGIC_NUMBERS[expectedType];
+
+  // Check if buffer is large enough to contain magic number
+  if (buffer.length < expectedMagic.length) {
+    return false;
+  }
+
+  // Compare first bytes with expected magic number
+  for (let i = 0; i < expectedMagic.length; i++) {
+    if (buffer[i] !== expectedMagic[i]) {
+      return false;
+    }
+  }
+
+  return true;
+}
 
 export interface UploadAvatarResult {
   success: boolean;
@@ -44,6 +81,32 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResult> {
     // Convert file to buffer for scanning
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
+
+    // Determine expected magic number from MIME type
+    let expectedType: keyof typeof MAGIC_NUMBERS | null = null;
+    if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+      expectedType = 'jpeg';
+    } else if (file.type === 'image/png') {
+      expectedType = 'png';
+    } else if (file.type === 'image/gif') {
+      expectedType = 'gif';
+    } else if (file.type === 'image/webp') {
+      expectedType = 'webp';
+    }
+
+    // SECURITY: Validate magic number (prevents extension spoofing)
+    if (expectedType && !validateImageMagicNumber(buffer, expectedType)) {
+      console.error(`🚨 SECURITY: Image file type spoofing detected: ${file.name}`);
+      console.error(`   Claimed type: ${file.type}`);
+      console.error(`   Actual magic number: ${buffer.slice(0, 8).toString('hex')}`);
+
+      return {
+        success: false,
+        error: 'Invalid image format. File content does not match the claimed format.'
+      };
+    }
+
+    console.log(`✅ Magic number validation passed for ${file.name}`);
 
     // Perform virus scan (optional - will pass if scanner not available)
     const scanResult = await scanFileForViruses(buffer, file.name);
@@ -86,8 +149,8 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResult> {
     // Write buffer to disk
     await writeFile(filepath, buffer);
 
-    // Return public URL
-    const url = `/avatars/${filename}`;
+    // Return secure API URL (not direct public path)
+    const url = `/api/files/avatars/${filename}`;
     return {
       success: true,
       url,

