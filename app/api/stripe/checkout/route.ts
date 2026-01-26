@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
       })
       .where(eq(successTokens.id, tokenRecord.id));
 
-    console.log('✅ Success token consumed:', tokenRecord.token);
+    console.log('✅ Success token consumed:', tokenRecord.token.substring(0, 16) + '...' + tokenRecord.token.substring(tokenRecord.token.length - 8));
 
     // Set session and redirect to success page
     await setSession(user);

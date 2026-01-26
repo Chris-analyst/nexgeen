@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 
@@ -17,7 +17,7 @@ interface Candidate {
   about: string | null;
 }
 
-export default function AdminCandidatesPage() {
+function AdminCandidatesPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -486,5 +486,19 @@ export default function AdminCandidatesPage() {
         )}
       </div>
     </div>
+  );
+
+export default function AdminCandidatesPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading...</p>
+        </div>
+      </div>
+    }>
+      <AdminCandidatesPageContent />
+    </Suspense>
   );
 }

@@ -148,7 +148,7 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
       expiresAt: tokenExpiry,
     });
 
-    console.log('✅ Success token created:', successToken);
+    console.log('✅ Success token created:', successToken.substring(0, 16) + '...' + successToken.substring(successToken.length - 8));
   } catch (error) {
     console.error('Error processing checkout session:', error);
     throw error;

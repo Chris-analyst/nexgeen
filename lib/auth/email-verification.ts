@@ -64,8 +64,17 @@ export function generateVerificationUrl(token: string): string {
 /**
  * Log verification email to console (development mode)
  * In production, this would send a real email
+ *
+ * SECURITY: Token is redacted in logs to prevent sensitive data exposure
  */
 export function logVerificationEmail(email: string, verificationUrl: string): void {
+  // Redact the token from the URL for logging
+  const url = new URL(verificationUrl);
+  const token = url.searchParams.get('token');
+  const redactedUrl = token
+    ? url.toString().replace(token, token.substring(0, 16) + '...' + token.substring(token.length - 8))
+    : verificationUrl;
+
   console.log('\n' + '='.repeat(70));
   console.log('📧 EMAIL VERIFICATION (Development Mode)');
   console.log('='.repeat(70));
@@ -74,7 +83,7 @@ export function logVerificationEmail(email: string, verificationUrl: string): vo
   console.log('\n' + '-'.repeat(70));
   console.log(`Thank you for registering with NexGeen!`);
   console.log(`\nPlease verify your email address by clicking the link below:`);
-  console.log(`\n${verificationUrl}`);
+  console.log(`\n${redactedUrl}`);
   console.log(`\nThis link will expire in 24 hours.`);
   console.log('\nIf you did not create an account, please ignore this email.');
   console.log('='.repeat(70) + '\n');

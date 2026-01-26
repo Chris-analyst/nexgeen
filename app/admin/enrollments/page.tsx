@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 
 interface Enrollment {
@@ -19,7 +19,7 @@ interface Enrollment {
   cohortName: string | null;
 }
 
-export default function AdminEnrollmentsPage() {
+function AdminEnrollmentsPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -389,5 +389,19 @@ export default function AdminEnrollmentsPage() {
         )}
       </div>
     </div>
+  );
+
+export default function AdminEnrollmentsPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading...</p>
+        </div>
+      </div>
+    }>
+      <AdminEnrollmentsPageContent />
+    </Suspense>
   );
 }

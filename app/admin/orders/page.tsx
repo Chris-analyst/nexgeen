@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, DollarSign, User, ShoppingBag, ArrowLeft, CheckCircle, XCircle, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { OrderFilters } from './order-filters';
 
 // Helper function to get status badge color
@@ -209,7 +210,9 @@ export default async function AdminOrdersPage({ searchParams }: SearchParams) {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <OrderFilters currentStartDate={startDate} currentEndDate={endDate} currentPreset={preset} />
+            <Suspense fallback={<div className="text-gray-500">Loading filters...</div>}>
+              <OrderFilters currentStartDate={startDate} currentEndDate={endDate} currentPreset={preset} />
+            </Suspense>
           </CardContent>
         </Card>
 
