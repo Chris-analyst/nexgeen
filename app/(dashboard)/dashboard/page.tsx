@@ -9,11 +9,12 @@ import { DashboardContent } from './dashboard-client';
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ registration?: string }>;
+  searchParams: Promise<{ registration?: string; profile?: string }>;
 }) {
   const user = await getUser();
   const params = await searchParams;
   const showRegistrationSuccess = params.registration === 'success';
+  const showProfileUpdated = params.profile === 'updated';
 
   if (!user) {
     return (
@@ -39,6 +40,7 @@ export default async function DashboardPage({
       user={user}
       userEnrollments={userEnrollments}
       showRegistrationSuccess={showRegistrationSuccess}
+      showProfileUpdated={showProfileUpdated}
     />
   );
 }

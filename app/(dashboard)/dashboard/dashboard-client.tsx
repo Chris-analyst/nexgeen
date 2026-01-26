@@ -10,22 +10,32 @@ interface DashboardContentProps {
   user: User;
   userEnrollments: Array<{ enrollment: Enrollment; program: Program }>;
   showRegistrationSuccess?: boolean;
+  showProfileUpdated?: boolean;
 }
 
 export function DashboardContent({
   user,
   userEnrollments,
   showRegistrationSuccess,
+  showProfileUpdated,
 }: DashboardContentProps) {
   const { showToast, ToastContainer } = useToast();
-  const hasShownToast = useRef(false);
+  const hasShownRegistrationToast = useRef(false);
+  const hasShownProfileToast = useRef(false);
 
   useEffect(() => {
-    if (showRegistrationSuccess && !hasShownToast.current) {
+    if (showRegistrationSuccess && !hasShownRegistrationToast.current) {
       showToast('Welcome to NexGeen! Your account has been created successfully.');
-      hasShownToast.current = true;
+      hasShownRegistrationToast.current = true;
     }
   }, [showRegistrationSuccess, showToast]);
+
+  useEffect(() => {
+    if (showProfileUpdated && !hasShownProfileToast.current) {
+      showToast('Profile updated successfully!');
+      hasShownProfileToast.current = true;
+    }
+  }, [showProfileUpdated, showToast]);
 
   return (
     <>

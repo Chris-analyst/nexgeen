@@ -148,7 +148,7 @@ export default function EditProfilePage() {
       });
 
       if (response.ok) {
-        router.push('/dashboard');
+        router.push('/dashboard?profile=updated');
       } else {
         const errorData = await response.json();
         setError(errorData.error || 'Failed to save profile');

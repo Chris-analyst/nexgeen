@@ -14,6 +14,8 @@ async function checkPhone195() {
 
   if (user?.candidateProfile) {
     console.log('✅ Phone number:', user.candidateProfile.phone || 'NOT SET');
+    console.log('✅ Location:', user.candidateProfile.location || 'NOT SET');
+    console.log('✅ Profile ID:', user.candidateProfile.id);
   } else {
     console.log('⚠️  Profile not found');
   }
