@@ -4,8 +4,8 @@
  * Creates test data for verifying concurrent file upload handling.
  */
 
-import { db } from './lib/db/drizzle';
-import { users, candidateProfiles } from './lib/db/schema';
+import { db } from '../lib/db/drizzle';
+import { users, candidateProfiles } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { hash } from 'bcryptjs';
 

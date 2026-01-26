@@ -3323,3 +3323,123 @@ To help make Turbopack better, report this error by clicking here: https://githu
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /login Has session: false
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /var/folders/rx/4x06_qkx7y1_szr0049_bdtw0000gn/T/next-panic-211dfa1f9d2fa34a4506bbdd5d3a800d.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Failed%20to%20write%20app%20endpoint%20%2F_not-found%2Fpage&body=Turbopack%20version%3A%20%60v15.6.0-canary.57-6-g460e0f674%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Failed%20to%20write%20app%20endpoint%20%2F_not-found%2Fpage%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+ ⨯ Error [TurbopackInternalError]: Failed to write app endpoint /_not-found/page
+
+Caused by:
+- [project]/app/globals.css [app-client] (css)
+- failed to receive message
+- reading packet length
+- unexpected end of file
+
+Debug info:
+- Execution of get_written_endpoint_with_issues_operation failed
+- Execution of endpoint_write_to_disk failed
+- Execution of <AppEndpoint as Endpoint>::output failed
+- Failed to write app endpoint /_not-found/page
+- Execution of AppEndpoint::output failed
+- Execution of AppProject::app_module_graphs failed
+- Execution of *<AppEndpoint as Endpoint>::additional_entries failed
+- Execution of *ModuleGraph::from_graphs failed
+- Execution of SingleModuleGraph::new_with_entries_visited_intern failed
+- [project]/app/globals.css [app-client] (css)
+- Execution of primary_chunkable_referenced_modules failed
+- Execution of <CssModuleAsset as Module>::references failed
+- Execution of parse_css failed
+- Execution of <PostCssTransformedAsset as Asset>::content failed
+- Execution of PostCssTransformedAsset::process failed
+- failed to receive message
+- reading packet length
+- unexpected end of file
+    at <unknown> (TurbopackInternalError: Failed to write app endpoint /_not-found/page) {
+  location: undefined
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /var/folders/rx/4x06_qkx7y1_szr0049_bdtw0000gn/T/next-panic-211dfa1f9d2fa34a4506bbdd5d3a800d.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Failed%20to%20write%20app%20endpoint%20%2Fcourses%2Fpage&body=Turbopack%20version%3A%20%60v15.6.0-canary.57-6-g460e0f674%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Failed%20to%20write%20app%20endpoint%20%2Fcourses%2Fpage%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error [TurbopackInternalError]: Failed to write app endpoint /courses/page
+
+Caused by:
+- [project]/app/globals.css [app-client] (css)
+- failed to receive message
+- reading packet length
+- unexpected end of file
+
+Debug info:
+- Execution of get_written_endpoint_with_issues_operation failed
+- Execution of endpoint_write_to_disk failed
+- Execution of <AppEndpoint as Endpoint>::output failed
+- Failed to write app endpoint /courses/page
+- Execution of AppEndpoint::output failed
+- Execution of AppProject::app_module_graphs failed
+- Execution of *<AppEndpoint as Endpoint>::additional_entries failed
+- Execution of *ModuleGraph::from_graphs failed
+- Execution of SingleModuleGraph::new_with_entries_visited_intern failed
+- [project]/app/globals.css [app-client] (css)
+- Execution of primary_chunkable_referenced_modules failed
+- Execution of <CssModuleAsset as Module>::references failed
+- Execution of parse_css failed
+- Execution of <PostCssTransformedAsset as Asset>::content failed
+- Execution of PostCssTransformedAsset::process failed
+- failed to receive message
+- reading packet length
+- unexpected end of file
+    at <unknown> (TurbopackInternalError: Failed to write app endpoint /courses/page) {
+  location: undefined
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}

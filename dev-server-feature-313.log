@@ -31,3 +31,15 @@
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled /api/courses in 111ms
  GET /api/courses 200 in 900ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /login Has session: false
+ ✓ Compiled /_not-found/page in 272ms
+ GET /login 404 in 419ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 169ms
+ GET / 200 in 301ms
+ ✓ Compiled /api/files/[...path] in 24ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+📄 File served: resume-1769453831472-be986fe8fe99b4a8602b845ce9b70ead.pdf (435 bytes)
+ GET /api/files/resumes/resume-1769453831472-be986fe8fe99b4a8602b845ce9b70ead.pdf 200 in 452ms

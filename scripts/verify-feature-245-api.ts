@@ -8,12 +8,12 @@
  * 3. Database consistency is maintained
  */
 
-import { db } from './lib/db/drizzle';
-import { users, candidateProfiles } from './lib/db/schema';
+import { db } from '../lib/db/drizzle';
+import { users, candidateProfiles } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { readdir, unlink, readFile } from 'fs/promises';
 import { join } from 'path';
-import { uploadResume, deleteResume } from './lib/utils/resume-upload';
+import { uploadResume, deleteResume } from '../lib/utils/resume-upload';
 
 async function testConcurrentUploads() {
   console.log('='.repeat(80));

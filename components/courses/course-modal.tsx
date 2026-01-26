@@ -18,6 +18,8 @@ interface Course {
   title: string;
   description: string;
   durationMinutes: number;
+  level: string;
+  category: string;
   programTitle: string;
   programDescription: string;
   programThumbnailUrl: string | null;
@@ -117,6 +119,31 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               <h2 className="text-2xl font-bold text-gray-900 mb-2">
                 {course.title}
               </h2>
+
+              {/* Feature #314: Course Badges */}
+              <div className="flex items-center gap-2 mb-2">
+                {/* Level Badge */}
+                <span
+                  className={`text-xs font-medium px-2.5 py-1 rounded-full ${
+                    course.level === 'beginner'
+                      ? 'bg-green-100 text-green-700'
+                      : course.level === 'intermediate'
+                      ? 'bg-yellow-100 text-yellow-700'
+                      : 'bg-red-100 text-red-700'
+                  }`}
+                >
+                  {course.level.charAt(0).toUpperCase() + course.level.slice(1)}
+                </span>
+
+                {/* Category Badge */}
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">
+                  {course.category
+                    .split('_')
+                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(' ')}
+                </span>
+              </div>
+
               <p className="text-sm text-gray-500">
                 Part of: {course.programTitle}
               </p>
