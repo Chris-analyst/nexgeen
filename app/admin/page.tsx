@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
         {/* Statistics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {/* Total Users */}
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-medium text-gray-600">
@@ -91,7 +91,7 @@ export default async function AdminDashboardPage() {
           </Card>
 
           {/* Total Students */}
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-medium text-gray-600">
@@ -107,7 +107,7 @@ export default async function AdminDashboardPage() {
           </Card>
 
           {/* Total Programs */}
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-medium text-gray-600">
@@ -123,7 +123,7 @@ export default async function AdminDashboardPage() {
           </Card>
 
           {/* Total Enrollments */}
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-medium text-gray-600">
@@ -142,7 +142,7 @@ export default async function AdminDashboardPage() {
         {/* Additional Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           {/* Candidates */}
-          <Card className="hover:shadow-lg transition-shadow duration-200">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium text-gray-600">
                 Candidate Profiles

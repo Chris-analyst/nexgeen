@@ -609,3 +609,73 @@ If you did not create an account, please ignore this email.
 [Middleware] Token does not need refresh
  ✓ Compiled /admin/programs/new in 102ms
  GET /admin/programs/new 200 in 219ms
+ ✓ Compiled in 93ms
+[API] Program created: 6b9d076d-fea6-4e50-9f36-14b38009d635
+ POST /api/programs 201 in 152ms
+[Middleware] Path: /admin/programs/6b9d076d-fea6-4e50-9f36-14b38009d635/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604769, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:21:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:22:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/[id]/edit in 48ms
+ GET /admin/programs/6b9d076d-fea6-4e50-9f36-14b38009d635/edit 200 in 135ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/6b9d076d-fea6-4e50-9f36-14b38009d635 200 in 148ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604759, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:21:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:22:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 121ms
+ GET /api/programs 200 in 77ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 34ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ DELETE /api/programs/6b9d076d-fea6-4e50-9f36-14b38009d635 200 in 234ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604723, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:21:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:22:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled in 68ms
+ GET /admin/programs 200 in 523ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 723ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604659, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T14:21:29.000Z
+[shouldRefreshSession] Current time: 2026-01-26T14:23:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 604ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 245ms
+ GET /api/candidates?page=1&limit=9 200 in 126ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 19ms
+ ✓ Compiled in 70ms

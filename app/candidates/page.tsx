@@ -608,7 +608,7 @@ function CandidatesPageContent() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer"
+                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow duration-200 cursor-pointer"
                 onClick={() => {
                   // Store reference via the first View Profile button we find
                   const viewButton = document.activeElement as HTMLElement;

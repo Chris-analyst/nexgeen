@@ -81,7 +81,7 @@ export default async function CohortsListPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cohortsList.map((cohort) => (
-              <Card key={cohort.id} className="hover:shadow-lg transition-shadow">
+              <Card key={cohort.id} className="hover:shadow-md transition-shadow">
                 <CardHeader>
                   <CardTitle className="text-lg">{cohort.name}</CardTitle>
                   <p className="text-sm text-gray-600">{cohort.programTitle}</p>
