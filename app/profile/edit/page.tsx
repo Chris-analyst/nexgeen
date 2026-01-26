@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
+import { ProgressBar } from '@/components/ui/progress-bar';
 
 interface CandidateProfile {
   id?: string;
@@ -18,6 +19,7 @@ interface CandidateProfile {
   portfolioUrl?: string;
   githubUrl?: string;
   linkedinUrl?: string;
+  resumeUrl?: string;
   isStudent: boolean;
   isGraduate: boolean;
 }
@@ -26,6 +28,10 @@ export default function EditProfilePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadMessage, setUploadMessage] = useState('');
+  const [resumeUrl, setResumeUrl] = useState('');
 
   // Form state with sensible defaults
   const [phone, setPhone] = useState('');
@@ -65,6 +71,7 @@ export default function EditProfilePage() {
             setPortfolioUrl(data.portfolioUrl || '');
             setGithubUrl(data.githubUrl || '');
             setLinkedinUrl(data.linkedinUrl || '');
+            setResumeUrl(data.resumeUrl || '');
             setIsStudent(data.isStudent || false);
             setIsGraduate(data.isGraduate || false);
           }
@@ -92,6 +99,7 @@ export default function EditProfilePage() {
       setPortfolioUrl(originalProfile.portfolioUrl || '');
       setGithubUrl(originalProfile.githubUrl || '');
       setLinkedinUrl(originalProfile.linkedinUrl || '');
+      setResumeUrl(originalProfile.resumeUrl || '');
       setIsStudent(originalProfile.isStudent || false);
       setIsGraduate(originalProfile.isGraduate || false);
       setSkillInput('');
@@ -106,6 +114,7 @@ export default function EditProfilePage() {
       setPortfolioUrl('');
       setGithubUrl('');
       setLinkedinUrl('');
+      setResumeUrl('');
       setIsStudent(false);
       setIsGraduate(false);
       setSkillInput('');
@@ -121,6 +130,74 @@ export default function EditProfilePage() {
 
   const removeSkill = (skillToRemove: string) => {
     setSkills(skills.filter(s => s !== skillToRemove));
+  };
+
+  const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    if (file.type !== 'application/pdf') {
+      setError('Only PDF files are allowed');
+      return;
+    }
+
+    // Validate file size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setError('File size must be less than 5MB');
+      return;
+    }
+
+    setUploading(true);
+    setUploadProgress(0);
+    setUploadMessage('Uploading...');
+    setError('');
+
+    try {
+      // Simulate progress for the upload (since we can't track real progress with fetch)
+      const progressInterval = setInterval(() => {
+        setUploadProgress(prev => {
+          if (prev >= 90) {
+            clearInterval(progressInterval);
+            return 90;
+          }
+          return prev + 10;
+        });
+      }, 100);
+
+      const formData = new FormData();
+      formData.append('resume', file);
+
+      const response = await fetch('/api/resume-upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      clearInterval(progressInterval);
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to upload resume');
+      }
+
+      const data = await response.json();
+      setResumeUrl(data.url);
+      setUploadProgress(100);
+      setUploadMessage('Upload complete!');
+
+      // Clear success message after 3 seconds
+      setTimeout(() => {
+        setUploadMessage('');
+        setUploadProgress(0);
+      }, 3000);
+    } catch (error) {
+      console.error('Failed to upload resume:', error);
+      setError(error instanceof Error ? error.message : 'Failed to upload resume');
+      setUploadProgress(0);
+      setUploadMessage('');
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -142,6 +219,7 @@ export default function EditProfilePage() {
           portfolioUrl: portfolioUrl || null,
           githubUrl: githubUrl || null,
           linkedinUrl: linkedinUrl || null,
+          resumeUrl: resumeUrl || null,
           isStudent,
           isGraduate,
         })
@@ -357,6 +435,41 @@ export default function EditProfilePage() {
                       </button>
                     </span>
                   ))}
+                </div>
+              )}
+            </div>
+
+            {/* Resume Upload */}
+            <div>
+              <label htmlFor="resume" className="block text-sm font-medium text-gray-700 mb-2">
+                Resume (PDF, max 5MB)
+              </label>
+              <Input
+                id="resume"
+                type="file"
+                accept="application/pdf"
+                onChange={handleResumeUpload}
+                disabled={uploading}
+                className="w-full"
+              />
+              {resumeUrl && (
+                <div className="mt-2 flex items-center gap-2">
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-blue-600 hover:text-blue-800"
+                  >
+                    View current resume
+                  </a>
+                </div>
+              )}
+              {uploading && (
+                <div className="mt-3">
+                  <ProgressBar
+                    progress={uploadProgress}
+                    message={uploadMessage}
+                  />
                 </div>
               )}
             </div>

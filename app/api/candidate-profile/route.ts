@@ -95,6 +95,7 @@ export async function POST(request: NextRequest) {
           portfolioUrl: body.portfolioUrl !== undefined ? body.portfolioUrl : existingProfile.portfolioUrl,
           githubUrl: body.githubUrl !== undefined ? body.githubUrl : existingProfile.githubUrl,
           linkedinUrl: body.linkedinUrl !== undefined ? body.linkedinUrl : existingProfile.linkedinUrl,
+          resumeUrl: body.resumeUrl !== undefined ? body.resumeUrl : existingProfile.resumeUrl,
           isStudent: body.isStudent !== undefined ? body.isStudent : existingProfile.isStudent,
           isGraduate: body.isGraduate !== undefined ? body.isGraduate : existingProfile.isGraduate,
           updatedAt: new Date(),
@@ -122,6 +123,7 @@ export async function POST(request: NextRequest) {
           portfolioUrl: body.portfolioUrl || null,
           githubUrl: body.githubUrl || null,
           linkedinUrl: body.linkedinUrl || null,
+          resumeUrl: body.resumeUrl || null,
           isStudent: body.isStudent || false,
           isGraduate: body.isGraduate || false,
         })
