@@ -84,3 +84,34 @@
 [Middleware] Path: /test-thumbnail.jpg Has session: false
  GET /test-thumbnail.jpg 404 in 98ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 70ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 92ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled /api/courses/[id] in 287ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:49:18.310Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:49:19.000Z
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 1901ms
+ ✓ Compiled /api/saved-courses in 226ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-26T23:49:20.145Z
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 244ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-26T23:49:20.644Z
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 1319ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 423ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 60ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 111ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 65ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
