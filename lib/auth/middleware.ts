@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 export type ActionState = {
   error?: string;
   success?: string;
+  fieldErrors?: Record<string, string>; // Field-specific errors
   [key: string]: any; // This allows for additional properties
 };
 
@@ -22,9 +23,20 @@ export function validatedAction<S extends z.ZodType<any, any>, T>(
     const formDataObj = Object.fromEntries(formData);
     const result = schema.safeParse(formDataObj);
     if (!result.success) {
-      // Preserve form data on validation error so fields don't clear
+      // Collect field-specific errors
+      const fieldErrors: Record<string, string> = {};
+      result.error.errors.forEach((err) => {
+        if (err.path.length > 0) {
+          // path is like ['email'] or ['password']
+          const fieldName = err.path[0] as string;
+          fieldErrors[fieldName] = err.message;
+        }
+      });
+
+      // Also return the first error for backward compatibility
       return {
         error: result.error.errors[0].message,
+        fieldErrors,
         ...formDataObj
       };
     }
@@ -52,9 +64,20 @@ export function validatedActionWithUser<S extends z.ZodType<any, any>, T>(
     const formDataObj = Object.fromEntries(formData);
     const result = schema.safeParse(formDataObj);
     if (!result.success) {
-      // Preserve form data on validation error so fields don't clear
+      // Collect field-specific errors
+      const fieldErrors: Record<string, string> = {};
+      result.error.errors.forEach((err) => {
+        if (err.path.length > 0) {
+          // path is like ['email'] or ['password']
+          const fieldName = err.path[0] as string;
+          fieldErrors[fieldName] = err.message;
+        }
+      });
+
+      // Also return the first error for backward compatibility
       return {
         error: result.error.errors[0].message,
+        fieldErrors,
         ...formDataObj
       };
     }

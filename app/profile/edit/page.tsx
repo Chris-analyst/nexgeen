@@ -15,6 +15,9 @@ interface CandidateProfile {
   availabilityStatus: 'available' | 'not_available' | 'employed';
   about?: string;
   skills: string[];
+  portfolioUrl?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
   isStudent: boolean;
   isGraduate: boolean;
 }
@@ -32,8 +35,12 @@ export default function EditProfilePage() {
   const [about, setAbout] = useState('');
   const [skills, setSkills] = useState<string[]>([]); // Default: Empty array
   const [skillInput, setSkillInput] = useState('');
+  const [portfolioUrl, setPortfolioUrl] = useState('');
+  const [githubUrl, setGithubUrl] = useState('');
+  const [linkedinUrl, setLinkedinUrl] = useState('');
   const [isStudent, setIsStudent] = useState(false);
   const [isGraduate, setIsGraduate] = useState(false);
+  const [error, setError] = useState('');
 
   // Store original profile data for reset functionality
   const [originalProfile, setOriginalProfile] = useState<CandidateProfile | null>(null);
@@ -55,6 +62,9 @@ export default function EditProfilePage() {
             setAvailabilityStatus(data.availabilityStatus || 'available');
             setAbout(data.about || '');
             setSkills(data.skills || []);
+            setPortfolioUrl(data.portfolioUrl || '');
+            setGithubUrl(data.githubUrl || '');
+            setLinkedinUrl(data.linkedinUrl || '');
             setIsStudent(data.isStudent || false);
             setIsGraduate(data.isGraduate || false);
           }
@@ -79,6 +89,9 @@ export default function EditProfilePage() {
       setAvailabilityStatus(originalProfile.availabilityStatus || 'available');
       setAbout(originalProfile.about || '');
       setSkills(originalProfile.skills || []);
+      setPortfolioUrl(originalProfile.portfolioUrl || '');
+      setGithubUrl(originalProfile.githubUrl || '');
+      setLinkedinUrl(originalProfile.linkedinUrl || '');
       setIsStudent(originalProfile.isStudent || false);
       setIsGraduate(originalProfile.isGraduate || false);
       setSkillInput('');
@@ -90,6 +103,9 @@ export default function EditProfilePage() {
       setAvailabilityStatus('available');
       setAbout('');
       setSkills([]);
+      setPortfolioUrl('');
+      setGithubUrl('');
+      setLinkedinUrl('');
       setIsStudent(false);
       setIsGraduate(false);
       setSkillInput('');
@@ -110,6 +126,7 @@ export default function EditProfilePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setError('');
 
     try {
       const response = await fetch('/api/candidate-profile', {
@@ -122,6 +139,9 @@ export default function EditProfilePage() {
           availabilityStatus,
           about: about || null,
           skills,
+          portfolioUrl: portfolioUrl || null,
+          githubUrl: githubUrl || null,
+          linkedinUrl: linkedinUrl || null,
           isStudent,
           isGraduate,
         })
@@ -130,12 +150,12 @@ export default function EditProfilePage() {
       if (response.ok) {
         router.push('/dashboard');
       } else {
-        const error = await response.json();
-        alert(error.error || 'Failed to save profile');
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to save profile');
       }
     } catch (error) {
       console.error('Failed to save profile:', error);
-      alert('Failed to save profile');
+      setError('Failed to save profile');
     } finally {
       setSaving(false);
     }
@@ -163,6 +183,13 @@ export default function EditProfilePage() {
         {/* Form */}
         <Card className="p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Error message */}
+            {error && (
+              <div className="rounded-md bg-red-50 p-4">
+                <p className="text-sm font-bold text-red-800">{error}</p>
+              </div>
+            )}
+
             {/* Phone */}
             <div>
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
@@ -242,6 +269,51 @@ export default function EditProfilePage() {
                 onChange={(e) => setAbout(e.target.value)}
                 placeholder="Tell employers about yourself..."
                 rows={4}
+                className="w-full"
+              />
+            </div>
+
+            {/* Portfolio URL */}
+            <div>
+              <label htmlFor="portfolioUrl" className="block text-sm font-medium text-gray-700 mb-2">
+                Portfolio URL
+              </label>
+              <Input
+                id="portfolioUrl"
+                type="url"
+                value={portfolioUrl}
+                onChange={(e) => setPortfolioUrl(e.target.value)}
+                placeholder="https://your-portfolio.com"
+                className="w-full"
+              />
+            </div>
+
+            {/* GitHub URL */}
+            <div>
+              <label htmlFor="githubUrl" className="block text-sm font-medium text-gray-700 mb-2">
+                GitHub URL
+              </label>
+              <Input
+                id="githubUrl"
+                type="url"
+                value={githubUrl}
+                onChange={(e) => setGithubUrl(e.target.value)}
+                placeholder="https://github.com/yourusername"
+                className="w-full"
+              />
+            </div>
+
+            {/* LinkedIn URL */}
+            <div>
+              <label htmlFor="linkedinUrl" className="block text-sm font-medium text-gray-700 mb-2">
+                LinkedIn URL
+              </label>
+              <Input
+                id="linkedinUrl"
+                type="url"
+                value={linkedinUrl}
+                onChange={(e) => setLinkedinUrl(e.target.value)}
+                placeholder="https://linkedin.com/in/yourprofile"
                 className="w-full"
               />
             </div>

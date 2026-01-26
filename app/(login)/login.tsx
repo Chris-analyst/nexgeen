@@ -159,6 +159,9 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                   className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
                   placeholder="Enter your name"
                 />
+                {state.fieldErrors?.name && (
+                  <div className="mt-1 text-red-500 text-xs font-bold">{state.fieldErrors.name}</div>
+                )}
               </div>
             </div>
           )}
@@ -184,8 +187,11 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
                 placeholder="Enter your email"
               />
-              {emailError && (
-                <div className="mt-1 text-red-500 text-xs">{emailError}</div>
+              {/* Show field-specific error from server validation OR client-side validation */}
+              {(state.fieldErrors?.email || emailError) && (
+                <div className="mt-1 text-red-500 text-xs font-bold">
+                  {state.fieldErrors?.email || emailError}
+                </div>
               )}
             </div>
           </div>
@@ -212,6 +218,9 @@ export function Login({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
                 className="appearance-none rounded-full relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#00E5FF] focus:border-[#00E5FF] focus:z-10 sm:text-sm"
                 placeholder={mode === 'signup' ? 'Password (min. 8 characters)' : 'Enter your password'}
               />
+              {state.fieldErrors?.password && (
+                <div className="mt-1 text-red-500 text-xs font-bold">{state.fieldErrors.password}</div>
+              )}
             </div>
           </div>
 

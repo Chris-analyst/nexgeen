@@ -3,6 +3,10 @@ import { db } from '@/lib/db/drizzle';
 import { candidateProfiles } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import { eq } from 'drizzle-orm';
+import { z } from 'zod';
+
+// URL validation schema
+const urlSchema = z.string().url('Invalid URL format').nullable().optional();
 
 // GET - Retrieve user's candidate profile
 export async function GET(request: NextRequest) {
@@ -44,6 +48,15 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
 
+    // Validate URL fields if provided
+    const validationResult = validateUrls(body);
+    if (validationResult !== true) {
+      return NextResponse.json(
+        { error: validationResult },
+        { status: 400 }
+      );
+    }
+
     // Check if profile exists
     const existingProfile = await db.query.candidateProfiles.findFirst({
       where: eq(candidateProfiles.userId, user.id)
@@ -64,6 +77,9 @@ export async function POST(request: NextRequest) {
             : existingProfile.availabilityStatus,
           about: body.about !== undefined ? body.about : existingProfile.about,
           skills: body.skills || existingProfile.skills,
+          portfolioUrl: body.portfolioUrl !== undefined ? body.portfolioUrl : existingProfile.portfolioUrl,
+          githubUrl: body.githubUrl !== undefined ? body.githubUrl : existingProfile.githubUrl,
+          linkedinUrl: body.linkedinUrl !== undefined ? body.linkedinUrl : existingProfile.linkedinUrl,
           isStudent: body.isStudent !== undefined ? body.isStudent : existingProfile.isStudent,
           isGraduate: body.isGraduate !== undefined ? body.isGraduate : existingProfile.isGraduate,
           updatedAt: new Date(),
@@ -88,6 +104,9 @@ export async function POST(request: NextRequest) {
             : 'available', // ✅ Default
           about: body.about || null,
           skills: body.skills || [],
+          portfolioUrl: body.portfolioUrl || null,
+          githubUrl: body.githubUrl || null,
+          linkedinUrl: body.linkedinUrl || null,
           isStudent: body.isStudent || false,
           isGraduate: body.isGraduate || false,
         })
@@ -102,4 +121,29 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+// Helper function to validate URL fields
+function validateUrls(data: any): true | string {
+  const urlFields = ['portfolioUrl', 'githubUrl', 'linkedinUrl'];
+
+  for (const field of urlFields) {
+    const value = data[field];
+    if (value && value !== '') {
+      try {
+        // Zod URL validation
+        urlSchema.parse(value);
+      } catch (error) {
+        if (error instanceof z.ZodError) {
+          const urlError = error.errors.find(e => e.path.length === 0);
+          if (urlError) {
+            return urlError.message;
+          }
+        }
+        return 'Invalid URL format';
+      }
+    }
+  }
+
+  return true;
 }

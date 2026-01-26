@@ -50,7 +50,17 @@ export default function CandidatesPage() {
   const updateFilters = (key: string, value: string) => {
     // Feature #177: Trim whitespace from filter values
     // Whitespace-only searches should be treated as empty
-    const trimmedValue = value.trim();
+    let trimmedValue = value.trim();
+
+    // Feature #179: Limit search query length to prevent HTTP 431 errors
+    // URLs longer than ~2000 characters can cause issues with browsers/servers
+    // We limit individual filter values to 500 characters to prevent DOS attacks
+    const MAX_FILTER_LENGTH = 500;
+    if (trimmedValue.length > MAX_FILTER_LENGTH) {
+      // Truncate to max length and continue (graceful degradation)
+      trimmedValue = trimmedValue.substring(0, MAX_FILTER_LENGTH);
+    }
+
     const newFilters = { ...filters, [key]: trimmedValue };
     setFilters(newFilters);
 
@@ -138,6 +148,7 @@ export default function CandidatesPage() {
               <input
                 id="skills"
                 type="text"
+                maxLength={500}
                 value={filters.skills}
                 onChange={(e) => updateFilters('skills', e.target.value)}
                 placeholder="e.g., react, python"
@@ -153,6 +164,7 @@ export default function CandidatesPage() {
               <input
                 id="location"
                 type="text"
+                maxLength={500}
                 value={filters.location}
                 onChange={(e) => updateFilters('location', e.target.value)}
                 placeholder="e.g., Austin, TX"
