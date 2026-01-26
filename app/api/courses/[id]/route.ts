@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
-import { courses, programs, lessons, modules } from '@/lib/db/schema';
-import { eq, asc, isNull } from 'drizzle-orm';
+import { courses, programs, lessons, modules, enrollments } from '@/lib/db/schema';
+import { eq, asc, isNull, count } from 'drizzle-orm';
 
 // Force rebuild
 console.log('[Feature #321] courses/[id]/route.ts loaded -', new Date().toISOString());
@@ -128,6 +128,14 @@ export async function GET(
         resources: l.resources,
       }));
 
+    // Feature #335: Get enrollment count for this program (social proof)
+    const [enrollmentData] = await db
+      .select({ count: count() })
+      .from(enrollments)
+      .where(eq(enrollments.programId, course.programId));
+
+    const enrollmentCount = Number(enrollmentData?.count || 0);
+
     const responseData = {
       id: String(course.id),
       title: String(course.title),
@@ -157,6 +165,8 @@ export async function GET(
       modules: modulesWithLessons,
       // Unassigned lessons (backwards compatibility)
       lessons: unassignedLessons,
+      // Feature #335: Enrollment count (social proof)
+      enrollmentCount,
     };
 
     return NextResponse.json(responseData);

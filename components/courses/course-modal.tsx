@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -48,6 +48,8 @@ interface Course {
   // Feature #319: Modules and unassigned lessons
   modules: Module[];
   lessons: Lesson[]; // Unassigned lessons not in any module
+  // Feature #335: Enrollment count (social proof)
+  enrollmentCount: number;
 }
 
 interface CourseModalProps {
@@ -292,6 +294,18 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
 
           {/* Scrollable Content */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+            {/* Feature #334: Course Thumbnail/Preview Image */}
+            {course.programThumbnailUrl && (
+              <div className="mb-4 sm:mb-6 -mx-4 sm:-mx-6">
+                <img
+                  src={course.programThumbnailUrl}
+                  alt={`${course.title} - Course preview image`}
+                  className="w-full h-auto object-cover"
+                  style={{ maxHeight: '300px', aspectRatio: '16/9' }}
+                />
+              </div>
+            )}
+
             {/* Feature #318: Instructor Avatar (circular, 80px, with subtle border) */}
             {course.programInstructorAvatarUrl && (
               <div className="mb-4 sm:mb-6">
@@ -335,6 +349,17 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                 <BookOpen className="w-4 h-4" />
                 <span>{course.lessonCount} lessons</span>
               </div>
+
+              {/* Feature #335: Enrollment Count (Social Proof) */}
+              {course.enrollmentCount > 0 && (
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <Users className="w-4 h-4" />
+                  <span>
+                    {course.enrollmentCount.toLocaleString()} student
+                    {course.enrollmentCount !== 1 ? 's' : ''} enrolled
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Feature #319: Course Content / Curriculum */}

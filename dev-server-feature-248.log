@@ -155,3 +155,6 @@
 [Middleware] Path: / Has session: false
  GET / 200 in 156ms
  GET / 200 in 125ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
