@@ -2,6 +2,8 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ClipboardList } from 'lucide-react';
 
 interface Enrollment {
   id: string;
@@ -256,9 +258,21 @@ function AdminEnrollmentsPageContent() {
             </div>
           </div>
         ) : enrollments.length === 0 ? (
-          <div className="text-center py-12">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No enrollments found</h3>
-            <p className="text-gray-600">{search || statusFilter ? 'Try adjusting your filters to see more results.' : 'There are no enrollments yet.'}</p>
+          <div className="bg-white rounded-lg shadow-sm p-8">
+            <EmptyState
+              icon={<ClipboardList className="w-16 h-16" strokeWidth={1.5} />}
+              title={search || statusFilter ? "No enrollments found" : "No enrollments yet"}
+              description={search || statusFilter ? "We couldn't find any enrollments matching your filters. Try adjusting your search or status filter." : "There are no enrollments yet. Students will appear here once they enroll in programs."}
+              action={search || statusFilter ? {
+                label: "Clear Filters",
+                onClick: () => updateFilters('', '', 1),
+              } : undefined}
+              suggestions={search || statusFilter ? [
+                "Using fewer search terms",
+                "Trying a different status filter",
+                "Clearing all filters"
+              ] : undefined}
+            />
           </div>
         ) : (
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">

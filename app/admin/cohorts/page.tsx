@@ -4,6 +4,7 @@ import { getUser } from '@/lib/db/queries';
 import { eq, desc } from 'drizzle-orm';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Users, Calendar, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { formatDateRange } from '@/lib/utils/date-format';
@@ -66,17 +67,16 @@ export default async function CohortsListPage() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {cohortsList.length === 0 ? (
-          <Card>
-            <CardContent className="pt-6 text-center py-12">
-              <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No cohorts yet</h3>
-              <p className="text-gray-600 mb-4">
-                Create your first cohort to get started.
-              </p>
-              <Link href="/admin/cohorts/new">
-                <Button>Create Cohort</Button>
-              </Link>
-            </CardContent>
+          <Card className="p-8">
+            <EmptyState
+              icon={<Users className="w-16 h-16" strokeWidth={1.5} />}
+              title="No cohorts yet"
+              description="Create your first cohort to manage instructor-led program sessions and track student progress."
+              action={{
+                label: "Create Your First Cohort",
+                href: "/admin/cohorts/new",
+              }}
+            />
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

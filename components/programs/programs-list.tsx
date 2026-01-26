@@ -3,6 +3,8 @@
 import { ProgramCard } from './program-card';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { EmptyState } from '@/components/ui/empty-state';
+import { FolderOpen } from 'lucide-react';
 
 interface Program {
   id: string;
@@ -93,11 +95,11 @@ export function ProgramsList({ programs, isAuthenticated, error }: ProgramsListP
 
         {/* Empty State */}
         {programs.length === 0 && (
-          <div className="text-center py-16">
-            <p className="text-xl text-gray-600 dark:text-gray-300">
-              No programs available at the moment. Check back soon!
-            </p>
-          </div>
+          <EmptyState
+            icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
+            title="No programs available"
+            description="We're currently working on creating amazing training programs. Check back soon for new content!"
+          />
         )}
       </div>
     </div>

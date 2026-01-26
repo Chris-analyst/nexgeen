@@ -6,8 +6,9 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ImportProgramsDialog } from '@/components/import-programs-dialog';
-import { Upload } from 'lucide-react';
+import { Upload, FolderOpen } from 'lucide-react';
 import { AdminProgramsPageSkeleton } from '@/components/admin/admin-skeletons';
 
 interface Program {
@@ -175,8 +176,16 @@ export default function AdminProgramsPage() {
         {/* Programs List */}
         <div className="space-y-4">
           {programs.length === 0 ? (
-            <Card className="p-6">
-              <p className="text-center text-gray-500">No programs found</p>
+            <Card className="p-8">
+              <EmptyState
+                icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
+                title="No programs yet"
+                description="Get started by creating your first training program or import existing programs from a CSV file."
+                action={{
+                  label: "Create Your First Program",
+                  href: "/admin/programs/new",
+                }}
+              />
             </Card>
           ) : (
             programs.map((program) => (

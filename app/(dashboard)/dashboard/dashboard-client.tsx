@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Toast, useToast } from '@/components/ui/toast';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useEffect, useRef, useState } from 'react';
 import type { User, Enrollment, Program, Cohort } from '@/lib/db/schema';
 import { formatDateWithTimezone } from '@/lib/utils/date-format';
 import { CertificatesDisplay } from '@/components/certificates-display';
-import { Users } from 'lucide-react';
+import { Users, BookOpen } from 'lucide-react';
 
 interface DashboardContentProps {
   user: User;
@@ -209,16 +210,18 @@ export function DashboardContent({
             </div>
           ) : (
             <Card>
-              <CardContent className="py-12 text-center">
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  You haven't enrolled in any programs yet.
-                </p>
-                <Link
-                  href="/programs"
-                  className="inline-block bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200"
-                >
-                  Browse Programs
-                </Link>
+              <CardContent className="p-8">
+                <EmptyState
+                  icon={
+                    <BookOpen className="w-16 h-16" strokeWidth={1.5} />
+                  }
+                  title="No programs yet"
+                  description="You haven't enrolled in any programs yet. Start your learning journey by exploring our catalog of training programs."
+                  action={{
+                    label: "Browse Programs",
+                    href: "/programs",
+                  }}
+                />
               </CardContent>
             </Card>
           )}

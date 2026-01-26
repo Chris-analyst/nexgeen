@@ -2,7 +2,9 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { EmptyState } from '@/components/ui/empty-state';
 import { AdminStudentsPageSkeleton, AdminStudentsTableSkeleton } from '@/components/admin/admin-skeletons';
+import { Users } from 'lucide-react';
 
 interface Enrollment {
   id: string;
@@ -226,9 +228,21 @@ function AdminStudentsPageContent() {
         {loading ? (
           <AdminStudentsTableSkeleton />
         ) : students.length === 0 ? (
-          <div className="text-center py-12">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No students found</h3>
-            <p className="text-gray-600">{search ? 'Try adjusting your search to see more results.' : 'There are no students registered yet.'}</p>
+          <div className="bg-white rounded-lg shadow-sm p-8">
+            <EmptyState
+              icon={<Users className="w-16 h-16" strokeWidth={1.5} />}
+              title={search ? "No students found" : "No students yet"}
+              description={search ? "We couldn't find any students matching your search criteria. Try different keywords or clear your search." : "There are no students registered yet. Students will appear here once they enroll in programs."}
+              action={search ? {
+                label: "Clear Search",
+                onClick: () => updateSearch(''),
+              } : undefined}
+              suggestions={search ? [
+                "Checking your spelling",
+                "Using fewer characters",
+                "Searching by email only"
+              ] : undefined}
+            />
           </div>
         ) : (
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">

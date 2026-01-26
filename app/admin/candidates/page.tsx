@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Users } from 'lucide-react';
 
 interface Candidate {
   id: string;
@@ -325,9 +327,33 @@ function AdminCandidatesPageContent() {
             </div>
           </div>
         ) : candidates.length === 0 ? (
-          <div className="text-center py-12">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No candidates found</h3>
-            <p className="text-gray-600">Try adjusting your filters to see more results.</p>
+          <div className="bg-white rounded-lg shadow-sm p-8">
+            <EmptyState
+              icon={<Users className="w-16 h-16" strokeWidth={1.5} />}
+              title="No candidates found"
+              description="We couldn't find any candidates matching your search criteria. Try adjusting your filters or check back later."
+              action={{
+                label: "Clear All Filters",
+                onClick: () => {
+                  const clearedFilters = {
+                    skills: '',
+                    location: '',
+                    employmentType: '',
+                    availabilityStatus: '',
+                    isStudent: '',
+                  };
+                  setFilters(clearedFilters);
+                  setCurrentPage(1);
+                  router.push(pathname);
+                },
+              }}
+              suggestions={[
+                "Using fewer filters",
+                "Searching for more general skills",
+                "Trying different locations",
+                "Removing employment type restrictions"
+              ]}
+            />
           </div>
         ) : (
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">
