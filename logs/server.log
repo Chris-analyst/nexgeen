@@ -1081,3 +1081,16 @@ If you did not create an account, please ignore this email.
  GET /api/programs/bf3fd97d-c963-4f8b-93f4-a2d992cfc616 200 in 216ms
 [Middleware] Path: /programs Has session: false
  GET /programs 200 in 159ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /_error in 264ms
+ GET /programs 404 in 309ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 25ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 14ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 19ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
