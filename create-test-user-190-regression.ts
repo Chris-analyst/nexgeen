@@ -20,7 +20,7 @@ async function createTestUser() {
   // Create user
   const [user] = await db.insert(users).values({
     email,
-    password: hashedPassword,
+    passwordHash: hashedPassword,
     name: 'Test User 190 Regression',
     role: 'student',
   }).returning();

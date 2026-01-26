@@ -22937,3 +22937,54 @@ Error updating application: TypeError: __TURBOPACK__imported__module__$5b$projec
  GET /admin/applications 200 in 131ms
  GET /api/applications?status=pending 200 in 105ms
  GET /api/applications?status=rejected 200 in 140ms
+ ✓ Compiled /api/resume-upload in 62ms
+ POST /api/resume-upload 401 in 105ms
+ POST /api/resume-upload 401 in 115ms
+[Middleware] Path: /consultations Has session: false
+ ✓ Compiled /consultations in 159ms
+ GET /consultations 200 in 398ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 76ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 79ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 130ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 167ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 128ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 99ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:54:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:54:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:54:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:54:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 157ms
+ POST /sign-in 303 in 400ms
+ GET /api/user 200 in 82ms
+[Middleware] Path: /consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604795, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T09:54:22.000Z
+[shouldRefreshSession] Current time: 2026-01-26T09:54:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /consultations 200 in 546ms
+ POST /api/auth/signin 404 in 66ms
