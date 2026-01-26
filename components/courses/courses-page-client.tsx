@@ -17,6 +17,9 @@ interface Course {
 }
 
 interface CourseDetail extends Course {
+  level: string;
+  category: string;
+  programId: string;
   programDescription: string;
   programInstructorLedPrice: string;
   programType: string;

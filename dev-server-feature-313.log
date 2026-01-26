@@ -43,3 +43,15 @@
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
 📄 File served: resume-1769453831472-be986fe8fe99b4a8602b845ce9b70ead.pdf (435 bytes)
  GET /api/files/resumes/resume-1769453831472-be986fe8fe99b4a8602b845ce9b70ead.pdf 200 in 452ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ ✓ Compiled /_error in 491ms
+ GET / 500 in 827ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

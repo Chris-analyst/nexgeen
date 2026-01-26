@@ -65,6 +65,9 @@ export const programs = pgTable('programs', {
   isPublished: boolean('is_published').notNull().default(false),
   isFeatured: boolean('is_featured').notNull().default(false),
   whatsIncluded: jsonb('whats_included').$type<string[]>(),
+  // Feature #315: Discount pricing fields
+  discountPercentage: integer('discount_percentage').notNull().default(0), // Percentage off (e.g., 50 for 50% off)
+  discountValidUntil: timestamp('discount_valid_until'), // When the discount expires (null = no expiry)
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({

@@ -14,30 +14,42 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const programId = searchParams.get('programId');
 
-    // Build query
-    let query = db
-      .select({
-        id: courses.id,
-        title: courses.title,
-        description: courses.description,
-        durationMinutes: courses.durationMinutes,
-        orderIndex: courses.orderIndex,
-        programId: courses.programId,
-        programTitle: programs.title,
-        programThumbnailUrl: programs.thumbnailUrl,
-        programSelfPacedPrice: programs.selfPacedPrice,
-        programType: programs.type,
-      })
-      .from(courses)
-      .innerJoin(programs, eq(courses.programId, programs.id))
-      .orderBy(desc(courses.createdAt));
-
-    // Filter by program if specified
-    if (programId) {
-      query = query.where(eq(courses.programId, programId));
-    }
-
-    const allCourses = await query;
+    // Build query - use conditional to avoid type issues
+    const allCourses = await (programId
+      ? db
+          .select({
+            id: courses.id,
+            title: courses.title,
+            description: courses.description,
+            durationMinutes: courses.durationMinutes,
+            orderIndex: courses.orderIndex,
+            programId: courses.programId,
+            programTitle: programs.title,
+            programThumbnailUrl: programs.thumbnailUrl,
+            programSelfPacedPrice: programs.selfPacedPrice,
+            programType: programs.type,
+          })
+          .from(courses)
+          .innerJoin(programs, eq(courses.programId, programs.id))
+          .where(eq(courses.programId, programId))
+          .orderBy(desc(courses.createdAt))
+      : db
+          .select({
+            id: courses.id,
+            title: courses.title,
+            description: courses.description,
+            durationMinutes: courses.durationMinutes,
+            orderIndex: courses.orderIndex,
+            programId: courses.programId,
+            programTitle: programs.title,
+            programThumbnailUrl: programs.thumbnailUrl,
+            programSelfPacedPrice: programs.selfPacedPrice,
+            programType: programs.type,
+          })
+          .from(courses)
+          .innerJoin(programs, eq(courses.programId, programs.id))
+          .orderBy(desc(courses.createdAt))
+    );
 
     // Get lessons count for each course
     const coursesWithLessonCount = await Promise.all(

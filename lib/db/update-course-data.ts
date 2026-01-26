@@ -13,9 +13,17 @@ async function updateCourseData() {
     // Update courses with different levels and categories
     for (let i = 0; i < allCourses.length; i++) {
       const course = allCourses[i];
-      const level = i % 3 === 0 ? 'beginner' : i % 3 === 1 ? 'intermediate' : 'advanced';
-      const categories = ['cad', 'fea_analysis', 'design', 'programming', 'management'];
-      const category = categories[i % categories.length];
+      const level: 'beginner' | 'intermediate' | 'advanced' =
+        i % 3 === 0 ? 'beginner' : i % 3 === 1 ? 'intermediate' : 'advanced';
+
+      let category: 'cad' | 'fea_analysis' | 'design' | 'programming' | 'management' | 'other';
+      const catIndex = i % 6;
+      if (catIndex === 0) category = 'cad';
+      else if (catIndex === 1) category = 'fea_analysis';
+      else if (catIndex === 2) category = 'design';
+      else if (catIndex === 3) category = 'programming';
+      else if (catIndex === 4) category = 'management';
+      else category = 'other';
 
       await db
         .update(courses)

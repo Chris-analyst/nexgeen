@@ -20,6 +20,7 @@ interface Course {
   durationMinutes: number;
   level: string;
   category: string;
+  programId: string;
   programTitle: string;
   programDescription: string;
   programThumbnailUrl: string | null;
