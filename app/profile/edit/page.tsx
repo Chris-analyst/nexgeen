@@ -51,8 +51,8 @@ export default function EditProfilePage() {
 
             setPhone(data.phone || '');
             setLocation(data.location || '');
-            setEmploymentType(data.employmentType || '');
-            setAvailabilityStatus(data.availabilityStatus || '');
+            setEmploymentType(data.employmentType || 'open_to_all');
+            setAvailabilityStatus(data.availabilityStatus || 'available');
             setAbout(data.about || '');
             setSkills(data.skills || []);
             setIsStudent(data.isStudent || false);
@@ -75,19 +75,19 @@ export default function EditProfilePage() {
       // Reset to loaded profile data
       setPhone(originalProfile.phone || '');
       setLocation(originalProfile.location || '');
-      setEmploymentType(originalProfile.employmentType || '');
-      setAvailabilityStatus(originalProfile.availabilityStatus || '');
+      setEmploymentType(originalProfile.employmentType || 'open_to_all');
+      setAvailabilityStatus(originalProfile.availabilityStatus || 'available');
       setAbout(originalProfile.about || '');
       setSkills(originalProfile.skills || []);
       setIsStudent(originalProfile.isStudent || false);
       setIsGraduate(originalProfile.isGraduate || false);
       setSkillInput('');
     } else {
-      // No original profile, reset to empty defaults
+      // No original profile, reset to sensible defaults
       setPhone('');
       setLocation('');
-      setEmploymentType('');
-      setAvailabilityStatus('');
+      setEmploymentType('open_to_all');
+      setAvailabilityStatus('available');
       setAbout('');
       setSkills([]);
       setIsStudent(false);
@@ -204,13 +204,12 @@ export default function EditProfilePage() {
                 className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
                 required
               >
-                <option value="" disabled>Select employment type</option>
                 <option value="full_time">Full-time</option>
                 <option value="contract">Contract</option>
                 <option value="freelance">Freelance</option>
                 <option value="open_to_all">Open to All</option>
               </select>
-              <p className="mt-1 text-xs text-gray-500">Choose your preferred employment type</p>
+              <p className="mt-1 text-xs text-gray-500">Default: Open to All</p>
             </div>
 
             {/* Availability Status */}
@@ -225,12 +224,11 @@ export default function EditProfilePage() {
                 className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
                 required
               >
-                <option value="" disabled>Select availability status</option>
                 <option value="available">Available</option>
                 <option value="not_available">Not Available</option>
                 <option value="employed">Employed</option>
               </select>
-              <p className="mt-1 text-xs text-gray-500">Indicate your current availability</p>
+              <p className="mt-1 text-xs text-gray-500">Default: Available</p>
             </div>
 
             {/* About */}
