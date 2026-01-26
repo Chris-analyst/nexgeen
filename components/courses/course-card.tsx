@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Clock, BookOpen } from 'lucide-react';
+import { Clock, BookOpen, Users } from 'lucide-react';
 
 interface CourseCardProps {
   id: string;
@@ -9,6 +9,7 @@ interface CourseCardProps {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  studentCount: number;
   level: string;
   category: string;
   programTitle: string;
@@ -31,6 +32,7 @@ export default function CourseCard({
   description,
   durationMinutes,
   lessonCount,
+  studentCount,
   level,
   category,
   programTitle,
@@ -51,6 +53,30 @@ export default function CourseCard({
   const discountedPrice = hasValidDiscount
     ? price * (1 - programDiscountPercentage / 100)
     : null;
+
+  // Format duration from minutes to "Xh Ym" format
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    if (hours > 0 && mins > 0) {
+      return `${hours}h ${mins}m`;
+    } else if (hours > 0) {
+      return `${hours}h`;
+    } else {
+      return `${mins}m`;
+    }
+  };
+
+  // Format student count with "k" suffix for large numbers
+  const formatStudentCount = (count: number) => {
+    if (count >= 1000) {
+      return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k students`;
+    } else if (count === 1) {
+      return '1 student';
+    } else {
+      return `${count} students`;
+    }
+  };
 
   // Helper function to get level badge color
   const getLevelBadgeColor = (level: string) => {
@@ -134,7 +160,11 @@ export default function CourseCard({
           </div>
           <div className="flex items-center gap-1">
             <Clock className="w-4 h-4" />
-            <span>{durationMinutes}m</span>
+            <span>{formatDuration(durationMinutes)}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Users className="w-4 h-4" />
+            <span>{formatStudentCount(studentCount)}</span>
           </div>
         </div>
 

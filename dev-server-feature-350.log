@@ -62,3 +62,18 @@
 [Feature #341] Found 4 related courses for course 731d2d8e-2b42-4ca9-baf7-d037490411a7
  GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7/related 200 in 271ms
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-26T23:55:45.266Z
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 314ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_error in 386ms
+ GET /courses 404 in 447ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 21ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 21ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 24ms
+[Middleware] Path: /courses Has session: false
+ HEAD /courses 404 in 15ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

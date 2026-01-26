@@ -1,6 +1,6 @@
 import { db } from '@/lib/db/drizzle';
-import { courses, lessons, programs } from '@/lib/db/schema';
-import { desc, eq } from 'drizzle-orm';
+import { courses, lessons, programs, enrollments } from '@/lib/db/schema';
+import { desc, eq, count } from 'drizzle-orm';
 import CoursesPageClient from '@/components/courses/courses-page-client';
 import type { Metadata } from 'next';
 
@@ -15,6 +15,7 @@ interface Course {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  studentCount: number;
   level: string;
   category: string;
   programTitle: string;
@@ -45,7 +46,7 @@ export default async function CoursesPage() {
     .innerJoin(programs, eq(courses.programId, programs.id))
     .orderBy(desc(courses.createdAt));
 
-  // Count lessons for each course
+  // Count lessons and enrollments for each course
   const coursesWithLessonCount = await Promise.all(
     allCourses.map(async (course) => {
       const courseLessons = await db
@@ -53,12 +54,19 @@ export default async function CoursesPage() {
         .from(lessons)
         .where(eq(lessons.courseId, course.id));
 
+      // Count enrollments for the program
+      const [enrollmentResult] = await db
+        .select({ count: count() })
+        .from(enrollments)
+        .where(eq(enrollments.programId, course.programId));
+
       return {
         id: String(course.id),
         title: course.title,
         description: course.description,
         durationMinutes: Number(course.durationMinutes),
         lessonCount: courseLessons.length,
+        studentCount: enrollmentResult?.count || 0,
         level: course.level,
         category: course.category,
         programTitle: course.programTitle,
