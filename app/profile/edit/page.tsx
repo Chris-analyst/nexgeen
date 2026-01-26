@@ -27,10 +27,10 @@ export default function EditProfilePage() {
   // Form state with sensible defaults
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
-  const [employmentType, setEmploymentType] = useState<'full_time' | 'contract' | 'freelance' | 'open_to_all' | ''>(''); // Placeholder: empty string
-  const [availabilityStatus, setAvailabilityStatus] = useState<'available' | 'not_available' | 'employed' | ''>(''); // Placeholder: empty string
+  const [employmentType, setEmploymentType] = useState<'full_time' | 'contract' | 'freelance' | 'open_to_all'>('open_to_all'); // Default: Open to All
+  const [availabilityStatus, setAvailabilityStatus] = useState<'available' | 'not_available' | 'employed'>('available'); // Default: Available
   const [about, setAbout] = useState('');
-  const [skills, setSkills] = useState<string[]>([]);
+  const [skills, setSkills] = useState<string[]>([]); // Default: Empty array
   const [skillInput, setSkillInput] = useState('');
   const [isStudent, setIsStudent] = useState(false);
   const [isGraduate, setIsGraduate] = useState(false);
@@ -72,6 +72,7 @@ export default function EditProfilePage() {
   // Reset form to original values
   const handleReset = () => {
     if (originalProfile) {
+      // Reset to loaded profile data
       setPhone(originalProfile.phone || '');
       setLocation(originalProfile.location || '');
       setEmploymentType(originalProfile.employmentType || '');
@@ -80,6 +81,17 @@ export default function EditProfilePage() {
       setSkills(originalProfile.skills || []);
       setIsStudent(originalProfile.isStudent || false);
       setIsGraduate(originalProfile.isGraduate || false);
+      setSkillInput('');
+    } else {
+      // No original profile, reset to empty defaults
+      setPhone('');
+      setLocation('');
+      setEmploymentType('');
+      setAvailabilityStatus('');
+      setAbout('');
+      setSkills([]);
+      setIsStudent(false);
+      setIsGraduate(false);
       setSkillInput('');
     }
   };

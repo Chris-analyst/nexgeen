@@ -1360,3 +1360,41 @@ If you did not create an account, please ignore this email.
 [Middleware] Token does not need refresh
  GET /api/candidate-profile 200 in 161ms
  GET /profile/edit 200 in 582ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 45ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604691, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:25:28.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:27:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 165ms
+ GET /profile/edit 200 in 594ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs/new Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:27:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/new 200 in 87ms
+ POST /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 303 in 306ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604793, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-02T00:27:48.000Z
+[shouldRefreshSession] Current time: 2026-01-26T00:27:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 112ms
+ GET /api/candidate-profile 200 in 156ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 46ms
