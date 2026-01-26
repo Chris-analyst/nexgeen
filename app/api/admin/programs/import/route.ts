@@ -218,23 +218,65 @@ interface ValidationError {
 
 /**
  * Parse CSV text into array of objects
+ * Handles quoted fields with commas and escaped quotes
  */
 function parseCSV(text: string): { data: CSVRow[]; errors: string[] } {
-  const lines = text.split(/\r?\n/).filter(line => line.trim());
   const errors: string[] = [];
 
-  if (lines.length < 2) {
+  // Split by lines, but preserving quoted fields
+  const lines: string[] = [];
+  let currentLine = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const nextChar = text[i + 1];
+
+    if (char === '"') {
+      if (inQuotes && nextChar === '"') {
+        // Escaped quote inside quotes
+        currentLine += '"';
+        i++; // Skip next quote
+      } else {
+        // Toggle quote mode
+        inQuotes = !inQuotes;
+        currentLine += '"';
+      }
+    } else if (char === '\n' && !inQuotes) {
+      // End of line
+      lines.push(currentLine);
+      currentLine = '';
+    } else if (char === '\r' && !inQuotes) {
+      // Handle Windows line endings
+      if (nextChar === '\n') {
+        i++; // Skip \n
+      }
+      lines.push(currentLine);
+      currentLine = '';
+    } else {
+      currentLine += char;
+    }
+  }
+
+  // Add last line
+  if (currentLine.trim()) {
+    lines.push(currentLine);
+  }
+
+  // Filter empty lines
+  const nonEmptyLines = lines.filter(line => line.trim());
+
+  if (nonEmptyLines.length < 2) {
     return { data: [], errors: ['CSV must have at least a header row and one data row'] };
   }
 
   // Parse header
-  const header = parseCSVLine(lines[0]);
-  const normalizedHeader = header.map(h => h.toLowerCase().trim().replace(/\s+/g, ''));
+  const header = parseCSVLine(nonEmptyLines[0]);
 
   // Parse data rows
   const data: CSVRow[] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const values = parseCSVLine(lines[i]);
+  for (let i = 1; i < nonEmptyLines.length; i++) {
+    const values = parseCSVLine(nonEmptyLines[i]);
 
     if (values.length !== header.length) {
       errors.push(`Row ${i + 1}: Expected ${header.length} columns, got ${values.length}`);
@@ -329,8 +371,8 @@ function validateProgramRow(row: CSVRow, rowNumber: number): ProgramToCreate {
   }
 
   // Parse and validate prices
-  const selfPacedPriceValue = row['selfpacedprice'] || row['selfpacedprice'] || '0';
-  const instructorLedPriceValue = row['instructorledprice'] || row['instructorledprice'] || '0';
+  const selfPacedPriceValue = row['selfpacedprice'] || '0';
+  const instructorLedPriceValue = row['instructorledprice'] || '0';
 
   const selfPacedPrice = parseFloat(selfPacedPriceValue);
   const instructorLedPrice = parseFloat(instructorLedPriceValue);
