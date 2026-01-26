@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart, Calendar } from 'lucide-react';
 
 interface Lesson {
@@ -20,6 +20,21 @@ interface Module {
   description: string | null;
   orderIndex: number;
   lessons: Lesson[];
+}
+
+// Feature #341: Related course interface
+interface RelatedCourse {
+  id: string;
+  title: string;
+  description: string;
+  durationMinutes: number;
+  level: string;
+  category: string;
+  programId: string;
+  programTitle: string;
+  programThumbnailUrl: string | null;
+  programSelfPacedPrice: string;
+  lessonCount: number;
 }
 
 interface Course {
@@ -63,6 +78,7 @@ interface CourseModalProps {
   course: Course | null;
   isOpen: boolean;
   onClose: () => void;
+  onCourseClick?: (courseId: string) => void; // Feature #341: Callback for clicking related courses
 }
 
 /**
@@ -76,7 +92,7 @@ interface CourseModalProps {
  * - Smooth fade-in and scale-up animation
  * - Responsive design for mobile
  */
-export default function CourseModal({ course, isOpen, onClose }: CourseModalProps) {
+export default function CourseModal({ course, isOpen, onClose, onCourseClick }: CourseModalProps) {
   // Feature #319: State for expanded modules
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
   // Feature #332: State for close animation
@@ -84,6 +100,14 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
   // Feature #337: State for wishlist (saved courses)
   const [isSaved, setIsSaved] = useState(false);
   const [isLoadingWishlist, setIsLoadingWishlist] = useState(false);
+  // Feature #341: State for related courses
+  const [relatedCourses, setRelatedCourses] = useState<RelatedCourse[]>([]);
+  const [isLoadingRelated, setIsLoadingRelated] = useState(false);
+
+  // Feature #340: Refs for focus management
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
 
   // Feature #320: Helper function to determine lesson content type
   const getLessonType = (lesson: Lesson): 'video' | 'quiz' | 'assignment' | 'text' => {
@@ -196,10 +220,71 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isOpen, isClosing]);
 
+  // Feature #340: Focus trap - keep Tab key within modal
+  useEffect(() => {
+    if (!isOpen || !modalRef.current) return;
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+
+      const modal = modalRef.current;
+      if (!modal) return;
+
+      // Get all focusable elements within the modal
+      const focusableElements = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+
+      const firstElement = focusableElements[0] as HTMLElement;
+      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+      // If shift + tab on first element, move to last
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement?.focus();
+      }
+      // If tab on last element, move to first
+      else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleTab);
+    return () => document.removeEventListener('keydown', handleTab);
+  }, [isOpen]);
+
+  // Feature #340: Focus management - set focus when modal opens
+  useEffect(() => {
+    if (!isOpen) return;
+
+    // Save the currently focused element
+    previouslyFocusedElementRef.current = document.activeElement as HTMLElement;
+
+    // Focus the close button when modal opens (after a short delay for animation)
+    setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 100);
+
+    return () => {
+      // Restore focus to previously focused element when modal closes
+      if (previouslyFocusedElementRef.current) {
+        previouslyFocusedElementRef.current.focus();
+      }
+    };
+  }, [isOpen]);
+
   // Feature #337: Check if course is in wishlist when modal opens
   useEffect(() => {
     if (isOpen && course) {
       checkWishlistStatus();
+    }
+  }, [isOpen, course]);
+
+  // Feature #341: Fetch related courses when modal opens
+  useEffect(() => {
+    if (isOpen && course) {
+      fetchRelatedCourses();
     }
   }, [isOpen, course]);
 
@@ -246,6 +331,31 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
     }
   };
 
+  // Feature #341: Fetch related courses
+  const fetchRelatedCourses = async () => {
+    setIsLoadingRelated(true);
+    try {
+      const response = await fetch(`/api/courses/${course.id}/related`);
+      if (response.ok) {
+        const data = await response.json();
+        setRelatedCourses(data);
+      }
+    } catch (error) {
+      console.error('Error fetching related courses:', error);
+    } finally {
+      setIsLoadingRelated(false);
+    }
+  };
+
+  // Feature #341: Handle clicking a related course
+  const handleRelatedCourseClick = (relatedCourseId: string) => {
+    handleClose(); // Close current modal
+    // Call the parent's onCourseClick callback to open the new course modal
+    if (onCourseClick) {
+      onCourseClick(relatedCourseId);
+    }
+  };
+
   if (!isOpen || !course) return null;
 
   // Feature #332: Don't render if closing (animation handled in component)
@@ -279,6 +389,11 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
       <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 pointer-events-none">
         {/* Modal Content - white background, rounded corners */}
         <div
+          ref={modalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`modal-title-${course.id}`}
+          aria-describedby={`modal-description-${course.id}`}
           className={`bg-white rounded-lg shadow-2xl w-full max-w-[95vw] sm:max-w-[600px] ${
             isClosing
               ? 'animate-out zoom-out-95 fade-out duration-200 pointer-events-none'
@@ -294,7 +409,10 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
           {/* Header - close button */}
           <div className="flex items-start justify-between p-4 sm:p-6 border-b border-gray-200">
             <div className="flex-1 pr-6 sm:pr-8">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+              <h2
+                id={`modal-title-${course.id}`}
+                className="text-xl sm:text-2xl font-bold text-gray-900 mb-2"
+              >
                 {course.title}
               </h2>
 
@@ -354,6 +472,7 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
               </p>
             </div>
             <button
+              ref={closeButtonRef}
               onClick={handleClose}
               className="text-gray-400 hover:text-gray-600 transition-colors"
               aria-label="Close modal"
@@ -389,7 +508,10 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
             )}
 
             {/* Description */}
-            <p className="text-gray-700 mb-6">
+            <p
+              id={`modal-description-${course.id}`}
+              className="text-gray-700 mb-6"
+            >
               {course.description}
             </p>
 
@@ -590,6 +712,83 @@ export default function CourseModal({ course, isOpen, onClose }: CourseModalProp
                 )
               )}
             </div>
+
+            {/* Feature #341: Related Courses Section */}
+            {!isLoadingRelated && relatedCourses.length > 0 && (
+              <div className="border-t border-gray-200 pt-4 sm:pt-6 mb-4 sm:mb-6">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">
+                  Related Courses
+                </h3>
+                <div className="grid grid-cols-1 gap-3 sm:gap-4">
+                  {relatedCourses.map((relatedCourse) => (
+                    <button
+                      key={relatedCourse.id}
+                      onClick={() => handleRelatedCourseClick(relatedCourse.id)}
+                      className="text-left group"
+                    >
+                      <div className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50/50 transition-all duration-200">
+                        {/* Thumbnail */}
+                        {relatedCourse.programThumbnailUrl && (
+                          <div className="flex-shrink-0">
+                            <img
+                              src={relatedCourse.programThumbnailUrl}
+                              alt={relatedCourse.title}
+                              className="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded"
+                            />
+                          </div>
+                        )}
+
+                        {/* Course Info */}
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-sm sm:text-base font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1 mb-1">
+                            {relatedCourse.title}
+                          </h4>
+                          <p className="text-xs text-gray-500 line-clamp-2 mb-2">
+                            {relatedCourse.description}
+                          </p>
+
+                          {/* Metadata */}
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
+                            {/* Level Badge */}
+                            <span
+                              className={`px-2 py-0.5 rounded-full font-medium ${
+                                relatedCourse.level === 'beginner'
+                                  ? 'bg-green-100 text-green-700'
+                                  : relatedCourse.level === 'intermediate'
+                                  ? 'bg-yellow-100 text-yellow-700'
+                                  : 'bg-red-100 text-red-700'
+                              }`}
+                            >
+                              {relatedCourse.level.charAt(0).toUpperCase() + relatedCourse.level.slice(1)}
+                            </span>
+
+                            {/* Duration */}
+                            <span>
+                              {Math.floor(relatedCourse.durationMinutes / 60) > 0
+                                ? `${Math.floor(relatedCourse.durationMinutes / 60)}h `
+                                : ''}
+                              {relatedCourse.durationMinutes % 60 > 0
+                                ? `${relatedCourse.durationMinutes % 60}m`
+                                : ''}
+                            </span>
+
+                            {/* Lesson Count */}
+                            <span>• {relatedCourse.lessonCount} lessons</span>
+                          </div>
+                        </div>
+
+                        {/* Chevron Icon */}
+                        <div className="flex-shrink-0 flex items-center">
+                          <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Program Info */}
             <div className="border-t border-gray-200 pt-4 sm:pt-6">

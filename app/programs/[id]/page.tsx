@@ -421,6 +421,7 @@ export default function ProgramDetailsPage() {
             course={selectedCourse}
             isOpen={isModalOpen}
             onClose={handleCloseModal}
+            onCourseClick={handleCourseClick}
           />
         )}
       </div>

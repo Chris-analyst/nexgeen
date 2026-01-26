@@ -141,3 +141,74 @@
  GET /api/saved-courses?courseId=e3a37de8-a922-4908-9614-81ef88261594 401 in 4ms
 [Feature #321] courses/[id]/route.ts loaded - 2026-01-26T23:38:57.574Z
  ✓ Compiled in 189ms
+ ✓ Compiled in 150ms
+ GET /api/saved-courses?courseId=e3a37de8-a922-4908-9614-81ef88261594 401 in 23ms
+ ✓ Compiled in 102ms
+ GET /api/saved-courses?courseId=e3a37de8-a922-4908-9614-81ef88261594 401 in 8ms
+ GET /api/saved-courses?courseId=e3a37de8-a922-4908-9614-81ef88261594 401 in 4ms
+[Middleware] Path: /test-tailwind Has session: false
+ ✓ Compiled /test-tailwind in 277ms
+ GET /test-tailwind 200 in 628ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 87ms
+ ✓ Compiled middleware in 1ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled /_error in 277ms
+ GET / 404 in 328ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 15ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 5ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 7ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 7ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 7ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
