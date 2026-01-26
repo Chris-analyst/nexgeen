@@ -213,3 +213,4 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /candidates Has session: false
  GET /candidates 200 in 57ms
  GET /api/candidates?page=1&limit=9 200 in 105ms
+ ✓ Compiled in 74ms
