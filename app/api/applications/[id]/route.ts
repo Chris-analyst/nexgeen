@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getUser } from '@/lib/db/queries';
 import { db } from '@/lib/db/drizzle';
-import { applications, users, cohorts } from '@/lib/db/schema';
+import { applications, users, cohorts, enrollments, programs, activityLogs } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
 
 // GET /api/applications/[id] - Get application details
@@ -141,22 +141,74 @@ export async function PATCH(
       );
     }
 
-    // If status is approved, update cohort enrollment
+    // If status is approved, update cohort enrollment AND create enrollment record
     if (status === 'approved') {
       const application = updateResult[0];
 
-      // Get current enrollment and increment
+      // Get cohort and program details
       const cohort = await db.query.cohorts.findFirst({
         where: eq(cohorts.id, application.cohortId),
+        with: {
+          program: true,
+        },
       });
 
       if (cohort) {
+        // Increment cohort current enrollment
         await db
           .update(cohorts)
           .set({
             currentEnrollment: cohort.currentEnrollment + 1,
           })
           .where(eq(cohorts.id, application.cohortId));
+
+        // Create enrollment record for the student
+        // Feature #85: Complete instructor-led application flow
+        // When application is approved, automatically create enrollment
+        try {
+          const [enrollment] = await db
+            .insert(enrollments)
+            .values({
+              userId: application.userId,
+              programId: cohort.programId,
+              cohortId: application.cohortId,
+              status: 'active',
+              progressPercentage: 0,
+              enrolledAt: new Date(),
+            })
+            .returning();
+
+          console.log(`Created enrollment ${enrollment.id} for approved application ${application.id}`);
+
+          // Log the activity
+          await db.insert(activityLogs).values({
+            userId: application.userId,
+            action: 'ENROLLMENT_CREATED',
+            entityType: 'enrollment',
+            entityId: enrollment.id,
+            metadata: {
+              programId: cohort.programId,
+              programTitle: cohort.program.title,
+              cohortId: application.cohortId,
+              cohortName: cohort.name,
+              applicationId: application.id,
+              viaApplication: true,
+            },
+          });
+
+        } catch (enrollmentError: any) {
+          // Log error but don't fail the approval
+          // Enrollment might already exist (duplicate application approval)
+          console.error('Failed to create enrollment for approved application:', enrollmentError);
+
+          // Check if it's a unique constraint violation (enrollment already exists)
+          if (enrollmentError.code === '23505') {
+            console.log('Enrollment already exists for this user/program combination');
+          } else {
+            // For other errors, still log but continue
+            console.error('Unexpected error creating enrollment:', enrollmentError);
+          }
+        }
       }
     }
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/auth/session';
 import { db } from '@/lib/db/drizzle';
-import { programs, courses, lessons } from '@/lib/db/schema';
+import { programs, courses, lessons, cohorts } from '@/lib/db/schema';
 import { eq, asc } from 'drizzle-orm';
 import { logAdminAction } from '@/lib/utils/activity-log';
 
@@ -57,6 +57,21 @@ export async function GET(
       .where(eq(courses.programId, id))
       .orderBy(asc(courses.orderIndex));
 
+    // Get cohorts for this program (for instructor-led programs)
+    const programCohorts = await db
+      .select({
+        id: cohorts.id,
+        name: cohorts.name,
+        startDate: cohorts.startDate,
+        endDate: cohorts.endDate,
+        capacity: cohorts.capacity,
+        currentEnrollment: cohorts.currentEnrollment,
+        status: cohorts.status,
+      })
+      .from(cohorts)
+      .where(eq(cohorts.programId, id))
+      .orderBy(asc(cohorts.startDate));
+
     // Get lessons for each course and calculate course duration as sum of lesson durations
     const coursesWithLessons = [];
     for (const course of programCourses) {
@@ -100,6 +115,15 @@ export async function GET(
       isFeatured: Boolean(program.isFeatured),
       whatsIncluded: Array.isArray(program.whatsIncluded) ? program.whatsIncluded : [],
       courses: coursesWithLessons,
+      cohorts: programCohorts.map(cohort => ({
+        id: String(cohort.id),
+        name: String(cohort.name),
+        startDate: String(cohort.startDate),
+        endDate: String(cohort.endDate),
+        capacity: Number(cohort.capacity),
+        currentEnrollment: Number(cohort.currentEnrollment),
+        status: String(cohort.status),
+      })),
     };
 
     return NextResponse.json(responseData);
