@@ -7,6 +7,7 @@ import CurriculumAccordion from './curriculum-accordion';
 import { useCart } from '@/lib/cart/cart-context';
 import { CartItem } from '@/lib/types/cart';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 import dynamic from 'next/dynamic';
 
 // Feature #337: Dynamically import CourseModal to avoid SSR issues
@@ -267,6 +268,14 @@ export default function ProgramDetailsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       <div className="container mx-auto px-4 py-16">
+        {/* Breadcrumb Navigation - Feature #54 */}
+        <Breadcrumb
+          items={[
+            { label: 'Programs', href: '/programs' },
+            { label: program.title } // Current page, no href
+          ]}
+        />
+
         {/* Program Header */}
         <div className="max-w-4xl mx-auto mb-12">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">

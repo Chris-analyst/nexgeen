@@ -12,22 +12,19 @@ async function createTestProgram() {
   console.log('Creating test program for Feature #81 fix verification...');
 
   const newProgram = await db.insert(programs).values({
-    name: programName,
     title: programName,
     description: `Test program for Feature #81 fix verification - data refresh after create/delete. Timestamp: ${timestamp}`,
     thumbnailUrl: 'https://placehold.co/600x400/001A33/F8FF00?text=Test+Program',
-    selfPacedPrice: 99.99,
-    instructorLedPrice: 199.99,
+    selfPacedPrice: '99.99',
+    instructorLedPrice: '199.99',
     type: 'both',
-    published: true,
+    isPublished: true,
     isFeatured: false,
-    whatsIncluded: {
-      items: [
-        'Test Course 1',
-        'Test Course 2',
-        'Test Certificate'
-      ]
-    }
+    whatsIncluded: [
+      'Test Course 1',
+      'Test Course 2',
+      'Test Certificate'
+    ]
   }).returning();
 
   const program = newProgram[0];
