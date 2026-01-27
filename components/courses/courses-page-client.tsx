@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import CourseCard from './course-card';
 import CourseModal from './course-modal';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Course {
   id: string;
@@ -76,6 +77,9 @@ interface CoursesPageClientProps {
  * Manages course data, modal state, and course selection.
  */
 export default function CoursesPageClient({ initialCourses }: CoursesPageClientProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [courses, setCourses] = useState<Course[]>(initialCourses);
   const [selectedCourse, setSelectedCourse] = useState<CourseDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -84,6 +88,17 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
+
+  // Pagination state
+  const coursesPerPage = 12;
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  // Sync currentPage with URL parameter on mount and when URL changes
+  useEffect(() => {
+    const pageParam = searchParams.get('page');
+    const pageFromUrl = pageParam ? Math.max(1, parseInt(pageParam, 10)) : 1;
+    setCurrentPage(pageFromUrl);
+  }, [searchParams]);
 
   // Define category display names
   const categoryNames: Record<string, string> = {
@@ -131,6 +146,31 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
 
     return filtered;
   }, [courses, searchQuery, selectedCategory, selectedLevel]);
+
+  // Pagination logic
+  const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+  const paginatedCourses = useMemo(() => {
+    const startIndex = (currentPage - 1) * coursesPerPage;
+    const endIndex = startIndex + coursesPerPage;
+    return filteredCourses.slice(startIndex, endIndex);
+  }, [filteredCourses, currentPage, coursesPerPage]);
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategory, selectedLevel]);
+
+  // Update URL when page changes
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (currentPage === 1) {
+      params.delete('page');
+    } else {
+      params.set('page', currentPage.toString());
+    }
+    const newUrl = params.toString() ? `/courses?${params.toString()}` : '/courses';
+    router.replace(newUrl, { scroll: false });
+  }, [currentPage, searchParams, router]);
 
   const handleViewCourse = async (courseId: string) => {
     setLoading(true);
@@ -378,15 +418,99 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
 
       {/* Course Grid - Responsive: 1 mobile, 2 tablet, 3 desktop, 4 large desktop */}
       {hasResults ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredCourses.map((course) => (
-            <CourseCard
-              key={course.id}
-              {...course}
-              onViewCourse={handleViewCourse}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {paginatedCourses.map((course) => (
+              <CourseCard
+                key={course.id}
+                {...course}
+                onViewCourse={handleViewCourse}
+              />
+            ))}
+          </div>
+
+          {/* Pagination Controls - Feature #360 */}
+          {totalPages > 1 && (
+            <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Page Indicator */}
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                Showing {((currentPage - 1) * coursesPerPage) + 1} to {Math.min(currentPage * coursesPerPage, filteredCourses.length)} of {filteredCourses.length} courses
+              </div>
+
+              {/* Pagination Buttons */}
+              <div className="flex items-center gap-2">
+                {/* Previous Button */}
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                  disabled={currentPage === 1}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-gray-300 dark:border-gray-600
+                             bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                             hover:bg-gray-50 dark:hover:bg-gray-700
+                             disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white dark:disabled:hover:bg-gray-800
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  aria-label="Previous page"
+                >
+                  <ChevronLeft size={18} />
+                  <span className="hidden sm:inline">Previous</span>
+                </button>
+
+                {/* Page Numbers */}
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                    let pageNum;
+                    if (totalPages <= 5) {
+                      pageNum = i + 1;
+                    } else if (currentPage <= 3) {
+                      pageNum = i + 1;
+                    } else if (currentPage >= totalPages - 2) {
+                      pageNum = totalPages - 4 + i;
+                    } else {
+                      pageNum = currentPage - 2 + i;
+                    }
+
+                    return (
+                      <button
+                        key={pageNum}
+                        onClick={() => setCurrentPage(pageNum)}
+                        className={`min-w-[40px] h-10 px-3 rounded-lg font-medium transition-all duration-200
+                                   focus:outline-none focus:ring-2 focus:ring-blue-500
+                                   ${
+                                     currentPage === pageNum
+                                       ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                       : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                                   }`}
+                        aria-label={`Go to page ${pageNum}`}
+                        aria-current={currentPage === pageNum ? 'page' : undefined}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Next Button */}
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                  disabled={currentPage === totalPages}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-gray-300 dark:border-gray-600
+                             bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                             hover:bg-gray-50 dark:hover:bg-gray-700
+                             disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white dark:disabled:hover:bg-gray-800
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  aria-label="Next page"
+                >
+                  <span className="hidden sm:inline">Next</span>
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+
+              {/* Current Page Info */}
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                Page <span className="font-semibold text-gray-900 dark:text-white">{currentPage}</span> of <span className="font-semibold text-gray-900 dark:text-white">{totalPages}</span>
+              </div>
+            </div>
+          )}
+        </>
       ) : (
         <div className="text-center py-16">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full mb-4">

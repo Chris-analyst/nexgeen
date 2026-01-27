@@ -229,3 +229,12 @@ Expires At: 2026-01-27T01:01:23.885Z
 [Middleware] Path: /test-thumbnail.jpg Has session: false
  GET /test-thumbnail.jpg 404 in 115ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_error in 346ms
+ GET /courses 404 in 412ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 15ms
+ ✓ Compiled /api/courses in 36ms
+ GET /api/courses 200 in 570ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

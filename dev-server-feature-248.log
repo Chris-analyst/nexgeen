@@ -223,3 +223,17 @@
  ✓ Compiled in 106ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 97ms
+ ✓ Compiled /api/programs in 94ms
+Failed to create program: JWSSignatureVerificationFailed: signature verification failed
+    at async verifyToken (lib/auth/session.ts:37:23)
+    at async (app/api/programs/route.ts:57:21)
+  35 |
+  36 | export async function verifyToken(input: string) {
+> 37 |   const { payload } = await jwtVerify(input, key, {
+     |                       ^
+  38 |     algorithms: ['HS256'],
+  39 |   });
+  40 |   return payload as SessionData; {
+  code: 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED'
+}
+ POST /api/programs 500 in 236ms
