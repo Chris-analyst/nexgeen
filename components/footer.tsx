@@ -5,18 +5,7 @@ import { usePathname } from 'next/navigation';
 
 export default function Footer() {
   const pathname = usePathname();
-
-  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // If on homepage, scroll to contact section
-    if (pathname === '/') {
-      e.preventDefault();
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    // If not on homepage, let the default Link navigation happen
-  };
+  const isHomepage = pathname === '/';
 
   return (
     <footer className="bg-[#001A33] text-gray-300">
@@ -108,13 +97,21 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  onClick={handleContactClick}
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
-                >
-                  Contact
-                </Link>
+                {isHomepage ? (
+                  <a
+                    href="#contact"
+                    className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer"
+                  >
+                    Contact
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact"
+                    className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  >
+                    Contact
+                  </Link>
+                )}
               </li>
               <li>
                 <a
@@ -142,13 +139,21 @@ export default function Footer() {
             >
               About
             </Link>
-            <Link
-              href="/contact"
-              onClick={handleContactClick}
-              className="text-gray-400 hover:text-[#F8FF00] transition-colors"
-            >
-              Contact
-            </Link>
+            {isHomepage ? (
+              <a
+                href="#contact"
+                className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer"
+              >
+                Contact
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+              >
+                Contact
+              </Link>
+            )}
             <a
               href="https://cal.com/wizerflow/15min"
               target="_blank"

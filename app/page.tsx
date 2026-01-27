@@ -143,13 +143,14 @@ export default function HomePage() {
                 placeholder="Your message..."
               />
             </div>
-            <button
-              type="button"
-              className="w-full bg-[#001A33] text-[#F8FF00] px-6 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors"
-              onClick={() => alert('This is a demo form. For real inquiries, please use the contact page.')}
-            >
-              Send Message
-            </button>
+            <Link href="/contact">
+              <button
+                type="button"
+                className="w-full bg-[#001A33] text-[#F8FF00] px-6 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors"
+              >
+                Send Message
+              </button>
+            </Link>
           </form>
         </div>
       </section>

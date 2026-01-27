@@ -3190,3 +3190,38 @@ If you need interactivity, consider converting part of this to a Client Componen
 [Middleware] Path: /favicon_nobg.png Has session: false
 [Middleware] Path: /favicon_nobg.png Has session: false
  ✓ Compiled in 79ms
+ ✓ Compiled in 68ms
+ ✓ Compiled in 70ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 500 in 290ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 500 in 197ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 11ms
+ ✓ Compiled /_not-found/page in 8ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 539ms
+ GET /sign-in 404 in 625ms
+ ✓ Compiled in 88ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 25ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 17ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
