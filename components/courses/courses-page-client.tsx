@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import CourseCard from './course-card';
 import CourseModal from './course-modal';
+import { Search } from 'lucide-react';
 
 interface Course {
   id: string;
@@ -80,6 +81,22 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Filter courses based on search query (real-time filtering)
+  const filteredCourses = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return courses;
+    }
+
+    const query = searchQuery.toLowerCase().trim();
+    return courses.filter((course) => {
+      const titleMatch = course.title.toLowerCase().includes(query);
+      const descriptionMatch = course.description.toLowerCase().includes(query);
+      const programMatch = course.programTitle.toLowerCase().includes(query);
+      return titleMatch || descriptionMatch || programMatch;
+    });
+  }, [courses, searchQuery]);
 
   const handleViewCourse = async (courseId: string) => {
     setLoading(true);
@@ -126,6 +143,9 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
     );
   }
 
+  const hasResults = filteredCourses.length > 0;
+  const hasActiveSearch = searchQuery.trim().length > 0;
+
   return (
     <>
       {/* Loading Overlay */}
@@ -143,22 +163,99 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
         <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4">
           Explore Our Courses
         </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl">
+        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mb-8">
           Dive deep into specific topics with our comprehensive courses.
           Each course is part of a larger program designed to help you master in-demand skills.
         </p>
+
+        {/* Search Bar - Feature #355 */}
+        <div className="max-w-2xl">
+          <div className="relative">
+            <Search
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+              size={20}
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              placeholder="Search courses by title, description, or program..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-12 pr-4 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-lg
+                         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                         bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                         placeholder-gray-500 dark:placeholder-gray-400
+                         transition-all duration-200"
+              aria-label="Search courses"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600
+                           dark:hover:text-gray-200 transition-colors"
+                aria-label="Clear search"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            )}
+          </div>
+          {hasActiveSearch && (
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+              {hasResults ? (
+                <>Found {filteredCourses.length} course{filteredCourses.length !== 1 ? 's' : ''} matching "{searchQuery}"</>
+              ) : (
+                <>No courses found matching "{searchQuery}"</>
+              )}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Course Grid - Responsive: 1 mobile, 2 tablet, 3 desktop, 4 large desktop */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {courses.map((course) => (
-          <CourseCard
-            key={course.id}
-            {...course}
-            onViewCourse={handleViewCourse}
-          />
-        ))}
-      </div>
+      {hasResults ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredCourses.map((course) => (
+            <CourseCard
+              key={course.id}
+              {...course}
+              onViewCourse={handleViewCourse}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full mb-4">
+            <Search className="text-gray-400 dark:text-gray-500" size={32} />
+          </div>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            No courses found
+          </h3>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
+            Try adjusting your search terms
+          </p>
+          <button
+            onClick={() => setSearchQuery('')}
+            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg
+                       transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:ring-offset-2"
+          >
+            Clear Search
+          </button>
+        </div>
+      )}
 
       {/* Error Toast */}
       {error && (

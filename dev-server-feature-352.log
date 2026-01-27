@@ -134,3 +134,58 @@ Expires At: 2026-01-27T01:01:23.885Z
 [Middleware] Path: /test-thumbnail.jpg Has session: false
  GET /test-thumbnail.jpg 404 in 84ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 247ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 105ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 276ms
+ GET /sign-in 200 in 450ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 149ms
+ ✓ Compiled in 238ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1465ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 83ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled /api/courses/[id] in 87ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:03:28.444Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:03:28.969Z
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 1247ms
+ ✓ Compiled /api/saved-courses in 97ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:03:29.735Z
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 116ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:03:30.199Z
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 26ms
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 1155ms
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 313ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 5ms
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:03:36.494Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 237ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:03:36.826Z
+[Middleware] Path: /sign-up Has session: false
+ POST /sign-up 200 in 81ms
+ ✓ Compiled in 114ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1272ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 66ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 63ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 56ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null

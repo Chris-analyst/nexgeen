@@ -167,8 +167,23 @@ export default function CourseCard({
     );
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    // Open modal on Enter or Space key
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onViewCourse(id);
+    }
+  };
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent hover:border-[#00E5FF] hover:shadow-xl hover:shadow-[#00E5FF]/20 hover:scale-[1.02] transition-all duration-300 ease-out flex flex-col">
+    <div
+      tabIndex={0}
+      role="button"
+      aria-label={`View course: ${title}`}
+      onKeyDown={handleKeyDown}
+      onClick={() => onViewCourse(id)}
+      className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent hover:border-[#00E5FF] focus:border-[#00E5FF] focus:outline-none focus:ring-2 focus:ring-[#00E5FF] focus:ring-offset-2 hover:shadow-xl hover:shadow-[#00E5FF]/20 hover:scale-[1.02] transition-all duration-300 ease-out flex flex-col cursor-pointer"
+    >
       {/* Thumbnail */}
       <div className="relative h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF]">
         {programThumbnailUrl ? (
@@ -251,8 +266,12 @@ export default function CourseCard({
 
         {/* View Course Button */}
         <button
-          onClick={() => onViewCourse(id)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onViewCourse(id);
+          }}
           className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+          aria-label={`View details for ${title}`}
         >
           View Course
         </button>
