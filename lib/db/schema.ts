@@ -150,6 +150,12 @@ export const lessons = pgTable('lessons', {
   durationMinutes: integer('duration_minutes').notNull().default(0),
   orderIndex: integer('order_index').notNull().default(0),
   resources: jsonb('resources').$type<Array<{ name: string; url: string }>>(),
+  // Feature #122: Draft content for auto-save functionality
+  draftContent: text('draft_content'),
+  draftTitle: varchar('draft_title', { length: 255 }),
+  draftVideoUrl: varchar('draft_video_url', { length: 500 }),
+  draftDurationMinutes: integer('draft_duration_minutes'),
+  draftUpdatedAt: timestamp('draft_updated_at'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({

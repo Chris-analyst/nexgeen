@@ -3363,3 +3363,2394 @@ Error: Route "/programs/cancel" used `searchParams.session_id`. `searchParams` i
 [Middleware] Token does not need refresh
  ✓ Compiled /api/candidates/export in 67ms
  GET /api/candidates/export?availabilityStatus=available 200 in 270ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 245ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 160ms
+ GET /sign-up 200 in 313ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 251ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 89ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 124ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 140ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 121ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 81ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:53:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:53:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 323ms
+ POST /sign-in 303 in 769ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:53:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 159ms
+[Middleware] Path: /candidate-profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604791, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /candidate-profile/edit 404 in 235ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604791, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604786, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /profile/edit in 202ms
+ GET /profile/edit 200 in 425ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/candidate-profile in 95ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604786, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 340ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 209ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:54:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 229ms
+ ✓ Compiled /api/resume-upload in 52ms
+✅ Upload lock acquired for user bffbe6c4-193c-454f-87cf-1c3ff2c38280
+✅ Magic number validation passed for test-resume-a.pdf
+⚠️  ClamAV not installed - virus scanning unavailable
+⚠️  File test-resume-a.pdf was NOT scanned for viruses
+💡 To enable virus scanning, install ClamAV:
+   macOS: brew install clamav
+   Ubuntu: sudo apt-get install clamav
+   Or set ENABLE_VIRUS_SCAN=false in .env
+✅ Virus scan passed for test-resume-a.pdf (7ms, engine: unavailable)
+✅ Upload lock released for user bffbe6c4-193c-454f-87cf-1c3ff2c38280
+ POST /api/resume-upload 200 in 304ms
+✅ Upload lock acquired for user bffbe6c4-193c-454f-87cf-1c3ff2c38280
+✅ Magic number validation passed for test-resume-b.pdf
+⚠️  ClamAV not installed - virus scanning unavailable
+⚠️  File test-resume-b.pdf was NOT scanned for viruses
+💡 To enable virus scanning, install ClamAV:
+   macOS: brew install clamav
+   Ubuntu: sudo apt-get install clamav
+   Or set ENABLE_VIRUS_SCAN=false in .env
+✅ Virus scan passed for test-resume-b.pdf (5ms, engine: unavailable)
+✅ Upload lock released for user bffbe6c4-193c-454f-87cf-1c3ff2c38280
+ POST /api/resume-upload 200 in 238ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604720, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 194ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604720, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 237ms
+ ✓ Compiled middleware in 6ms
+[Middleware] Path: /profile/edit Has session: true
+ ✓ Compiled in 93ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604681, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /profile/edit in 5ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 578ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 507ms
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 164ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 511ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 505ms
+ GET /profile/edit 200 in 160ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604680, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:55:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 510ms
+ GET /profile/edit 200 in 166ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 166ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 511ms
+ GET /profile/edit 200 in 161ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 159ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 171ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 169ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 157ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 169ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 155ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 161ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 166ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604679, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 158ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+ GET /profile/edit 200 in 157ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /profile/edit 200 in 162ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 161ms
+ GET /profile/edit 200 in 163ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604678, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:53:59.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:56:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 5ms
+ GET / 200 in 293ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs/invalid-uuid-format Has session: false
+ ✓ Compiled /programs/[id] in 6ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/invalid-uuid-format 200 in 217ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/programs/invalid-uuid-format 400 in 57ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ ✓ Compiled /candidates/[id] in 157ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/candidates/[id] in 39ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 459ms
+ GET /api/candidates/999 400 in 459ms
+ GET /candidates/999 404 in 968ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs/00000000-0000-0000-0000-000000000000 Has session: false
+ GET /programs/00000000-0000-0000-0000-000000000000 200 in 135ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/00000000-0000-0000-0000-000000000000 404 in 463ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /api/candidates/999 400 in 5ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 404 in 167ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 0ms
+[Middleware] Path: /candidates/999 Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/candidates/999 400 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 225ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 5ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 49ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 97ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 7ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 38ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 33ms
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 34ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 32ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 5ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 44ms
+ GET /api/candidates/999 400 in 5ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 59ms
+ GET /api/candidates/999 400 in 8ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 174ms
+ GET /candidates/999 200 in 122ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 56ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 38ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 38ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 29ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 33ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 22ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 41ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 0ms
+[Middleware] Path: /candidates/999 Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/candidates/999 400 in 5ms
+ GET /candidates/999 200 in 100ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 53ms
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 35ms
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 5ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 41ms
+ GET /api/candidates/999 400 in 3ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 69ms
+ GET /api/candidates/999 400 in 3ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 80ms
+ GET /api/candidates/999 400 in 5ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 126ms
+ GET /api/candidates/999 400 in 3ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 37ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 22ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 37ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 37ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 22ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 48ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 32ms
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 47ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 4ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 30ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 62ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 36ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 32ms
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 38ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 1ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 41ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 29ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 5ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 31ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 34ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 41ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 32ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /candidates/999 200 in 30ms
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999 200 in 33ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 25ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 40ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 26ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 24ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 23ms
+[Middleware] Path: /candidates/999 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 27ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 28ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 3ms
+ GET /candidates/999 200 in 30ms
+[Middleware] Path: /candidates/999 Has session: false
+ GET /api/candidates/999 400 in 2ms
+ GET /candidates/999 200 in 35ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /login Has session: false
+ ✓ Compiled /_not-found/page in 2ms
+ GET /login 404 in 214ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 4ms
+ GET /sign-in 200 in 365ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:00:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 4ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:00:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 730ms
+ POST /sign-in 303 in 1866ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:00:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 531ms
+[Middleware] Path: /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604791, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:00:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/lessons/[id]/edit in 141ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/lessons/[id] in 46ms
+ GET /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit 200 in 661ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:00:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea 200 in 568ms
+ ✓ Compiled /api/stripe/webhook in 94ms
+Webhook request missing API key
+ POST /api/stripe/webhook 401 in 132ms
+Invalid webhook API key provided
+ POST /api/stripe/webhook 401 in 27ms
+Invalid webhook API key provided
+ POST /api/stripe/webhook 401 in 28ms
+Webhook signature verification failed. Error: No signatures found matching the expected signature for payload. Are you passing the raw request body you received from Stripe? 
+ If a webhook request is being forwarded by a third-party tool, ensure that the exact request body, including JSON formatting and new line style, is preserved.
+
+Learn more about webhook signing and explore webhook integration examples for various frameworks at https://docs.stripe.com/webhooks/signature
+
+    at POST (app/api/stripe/webhook/route.ts:271:29)
+  269 |
+  270 |   try {
+> 271 |     event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
+      |                             ^
+  272 |   } catch (err) {
+  273 |     console.error('Webhook signature verification failed.', err);
+  274 |     return NextResponse.json( {
+  type: 'StripeSignatureVerificationError',
+  raw: [Object],
+  rawType: undefined,
+  code: undefined,
+  doc_url: undefined,
+  param: undefined,
+  detail: undefined,
+  headers: undefined,
+  requestId: undefined,
+  statusCode: undefined,
+  userMessage: undefined,
+  charge: undefined,
+  decline_code: undefined,
+  payment_intent: undefined,
+  payment_method: undefined,
+  payment_method_type: undefined,
+  setup_intent: undefined,
+  source: undefined,
+  header: 't=123,v1=test_signature',
+  payload: '{"id":"evt_test_123","object":"event","type":"checkout.session.completed","data":{"object":{"id":"cs_test_123","client_reference_id":"test-user-id","metadata":{"programId":"test-program-id"}}}}'
+}
+ POST /api/stripe/webhook 400 in 81ms
+Webhook signature verification failed. Error: No signatures found matching the expected signature for payload. Are you passing the raw request body you received from Stripe? 
+ If a webhook request is being forwarded by a third-party tool, ensure that the exact request body, including JSON formatting and new line style, is preserved.
+
+Learn more about webhook signing and explore webhook integration examples for various frameworks at https://docs.stripe.com/webhooks/signature
+
+    at POST (app/api/stripe/webhook/route.ts:271:29)
+  269 |
+  270 |   try {
+> 271 |     event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
+      |                             ^
+  272 |   } catch (err) {
+  273 |     console.error('Webhook signature verification failed.', err);
+  274 |     return NextResponse.json( {
+  type: 'StripeSignatureVerificationError',
+  raw: [Object],
+  rawType: undefined,
+  code: undefined,
+  doc_url: undefined,
+  param: undefined,
+  detail: undefined,
+  headers: undefined,
+  requestId: undefined,
+  statusCode: undefined,
+  userMessage: undefined,
+  charge: undefined,
+  decline_code: undefined,
+  payment_intent: undefined,
+  payment_method: undefined,
+  payment_method_type: undefined,
+  setup_intent: undefined,
+  source: undefined,
+  header: 't=123,v1=test_signature',
+  payload: '{"id":"evt_test_123","object":"event","type":"checkout.session.completed","data":{"object":{"id":"cs_test_123","client_reference_id":"test-user-id","metadata":{"programId":"test-program-id"}}}}'
+}
+ POST /api/stripe/webhook 400 in 64ms
+Webhook request missing API key
+ POST /api/stripe/webhook 401 in 2ms
+Webhook request missing API key
+ POST /api/stripe/webhook 401 in 2ms
+ ✓ Compiled /api/lessons/[id]/draft in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 602ms
+[Middleware] Path: /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604741, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:01:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit 200 in 209ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea 200 in 76ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604740, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:01:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 153ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604696, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 512ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604696, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 151ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604695, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604691, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit 200 in 202ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea 200 in 74ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604691, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ POST /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 151ms
+ GET /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea 200 in 78ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604676, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/edit 200 in 204ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea 200 in 74ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604676, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:00:19.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:02:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 154ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 154ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 152ms

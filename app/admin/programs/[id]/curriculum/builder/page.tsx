@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
-import { ChevronUp, ChevronDown, Save, ArrowLeft, BookOpen, Video, Plus, Trash2 } from 'lucide-react';
+import { ChevronUp, ChevronDown, Save, ArrowLeft, BookOpen, Video, Plus, Trash2, Edit } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -359,7 +359,7 @@ export default function CurriculumBuilderPage() {
                     {course.lessons.map((lesson, lessonIndex) => (
                       <div
                         key={lesson.id}
-                        className="flex items-center justify-between p-3 bg-gray-50 rounded-md"
+                        className="flex items-center justify-between p-3 bg-gray-50 rounded-md group"
                       >
                         <div className="flex items-center gap-2 flex-1">
                           <Video className="h-4 w-4 text-gray-400" />
@@ -370,6 +370,14 @@ export default function CurriculumBuilderPage() {
                             </span>
                           )}
                         </div>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => router.push(`/admin/lessons/${lesson.id}/edit`)}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <Edit className="h-3 w-3" />
+                        </Button>
                       </div>
                     ))}
                   </div>
