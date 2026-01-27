@@ -10,7 +10,7 @@ import {
   type NewUser,
   type NewActivityLog,
 } from '@/lib/db/schema';
-import { comparePasswords, hashPassword, setSession } from '@/lib/auth/session';
+import { comparePasswords, hashPassword, setSession, incrementTokenVersion } from '@/lib/auth/session';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getUser } from '@/lib/db/queries';
@@ -116,6 +116,11 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
   // This ensures the session ID changes on login, preventing session fixation attacks
   // where an attacker sets a known session cookie before the user authenticates.
   (await cookies()).delete('session');
+
+  // Feature #28: Increment token version to invalidate all existing sessions
+  // This ensures that when a user logs in from a new device, all old sessions are invalidated
+  const newTokenVersion = await incrementTokenVersion(foundUser.id!);
+  foundUser.tokenVersion = newTokenVersion;
 
   await Promise.all([
     setSession(foundUser),

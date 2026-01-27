@@ -189,12 +189,24 @@ export async function middleware(request: NextRequest) {
       console.log('[Middleware] Token verification failed:', error);
       // Session is expired or invalid
 
-      // If trying to access protected route, redirect to login with session expired message
+      // Feature #28: Check if this is a token version mismatch (concurrent login)
+      const errorMessage = error instanceof Error ? error.message : '';
+      const isTokenVersionMismatch = errorMessage.includes('Token version mismatch') ||
+                                     errorMessage.includes('Session invalidated');
+
+      // If trying to access protected route, redirect to login
       if (isProtectedRoute) {
         const url = request.nextUrl.clone();
         url.pathname = '/sign-in';
         url.searchParams.set('redirect', pathname);
-        url.searchParams.set('error', 'session_expired');
+
+        // Feature #28: Use specific error message for concurrent login
+        if (isTokenVersionMismatch) {
+          url.searchParams.set('error', 'session_invalidated');
+          url.searchParams.set('message', 'You have been logged in from another device. Please log in again.');
+        } else {
+          url.searchParams.set('error', 'session_expired');
+        }
 
         // Clear the invalid session cookie in the redirect response
         const response = NextResponse.redirect(url);

@@ -40262,3 +40262,82 @@ Features Completed This Session: 1
 Total Features Passing: 307
 
 ================================================================================
+
+================================================================================
+SESSION SUMMARY - Feature #25 Complete
+================================================================================
+
+Feature: Password reset token expires
+Status: ✅ VERIFIED PASSING
+Date: 2026-01-27
+
+KEY FINDINGS:
+- Token expiry was ALREADY FULLY IMPLEMENTED in the codebase
+- No code changes required
+- All verification tests passed
+
+TESTING APPROACH:
+1. Created test script to generate expired and valid tokens
+2. Used browser automation to test both scenarios
+3. Verified server correctly rejects expired tokens (400 error)
+4. Verified server correctly accepts valid tokens (200 success)
+5. Confirmed passwords only change with valid tokens
+6. Cleaned up all test data
+
+FILES CREATED:
+- test-token-expiry.ts (token generation script)
+- verify-feature-25-complete.ts (verification script)
+- verify-feature-25-correct.ts (corrected verification script)
+- FEATURE_25_VERIFICATION.md (detailed report)
+
+SCREENSHOTS TAKEN:
+- verification/feature-25-expired-token-error.png
+- verification/feature-25-expired-token-rejected.png
+
+PROGRESS: 308/389 features passing (79.2%)
+Features completed this session: 1
+
+NEXT SESSION:
+Continue with next assigned feature from the backlog.
+
+================================================================================
+
+================================================================================
+FINAL SUMMARY: Feature #352 Regression Test
+Date: 2026-01-27
+================================================================================
+
+FEATURE: Course card displays rating stars (if rated)
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+TEST COVERAGE:
+✅ Navigate to /courses page - PASS
+✅ View rated course card - PASS (Introduction to React, 3.5 stars)
+✅ Star rating icons displayed - PASS (5 stars: 3 full, 1 half, 1 empty)
+✅ Star count matches rating - PASS (3.5 rating = 3.5 stars displayed)
+✅ View unrated course card - PASS (multiple unrated courses tested)
+✅ No broken UI for unrated courses - PASS (rating section omitted cleanly)
+
+VERIFICATION SCREENSHOTS:
+- verification/feature-352-courses-page-rated-course.png
+- verification/feature-352-courses-page-unrated-course.png
+- verification/feature-352-courses-full-page.png
+
+DETAILED REPORT:
+- FEATURE_352_REGRESSION_TEST_2026-01-27.md
+
+CODE VERIFIED:
+- components/courses/course-card.tsx (lines 120-171)
+- renderStarRating() function working correctly
+- Proper conditional rendering: returns null for unrated courses
+- Star calculation: Math.floor(rating), half-star detection, empty star count
+- Rating display: numeric value + review count
+
+CONCLUSION:
+Feature #352 is working correctly. No regressions found.
+Rated courses display star icons prominently with correct count.
+Unrated courses omit rating section without broken or empty UI.
+
+PROGRESS: 306/389 features passing (78.7%)
+================================================================================
+

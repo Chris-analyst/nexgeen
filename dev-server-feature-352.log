@@ -2,20 +2,137 @@
 > dev
 > next dev --turbopack
 
- ⚠ Port 3000 is in use by process 98437, using available port 3001 instead.
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
    ▲ Next.js 15.6.0-canary.59 (Turbopack)
-   - Local:        http://localhost:3001
-   - Network:      http://192.168.1.247:3001
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
    - Environments: .env
    - Experiments (use with caution):
      ✓ ppr
      ✓ rdcForNavigations (enabled by `experimental.ppr`)
 
  ✓ Starting...
- ✓ Compiled middleware in 127ms
+ ✓ Compiled middleware in 125ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
- ⨯ Unable to acquire lock at /Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/lock, is another instance of next dev running?
-   Suggestion: If you intended to restart next dev, terminate the other process, and then try again.
-[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
-[?25h
+ ✓ Ready in 487ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /auth/reset-password/confirm Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 1464ms
+ GET /auth/reset-password/confirm?token=890f47231e9e0d4601c70dc8a999bf7eaf5fca0d99931379909c3c7bf7323ef0 200 in 1808ms
+ GET / 200 in 1827ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 209ms
+ GET /courses 200 in 1452ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_not-found/page in 218ms
+ GET /test-thumbnail.jpg 404 in 307ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 427ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 5ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 4ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1393ms
+ GET /courses 200 in 1597ms
+ GET /courses 200 in 1648ms
+ GET /courses 200 in 1771ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 13ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 3ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1402ms
+ GET /courses 200 in 1425ms
+ GET /courses 200 in 1603ms
+ GET /courses 200 in 1695ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 2ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 2ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1396ms
+ GET /courses 200 in 1447ms
+ GET /courses 200 in 1550ms
+ GET /courses 200 in 1673ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 9ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 4ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1407ms
+ GET /courses 200 in 1459ms
+ GET /courses 200 in 1574ms
+ GET /courses 200 in 1677ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 259ms
+ GET /sign-in 200 in 512ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 4ms
+ GET /sign-in 200 in 123ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /courses 200 in 414ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 428ms
+ ✓ Compiled middleware in 7ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 124ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 82ms
+ ✓ Compiled middleware in 3ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 3ms
+ GET /sign-in 200 in 90ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 25ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 27ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 23ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 29ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 13ms
+ GET / 200 in 264ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 84ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 105ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 95ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 106ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 185ms
+ GET /sign-up 200 in 219ms
+[Middleware] Path: /favicon_nobg.png Has session: false

@@ -18,6 +18,7 @@ export default function SignInPage() {
   const priceId = searchParams.get('priceId');
   const inviteId = searchParams.get('inviteId');
   const errorParam = searchParams.get('error');
+  const messageParam = searchParams.get('message');
 
   // Sanitize redirect parameters to prevent open redirect attacks
   const safeRedirect = isValidRedirectUrl(redirect);
@@ -91,6 +92,25 @@ export default function SignInPage() {
                 </h3>
                 <div className="mt-1 text-sm text-yellow-700">
                   Your session has expired due to inactivity. Please sign in again to continue.
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Feature #28: Display session invalidated message (concurrent login) */}
+        {errorParam === 'session_invalidated' && (
+          <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-md">
+            <div className="flex">
+              <div className="flex-shrink-0">
+                <AlertCircle className="h-5 w-5 text-blue-400" />
+              </div>
+              <div className="ml-3">
+                <h3 className="text-sm font-medium text-blue-800">
+                  Session Invalidated
+                </h3>
+                <div className="mt-1 text-sm text-blue-700">
+                  {messageParam || 'You have been logged in from another device. Please sign in again to continue.'}
                 </div>
               </div>
             </div>

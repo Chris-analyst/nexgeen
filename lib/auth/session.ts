@@ -21,6 +21,7 @@ type SessionData = {
   user: {
     id: string;
     role: string;
+    tokenVersion?: number; // Feature #28: Token version for concurrent login handling
   };
   expires: string;
 };
@@ -37,7 +38,34 @@ export async function verifyToken(input: string) {
   const { payload } = await jwtVerify(input, key, {
     algorithms: ['HS256'],
   });
-  return payload as SessionData;
+
+  const sessionData = payload as SessionData;
+
+  // Feature #28: Validate token version to invalidate old sessions
+  // If token includes tokenVersion, verify it matches the current version in database
+  if (sessionData.user?.tokenVersion !== undefined) {
+    try {
+      const { db } = await import('@/lib/db/drizzle');
+      const { users } = await import('@/lib/db/schema');
+      const { eq } = await import('drizzle-orm');
+
+      const [user] = await db
+        .select({ tokenVersion: users.tokenVersion })
+        .from(users)
+        .where(eq(users.id, sessionData.user.id))
+        .limit(1);
+
+      // If user not found or token version doesn't match, token is invalid
+      if (!user || user.tokenVersion !== sessionData.user.tokenVersion) {
+        throw new Error('Token version mismatch - session invalidated by new login');
+      }
+    } catch (error) {
+      // Re-throw with clearer message
+      throw new Error('Session invalidated: You have logged in from another device');
+    }
+  }
+
+  return sessionData;
 }
 
 export async function getSession() {
@@ -91,7 +119,8 @@ export async function setSession(user: NewUser) {
   const session: SessionData = {
     user: {
       id: user.id!,
-      role: user.role!
+      role: user.role!,
+      tokenVersion: user.tokenVersion ?? 1, // Feature #28: Include token version
     },
     expires: expiresInSevenDays.toISOString(),
   };
@@ -103,6 +132,39 @@ export async function setSession(user: NewUser) {
     sameSite: 'lax',
   });
 }
+
+/**
+ * Feature #28: Increment user's token version to invalidate all existing sessions
+ * This should be called when a user logs in from a new device
+ * @param userId - The user's ID
+ * @returns The new token version
+ */
+export async function incrementTokenVersion(userId: string): Promise<number> {
+  const { db } = await import('@/lib/db/drizzle');
+  const { users } = await import('@/lib/db/schema');
+  const { eq, sql } = await import('drizzle-orm');
+
+  // Increment token version and return the new value
+  const [user] = await db
+    .select({ tokenVersion: users.tokenVersion })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+
+  if (!user) {
+    throw new Error('User not found');
+  }
+
+  const newVersion = (user.tokenVersion ?? 1) + 1;
+
+  await db
+    .update(users)
+    .set({ tokenVersion: newVersion })
+    .where(eq(users.id, userId));
+
+  return newVersion;
+}
+
 
 /**
  * Check if session token should be refreshed (within 24 hours of expiry)
@@ -205,7 +267,8 @@ export async function createNewSessionToken(userId: string): Promise<string | nu
     const session: SessionData = {
       user: {
         id: user.id!,
-        role: user.role!
+        role: user.role!,
+        tokenVersion: user.tokenVersion ?? 1, // Feature #28: Include current token version
       },
       expires: expiresInSevenDays.toISOString(),
     };

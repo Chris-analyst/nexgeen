@@ -47,6 +47,8 @@ export const users = pgTable('users', {
   totpSecret: varchar('totp_secret', { length: 255 }), // TOTP secret key for authenticator apps
   backupCodes: jsonb('backup_codes').$type<string[]>(), // Encrypted backup codes for account recovery
   twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false), // 2FA activation flag
+  // Feature #28: Concurrent login handling - token version to invalidate old sessions
+  tokenVersion: integer('token_version').notNull().default(1), // Incremented on each login
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
   deletedAt: timestamp('deleted_at'),
