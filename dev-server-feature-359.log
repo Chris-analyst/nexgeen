@@ -118,3 +118,14 @@ Failed to create program: JWSSignatureVerificationFailed: signature verification
   code: 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED'
 }
  POST /api/programs 500 in 394ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_error in 328ms
+ GET /courses 404 in 390ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 12ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 32ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 22ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

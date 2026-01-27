@@ -1,0 +1,54 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 132ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 534ms
+[Middleware] Path: /courses Has session: false
+ ○ Compiling /courses ...
+ ✓ Compiled /courses in 1480ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /courses 200 in 2873ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_not-found/page in 272ms
+ GET /test-thumbnail.jpg 404 in 366ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 438ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 356ms
+ GET /programs 200 in 628ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 456ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 75ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 533ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 396ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 445ms
+ GET /candidates 200 in 669ms
+ ✓ Compiled /api/candidates in 419ms
+ GET /api/candidates?page=1&limit=9 200 in 891ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 81ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 662ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 361ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=2 200 in 21ms
+ GET /api/candidates?page=2&limit=9 200 in 106ms

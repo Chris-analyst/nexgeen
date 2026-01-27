@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { FolderOpen } from 'lucide-react';
+import { useMemo } from 'react';
 
 interface Program {
   id: string;
@@ -12,7 +13,9 @@ interface Program {
   description: string;
   thumbnailUrl: string | null;
   selfPacedPrice: string;
+  instructorLedPrice: string;
   priceId: string;
+  type: string;
   isFeatured: boolean;
   whatsIncluded: string[] | null;
 }
@@ -29,6 +32,15 @@ export function ProgramsList({ programs, isAuthenticated, error, enrollmentRequi
   const searchParams = useSearchParams();
   const [showError, setShowError] = useState(false);
   const [showEnrollmentMessage, setShowEnrollmentMessage] = useState(false);
+  const [programType, setProgramType] = useState<'self_paced' | 'instructor_led'>('self_paced');
+
+  // Filter programs based on selected type
+  const filteredPrograms = useMemo(() => {
+    return programs.filter((program) => {
+      // Show programs that match the selected type or are 'both'
+      return program.type === programType || program.type === 'both';
+    });
+  }, [programs, programType]);
 
   useEffect(() => {
     if (searchParams.get('error')) {
@@ -129,27 +141,57 @@ export function ProgramsList({ programs, isAuthenticated, error, enrollmentRequi
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">Training Programs</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300">
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
             Master in-demand skills with our comprehensive training programs
+          </p>
+
+          {/* Toggle Switch */}
+          <div className="flex items-center justify-center gap-4">
+            <div className="inline-flex items-center bg-gray-100 dark:bg-gray-800 rounded-full p-1">
+              <button
+                onClick={() => setProgramType('self_paced')}
+                className={`px-8 py-3 rounded-full font-semibold transition-all duration-200 ${
+                  programType === 'self_paced'
+                    ? 'bg-[#001A33] text-[#F8FF00] shadow-md'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                Self-Paced
+              </button>
+              <button
+                onClick={() => setProgramType('instructor_led')}
+                className={`px-8 py-3 rounded-full font-semibold transition-all duration-200 ${
+                  programType === 'instructor_led'
+                    ? 'bg-[#001A33] text-[#F8FF00] shadow-md'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                Instructor-Led
+              </button>
+            </div>
+          </div>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+            Showing {filteredPrograms.length} {programType === 'self_paced' ? 'self-paced' : 'instructor-led'} program{filteredPrograms.length !== 1 ? 's' : ''}
           </p>
         </div>
 
         {/* Programs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {programs.map((program) => (
+          {filteredPrograms.map((program) => (
             <ProgramCard
               key={program.id}
               {...program}
+              programType={programType}
               isAuthenticated={isAuthenticated}
             />
           ))}
         </div>
 
         {/* Empty State */}
-        {programs.length === 0 && (
+        {filteredPrograms.length === 0 && (
           <EmptyState
             icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
-            title="No programs available"
+            title={`No ${programType === 'self_paced' ? 'self-paced' : 'instructor-led'} programs available`}
             description="We're currently working on creating amazing training programs. Check back soon for new content!"
           />
         )}

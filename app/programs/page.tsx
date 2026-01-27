@@ -18,14 +18,22 @@ export default async function ProgramsPage({
   const user = await getUser();
   const programList = await db.select().from(programs).where(eq(programs.isPublished, true));
 
-  // Get Stripe prices for each program
+  // Get Stripe prices for each program and add necessary fields
   const programsWithPrices = await Promise.all(
     programList.map(async (program) => {
       // For now, we'll use the hardcoded price ID from our seed script
       // In production, you'd store the price ID in the database
       return {
-        ...program,
+        id: program.id,
+        title: program.title,
+        description: program.description,
+        thumbnailUrl: program.thumbnailUrl,
+        selfPacedPrice: program.selfPacedPrice,
+        instructorLedPrice: program.instructorLedPrice,
         priceId: 'price_1StViuPJEvpHpmA9bbqrkrJ3', // From seed script
+        type: program.type,
+        isFeatured: program.isFeatured,
+        whatsIncluded: program.whatsIncluded,
       };
     })
   );

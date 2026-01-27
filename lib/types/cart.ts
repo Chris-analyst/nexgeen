@@ -5,6 +5,7 @@ export interface CartItem {
   thumbnailUrl?: string;
   price: number;
   priceId: string;
+  programType: 'self_paced' | 'instructor_led';
 }
 
 export interface CartState {

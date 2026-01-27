@@ -20,6 +20,8 @@ interface CourseCardProps {
   averageRating: string;
   reviewCount: number;
   onViewCourse: (id: string) => void;
+  // Feature #361: Lazy loading for images
+  index?: number; // Position in grid for priority loading
 }
 
 /**
@@ -45,6 +47,7 @@ export default function CourseCard({
   averageRating,
   reviewCount,
   onViewCourse,
+  index = 0,
 }: CourseCardProps) {
   const price = parseFloat(programSelfPacedPrice);
 
@@ -184,7 +187,7 @@ export default function CourseCard({
       onClick={() => onViewCourse(id)}
       className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent hover:border-[#00E5FF] focus:border-[#00E5FF] focus:outline-none focus:ring-2 focus:ring-[#00E5FF] focus:ring-offset-2 hover:shadow-xl hover:shadow-[#00E5FF]/20 hover:scale-[1.02] transition-all duration-300 ease-out flex flex-col cursor-pointer"
     >
-      {/* Thumbnail */}
+      {/* Thumbnail - Feature #361: Lazy loading with priority for first few images */}
       <div className="relative h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF]">
         {programThumbnailUrl ? (
           <Image
@@ -193,6 +196,8 @@ export default function CourseCard({
             fill
             className="object-cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading={index < 6 ? 'eager' : 'lazy'} // Feature #361: Load first 6 images eagerly, rest lazy
+            priority={index < 4} // Feature #361: Priority for first 4 images (above fold)
           />
         ) : null}
       </div>

@@ -13,9 +13,12 @@ interface ProgramCardProps {
   description: string;
   thumbnailUrl: string | null;
   selfPacedPrice: string;
+  instructorLedPrice: string;
   priceId: string;
+  type: string;
   isFeatured: boolean;
   whatsIncluded: string[] | null;
+  programType: 'self_paced' | 'instructor_led';
   isAuthenticated: boolean;
 }
 
@@ -25,9 +28,12 @@ export function ProgramCard({
   description,
   thumbnailUrl,
   selfPacedPrice,
+  instructorLedPrice,
   priceId,
+  type,
   isFeatured,
   whatsIncluded,
+  programType,
   isAuthenticated,
 }: ProgramCardProps) {
   const router = useRouter();
@@ -38,7 +44,10 @@ export function ProgramCard({
   const navigationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const inCart = isInCart(id);
 
-  const price = parseFloat(selfPacedPrice);
+  // Determine price based on program type toggle
+  const price = programType === 'self_paced'
+    ? parseFloat(selfPacedPrice)
+    : parseFloat(instructorLedPrice);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     // Prevent action if navigation is in progress
@@ -57,6 +66,7 @@ export function ProgramCard({
       thumbnailUrl: thumbnailUrl || undefined,
       price,
       priceId,
+      programType,
     };
 
     addToCart(item);
@@ -171,7 +181,9 @@ export function ProgramCard({
         {/* Price */}
         <div className="mb-4">
           <div className="text-3xl font-bold text-gray-900 dark:text-white">${price}</div>
-          <div className="text-sm text-gray-500 dark:text-gray-400">One-time payment • Lifetime access</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">
+            {programType === 'self_paced' ? 'One-time payment • Lifetime access' : 'Instructor-led • Live sessions included'}
+          </div>
         </div>
 
         {/* Action Buttons */}

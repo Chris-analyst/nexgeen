@@ -8,25 +8,43 @@
 import { db } from './lib/db/drizzle';
 import { programs, users } from './lib/db/schema';
 import { eq } from 'drizzle-orm';
-import { SignJWT } from 'jose';
-import { createHash } from 'crypto';
+import { signToken } from './lib/auth/session';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || 'your-secret-key-min-32-chars-long');
+// Load AUTH_SECRET from .env file
+function loadEnv() {
+  try {
+    const envPath = join(process.cwd(), '.env');
+    const envContent = readFileSync(envPath, 'utf-8');
+    envContent.split('\n').forEach(line => {
+      const [key, ...valueParts] = line.split('=');
+      if (key && valueParts.length > 0) {
+        process.env[key] = valueParts.join('=');
+      }
+    });
+  } catch (e) {
+    console.log('Could not load .env file');
+  }
+}
+
+loadEnv();
 
 // Generate idempotency key (same function used in the API)
 function generateIdempotencyKey(body: any): string {
+  const { createHash } = require('crypto');
   const bodyString = JSON.stringify(body);
   return createHash('sha256').update(bodyString).digest('hex');
 }
 
-// Create a JWT token for a user
-async function createToken(userId: number, role: string) {
-  const token = await new SignJWT({ user: { id: userId, role } })
-    .setProtectedHeader({ alg: 'HS256' })
-    .setIssuedAt()
-    .setExpirationTime('7d')
-    .sign(JWT_SECRET);
-  return token;
+// Create a JWT token for a user using the app's signToken function
+async function createToken(userId: string, role: string) {
+  const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  const session = {
+    user: { id: userId, role },
+    expires: expiresInSevenDays.toISOString(),
+  };
+  return await signToken(session);
 }
 
 // Test program data
@@ -66,7 +84,7 @@ async function runTest() {
 
     // Step 2: Generate admin token
     console.log('Step 2: Generating admin JWT token...');
-    const token = await createToken(adminUser.id, 'admin');
+    const token = await createToken(String(adminUser.id), 'admin');
     console.log('✓ Admin token generated');
     console.log('');
 

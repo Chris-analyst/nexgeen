@@ -10,7 +10,9 @@ interface Program {
   description: string;
   thumbnailUrl: string | null;
   selfPacedPrice: string;
+  instructorLedPrice: string;
   priceId: string;
+  type: string;
   isFeatured: boolean;
   whatsIncluded: string[] | null;
 }
