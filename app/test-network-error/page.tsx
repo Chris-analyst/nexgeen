@@ -3,15 +3,17 @@
 import { useState, useEffect } from 'react';
 import { NetworkErrorDisplay, NetworkErrorInline, FullPageNetworkError } from '@/components/network-error-display';
 import { useApiWithRetry } from '@/lib/hooks/use-api-with-retry';
-import { Wifi, WifiOff, RefreshCw, AlertCircle } from 'lucide-react';
+import { fetchWithTimeout, TimeoutError } from '@/lib/utils/fetch-with-timeout';
+import { Wifi, WifiOff, RefreshCw, AlertCircle, Clock } from 'lucide-react';
 
 /**
  * Network Error Test Page
  *
  * Feature #96: Network error handling on API calls
+ * Feature #106: API timeout handling
  *
  * This page demonstrates and tests the network error handling system.
- * It allows simulating various network failure scenarios.
+ * It allows simulating various network failure scenarios including timeouts.
  */
 
 interface TestResponse {
@@ -26,27 +28,36 @@ export default function NetworkErrorTestPage() {
   const [delay, setDelay] = useState<number>(1000);
   const [forceOffline, setForceOffline] = useState(false);
   const [shouldFetch, setShouldFetch] = useState(false);
+  const [timeoutDuration, setTimeoutDuration] = useState<number>(10000); // 10 second default
 
-  // Custom fetch function that respects the offline toggle
+  // Custom fetch function that respects the offline toggle and timeout
   const fetchTestData = async (): Promise<TestResponse> => {
     if (forceOffline) {
       // Simulate network being offline by throwing a fetch error
       throw new TypeError('Failed to fetch: Network request failed');
     }
 
-    const response = await fetch(
-      `/api/test/network-error-simulator?type=${testType}&delay=${delay}`
-    );
+    // Use fetchWithTimeout for all requests except when testing without timeout
+    const url = `/api/test/network-error-simulator?type=${testType}&delay=${delay}`;
 
-    if (!response.ok) {
-      // Return the response as an error (will be handled by useApiWithRetry)
-      throw Object.assign(new Error('API Error'), {
-        response,
-        status: response.status,
+    try {
+      const response = await fetchWithTimeout(url, {
+        timeout: timeoutDuration,
       });
-    }
 
-    return response.json();
+      if (!response.ok) {
+        // Return the response as an error (will be handled by useApiWithRetry)
+        throw Object.assign(new Error('API Error'), {
+          response,
+          status: response.status,
+        });
+      }
+
+      return response.json();
+    } catch (error) {
+      // Re-throw TimeoutError and other errors
+      throw error;
+    }
   };
 
   const { data, error, loading, isRetrying, retryCount, isOnline, retry } =
@@ -126,7 +137,8 @@ export default function NetworkErrorTestPage() {
                     <option value="random">🎲 Random (50% failure)</option>
                     <option value="500">⚠️ Server Error (500)</option>
                     <option value="503">⚠️ Service Unavailable (503)</option>
-                    <option value="timeout">⏱️ Timeout (30s delay)</option>
+                    <option value="timeout">⏱️ Timeout (30s server delay)</option>
+                    <option value="timeout-short">⏱️ Timeout Short (15s server delay)</option>
                   </select>
                 </div>
 
@@ -148,6 +160,32 @@ export default function NetworkErrorTestPage() {
                     <span>0ms</span>
                     <span>5s</span>
                   </div>
+                </div>
+
+                {/* Timeout Duration Selector */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4" />
+                      Client Timeout: {(timeoutDuration / 1000).toFixed(1)}s
+                    </div>
+                  </label>
+                  <input
+                    type="range"
+                    min="1000"
+                    max="30000"
+                    step="1000"
+                    value={timeoutDuration}
+                    onChange={e => setTimeoutDuration(parseInt(e.target.value, 10))}
+                    className="w-full"
+                  />
+                  <div className="flex justify-between text-xs text-gray-500">
+                    <span>1s</span>
+                    <span>30s</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Request will timeout if server takes longer than this to respond
+                  </p>
                 </div>
 
                 {/* Force Offline Toggle */}
@@ -191,8 +229,13 @@ export default function NetworkErrorTestPage() {
               <ol className="text-sm text-gray-700 dark:text-gray-300 space-y-2 list-decimal list-inside">
                 <li>Select a test scenario from the dropdown</li>
                 <li>Adjust response delay if desired</li>
+                <li>Set client timeout (default: 10 seconds)</li>
                 <li>Click "Run Test" to trigger the API call</li>
                 <li>Observe error handling and retry behavior</li>
+                <li>
+                  <strong>Timeout Test:</strong> Select "Timeout Short" and set client timeout to 5s
+                  to see timeout error
+                </li>
                 <li>Try "Simulate Offline Mode" to test network failures</li>
                 <li>Toggle browser DevTools → Network → "Offline" for real offline testing</li>
               </ol>

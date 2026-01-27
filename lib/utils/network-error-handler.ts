@@ -2,9 +2,10 @@
  * Network Error Handler Utility
  *
  * Feature #96: Network error handling on API calls
+ * Feature #106: API timeout handling
  *
  * Provides utilities for detecting and handling network failures
- * in a user-friendly way with retry capabilities.
+ * in a user-friendly way with retry capabilities and timeout support.
  */
 
 export interface NetworkError {
@@ -86,7 +87,13 @@ export function handleNetworkError(error: unknown): NetworkError {
     errorMessage.toLowerCase().includes(pattern.toLowerCase())
   );
 
-  if (hasTimeoutPattern) {
+  // Check for TimeoutError (Feature #106)
+  const isTimeoutError =
+    hasTimeoutPattern ||
+    errorName === 'TimeoutError' ||
+    (error as any)?.isTimeout === true;
+
+  if (isTimeoutError) {
     return {
       isNetworkError: true,
       isTimeout: true,

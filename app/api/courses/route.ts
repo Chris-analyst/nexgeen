@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { courses, programs, lessons } from '@/lib/db/schema';
-import { eq, asc, desc, max } from 'drizzle-orm';
+import { eq, asc, desc, max, and } from 'drizzle-orm';
+import { createHash } from 'crypto';
 
 /**
  * GET /api/courses
@@ -86,6 +87,15 @@ export async function GET(request: NextRequest) {
 }
 
 /**
+ * Generate idempotency key from request body
+ * This ensures that identical requests produce the same key
+ */
+function generateIdempotencyKey(body: any): string {
+  const bodyString = JSON.stringify(body);
+  return createHash('sha256').update(bodyString).digest('hex');
+}
+
+/**
  * POST /api/courses
  *
  * Creates a new course for a program.
@@ -115,6 +125,44 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: 'Program not found' },
         { status: 404 }
+      );
+    }
+
+    // Feature #105: Duplicate prevention - Check for existing course with same title in same program
+    // We look for courses with the same title in this program created within the last 5 minutes
+    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+
+    const [existingCourse] = await db
+      .select()
+      .from(courses)
+      .where(
+        and(
+          eq(courses.programId, programId),
+          eq(courses.title, title.trim())
+        )
+      )
+      .limit(1);
+
+    // If course exists and was created recently, it's likely a duplicate request
+    if (existingCourse) {
+      const createdAt = new Date(existingCourse.createdAt || 0);
+      if (createdAt > fiveMinutesAgo) {
+        // Course was just created - return it (idempotent response)
+        console.log('[Idempotency] Returning existing course:', existingCourse.id);
+        return NextResponse.json({
+          id: String(existingCourse.id),
+          title: String(existingCourse.title),
+          description: existingCourse.description,
+          durationMinutes: existingCourse.durationMinutes,
+          orderIndex: Number(existingCourse.orderIndex),
+          programId: String(existingCourse.programId),
+        }, { status: 200 });
+      }
+
+      // Course exists but was created more than 5 minutes ago - this is a duplicate title
+      return NextResponse.json(
+        { error: `A course with the title "${title}" already exists in this program` },
+        { status: 409 }
       );
     }
 
@@ -148,6 +196,15 @@ export async function POST(request: NextRequest) {
     }, { status: 201 });
   } catch (error) {
     console.error('Error creating course:', error);
+
+    // Feature #105: Handle unique constraint violations
+    if (error instanceof Object && 'code' in error && error.code === '23505') {
+      return NextResponse.json(
+        { error: 'A course with this title already exists in this program' },
+        { status: 409 }
+      );
+    }
+
     return NextResponse.json(
       { error: 'Failed to create course' },
       { status: 500 }

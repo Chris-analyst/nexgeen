@@ -4,12 +4,14 @@ import { NextRequest, NextResponse } from 'next/server';
  * Network Error Simulator API
  *
  * Feature #96: Network error handling on API calls
+ * Feature #106: API timeout handling
  *
  * This endpoint simulates various network error conditions for testing.
  *
  * Query Parameters:
  * - type: error type to simulate
  *   - "timeout": Simulate a timeout (waits 30 seconds)
+ *   - "timeout-short": Simulate a timeout (waits 15 seconds) - for faster testing
  *   - "500": Return a 500 server error
  *   - "503": Return a 503 service unavailable error
  *   - "random": Randomly succeed or fail (50% chance)
@@ -33,7 +35,16 @@ export async function GET(request: NextRequest) {
       // Most clients timeout before this
       await new Promise(resolve => setTimeout(resolve, 30000));
       return NextResponse.json(
-        { message: 'This should timeout' },
+        { message: 'This should timeout', note: 'Waited 30 seconds' },
+        { status: 200 }
+      );
+
+    case 'timeout-short':
+      // Simulate timeout by waiting 15 seconds
+      // For faster testing (client timeout typically 10 seconds)
+      await new Promise(resolve => setTimeout(resolve, 15000));
+      return NextResponse.json(
+        { message: 'This should timeout', note: 'Waited 15 seconds' },
         { status: 200 }
       );
 
