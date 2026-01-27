@@ -391,6 +391,19 @@ export default function EditProgramPage() {
           </div>
         </Card>
 
+        {/* Curriculum Builder Section */}
+        <Card className="p-6 mt-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900">Curriculum Builder</h3>
+              <p className="text-sm text-gray-600">Add courses and lessons to this program</p>
+            </div>
+            <Button onClick={() => router.push(`/admin/programs/${programId}/curriculum/builder`)}>
+              Build Curriculum
+            </Button>
+          </div>
+        </Card>
+
         {/* Navigation Links for Testing */}
         <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-md">
           <h3 className="text-sm font-medium text-blue-900 mb-2">Test Navigation (Feature #135)</h3>

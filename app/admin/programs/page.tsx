@@ -241,6 +241,13 @@ export default function AdminProgramsPage() {
                       Edit
                     </Button>
                     <Button
+                      onClick={() => router.push(`/admin/programs/${program.id}/curriculum/builder`)}
+                      variant="outline"
+                      disabled={deletingProgramId === program.id}
+                    >
+                      Build Curriculum
+                    </Button>
+                    <Button
                       onClick={() => handleDeleteClick(program.id, program.title)}
                       variant="destructive"
                       disabled={deletingProgramId === program.id}
