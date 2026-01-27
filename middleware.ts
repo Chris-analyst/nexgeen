@@ -44,7 +44,7 @@ const getCSPPolicy = () => {
   return policy.join('; ');
 };
 
-function applySecurityHeaders(response: NextResponse, nonce: string) {
+function applySecurityHeaders(response: NextResponse, nonce: string, isProduction: boolean = false) {
   // Content Security Policy to prevent XSS attacks
   response.headers.set('Content-Security-Policy', getCSPPolicy());
 
@@ -66,8 +66,13 @@ function applySecurityHeaders(response: NextResponse, nonce: string) {
     'camera=(), microphone=(), geolocation=(), interest-cohort=()'
   );
 
-  // Strict-Transport-Security (only set in production with HTTPS)
-  // response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  // Feature #41: Strict-Transport-Security (HSTS) header in production with HTTPS
+  // This tells browsers to ONLY use HTTPS for the next year (31536000 seconds)
+  // includeSubDomains applies HSTS to all subdomains as well
+  // preload allows the domain to be included in browser HSTS preload lists
+  if (isProduction) {
+    response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  }
 
   return response;
 }
@@ -81,6 +86,23 @@ export async function middleware(request: NextRequest) {
   // Generate nonce for CSP
   const nonce = generateNonce();
 
+  // Feature #41: HTTPS enforcement in production
+  // Redirect HTTP to HTTPS in production (except localhost)
+  const isProduction = process.env.NODE_ENV === 'production';
+  const url = request.nextUrl.clone();
+  const protocol = url.protocol;
+
+  if (isProduction && protocol === 'http:') {
+    const hostname = url.hostname;
+    // Don't redirect localhost in any environment
+    if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
+      console.log('[Middleware] Redirecting HTTP to HTTPS for:', hostname);
+      url.protocol = 'https:';
+      const response = NextResponse.redirect(url);
+      return applySecurityHeaders(response, nonce, isProduction);
+    }
+  }
+
   console.log('[Middleware] Path:', pathname, 'Has session:', !!sessionCookie);
 
   // If trying to access protected route without session, redirect to login
@@ -90,7 +112,7 @@ export async function middleware(request: NextRequest) {
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
     const response = NextResponse.redirect(url);
-    return applySecurityHeaders(response, nonce);
+    return applySecurityHeaders(response, nonce, isProduction);
   }
 
   // If trying to access admin route without session, redirect to login
@@ -100,7 +122,7 @@ export async function middleware(request: NextRequest) {
     url.pathname = '/sign-in';
     url.searchParams.set('redirect', pathname);
     const response = NextResponse.redirect(url);
-    return applySecurityHeaders(response, nonce);
+    return applySecurityHeaders(response, nonce, isProduction);
   }
 
   // If session exists, verify it's still valid and refresh if needed
@@ -119,7 +141,7 @@ export async function middleware(request: NextRequest) {
         url.searchParams.set('error', 'access_denied');
         url.searchParams.set('message', 'Admin access required');
         const response = NextResponse.redirect(url);
-        return applySecurityHeaders(response, nonce);
+        return applySecurityHeaders(response, nonce, isProduction);
       }
 
       // Session is valid - check if we need to refresh it
@@ -151,7 +173,7 @@ export async function middleware(request: NextRequest) {
 
           // Log refresh for debugging (remove in production)
           console.log('[Session Refresh] SUCCESS - Token refreshed for user:', refreshCheck.userId);
-          return applySecurityHeaders(response, nonce);
+          return applySecurityHeaders(response, nonce, isProduction);
         } else {
           console.log('[Middleware] Failed to create new token');
         }
@@ -162,7 +184,7 @@ export async function middleware(request: NextRequest) {
       // No refresh needed, continue normally
       const response = NextResponse.next();
       response.headers.set('x-session-refreshed', 'false');
-      return applySecurityHeaders(response, nonce);
+      return applySecurityHeaders(response, nonce, isProduction);
     } catch (error) {
       console.log('[Middleware] Token verification failed:', error);
       // Session is expired or invalid
@@ -177,14 +199,14 @@ export async function middleware(request: NextRequest) {
         // Clear the invalid session cookie in the redirect response
         const response = NextResponse.redirect(url);
         response.cookies.delete('session');
-        return applySecurityHeaders(response, nonce);
+        return applySecurityHeaders(response, nonce, isProduction);
       }
     }
   }
 
   // No session or public route, continue normally
   const response = NextResponse.next();
-  return applySecurityHeaders(response, nonce);
+  return applySecurityHeaders(response, nonce, isProduction);
 }
 
 export const config = {

@@ -1961,3 +1961,42 @@ Expires At: 2026-01-27T05:44:34.177Z
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 73ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[RateLimit] Limit exceeded for ::1...
+ POST /api/auth/reset-password/request 429 in 4ms
+[Middleware] Path: /register Has session: false
+ GET /register 404 in 146ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 157ms
+ GET /sign-up 200 in 319ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[RateLimit] Limit exceeded for ::1...
+ POST /api/auth/reset-password/request 429 in 4ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 137ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 4ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 104ms
+ ✓ Compiled middleware in 19ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 142ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 155ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled middleware in 5ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 91ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 94ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 106ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 5ms
+ ✓ Compiled in 95ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up?name=test&email=test2@example.com&password=12345678 200 in 195ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
