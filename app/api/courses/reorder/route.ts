@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { courses } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
-import { getAuthUser } from '@/lib/auth/jwt';
+import { verifyToken } from '@/lib/auth/session';
 
 /**
  * PUT /api/courses/reorder
@@ -15,11 +15,19 @@ import { getAuthUser } from '@/lib/auth/jwt';
 export async function PUT(request: NextRequest) {
   try {
     // Verify admin authentication
-    const user = await getAuthUser(request);
-    if (!user || user.role !== 'admin') {
+    const sessionCookie = request.cookies.get('session');
+    if (!sessionCookie) {
       return NextResponse.json(
         { error: 'Unauthorized. Admin access required.' },
         { status: 401 }
+      );
+    }
+
+    const payload = await verifyToken(sessionCookie.value);
+    if (!payload || !payload.user || payload.user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Forbidden. Admin access required.' },
+        { status: 403 }
       );
     }
 
