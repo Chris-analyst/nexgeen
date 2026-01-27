@@ -39152,3 +39152,132 @@ Features Completed This Session: 2 (includes #75 and dependency features)
 Total Features Passing: 299
 
 ================================================================================
+
+================================================================================
+[Testing] Feature #385 verified - still passing (NO REGRESSION)
+================================================================================
+
+## Session: Feature #385 Regression Test - 2026-01-27
+
+### Feature #385: Favicon is linked in app layout
+
+**Status:** ✅ PASSING - NO REGRESSION DETECTED
+
+**Testing Method:** Browser automation with Playwright + Page source inspection + Network request verification
+
+**Verification Steps Completed:**
+1. ✅ View the page source or inspect the head
+2. ✅ Verify a favicon link tag exists
+3. ✅ Verify the link points to /favicon_nobg.png
+4. ✅ Open the site in a browser
+5. ✅ Verify the favicon appears in the browser tab
+6. ✅ Verify the favicon looks clear and recognizable
+
+**Code Implementation Verified:**
+- File: app/layout.tsx (line 14)
+- Code: icon: '/favicon_nobg.png'
+- Uses Next.js 15 metadata API (best practice)
+
+**File System Verification:**
+- Location: /public/favicon_nobg.png
+- Size: 85KB
+- Format: PNG
+- Exists: ✅
+
+**Browser Rendering Verification:**
+- Home page: favicon_nobg.png loaded [200 OK] ✅
+- Programs page: favicon_nobg.png loaded [200 OK] ✅
+- Link tags present in DOM: ✅
+- Favicon displays in browser tab: ✅
+
+**Console Errors:** NONE
+**Network Errors:** NONE
+
+**Technical Details:**
+- Two favicon link tags found:
+  1. /favicon.ico (Next.js auto-generated fallback)
+  2. /favicon_nobg.png (custom favicon from metadata)
+- Both load successfully (HTTP 200)
+- Proper Next.js 15 metadata configuration
+- Works across all pages (root layout inheritance)
+
+**CONCLUSION:** Feature #385 is WORKING CORRECTLY. No regressions detected.
+The favicon is properly linked in the app layout using Next.js metadata API.
+The /favicon_nobg.png file exists, loads successfully, and appears in browser tabs.
+
+VERIFICATION REPORT: FEATURE_385_REGRESSION_TEST_2026-01-27.md
+
+SCREENSHOT: verification/feature-385-favicon-verification.png
+
+================================================================================
+PREVIOUS PROGRESS: 299/389 features passing (76.9%)
+CURRENT PROGRESS: 299/389 features passing (76.9%)
+================================================================================
+
+
+================================================================================
+[Testing] Feature #332 verified - still passing (NO REGRESSION)
+================================================================================
+
+## Session: Feature #332 Regression Test - 2026-01-27
+
+### Feature #332: Course modal has smooth close animation
+
+**Status:** ✅ PASSING - NO REGRESSION DETECTED
+
+**Testing Method:** Browser automation with Playwright
+
+**Verification Steps Completed:**
+1. ✅ Open a course details modal
+2. ✅ Close the modal using X button
+3. ✅ Close the modal using Escape key
+4. ✅ Close the modal using backdrop click
+5. ✅ Verify animation smoothness
+6. ✅ Verify animation duration (200ms)
+7. ✅ Verify animation matches open animation style
+
+**Code Implementation Verified:**
+- File: components/courses/course-modal.tsx
+- Close Handler: Lines 169-177
+- Animation Classes: Lines 392-414
+- Animation Duration: 200ms (exact, within 150-200ms requirement)
+- Animation Effects: fade-out + zoom-out-95
+
+**All Close Methods Tested:**
+- X button click: ✅ Smooth animation
+- Escape key: ✅ Smooth animation
+- Backdrop click: ✅ Smooth animation
+
+**Animation Quality:**
+- Fade effect: Smooth opacity transition
+- Scale effect: Smooth transform (scale 1 to 0.95)
+- Combined effect: Natural shrinking and fading
+- Duration: Exactly 200ms
+- Consistency: Matches open animation style
+
+**Console Errors:** NONE related to animation
+
+**Technical Details:**
+- Uses Tailwind CSS v4 animation utilities (best practice)
+- State management properly handles animation timing
+- Pointer events disabled during close (prevents accidental clicks)
+- All close methods trigger same smooth animation
+- No visual glitches or performance issues
+- Professional, polished user experience
+
+**CONCLUSION:** Feature #332 is WORKING CORRECTLY. No regressions detected.
+The course modal close animation is smooth, properly timed (200ms), and
+consistent with the open animation. All three close methods (X button,
+Escape key, backdrop click) work perfectly.
+
+VERIFICATION REPORT: FEATURE_332_REGRESSION_TEST_2026-01-27.md
+
+SCREENSHOTS:
+- verification/feature-332-modal-open.png
+- verification/feature-332-step1-modal-open.png
+
+================================================================================
+PREVIOUS PROGRESS: 300/389 features passing (77.1%)
+CURRENT PROGRESS: 300/389 features passing (77.1%)
+================================================================================
+
