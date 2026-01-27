@@ -1,22 +1,23 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
+import { sql } from 'drizzle-orm';
 
 export async function POST() {
   try {
     // Check if column exists using raw SQL
-    const result = await db.execute<{ column_name: string }>`
+    const result = await db.execute<{ column_name: string }>(sql`
       SELECT column_name
       FROM information_schema.columns
       WHERE table_name = 'courses'
       AND column_name = 'learning_outcomes';
-    `;
+    `);
 
-    if (result.rows.length === 0) {
+    if (result.length === 0) {
       // Add the column
-      await db.execute`
+      await db.execute(sql`
         ALTER TABLE courses
         ADD COLUMN learning_outcomes jsonb;
-      `;
+      `);
       console.log('✅ Added learning_outcomes column');
     } else {
       console.log('✅ learning_outcomes column already exists');
@@ -62,15 +63,15 @@ export async function POST() {
     };
 
     // Get all courses
-    const courses = await db.execute<{ id: string; category: string; title: string }>`
+    const courses = await db.execute<{ id: string; category: string; title: string }>(sql`
       SELECT id, category, title
       FROM courses
       ORDER BY title
-    `;
+    `);
 
     let updatedCount = 0;
 
-    for (const course of courses.rows) {
+    for (const course of courses) {
       const category = course.category;
       let outcomes: string[];
 
@@ -97,11 +98,11 @@ export async function POST() {
       }
 
       // Update course with learning outcomes
-      await db.execute`
+      await db.execute(sql`
         UPDATE courses
         SET learning_outcomes = ${outcomes}::jsonb
         WHERE id = ${course.id}
-      `;
+      `);
 
       updatedCount++;
       console.log(`✅ Updated: ${course.title}`);

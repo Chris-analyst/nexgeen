@@ -29,9 +29,7 @@ export function DashboardContent({
   const [activeTab, setActiveTab] = useState<'programs' | 'certificates'>('programs');
 
   useEffect(() => {
-    console.log('[DEBUG] showRegistrationSuccess:', showRegistrationSuccess, 'hasShown:', hasShownRegistrationToast.current);
     if (showRegistrationSuccess && !hasShownRegistrationToast.current) {
-      console.log('[DEBUG] Calling showToast');
       showToast('Welcome to NexGeen! Your account has been created successfully.');
       hasShownRegistrationToast.current = true;
     }

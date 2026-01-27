@@ -13,6 +13,7 @@ interface Course {
   description: string;
   durationMinutes: number;
   lessonCount: number;
+  studentCount: number;
   level: string;
   category: string;
   programTitle: string;
@@ -22,6 +23,11 @@ interface Course {
   programDiscountValidUntil: string | null;
   averageRating: string;
   reviewCount: number;
+  language: string;
+  hasCertificate: boolean;
+  prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
+  learningOutcomes: string[] | null;
+  updatedAt: string | null;
 }
 
 interface CourseDetail extends Course {

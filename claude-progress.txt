@@ -38193,3 +38193,4 @@ with clear error messaging and robust error handling.
 CURRENT PROGRESS: 293/389 features passing (75.3%)
 ================================================================================
 
+[Testing] Feature #282 verified - still passing (NO REGRESSION)

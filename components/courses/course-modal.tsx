@@ -302,6 +302,7 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
   // Feature #337: Check if course is saved to wishlist
   const checkWishlistStatus = async () => {
     try {
+      if (!course?.id) return;
       const response = await fetch(`/api/saved-courses?courseId=${course.id}`);
       if (response.ok) {
         const data = await response.json();
@@ -314,6 +315,7 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
 
   // Feature #337: Toggle wishlist status (add/remove)
   const toggleWishlist = async () => {
+    if (!course?.id) return;
     setIsLoadingWishlist(true);
     try {
       if (isSaved) {
@@ -344,6 +346,7 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
 
   // Feature #341: Fetch related courses
   const fetchRelatedCourses = async () => {
+    if (!course?.id) return;
     setIsLoadingRelated(true);
     try {
       const response = await fetch(`/api/courses/${course.id}/related`);

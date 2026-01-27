@@ -25,6 +25,11 @@ interface Course {
   programDiscountValidUntil: string | null;
   averageRating: string;
   reviewCount: number;
+  language: string;
+  hasCertificate: boolean;
+  prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
+  learningOutcomes: string[] | null;
+  updatedAt: string | null;
 }
 
 export default async function CoursesPage() {
@@ -37,6 +42,11 @@ export default async function CoursesPage() {
       durationMinutes: courses.durationMinutes,
       level: courses.level,
       category: courses.category,
+      language: courses.language,
+      hasCertificate: courses.hasCertificate,
+      prerequisites: courses.prerequisites,
+      learningOutcomes: courses.learningOutcomes,
+      updatedAt: courses.updatedAt,
       programId: courses.programId,
       programTitle: programs.title,
       programThumbnailUrl: programs.thumbnailUrl,
@@ -73,6 +83,11 @@ export default async function CoursesPage() {
         studentCount: enrollmentResult?.count || 0,
         level: course.level,
         category: course.category,
+        language: course.language,
+        hasCertificate: course.hasCertificate,
+        prerequisites: course.prerequisites,
+        learningOutcomes: course.learningOutcomes,
+        updatedAt: course.updatedAt ? String(course.updatedAt) : null,
         programTitle: course.programTitle,
         programThumbnailUrl: course.programThumbnailUrl,
         programSelfPacedPrice: String(course.programSelfPacedPrice),

@@ -168,7 +168,7 @@ export default function GeneralPage() {
     async (prevState, formData) => {
       const result = await updateAccount(prevState, formData);
       // Revalidate SWR cache after successful update
-      if (result.success) {
+      if ('success' in result && result.success) {
         mutate('/api/user');
       }
       return result;
