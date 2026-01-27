@@ -40649,3 +40649,74 @@ Total Features Passing: 312
 COMMIT: 6083dc9
 
 ================================================================================
+
+================================================================================
+REGRESSION TEST: Feature #75 - Profile avatar upload persists
+Date: 2026-01-27
+Agent: Testing Agent
+================================================================================
+
+FEATURE: Profile avatar upload persists
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+TEST RESULTS:
+✅ Step 1: Login as user - PASS (Created test user: feature75test@test.com)
+✅ Step 2: Navigate to profile - PASS (Dashboard/general loaded successfully)
+✅ Step 3: Upload avatar image - PASS (Valid PNG with correct magic number)
+✅ Step 4: Submit form - PASS (Success message: "Account updated successfully.")
+✅ Step 5: Verify avatar_url in database - PASS (/api/files/avatars/avatar-1769507568750-5gm7fr2s7kb.png)
+✅ Step 6: Refresh page - PASS (Avatar still displays after refresh)
+✅ Step 7: Check file storage - PASS (File exists at storage/avatars/)
+✅ Step 8: Verify file accessible - PASS (HTTP 200 OK response)
+
+TECHNICAL VERIFICATION:
+✅ Magic number validation (prevents spoofing)
+✅ File size validation (5MB limit)
+✅ Allowed MIME types: JPEG, PNG, GIF, WebP
+✅ Secure URL generation (API route, not direct path)
+✅ Unique filename generation (timestamp + random)
+✅ Database persistence (avatar_url column updated)
+✅ Filesystem persistence (storage/avatars/ directory)
+✅ API endpoint serves files correctly (HTTP 200)
+
+CODE VERIFIED:
+✅ lib/utils/file-upload.ts (lines 1-189)
+✅ uploadAvatar() function working correctly
+✅ Magic number validation on lines 98-107
+✅ Storage: storage/avatars/ directory
+✅ URL format: /api/files/avatars/{filename}
+
+DATABASE VERIFICATION:
+✅ users.avatarUrl column updated
+✅ URL: /api/files/avatars/avatar-1769507568750-5gm7fr2s7kb.png
+✅ Query successful via Drizzle ORM
+
+FILE STORAGE VERIFICATION:
+✅ File exists: storage/avatars/avatar-1769507568750-5gm7fr2s7kb.png
+✅ File size: 69 bytes (matches original)
+✅ File accessible via API (HTTP 200 OK)
+
+SCREENSHOTS:
+- verification/feature-75-avatar-upload-success.png
+
+DETAILED REPORT: FEATURE_75_REGRESSION_TEST_2026-01-27.md
+
+CONCLUSION:
+Feature #75 is PRODUCTION READY ✅
+NO REGRESSION DETECTED - All avatar upload functionality working correctly
+
+The avatar upload system properly:
+- Validates file types using magic numbers (prevents spoofing)
+- Stores files securely in storage/avatars/
+- Updates database with correct avatar_url
+- Serves files via secure API endpoint
+- Persists across page refreshes
+- Displays correctly in the UI
+
+Zero console errors, zero network issues.
+All verification steps passed successfully.
+
+PROGRESS: 311/389 features passing (80.0%)
+NO CHANGE - Feature was already passing, still passing
+
+================================================================================
