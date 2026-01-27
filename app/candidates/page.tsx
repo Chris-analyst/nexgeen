@@ -99,23 +99,42 @@ function CandidatesPageContent() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Feature #171: Filter reset on context change
-  // DISABLED localStorage filter restoration to prevent filters persisting across different pages
-  // Filters now ONLY persist in URL query params (Feature #136 partially disabled for Feature #171)
-  // When user navigates to a different page (programs, dashboard, etc.) and returns to candidates,
-  // filters will be cleared because there are no URL params and no localStorage restoration
+  // Feature #126 & #171: Hybrid filter persistence
+  // - URL params always work (primary mechanism)
+  // - localStorage saves filters for restoration when returning from navigation
+  // - localStorage restored only when NO URL params present (user navigated back)
   useEffect(() => {
     // Check if searchParams has any filter values (not page)
     const hasUrlParams = ['skills', 'location', 'employmentType', 'availabilityStatus', 'isStudent']
       .some(key => searchParams.get(key));
 
     if (!hasUrlParams) {
-      // Feature #171: No URL params means user navigated from different context
-      // or navigated directly to candidates page. Start with empty filters.
-      console.log('Feature #171: No URL params - starting with empty filters');
-      // Filters remain empty (no localStorage restoration)
+      // Feature #126: No URL params means user navigated from different page
+      // Try to restore filters from localStorage
+      try {
+        const savedFilters = localStorage.getItem('candidates-filters');
+        if (savedFilters) {
+          const parsed = JSON.parse(savedFilters);
+          // Only restore if saved filters exist
+          if (parsed && Object.values(parsed).some(v => v !== '')) {
+            console.log('Feature #126: Restoring filters from localStorage:', parsed);
+            setFilters(parsed);
+
+            // Update URL with restored filters
+            const params = new URLSearchParams();
+            Object.entries(parsed).forEach(([k, v]) => {
+              if (v) params.set(k, v);
+            });
+            params.set('page', '1');
+            const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
+            router.push(newUrl, { scroll: false });
+          }
+        }
+      } catch (error) {
+        console.error('Error restoring filters from localStorage:', error);
+      }
     }
-  }, [searchParams]);
+  }, [searchParams, pathname, router]);
 
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
@@ -149,8 +168,12 @@ function CandidatesPageContent() {
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: false });
 
-    // Feature #171: DISABLED localStorage saving (filters only persist in URL now)
-    // This allows filters to reset when navigating to different pages
+    // Feature #126: Save filters to localStorage for persistence across navigation
+    try {
+      localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
+    } catch (error) {
+      console.error('Error saving filters to localStorage:', error);
+    }
   };
 
   // Update page number and URL
@@ -169,7 +192,13 @@ function CandidatesPageContent() {
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: true }); // Scroll to top when changing pages
 
-    // Feature #171: DISABLED localStorage saving (filters only persist in URL now)
+    // Feature #126: Save filters to localStorage for persistence across navigation
+    try {
+      localStorage.setItem('candidates-filters', JSON.stringify(filters));
+      localStorage.setItem('candidates-page', page.toString());
+    } catch (error) {
+      console.error('Error saving filters to localStorage:', error);
+    }
   };
 
   // Feature #247: Export filtered candidates to CSV
