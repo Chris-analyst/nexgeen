@@ -1,0 +1,48 @@
+================================================================================
+FEATURE #125 COMPLETION SUMMARY - 2025-01-27
+================================================================================
+
+STATUS: ✅ PASSING
+
+FEATURE: Unsaved changes warning on navigation
+CATEGORY: State & Persistence
+
+IMPLEMENTATION:
+The feature was already implemented using:
+- Custom hook: useUnsavedChanges in /lib/hooks/useUnsavedChanges.ts
+- Edit program page: /app/admin/programs/[id]/edit/page.tsx
+- Navigation interception for internal links
+- Browser beforeunload event handling
+
+TEST RESULTS:
+✅ Login as admin - SUCCESS
+✅ Navigate to edit program - SUCCESS
+✅ Make changes to title - SUCCESS (unsaved changes warning appeared)
+✅ Navigate without saving - SUCCESS (confirmation dialog shown)
+✅ Cancel dialog - SUCCESS (remained on page with changes)
+✅ Confirm leaving - SUCCESS (navigated away, changes discarded)
+✅ Return to edit - SUCCESS (original values intact)
+✅ Make changes again - SUCCESS
+✅ Save changes - SUCCESS (redirected to programs list)
+✅ Navigate after saving - SUCCESS (NO warning, as expected)
+✅ Zero console errors - VERIFIED
+
+VERIFICATION:
+- Created unique test data: "FULLY_EDITED_TITLE_TEST_125", "SAVED_TITLE_TEST_125"
+- Verified data persists correctly after save
+- Verified data discarded correctly when canceling navigation
+- Screenshot saved: .playwright-mcp/verification/feature-125-unsaved-changes-warning.png
+- Full verification document: FEATURE_125_VERIFICATION.md
+
+CODE QUALITY:
+✅ Clean implementation with proper separation of concerns
+✅ Good UX with clear visual warnings
+✅ Handles edge cases (link clicks, browser refresh/close)
+✅ No performance issues
+
+COMMIT: bc25633
+
+NEXT:
+Feature #125 is complete and passing. Ready for next feature.
+
+================================================================================
