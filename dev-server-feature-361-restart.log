@@ -52,3 +52,12 @@
 [Middleware] Path: /candidates Has session: false
  GET /candidates?page=2 200 in 21ms
  GET /api/candidates?page=2&limit=9 200 in 106ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=50 200 in 149ms
+ GET /api/candidates?page=50&limit=9 200 in 509ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=119 200 in 130ms
+ GET /api/candidates?page=119&limit=9 200 in 113ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 186ms
+ GET /api/candidates?page=1&limit=9 200 in 111ms
