@@ -1,0 +1,7 @@
+[GET] http://localhost:3000/favicon_nobg.png => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[POST] http://localhost:3000/sign-in => [200] OK
+[POST] http://localhost:3000/sign-in => [303] See Other
+[GET] http://localhost:3000/favicon_nobg.png => [200] OK
+[GET] http://localhost:3000/api/user => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
