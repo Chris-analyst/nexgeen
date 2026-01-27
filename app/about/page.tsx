@@ -82,7 +82,7 @@ export default function AboutPage() {
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12">Our Story</h2>
-          <div className="prose prose-lg max-w-none">
+          <div className="prose prose-lg max-w-2xl mx-auto">
             <p className="text-gray-600 mb-6">
               NexGeen was founded with a simple observation: while traditional education
               provides foundational knowledge, there's a significant gap between academic

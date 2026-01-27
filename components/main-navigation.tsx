@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function MainNavigation() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
@@ -16,6 +18,14 @@ export default function MainNavigation() {
   const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
   const submenuItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
+
+  // Helper function to check if a route is active
+  const isActive = (href: string): boolean => {
+    if (href === '/') {
+      return pathname === '/';
+    }
+    return pathname === href || pathname.startsWith(href + '/');
+  };
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -252,9 +262,14 @@ export default function MainNavigation() {
                                       ref={(el) => {
                                         if (el) submenuItemRefs.current[subIndex] = el;
                                       }}
-                                      className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
+                                      className={`block px-4 py-3 text-base transition-colors duration-150 min-h-[44px] flex items-center ${
+                                        isActive(submenuItem.href)
+                                          ? 'bg-[#0E7490] text-white'
+                                          : 'text-gray-700 hover:bg-gray-50 hover:text-[#0E7490]'
+                                        }`}
                                       role="menuitem"
                                       tabIndex={trainingSubmenuOpen ? 0 : -1}
+                                      aria-current={isActive(submenuItem.href) ? 'page' : undefined}
                                     >
                                       {submenuItem.name}
                                     </Link>
@@ -274,9 +289,14 @@ export default function MainNavigation() {
                             ref={(el) => {
                               if (el) dropdownItemRefs.current[index] = el;
                             }}
-                            className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
+                            className={`block px-4 py-3 text-base transition-colors duration-150 min-h-[44px] flex items-center ${
+                              isActive(dropdownItem.href)
+                                ? 'bg-[#0E7490] text-white'
+                                : 'text-gray-700 hover:bg-gray-50 hover:text-[#0E7490]'
+                              }`}
                             role="menuitem"
                             tabIndex={jobSeekersDropdownOpen ? 0 : -1}
+                            aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
                           >
                             {dropdownItem.name}
                           </Link>
@@ -290,7 +310,12 @@ export default function MainNavigation() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center"
+                  className={`px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center ${
+                    isActive(item.href)
+                      ? 'text-[#0E7490] border-b-2 border-[#0E7490]'
+                      : 'text-gray-700 hover:text-[#0E7490]'
+                  }`}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
                 >
                   {item.name}
                 </Link>
@@ -343,7 +368,12 @@ export default function MainNavigation() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center"
+                    className={`hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center ${
+                      isActive(item.href)
+                        ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                        : 'text-gray-700'
+                    }`}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                   >
                     {item.name}
                   </Link>
@@ -355,7 +385,12 @@ export default function MainNavigation() {
                           <Link
                             href={dropdownItem.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center font-medium"
+                            className={`hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center font-medium ${
+                              isActive(dropdownItem.href)
+                                ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                                : 'text-gray-600'
+                            }`}
+                            aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
                           >
                             {dropdownItem.name}
                           </Link>
@@ -364,7 +399,12 @@ export default function MainNavigation() {
                               key={submenuItem.name}
                               href={submenuItem.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="text-gray-500 hover:text-[#0E7490] hover:bg-gray-50 block px-10 py-2 text-sm min-h-[44px] flex items-center"
+                              className={`hover:text-[#0E7490] hover:bg-gray-50 block px-10 py-2 text-sm min-h-[44px] flex items-center ${
+                                isActive(submenuItem.href)
+                                  ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                                  : 'text-gray-500'
+                              }`}
+                              aria-current={isActive(submenuItem.href) ? 'page' : undefined}
                             >
                               {submenuItem.name}
                             </Link>
@@ -379,7 +419,12 @@ export default function MainNavigation() {
                         key={dropdownItem.name}
                         href={dropdownItem.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center"
+                        className={`hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center ${
+                          isActive(dropdownItem.href)
+                            ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                            : 'text-gray-600'
+                        }`}
+                        aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
                       >
                         {dropdownItem.name}
                       </Link>
@@ -391,7 +436,12 @@ export default function MainNavigation() {
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center"
+                  className={`hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center ${
+                    isActive(item.href)
+                      ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                      : 'text-gray-700'
+                  }`}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
                 >
                   {item.name}
                 </Link>
