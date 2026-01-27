@@ -12,6 +12,7 @@ export default function MainNavigation() {
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
+  const [dropdownClosedIntentionally, setDropdownClosedIntentionally] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const submenuRef = useRef<HTMLDivElement>(null);
@@ -31,10 +32,13 @@ export default function MainNavigation() {
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setDropdownClosedIntentionally(true);
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
         setTrainingSubmenuOpen(false);
         setFocusedItemIndex(-1);
+        // Reset the flag after a short delay
+        setTimeout(() => setDropdownClosedIntentionally(false), 100);
       }
     }
 
@@ -189,8 +193,8 @@ export default function MainNavigation() {
                   key={item.name}
                   className="relative"
                   ref={dropdownRef}
-                  onMouseEnter={() => setJobSeekersDropdownOpen(true)}
-                  onMouseLeave={() => setJobSeekersDropdownOpen(false)}
+                  onMouseEnter={() => !dropdownClosedIntentionally && setJobSeekersDropdownOpen(true)}
+                  onMouseLeave={() => !dropdownClosedIntentionally && setJobSeekersDropdownOpen(false)}
                 >
                   <button
                     ref={jobSeekersButtonRef}
@@ -226,8 +230,8 @@ export default function MainNavigation() {
                               key={dropdownItem.name}
                               className="relative"
                               ref={submenuRef}
-                              onMouseEnter={() => setTrainingSubmenuOpen(true)}
-                              onMouseLeave={() => setTrainingSubmenuOpen(false)}
+                              onMouseEnter={() => !dropdownClosedIntentionally && setTrainingSubmenuOpen(true)}
+                              onMouseLeave={() => !dropdownClosedIntentionally && setTrainingSubmenuOpen(false)}
                             >
                               <button
                                 ref={(el) => {
