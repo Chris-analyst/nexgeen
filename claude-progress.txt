@@ -44588,3 +44588,75 @@ GAIN:   +1 feature
 
 ================================================================================
 
+
+================================================================================
+FEATURE #329 COMPLETE - 2026-01-27
+================================================================================
+
+STATUS: ✅ PASSING - VERIFIED END-TO-END
+
+FEATURE: Course modal preserves scroll position when closed
+
+The feature was already implemented and working correctly. Verification completed
+with all tests passing.
+
+Test Results:
+- X button close: Scroll position restored correctly (500px, 800px tested)
+- Escape key close: Scroll position restored correctly (800px tested)
+- Enroll button: Correctly navigates away (scroll not applicable)
+- Multiple scroll positions: All working correctly
+
+Implementation: components/courses/course-modal.tsx (lines 186-209)
+Uses useEffect hook with scroll position capture and restoration.
+
+PROGRESS UPDATE:
+BEFORE: 331/389 features passing (85.1%)
+AFTER:  333/389 features passing (85.6%)
+GAIN:   +2 features
+
+================================================================================
+
+
+================================================================================
+[Testing] Session complete - Feature #167 regression test PASSED
+Date: 2026-01-27 08:29:50
+
+TESTING SUMMARY:
+- Feature ID: 167
+- Feature Name: Form fields have sensible defaults
+- Result: ✅ NO REGRESSION DETECTED
+- Total Tests: 7 verification steps
+- Pass Rate: 100% (7/7)
+
+VERIFICATION COMPLETED:
+✅ Step 1: Navigate to program creation form - PASSED
+✅ Step 2: Check price field default (0 or empty) - PASSED
+   - Self-Paced Price: $0.00 (default shown)
+   - Instructor-Led Price: $0.00 (default shown)
+✅ Step 3: Check program type default (self_paced) - PASSED
+   - Type: Self-Paced selected (default shown)
+✅ Step 4: Check is_published default (false) - PASSED
+   - Publish immediately: unchecked (Draft mode, default shown)
+✅ Step 5: Navigate to candidate profile form - PASSED
+✅ Step 6: Check availability default (available) - PASSED
+   - Availability Status: Available (default shown)
+✅ Step 7: Check employment type default (open_to_all) - PASSED
+   - Employment Type: Open to All (default shown)
+
+ADDITIONAL DEFAULTS VERIFIED:
+✅ isFeatured checkbox: unchecked (default false)
+✅ Skills field: empty array (default [])
+✅ isStudent checkbox: unchecked (default false)
+✅ isGraduate checkbox: unchecked (default false)
+
+SCREENSHOTS:
+- verification/feature-167-program-form-defaults.png
+- verification/feature-167-profile-form-defaults.png
+
+CONCLUSION:
+Feature #167 is PRODUCTION READY with NO REGRESSIONS
+All form fields have sensible defaults that reduce user friction
+Helper text clearly displays defaults to users
+No console errors detected
+================================================================================
+
