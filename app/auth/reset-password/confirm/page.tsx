@@ -59,7 +59,7 @@ function ResetPasswordConfirmContent() {
         setMessage({ type: 'success', text: data.message });
         // Redirect to login after 2 seconds
         setTimeout(() => {
-          router.push('/auth/login');
+          router.push('/sign-in');
         }, 2000);
       } else {
         setMessage({ type: 'error', text: data.error || 'An error occurred' });
@@ -166,7 +166,7 @@ function ResetPasswordConfirmContent() {
 
           <div className="text-center">
             <Link
-              href="/auth/login"
+              href="/sign-in"
               className="font-medium text-indigo-600 hover:text-indigo-500"
             >
               Back to Login
