@@ -5890,3 +5890,289 @@ Webhook request missing API key
 [Middleware] Path: /favicon_nobg.png Has session: false
 [Middleware] Path: /sign-in Has session: false
  POST /sign-in 200 in 136ms
+[Middleware] Path: /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fcb1529c4-24fa-4acc-b884-0f27e0f8d6b8%2Fedit 200 in 165ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604657, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:12:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs/[id]/edit in 264ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit 200 in 897ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604656, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:12:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 290ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 174ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604627, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs in 207ms
+ GET /admin/programs 200 in 237ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604627, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /api/programs in 81ms
+ GET /api/programs 200 in 628ms
+[Middleware] Path: /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604622, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit 200 in 209ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604622, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 299ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 318ms
+ POST /sign-in 303 in 749ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 153ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 153ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604601, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:49.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 16ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 63ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604600, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 745ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604789, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:13:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604587, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit 200 in 216ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604587, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 297ms
+[Middleware] Path: /programs/c0a328c2-c77e-478d-8962-154cee846d01 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604781, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:05.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs/c0a328c2-c77e-478d-8962-154cee846d01?type=self_paced 200 in 25ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604781, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:05.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 292ms
+ GET /api/auth/check 200 in 159ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604580, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 259ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604580, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 117ms
+[Middleware] Path: /cart Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /cart in 11ms
+ GET /cart 200 in 120ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604771, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604573, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8/edit 200 in 224ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604573, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 291ms
+[Middleware] Path: /cart Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604760, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:13:46.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /cart 303 in 1433ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 154ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604557, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 23ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 60ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604557, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:14:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
