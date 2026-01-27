@@ -1,5 +1,5 @@
-import { db } from './lib/db/drizzle';
-import { users, passwordResetTokens } from './lib/db/schema';
+import { db } from '../lib/db/drizzle';
+import { users, passwordResetTokens } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 
 async function main() {

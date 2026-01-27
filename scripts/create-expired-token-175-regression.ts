@@ -1,5 +1,5 @@
-import { db } from './lib/db/drizzle';
-import { passwordResetTokens, users } from './lib/db/schema';
+import { db } from '../lib/db/drizzle';
+import { passwordResetTokens, users } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 import crypto from 'crypto';
 

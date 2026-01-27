@@ -1,6 +1,6 @@
-import { db } from './lib/db/drizzle';
-import { users } from './lib/db/schema';
-import { hashPassword } from './lib/auth/session';
+import { db } from '../lib/db/drizzle';
+import { users } from '../lib/db/schema';
+import { hashPassword } from '../lib/auth/session';
 import { eq } from 'drizzle-orm';
 
 async function main() {
