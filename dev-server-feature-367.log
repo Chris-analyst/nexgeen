@@ -307,3 +307,44 @@
  GET /courses 200 in 1625ms
 [Middleware] Path: /courses Has session: false
  GET /courses 200 in 434ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 63ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled in 285ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 307ms
+ ✓ Compiled in 82ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 309ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 299ms
+ GET /candidates 200 in 360ms
+ ✓ Compiled /api/candidates in 49ms
+ GET /api/candidates?page=1&limit=9 200 in 175ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 19ms
+ GET /programs 200 in 541ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 146ms
+[Middleware] Path: /placement Has session: false
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 260ms
+ GET /placement 404 in 179ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 199ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 117ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 18ms
+ GET /api/candidates?page=1&limit=9 200 in 6ms
+ GET /api/candidates?page=1&limit=9 200 in 148ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 102ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 128ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 115ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 18ms
+ GET /api/candidates?page=1&limit=9 200 in 6ms
+ GET /api/candidates?page=1&limit=9 200 in 157ms

@@ -381,3 +381,11 @@ Failed to create program: JWSSignatureVerificationFailed: signature verification
  ✓ Compiled in 119ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 499ms
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /var/folders/rx/4x06_qkx7y1_szr0049_bdtw0000gn/T/next-panic-78822210fcf3dcac0843aaee45f81e90.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Cell%20CellId%20%7B%20type_id%3A%20ValueTypeId%20%7B%20id%3A%20293%2C%20name%3A%20ValueType%20%7B%20name%3A%20%22turbopack_core%3A%3Achunk%3A%3Aavailable_modules%3A%3AAvailableModulesSet%22%2C%20dbg%3A%20%22%28trait%20fn%29%22%2C%20dbg_depth%3A%20%22%28trait%20fn%29%22%20%7D%20%7D%2C%20index%3A%200%20%7D%20no%20longer%20exists%20in%20task%20%3CNodeJsChunkingContext%20as%20ChunkingContext%3E%3A%3Achunk_group%20%28no%20cell%20of%20this%20type%20exists%29&body=Turbopack%20version%3A%20%60v15.6.0-canary.57-6-g460e0f674%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Cell%20CellId%20%7B%20type_id%3A%20ValueTypeId%20%7B%20id%3A%20293%2C%20name%3A%20ValueType%20%7B%20name%3A%20%22turbopack_core%3A%3Achunk%3A%3Aavailable_modules%3A%3AAvailableModulesSet%22%2C%20dbg%3A%20%22%28trait%20fn%29%22%2C%20dbg_depth%3A%20%22%28trait%20fn%29%22%20%7D%20%7D%2C%20index%3A%200%20%7D%20no%20longer%20exists%20in%20task%20%3CNodeJsChunkingContext%20as%20ChunkingContext%3E%3A%3Achunk_group%20%28no%20cell%20of%20this%20type%20exists%29%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+ ✓ Compiled in 284ms

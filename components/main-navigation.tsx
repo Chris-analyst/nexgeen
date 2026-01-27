@@ -2,32 +2,44 @@
 
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close menu when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setMobileMenuOpen(false);
+        setJobSeekersDropdownOpen(false);
       }
     }
 
-    if (mobileMenuOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen]);
 
   const navItems = [
     { name: 'Home', href: '/' },
-    { name: 'Job Seekers', href: '/placement' },
+    {
+      name: 'Job Seekers',
+      href: '/placement',
+      hasDropdown: true,
+      dropdownItems: [
+        { name: 'Job Board', href: '/candidates' },
+        { name: 'Become a Candidate', href: '/placement' },
+        { name: 'Training', href: '/programs' },
+      ],
+    },
     { name: 'For Employers', href: '/employers' },
     { name: 'Programs', href: '/programs' },
   ];
@@ -50,15 +62,55 @@ export default function MainNavigation() {
 
           {/* Desktop Menu - Center */}
           <div className="hidden md:flex md:items-center md:space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center"
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.hasDropdown ? (
+                <div
+                  key={item.name}
+                  className="relative"
+                  ref={dropdownRef}
+                  onMouseEnter={() => setJobSeekersDropdownOpen(true)}
+                  onMouseLeave={() => setJobSeekersDropdownOpen(false)}
+                >
+                  <button
+                    className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center gap-1 bg-transparent border-0 cursor-pointer"
+                    aria-expanded={jobSeekersDropdownOpen}
+                    aria-haspopup="true"
+                  >
+                    {item.name}
+                    <ChevronDown className="h-4 w-4 transition-transform duration-200" />
+                  </button>
+
+                  {/* Dropdown Menu */}
+                  {jobSeekersDropdownOpen && (
+                    <div
+                      className="absolute left-0 mt-0 w-56 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
+                      role="menu"
+                      aria-orientation="vertical"
+                      aria-labelledby="job-seekers-menu"
+                    >
+                      {item.dropdownItems?.map((dropdownItem) => (
+                        <Link
+                          key={dropdownItem.name}
+                          href={dropdownItem.href}
+                          className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
+                          role="menuitem"
+                        >
+                          {dropdownItem.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center"
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
           </div>
 
           {/* Auth Buttons - Right side */}
@@ -100,16 +152,38 @@ export default function MainNavigation() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center"
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.hasDropdown ? (
+                <div key={item.name} className="space-y-1">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center"
+                  >
+                    {item.name}
+                  </Link>
+                  {item.dropdownItems?.map((dropdownItem) => (
+                    <Link
+                      key={dropdownItem.name}
+                      href={dropdownItem.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center"
+                    >
+                      {dropdownItem.name}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center"
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
             <div className="border-t border-gray-200 pt-4 pb-2 space-y-2">
               <Link
                 href="/sign-in"
