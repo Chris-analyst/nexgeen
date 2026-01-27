@@ -1,8 +1,0 @@
-{
-  "validPdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/valid-resume.pdf",
-  "exeAsPdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/malicious.exe.pdf",
-  "jpgAsPdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/image.jpg.pdf",
-  "pngAsPdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/image.png.pdf",
-  "gifAsPdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/image.gif.pdf",
-  "fakePdf": "/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/test-files/fake.pdf"
-}
