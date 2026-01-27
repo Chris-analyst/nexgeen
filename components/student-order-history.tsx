@@ -1,9 +1,22 @@
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, DollarSign, CheckCircle, Clock, XCircle, Receipt } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Calendar, DollarSign, CheckCircle, Clock, XCircle, Receipt, RefreshCw } from 'lucide-react';
 import type { Order, Program } from '@/lib/db/schema';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
 interface StudentOrderHistoryProps {
   orders: Array<Order & { program: Pick<Program, 'id' | 'title'> }>;
@@ -63,9 +76,112 @@ function formatDateWithTimezone(date: Date): string {
 }
 
 export function StudentOrderHistory({ orders }: StudentOrderHistoryProps) {
+  const [refundDialogOpen, setRefundDialogOpen] = useState(false);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const [refundReason, setRefundReason] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+
+  const handleRefundRequest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedOrderId) return;
+
+    setIsSubmitting(true);
+    setSubmitMessage(null);
+
+    try {
+      const response = await fetch('/api/refunds', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: selectedOrderId,
+          reason: refundReason,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSubmitMessage({ type: 'success', text: data.message });
+        setRefundReason('');
+        setTimeout(() => {
+          setRefundDialogOpen(false);
+          window.location.reload(); // Refresh to show updated status
+        }, 2000);
+      } else {
+        setSubmitMessage({ type: 'error', text: data.error || 'Failed to submit refund request' });
+      }
+    } catch (error) {
+      setSubmitMessage({ type: 'error', text: 'Network error. Please try again.' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const openRefundDialog = (orderId: string) => {
+    setSelectedOrderId(orderId);
+    setRefundReason('');
+    setSubmitMessage(null);
+    setRefundDialogOpen(true);
+  };
+
   return (
-    <div className="space-y-6">
-      {orders.length === 0 ? (
+    <>
+      <Dialog open={refundDialogOpen} onOpenChange={setRefundDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Request Refund</DialogTitle>
+            <DialogDescription>
+              Please provide a reason for your refund request. This will be reviewed by an admin.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleRefundRequest}>
+            <div className="space-y-4 py-4">
+              <div>
+                <Label htmlFor="reason">Reason for Refund *</Label>
+                <Textarea
+                  id="reason"
+                  placeholder="Please explain why you're requesting a refund (minimum 10 characters)..."
+                  value={refundReason}
+                  onChange={(e) => setRefundReason(e.target.value)}
+                  minLength={10}
+                  maxLength={1000}
+                  required
+                  rows={4}
+                  className="mt-2"
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  {refundReason.length}/1000 characters (min. 10)
+                </p>
+              </div>
+              {submitMessage && (
+                <div className={`p-3 rounded-md text-sm ${submitMessage.type === 'success' ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-red-50 text-red-800 border border-red-200'}`}>
+                  {submitMessage.text}
+                </div>
+              )}
+            </div>
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setRefundDialogOpen(false)}
+                disabled={isSubmitting}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={isSubmitting || refundReason.length < 10}
+              >
+                {isSubmitting ? 'Submitting...' : 'Submit Request'}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <div className="space-y-6">
+        {orders.length === 0 ? (
         <Card>
           <CardContent className="p-12">
             <div className="text-center">
@@ -150,6 +266,21 @@ export function StudentOrderHistory({ orders }: StudentOrderHistoryProps) {
                       </div>
                     </div>
                   </div>
+
+                  {/* Request Refund Button - Only for completed orders */}
+                  {order.status === 'completed' && (
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => openRefundDialog(order.id)}
+                        className="text-gray-700 hover:text-gray-900"
+                      >
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Request Refund
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -157,5 +288,6 @@ export function StudentOrderHistory({ orders }: StudentOrderHistoryProps) {
         </div>
       )}
     </div>
+    </>
   );
 }

@@ -6057,3 +6057,27 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
   syscall: 'open',
   path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
 }
+[Middleware] Path: / Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

@@ -33,6 +33,7 @@ export const courseCategoryEnum = pgEnum('course_category', ['cad', 'fea_analysi
 export const courseLanguageEnum = pgEnum('course_language', ['english', 'spanish', 'french', 'german', 'other']);
 export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
 export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
+export const refundStatusEnum = pgEnum('refund_status', ['pending', 'approved', 'rejected', 'processed']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {
@@ -283,6 +284,26 @@ export const orders = pgTable('orders', {
   stripePaymentIntentIdx: uniqueIndex('orders_stripe_payment_intent_idx').on(table.stripePaymentIntentId),
 }));
 
+// Refunds table - Feature #95
+export const refunds = pgTable('refunds', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  orderId: uuid('order_id').notNull().references(() => orders.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  amount: decimal('amount', { precision: 10, scale: 2 }).notNull(),
+  reason: text('reason').notNull(),
+  status: refundStatusEnum('status').notNull().default('pending'),
+  adminNotes: text('admin_notes'),
+  stripeRefundId: varchar('stripe_refund_id', { length: 255 }), // Stripe refund ID if processed
+  processedAt: timestamp('processed_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  orderIdIdx: index('refunds_order_id_idx').on(table.orderId),
+  userIdIdx: index('refunds_user_id_idx').on(table.userId),
+  statusIdx: index('refunds_status_idx').on(table.status),
+  stripeRefundIdx: uniqueIndex('refunds_stripe_refund_idx').on(table.stripeRefundId),
+}));
+
 // Certificates table
 export const certificates = pgTable('certificates', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -527,7 +548,7 @@ export const consultationsRelations = relations(consultations, ({ one }) => ({
   }),
 }));
 
-export const ordersRelations = relations(orders, ({ one }) => ({
+export const ordersRelations = relations(orders, ({ one, many }) => ({
   user: one(users, {
     fields: [orders.userId],
     references: [users.id],
@@ -535,6 +556,18 @@ export const ordersRelations = relations(orders, ({ one }) => ({
   program: one(programs, {
     fields: [orders.programId],
     references: [programs.id],
+  }),
+  refunds: many(refunds),
+}));
+
+export const refundsRelations = relations(refunds, ({ one }) => ({
+  order: one(orders, {
+    fields: [refunds.orderId],
+    references: [orders.id],
+  }),
+  user: one(users, {
+    fields: [refunds.userId],
+    references: [users.id],
   }),
 }));
 
@@ -610,6 +643,8 @@ export type Consultation = typeof consultations.$inferSelect;
 export type NewConsultation = typeof consultations.$inferInsert;
 export type Order = typeof orders.$inferSelect;
 export type NewOrder = typeof orders.$inferInsert;
+export type Refund = typeof refunds.$inferSelect;
+export type NewRefund = typeof refunds.$inferInsert;
 export type Certificate = typeof certificates.$inferSelect;
 export type NewCertificate = typeof certificates.$inferInsert;
 export type SavedCandidate = typeof savedCandidates.$inferSelect;

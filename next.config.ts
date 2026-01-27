@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'api.dicebear.com',
       },
+      // Allow placeholder images for testing
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
     ],
     minimumCacheTTL: 60,
   },
