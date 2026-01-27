@@ -1,0 +1,67 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 128ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 519ms
+[Middleware] Path: /programs Has session: false
+ ○ Compiling /programs ...
+ ✓ Compiled /programs in 1264ms
+ GET /programs 200 in 1948ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 215ms
+ GET /candidates 200 in 316ms
+ ✓ Compiled /api/candidates in 177ms
+ GET /api/candidates?page=1&limit=9 200 in 653ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 155ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled / in 186ms
+ GET / 200 in 270ms
+ GET /programs 200 in 269ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 199ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 117ms
+ GET /api/candidates?page=1&limit=9 200 in 106ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 131ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 10ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 548ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&location=austin&page=1 200 in 10ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 154ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 206ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 126ms
+ GET /api/candidates?page=1&limit=9 200 in 151ms
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /_not-found/page in 326ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 508ms
+ GET /employers 404 in 137ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 202ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ ✓ Compiled /programs/[id] in 285ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6?type=self_paced 200 in 631ms
+ ✓ Compiled /api/programs/[id] in 115ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 718ms
+ ✓ Compiled /api/auth/check in 47ms
+ GET /api/auth/check 401 in 70ms

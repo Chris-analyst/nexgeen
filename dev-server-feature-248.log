@@ -612,3 +612,5 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
 }
 [Middleware] Path: / Has session: false
  GET / 200 in 102ms
+ ✓ Compiled in 304ms
+ ✓ Compiled in 76ms

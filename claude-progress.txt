@@ -33360,3 +33360,234 @@ Total Features Passing: 262
 ================================================================================
 NEXT SESSION: Continue with next feature in queue
 ================================================================================
+================================================================================
+[REGRESSION TEST] Feature #355: Courses page search functionality
+Date: 2026-01-26 22:12:13
+Status: ✅ PASSING - NO REGRESSION DETECTED
+================================================================================
+
+VERIFICATION SUMMARY:
+====================
+
+Step 1: Navigate to /courses page ✅ PASS
+  - Page loaded successfully at http://localhost:3000/courses
+  - Search bar visible with placeholder text
+  - Screenshot: FEATURE_355_step1_courses_page_initial.png
+
+Step 2: Locate the search bar ✅ PASS
+  - Search bar found at top of page
+  - Includes search icon and clear button
+  - Placeholder: "Search courses by title, description, or program..."
+
+Step 3: Type search query ✅ PASS
+  - Typed "React" in search bar
+  - Real-time filtering occurred immediately
+  - Found 7 courses matching "React"
+  - Screenshot: FEATURE_355_step2_search_react.png
+
+Step 4: Verify filtering works ✅ PASS
+  - All 7 displayed courses contain "React" in title/description
+  - Search covers: title, description, program name
+  - Result count accurate: "Found 7 courses"
+
+Step 5: Verify case-insensitivity ✅ PASS
+  - Typed "react" (lowercase)
+  - Same 7 results found
+  - Search is fully case-insensitive
+
+Step 6: Clear search functionality ✅ PASS
+  - Clicked "Clear search" button
+  - All 16 courses restored
+  - Search input cleared
+  - Screenshot: FEATURE_355_step3_all_courses_restored.png
+
+UI/UX ASSESSMENT:
+=================
+
+Search Features:
+✅ Real-time filtering (instant)
+✅ Case-insensitive search
+✅ Searches across title, description, program name
+✅ Clear button appears dynamically
+✅ Result counter ("Found X courses")
+✅ Smooth user experience
+
+Visual Quality:
+✅ Clean search interface
+✅ Clear button with X icon
+✅ Helpful placeholder text
+✅ Proper affordances
+
+Performance:
+✅ Instant filtering (no lag)
+✅ Client-side filtering (fast)
+✅ No page reloads needed
+✅ Responsive to input
+
+CONSOLE OUTPUT:
+==============
+
+Errors Found:
+⚠️ Missing test image (test-thumbnail.jpg) - NOT search-related
+⚠️ Parsing error in main-navigation.tsx - NOT search-related
+
+Search-Related:
+✅ ZERO search-related JavaScript errors
+✅ ZERO search-related network errors
+✅ Clean console for search functionality
+
+SCREENSHOTS TAKEN (3):
+=====================
+
+1. FEATURE_355_step1_courses_page_initial.png
+   - Initial view with all 16 courses
+   - Search bar visible
+
+2. FEATURE_355_step2_search_react.png
+   - Search results for "React"
+   - 7 courses displayed
+
+3. FEATURE_355_step3_all_courses_restored.png
+   - After clearing search
+   - All courses restored
+
+VERIFICATION RESULTS:
+====================
+
+Total Steps: 6
+Passing: 6
+Failing: 0
+Pass Rate: 100%
+
+Feature Status: ✅ PASSING - NO REGRESSION
+
+DETAILED REPORT: FEATURE_355_REGRESSION_TEST_2026-01-26.md
+
+CONCLUSION:
+===========
+
+Feature #355 (Courses page search functionality) is working correctly.
+All verification steps passed successfully.
+No regression detected.
+Feature remains in PASSING status.
+
+PREVIOUS PROGRESS: 263/389 features passing (67.6%)
+CURRENT PROGRESS: 263/389 features passing (67.6%)
+
+No change - feature was already passing and remains passing.
+
+================================================================================
+
+[Testing] Feature #355 verified - still passing (no regression)
+
+================================================================================
+[REGRESSION TEST] Feature #171: Filter reset on context change
+Date: 2026-01-26 22:14:16
+Status: ✅ PASSING - NO REGRESSION DETECTED
+================================================================================
+
+VERIFICATION SUMMARY:
+====================
+
+Step 1: Navigate to candidates page ✅ PASS
+  - Page loaded at http://localhost:3000/candidates
+  - Showing 9 of 1069 candidates
+  - All filters empty
+
+Step 2: Apply filters (skills='react', location='austin') ✅ PASS
+  - Typed 'react' in Skills field
+  - Typed 'austin' in Location field
+  - URL updated: ?skills=react&location=austin&page=1
+  - Results filtered: 9 of 12 candidates
+
+Step 3: Verify filtered results ✅ PASS
+  - All candidates from Austin, TX
+  - All candidates have React skills
+  - Filter working correctly
+
+Step 4: Navigate to programs page ✅ PASS
+  - Successfully navigated to /programs
+  - Left candidates page context
+
+Step 5: Return to candidates page ✅ PASS
+  - Navigated back to /candidates
+  - URL clean (no parameters)
+  - Console: 'Feature #171: No URL params - starting with ...'
+
+Step 6: Verify filters cleared ✅ PASS
+  - Skills field: empty
+  - Location field: empty
+  - All dropdowns reset to 'All'
+  - Full candidate count restored (1069)
+
+Step 7: Verify all candidates showing ✅ PASS
+  - Candidates from multiple locations visible:
+    * Austin, TX
+    * Los Angeles, CA
+    * Minneapolis, MN
+    * Dallas, TX
+    * San Diego, CA
+    * Houston, TX
+    * Phoenix, AZ
+  - Not just filtered location (Austin)
+
+KEY FINDINGS:
+=============
+
+✅ Filters correctly reset when changing contexts
+✅ URL parameters drive filter state
+✅ Clean state on return to candidates page
+✅ No filter persistence across navigation
+✅ Console logging for debugging present
+✅ Zero JavaScript errors
+✅ Smooth user experience
+
+TECHNICAL IMPLEMENTATION:
+========================
+
+The feature works by:
+1. Filters managed via URL search parameters
+2. Navigation to different page loses URL parameters
+3. Returning to /candidates checks for parameters
+4. No parameters = all filters default to empty
+5. Automatic reset of filter state
+
+SCREENSHOTS TAKEN (3):
+=====================
+
+1. FEATURE_171_step1_initial_candidates.png
+   - All 1069 candidates, empty filters
+
+2. FEATURE_171_step2_filtered_react_austin.png
+   - Filtered to 12 candidates (React + Austin)
+
+3. FEATURE_171_step3_filters_cleared.png
+   - Back to all 1069 candidates after navigation
+
+VERIFICATION RESULTS:
+====================
+
+Total Steps: 7
+Passing: 7
+Failing: 0
+Pass Rate: 100%
+
+Feature Status: ✅ PASSING - NO REGRESSION
+
+DETAILED REPORT: FEATURE_171_REGRESSION_TEST_2026-01-26.md
+
+CONCLUSION:
+===========
+
+Feature #171 (Filter reset on context change) is working correctly.
+All verification steps passed successfully.
+No regression detected.
+Feature remains in PASSING status.
+
+PREVIOUS PROGRESS: 263/389 features passing (67.6%)
+CURRENT PROGRESS: 263/389 features passing (67.6%)
+
+No change - feature was already passing and remains passing.
+
+================================================================================
+

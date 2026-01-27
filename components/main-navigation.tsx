@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -92,13 +93,18 @@ export default function MainNavigation() {
                   </button>
 
                   {/* Dropdown Menu */}
-                  {jobSeekersDropdownOpen && (
-                    <div
-                      className="absolute left-0 mt-0 w-56 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
-                      role="menu"
-                      aria-orientation="vertical"
-                      aria-labelledby="job-seekers-menu"
-                    >
+                  <AnimatePresence>
+                    {jobSeekersDropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className="absolute left-0 mt-0 w-56 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
+                        role="menu"
+                        aria-orientation="vertical"
+                        aria-labelledby="job-seekers-menu"
+                      >
                       {item.dropdownItems?.map((dropdownItem) => {
                         // Check if this item has a submenu
                         if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
@@ -121,12 +127,17 @@ export default function MainNavigation() {
                               </button>
 
                               {/* Submenu */}
-                              {trainingSubmenuOpen && (
-                                <div
-                                  className="absolute left-full top-0 ml-1 w-48 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
-                                  role="menu"
-                                  aria-orientation="vertical"
-                                >
+                              <AnimatePresence>
+                                {trainingSubmenuOpen && (
+                                  <motion.div
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -10 }}
+                                    transition={{ duration: 0.25, ease: 'easeInOut' }}
+                                    className="absolute left-full top-0 ml-1 w-48 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
+                                    role="menu"
+                                    aria-orientation="vertical"
+                                  >
                                   {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem) => (
                                     <Link
                                       key={submenuItem.name}
@@ -137,8 +148,9 @@ export default function MainNavigation() {
                                       {submenuItem.name}
                                     </Link>
                                   ))}
-                                </div>
-                              )}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
                             </div>
                           );
                         }
@@ -155,8 +167,9 @@ export default function MainNavigation() {
                           </Link>
                         );
                       })}
-                    </div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ) : (
                 <Link

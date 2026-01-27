@@ -262,3 +262,78 @@ Timeout duration was set to 1.
  GET /programs 200 in 129ms
 [Middleware] Path: / Has session: false
  GET / 200 in 111ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 74ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 605ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 360ms
+ ✓ Compiled in 78ms
+ ✓ Compiled in 84ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 8ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1531ms
+ GET /courses 200 in 1486ms
+ GET /courses 200 in 1467ms
+ GET /courses 200 in 1509ms
+ GET /courses 200 in 1761ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 7ms
+ GET /test-thumbnail.jpg 404 in 137ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 1824ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 603ms
+ ✓ Compiled in 91ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 5ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1578ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1499ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 9ms
+ GET /test-thumbnail.jpg 404 in 143ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1672ms
+ GET /courses 200 in 1786ms
+ GET /courses 200 in 1871ms
+ GET /courses 200 in 1960ms
+ GET /courses 200 in 933ms
+ GET /courses 200 in 900ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 9ms
+ ✓ Compiled /_error in 264ms
+ GET / 404 in 317ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 14ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 13ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 6ms
+ GET /candidates 404 in 19ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 18ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 15ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 15ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 7ms
+ GET /programs 404 in 17ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

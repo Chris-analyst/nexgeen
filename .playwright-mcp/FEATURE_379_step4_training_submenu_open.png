@@ -1,0 +1,436 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "N NexGeen" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]: "N"
+        - generic [ref=e9]: NexGeen
+      - generic [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e12]:
+          - button "Job Seekers" [expanded] [ref=e13] [cursor=pointer]:
+            - text: Job Seekers
+            - img [ref=e14]
+          - menu [ref=e659]:
+            - menuitem "Job Board" [ref=e660] [cursor=pointer]
+            - menuitem "Become a Candidate" [ref=e661] [cursor=pointer]
+            - generic [ref=e662]:
+              - menuitem "Training" [expanded] [ref=e663]:
+                - generic [ref=e664]: Training
+                - img [ref=e665]
+              - menu [ref=e667]:
+                - menuitem "Programs" [ref=e668] [cursor=pointer]
+                - menuitem "Courses" [ref=e669] [cursor=pointer]
+        - link "For Employers" [ref=e16] [cursor=pointer]:
+          - /url: /employers
+        - link "Programs" [active] [ref=e17] [cursor=pointer]:
+          - /url: /programs
+      - generic [ref=e18]:
+        - link "Login" [ref=e19] [cursor=pointer]:
+          - /url: /sign-in
+        - link "Sign Up" [ref=e20] [cursor=pointer]:
+          - /url: /sign-up
+  - generic [ref=e123]:
+    - generic [ref=e124]:
+      - heading "Training Programs" [level=1] [ref=e125]
+      - paragraph [ref=e126]: Master in-demand skills with our comprehensive training programs
+      - generic [ref=e128]:
+        - button "Self-Paced" [ref=e130]
+        - button "Instructor-Led" [ref=e131]
+      - paragraph [ref=e132]: Showing 22 self-paced programs
+    - generic [ref=e133]:
+      - generic [ref=e135] [cursor=pointer]:
+        - img [ref=e138]
+        - generic [ref=e140]:
+          - generic [ref=e142]:
+            - img [ref=e143]
+            - text: Self-Paced
+          - heading "Full-Stack Web Development - FEATURE_142_TEST" [level=3] [ref=e145]
+          - paragraph [ref=e146]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e147]:
+            - listitem [ref=e148]:
+              - img [ref=e149]
+              - text: 40+ hours of video
+            - listitem [ref=e151]:
+              - img [ref=e152]
+              - text: 10 projects
+            - listitem [ref=e154]:
+              - img [ref=e155]
+              - text: Certificate
+          - generic [ref=e157]:
+            - generic [ref=e159]: $199.99
+            - generic [ref=e160]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e161]
+      - generic [ref=e163] [cursor=pointer]:
+        - img [ref=e166]
+        - generic [ref=e168]:
+          - generic [ref=e170]:
+            - img [ref=e171]
+            - text: Self-Paced
+          - heading "Test Program 160-A" [level=3] [ref=e173]
+          - paragraph [ref=e174]: Program for testing enrollment cleanup
+          - generic [ref=e175]:
+            - generic [ref=e177]: $100
+            - generic [ref=e178]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e179]
+      - generic [ref=e181] [cursor=pointer]:
+        - generic [ref=e182]:
+          - img [ref=e184]
+          - generic [ref=e186]: Featured
+        - generic [ref=e187]:
+          - generic [ref=e189]:
+            - img [ref=e190]
+            - text: Self-Paced
+          - heading "Full Stack Web Development" [level=3] [ref=e192]
+          - paragraph [ref=e193]: Learn modern web development with React, Node.js, and PostgreSQL
+          - list [ref=e194]:
+            - listitem [ref=e195]:
+              - img [ref=e196]
+              - text: Video lessons
+            - listitem [ref=e198]:
+              - img [ref=e199]
+              - text: Coding exercises
+            - listitem [ref=e201]:
+              - img [ref=e202]
+              - text: Certificate
+          - generic [ref=e204]:
+            - generic [ref=e206]: $299.99
+            - generic [ref=e207]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e208]
+      - generic [ref=e210] [cursor=pointer]:
+        - img [ref=e213]
+        - generic [ref=e215]:
+          - generic [ref=e217]:
+            - img [ref=e218]
+            - text: Self-Paced
+          - heading "Data Science with Python" [level=3] [ref=e220]
+          - paragraph [ref=e221]: Master data analysis, visualization, and machine learning with Python
+          - list [ref=e222]:
+            - listitem [ref=e223]:
+              - img [ref=e224]
+              - text: Video lessons
+            - listitem [ref=e226]:
+              - img [ref=e227]
+              - text: Projects
+            - listitem [ref=e229]:
+              - img [ref=e230]
+              - text: Datasets
+          - generic [ref=e232]:
+            - generic [ref=e234]: $349.99
+            - generic [ref=e235]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e236]
+      - generic [ref=e238] [cursor=pointer]:
+        - img [ref=e241]
+        - generic [ref=e243]:
+          - generic [ref=e245]:
+            - img [ref=e246]
+            - text: Self-Paced
+          - heading "Test Program 160-B" [level=3] [ref=e248]
+          - paragraph [ref=e249]: Second program for testing
+          - generic [ref=e250]:
+            - generic [ref=e252]: $200
+            - generic [ref=e253]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e254]
+      - generic [ref=e256] [cursor=pointer]:
+        - img [ref=e259]
+        - generic [ref=e261]:
+          - generic [ref=e263]:
+            - img [ref=e264]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362544259" [level=3] [ref=e266]
+          - paragraph [ref=e267]: Test program for Feature 66 verification
+          - list [ref=e268]:
+            - listitem [ref=e269]:
+              - img [ref=e270]
+              - text: Test feature 1
+            - listitem [ref=e272]:
+              - img [ref=e273]
+              - text: Test feature 2
+          - generic [ref=e275]:
+            - generic [ref=e277]: $99
+            - generic [ref=e278]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e279]
+      - generic [ref=e281] [cursor=pointer]:
+        - img [ref=e284]
+        - generic [ref=e286]:
+          - generic [ref=e288]:
+            - img [ref=e289]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362552274" [level=3] [ref=e291]
+          - paragraph [ref=e292]: Test program for Feature 66 verification
+          - list [ref=e293]:
+            - listitem [ref=e294]:
+              - img [ref=e295]
+              - text: Test feature 1
+            - listitem [ref=e297]:
+              - img [ref=e298]
+              - text: Test feature 2
+          - generic [ref=e300]:
+            - generic [ref=e302]: $99
+            - generic [ref=e303]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e304]
+      - generic [ref=e306] [cursor=pointer]:
+        - img [ref=e309]
+        - generic [ref=e311]:
+          - generic [ref=e313]:
+            - img [ref=e314]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362600067" [level=3] [ref=e316]
+          - paragraph [ref=e317]: Test program for Feature 66 verification
+          - list [ref=e318]:
+            - listitem [ref=e319]:
+              - img [ref=e320]
+              - text: Test feature 1
+            - listitem [ref=e322]:
+              - img [ref=e323]
+              - text: Test feature 2
+          - generic [ref=e325]:
+            - generic [ref=e327]: $99
+            - generic [ref=e328]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e329]
+      - generic [ref=e331] [cursor=pointer]:
+        - img [ref=e334]
+        - generic [ref=e336]:
+          - generic [ref=e338]:
+            - img [ref=e339]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362669899" [level=3] [ref=e341]
+          - paragraph [ref=e342]: Test program for Feature 66 verification
+          - list [ref=e343]:
+            - listitem [ref=e344]:
+              - img [ref=e345]
+              - text: Test feature 1
+            - listitem [ref=e347]:
+              - img [ref=e348]
+              - text: Test feature 2
+          - generic [ref=e350]:
+            - generic [ref=e352]: $99
+            - generic [ref=e353]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e354]
+      - generic [ref=e356] [cursor=pointer]:
+        - img [ref=e359]
+        - generic [ref=e361]:
+          - generic [ref=e363]:
+            - img [ref=e364]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362702851" [level=3] [ref=e366]
+          - paragraph [ref=e367]: Test program for Feature 66 verification
+          - list [ref=e368]:
+            - listitem [ref=e369]:
+              - img [ref=e370]
+              - text: Test feature 1
+            - listitem [ref=e372]:
+              - img [ref=e373]
+              - text: Test feature 2
+          - generic [ref=e375]:
+            - generic [ref=e377]: $99
+            - generic [ref=e378]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e379]
+      - generic [ref=e381] [cursor=pointer]:
+        - img [ref=e384]
+        - generic [ref=e386]:
+          - generic [ref=e388]:
+            - img [ref=e389]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362729446" [level=3] [ref=e391]
+          - paragraph [ref=e392]: Test program for Feature 66 verification
+          - list [ref=e393]:
+            - listitem [ref=e394]:
+              - img [ref=e395]
+              - text: Test feature 1
+            - listitem [ref=e397]:
+              - img [ref=e398]
+              - text: Test feature 2
+          - generic [ref=e400]:
+            - generic [ref=e402]: $99
+            - generic [ref=e403]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e404]
+      - generic [ref=e406] [cursor=pointer]:
+        - img [ref=e409]
+        - generic [ref=e411]:
+          - generic [ref=e413]:
+            - img [ref=e414]
+            - text: Self-Paced
+          - heading "Feature 66 Test Program 1769362744204" [level=3] [ref=e416]
+          - paragraph [ref=e417]: Test program for Feature 66 verification
+          - list [ref=e418]:
+            - listitem [ref=e419]:
+              - img [ref=e420]
+              - text: Test feature 1
+            - listitem [ref=e422]:
+              - img [ref=e423]
+              - text: Test feature 2
+          - generic [ref=e425]:
+            - generic [ref=e427]: $99
+            - generic [ref=e428]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e429]
+      - generic [ref=e431] [cursor=pointer]:
+        - img [ref=e434]
+        - generic [ref=e436]:
+          - generic [ref=e438]:
+            - img [ref=e439]
+            - text: Self-Paced
+          - heading "Full-Stack Web Development - FEATURE_154_TEST" [level=3] [ref=e441]
+          - paragraph [ref=e442]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e443]:
+            - listitem [ref=e444]:
+              - img [ref=e445]
+              - text: 40+ hours of video
+            - listitem [ref=e447]:
+              - img [ref=e448]
+              - text: 10 projects
+            - listitem [ref=e450]:
+              - img [ref=e451]
+              - text: Certificate
+          - generic [ref=e453]:
+            - generic [ref=e455]: $199.99
+            - generic [ref=e456]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e457]
+      - generic [ref=e459] [cursor=pointer]:
+        - img [ref=e462]
+        - generic [ref=e464]:
+          - generic [ref=e466]:
+            - img [ref=e467]
+            - text: Self-Paced
+          - heading "Full-Stack Web Development - FEATURE_154_TEST" [level=3] [ref=e469]
+          - paragraph [ref=e470]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e471]:
+            - listitem [ref=e472]:
+              - img [ref=e473]
+              - text: 40+ hours of video
+            - listitem [ref=e475]:
+              - img [ref=e476]
+              - text: 10 projects
+            - listitem [ref=e478]:
+              - img [ref=e479]
+              - text: Certificate
+          - generic [ref=e481]:
+            - generic [ref=e483]: $199.99
+            - generic [ref=e484]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e485]
+      - generic [ref=e487] [cursor=pointer]:
+        - img [ref=e490]
+        - generic [ref=e492]:
+          - generic [ref=e494]:
+            - img [ref=e495]
+            - text: Self-Paced
+          - heading "Double-Click Test Program - 1769363629362" [level=3] [ref=e497]
+          - paragraph [ref=e498]: This program tests double-click prevention on delete button.
+          - generic [ref=e499]:
+            - generic [ref=e501]: $99.99
+            - generic [ref=e502]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e503]
+      - generic [ref=e505] [cursor=pointer]:
+        - img [ref=e508]
+        - generic [ref=e510]:
+          - generic [ref=e512]:
+            - img [ref=e513]
+            - text: Self-Paced
+          - heading "Feature 153 Test Program 1769363502443" [level=3] [ref=e515]
+          - paragraph [ref=e516]: Test program for duplicate enrollment prevention
+          - generic [ref=e517]:
+            - generic [ref=e519]: Free
+            - generic [ref=e520]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e521]
+      - generic [ref=e523] [cursor=pointer]:
+        - img [ref=e526]
+        - generic [ref=e528]:
+          - generic [ref=e530]:
+            - img [ref=e531]
+            - text: Self-Paced
+          - heading "Feature 154 Test Program" [level=3] [ref=e533]
+          - paragraph [ref=e534]: Test program for idempotent lesson complete feature
+          - generic [ref=e535]:
+            - generic [ref=e537]: Free
+            - generic [ref=e538]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e539]
+      - generic [ref=e541] [cursor=pointer]:
+        - img [ref=e544]
+        - generic [ref=e546]:
+          - generic [ref=e548]:
+            - img [ref=e549]
+            - text: Self-Paced
+          - heading "FEATURE_226_TIMEZONE_TEST" [level=3] [ref=e551]
+          - paragraph [ref=e552]: "Test program for timezone feature #226"
+          - generic [ref=e553]:
+            - generic [ref=e555]: $99.99
+            - generic [ref=e556]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e557]
+      - generic [ref=e559] [cursor=pointer]:
+        - img "FEATURE_231_VERIFIED - Certificate Date 1769403888519" [ref=e561]
+        - generic [ref=e562]:
+          - generic [ref=e564]:
+            - img [ref=e565]
+            - text: Self-Paced
+          - heading "FEATURE_231_VERIFIED - Certificate Date 1769403888519" [level=3] [ref=e567]
+          - paragraph [ref=e568]: Test program for certificate date verification
+          - list [ref=e569]:
+            - listitem [ref=e570]:
+              - img [ref=e571]
+              - text: Test course
+          - generic [ref=e573]:
+            - generic [ref=e575]: $99.99
+            - generic [ref=e576]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e577]
+      - generic [ref=e579] [cursor=pointer]:
+        - img [ref=e582]
+        - generic [ref=e584]:
+          - generic [ref=e586]:
+            - img [ref=e587]
+            - text: Self-Paced
+          - heading "Feature 236 Test Program" [level=3] [ref=e589]
+          - paragraph [ref=e590]: Program for testing concurrent lesson completion
+          - generic [ref=e591]:
+            - generic [ref=e593]: $99
+            - generic [ref=e594]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e595]
+      - generic [ref=e597] [cursor=pointer]:
+        - generic [ref=e598]:
+          - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e599]
+          - generic [ref=e600]: Featured
+        - generic [ref=e601]:
+          - generic [ref=e603]:
+            - img [ref=e604]
+            - text: Self-Paced
+          - heading "Full-Stack Web Development - FEATURE_138_TEST" [level=3] [ref=e606]
+          - paragraph [ref=e607]: A comprehensive program to test accordion state persistence. Learn modern web development with Next.js, React, TypeScript, and PostgreSQL.
+          - list [ref=e608]:
+            - listitem [ref=e609]:
+              - img [ref=e610]
+              - text: 50+ hours of video content
+            - listitem [ref=e612]:
+              - img [ref=e613]
+              - text: Hands-on projects
+            - listitem [ref=e615]:
+              - img [ref=e616]
+              - text: Source code access
+          - generic [ref=e618]:
+            - generic [ref=e620]: $299
+            - generic [ref=e621]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e622]
+      - generic [ref=e624] [cursor=pointer]:
+        - img [ref=e627]
+        - generic [ref=e629]:
+          - generic [ref=e631]:
+            - img [ref=e632]
+            - text: Self-Paced
+          - heading "Full-Stack Web Development - FEATURE_142_TEST" [level=3] [ref=e634]
+          - paragraph [ref=e635]: Complete full-stack development course with React, Node.js, and PostgreSQL.
+          - list [ref=e636]:
+            - listitem [ref=e637]:
+              - img [ref=e638]
+              - text: 40+ hours of video
+            - listitem [ref=e640]:
+              - img [ref=e641]
+              - text: 10 projects
+            - listitem [ref=e643]:
+              - img [ref=e644]
+              - text: Certificate
+          - generic [ref=e646]:
+            - generic [ref=e648]: $199.99
+            - generic [ref=e649]: One-time payment • Lifetime access
+          - button "Sign In to Enroll" [ref=e650]
+  - button "Open Next.js Dev Tools" [ref=e117] [cursor=pointer]:
+    - img [ref=e118]
+  - alert [ref=e121]
