@@ -435,3 +435,199 @@ If you did not create an account, please ignore this email.
 [Feature #341] Found 4 related courses for course b5250352-4ee4-4976-a01a-c8c3aa91488d
  GET /api/courses/b5250352-4ee4-4976-a01a-c8c3aa91488d/related 200 in 225ms
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T09:24:01.386Z
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 194ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: student_feature_21@test.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...lCtLZKAc
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 245ms
+ POST /sign-up 303 in 579ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 75ms
+[Middleware] Path: /admin/dashboard Has session: true
+[Middleware] Token verified successfully
+[Middleware] Non-admin user attempting to access admin route, redirecting
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604784, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?error=access_denied&message=Admin+access+required 200 in 452ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604783, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604783, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 82ms
+[Middleware] Path: /sign-out Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604778, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-out 404 in 138ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604778, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604767, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 138ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604766, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:25:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604670, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:27:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 200 in 151ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604669, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:25:13.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:27:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 251ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /placement Has session: false
+ ✓ Compiled /placement in 186ms
+ GET /placement 200 in 385ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /employers in 166ms
+ GET /employers 200 in 297ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 127ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 145ms
+ ✓ Compiled /api/auth/register in 38ms
+[CORS] ALLOWED request from trusted origin: http://localhost:3000
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: admin_feature_21@test.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...uxIqDXjo
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+ POST /api/auth/register 201 in 275ms
+[Middleware] Path: /auth/reset-password/confirm Has session: false
+ ✓ Compiled /auth/reset-password/confirm in 169ms
+ GET /auth/reset-password/confirm?token=890f47231e9e0d4601c70dc8a999bf7eaf5fca0d99931379909c3c7bf7323ef0 200 in 299ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/auth/reset-password/confirm in 48ms
+ POST /api/auth/reset-password/confirm 400 in 140ms
+[Middleware] Path: /auth/reset-password/confirm Has session: false
+ GET /auth/reset-password/confirm?token=7eb3a131aa114bfd5b63053cd6878e86af07ae95fe14d192d3389dcf29a69dfd 200 in 127ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ POST /api/auth/reset-password/confirm 200 in 276ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 22ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /auth/reset-password/confirm Has session: false
+ GET /auth/reset-password/confirm?token=890f47231e9e0d4601c70dc8a999bf7eaf5fca0d99931379909c3c7bf7323ef0 200 in 106ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ POST /api/auth/reset-password/confirm 400 in 72ms
