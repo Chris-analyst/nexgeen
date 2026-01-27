@@ -79,3 +79,30 @@
  ✓ Compiled /test-network-error in 343ms
  GET /test-network-error 200 in 485ms
 [Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/test/network-error-simulator in 224ms
+ GET /api/test/network-error-simulator?type=timeout-short&delay=1000 200 in 10001ms
+ GET /api/test/network-error-simulator?type=timeout-short&delay=1000 200 in 9999ms
+ GET /api/test/network-error-simulator?type=timeout-short&delay=1000 200 in 10000ms
+ ✓ Compiled /api/programs in 72ms
+ GET /api/programs 200 in 208ms
+ GET /api/test/network-error-simulator?type=success&delay=1000 200 in 1005ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 212ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 271ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /_error in 269ms
+ GET /api/programs 404 in 313ms
+ GET /api/programs 404 in 10ms
+ GET /api/programs 404 in 10ms
+ GET /api/programs 404 in 15ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 13ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 12ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 16ms
+[Middleware] Path: /auth/reset-password Has session: false
+ ✓ Compiled /auth/reset-password in 173ms
+ GET /auth/reset-password 200 in 314ms
+[Middleware] Path: /favicon_nobg.png Has session: false
