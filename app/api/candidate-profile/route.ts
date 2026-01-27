@@ -103,6 +103,7 @@ export async function POST(request: NextRequest) {
           resumeUrl: body.resumeUrl !== undefined ? body.resumeUrl : existingProfile.resumeUrl,
           isStudent: body.isStudent !== undefined ? body.isStudent : existingProfile.isStudent,
           isGraduate: body.isGraduate !== undefined ? body.isGraduate : existingProfile.isGraduate,
+          visibility: body.visibility || existingProfile.visibility,
           updatedAt: new Date(),
         })
         .where(eq(candidateProfiles.userId, user.id))
@@ -155,6 +156,7 @@ export async function POST(request: NextRequest) {
           resumeUrl: body.resumeUrl || null,
           isStudent: body.isStudent || false,
           isGraduate: body.isGraduate || false,
+          visibility: body.visibility || 'public',
         })
         .returning();
 

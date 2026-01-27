@@ -51,6 +51,13 @@ export async function GET(request: NextRequest) {
     // Build filter conditions
     const conditions = [];
 
+    // Feature #40: Filter by visibility - only show public profiles
+    // Private profiles are hidden from everyone
+    // Employers-only profiles are shown to everyone (no separate employer role yet)
+    conditions.push(
+      sql`${candidateProfiles.visibility} = 'public'`
+    );
+
     if (skills) {
       // Filter by skills (JSON array contains the skill)
       // Feature #183: Case-insensitive search

@@ -2624,3 +2624,216 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /sign-in Has session: false
 [RateLimit] signin rate limit exceeded for ::1
  POST /sign-in 200 in 10ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 131ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 164ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 98ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 480ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 670ms
+ GET /courses 200 in 805ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /signin Has session: false
+ GET /signin 404 in 132ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 120ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /signin Has session: false
+ GET /signin 404 in 149ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[RateLimit] signin rate limit exceeded for ::1
+ POST /sign-in 200 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 164ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 9ms
+ GET /sign-up 200 in 344ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature40-test@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...FrPj-4Go
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:47:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:47:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 311ms
+ POST /sign-up 303 in 998ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:47:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 148ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604797, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:47:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 710ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604796, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:47:51.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 602ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 161ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ POST /api/candidate-profile 201 in 294ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604778, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:48:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604778, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:48:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?profile=updated 200 in 320ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604778, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:47:47.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:48:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 147ms
+[Middleware] Path: /sign-in Has session: false
+[RateLimit] signin rate limit exceeded for ::1
+ POST /sign-in 200 in 5ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 8ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 10ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 56ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ ⨯ uncaughtException: Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ ⨯ uncaughtException:  Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ GET / 200 in 202ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 137ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 489ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 173ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 136ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[RateLimit] signin rate limit exceeded for ::1
+ POST /sign-in 200 in 8ms
+[Middleware] Path: /sign-in Has session: false
+[RateLimit] signin rate limit exceeded for ::1
+ POST /sign-in 200 in 6ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 155ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates 200 in 112ms
+ GET /api/candidates?limit=100 400 in 4ms
+ GET /api/candidates?limit=100 400 in 4ms
+ GET /api/candidates?limit=50 200 in 145ms
+ GET /api/candidates?limit=50 200 in 472ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 140ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 113ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 176ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[RateLimit] signin rate limit exceeded for ::1
+ POST /sign-in 200 in 9ms
+ ✓ Compiled /api/courses/reorder in 78ms
+ PUT /api/courses/reorder 200 in 390ms

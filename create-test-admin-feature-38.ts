@@ -17,7 +17,7 @@ async function createTestAdmin() {
   const admin = await db.insert(users).values({
     email,
     name: 'Admin Test Feature 38',
-    password,
+    passwordHash: password,
     role: 'admin',
   }).returning();
 
@@ -32,7 +32,7 @@ async function createTestCandidate() {
   const user = await db.insert(users).values({
     email,
     name: 'Test Candidate Feature 38',
-    password,
+    passwordHash: password,
     role: 'student',
   }).returning();
 

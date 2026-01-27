@@ -23,6 +23,7 @@ interface CandidateProfile {
   resumeUrl?: string;
   isStudent: boolean;
   isGraduate: boolean;
+  visibility: 'public' | 'private' | 'employers_only';
 }
 
 export default function EditProfilePage() {
@@ -47,6 +48,7 @@ export default function EditProfilePage() {
   const [linkedinUrl, setLinkedinUrl] = useState('');
   const [isStudent, setIsStudent] = useState(false);
   const [isGraduate, setIsGraduate] = useState(false);
+  const [visibility, setVisibility] = useState<'public' | 'private' | 'employers_only'>('public');
   const [error, setError] = useState('');
 
   // Store original profile data for reset functionality
@@ -81,6 +83,7 @@ export default function EditProfilePage() {
             setResumeUrl(data.resumeUrl || '');
             setIsStudent(data.isStudent || false);
             setIsGraduate(data.isGraduate || false);
+            setVisibility(data.visibility || 'public');
           }
         }
       } catch (error) {
@@ -122,6 +125,7 @@ export default function EditProfilePage() {
       setResumeUrl(originalProfile.resumeUrl || '');
       setIsStudent(originalProfile.isStudent || false);
       setIsGraduate(originalProfile.isGraduate || false);
+      setVisibility(originalProfile.visibility || 'public');
       setSkillInput('');
     } else {
       // No original profile, reset to sensible defaults
@@ -137,6 +141,7 @@ export default function EditProfilePage() {
       setResumeUrl('');
       setIsStudent(false);
       setIsGraduate(false);
+      setVisibility('public');
       setSkillInput('');
     }
   };
@@ -248,6 +253,7 @@ export default function EditProfilePage() {
           resumeUrl: resumeUrl || null,
           isStudent,
           isGraduate,
+          visibility,
         })
       });
 
@@ -360,6 +366,25 @@ export default function EditProfilePage() {
                 <option value="employed">Employed</option>
               </select>
               <p className="mt-1 text-xs text-gray-500">Default: Available</p>
+            </div>
+
+            {/* Profile Visibility */}
+            <div>
+              <label htmlFor="visibility" className="block text-sm font-medium text-gray-700 mb-2">
+                Profile Visibility *
+              </label>
+              <select
+                id="visibility"
+                value={visibility}
+                onChange={(e) => setVisibility(e.target.value as any)}
+                className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
+                required
+              >
+                <option value="public">Public - Visible to everyone</option>
+                <option value="employers_only">Employers Only - Visible only to registered employers</option>
+                <option value="private">Private - Hidden from everyone</option>
+              </select>
+              <p className="mt-1 text-xs text-gray-500">Default: Public</p>
             </div>
 
             {/* About */}
