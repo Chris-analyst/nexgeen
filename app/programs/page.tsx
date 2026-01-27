@@ -5,6 +5,9 @@ import { eq } from 'drizzle-orm';
 import { ProgramsPageClient } from '@/components/programs/programs-page-client';
 import type { Metadata } from 'next';
 
+// Force dynamic rendering to prevent stale data after create/delete operations
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Training Programs - NexGeen',
   description: 'Browse our comprehensive training programs and master in-demand tech skills.'
