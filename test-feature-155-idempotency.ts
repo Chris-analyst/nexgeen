@@ -84,13 +84,21 @@ async function runTest() {
       body: JSON.stringify(testProgramData),
     });
 
-    const firstData = await firstResponse.json();
+    const responseText = await firstResponse.text();
     console.log(`  Status: ${firstResponse.status}`);
-    console.log(`  Response ID: ${firstData.id}`);
+    console.log(`  Response body: ${responseText}`);
+
+    let firstData;
+    try {
+      firstData = JSON.parse(responseText);
+    } catch (e) {
+      throw new Error(`Failed to parse response as JSON: ${responseText}`);
+    }
 
     if (firstResponse.status !== 201) {
-      throw new Error(`Expected 201, got ${firstResponse.status}: ${JSON.stringify(firstData)}`);
+      throw new Error(`Expected 201, got ${firstResponse.status}: ${responseText}`);
     }
+    console.log(`  Program ID: ${firstData.id}`);
     console.log('✓ Program created successfully');
     console.log('');
 
