@@ -35342,3 +35342,42 @@ PREVIOUS STATUS: PASSING
 CURRENT STATUS: PASSING ✅
 
 ================================================================================
+================================================================================
+REGRESSION TEST COMPLETE - Feature #26: User can update profile information
+Date: 2026-01-27
+================================================================================
+
+FEATURE STATUS: REGRESSION FOUND AND FIXED
+
+REGRESSION DETECTED:
+Profile update was saving to database successfully, but updated name was not
+persisting when navigating away and back to settings page.
+
+ROOT CAUSE:
+SWR cache not being invalidated after successful update. The form fetched user
+data from /api/user using SWR, but the cache was never cleared after updates.
+
+FIX APPLIED:
+File: app/(dashboard)/dashboard/general/page.tsx
+- Added mutate import from 'swr'
+- Wrapped updateAccount action to call mutate('/api/user') on success
+- This invalidates SWR cache and forces fresh data fetch
+
+VERIFICATION AFTER FIX:
+Test 1: Update Name - PASS
+Test 2: Navigate Away and Back - PASS
+Test 3: Restore Original Name - PASS
+
+SCREENSHOTS TAKEN: 4
+CONSOLE ERRORS: NONE (related to profile update)
+NETWORK REQUESTS: ALL SUCCESSFUL
+
+REGRESSION ASSESSMENT: REGRESSION FOUND AND FIXED
+PREVIOUS STATUS: PASSING (before regression)
+CURRENT STATUS: PASSING (regression fixed)
+
+PRODUCTION READY: YES
+COMMIT: 37794b9
+VERIFICATION REPORT: FEATURE_26_REGRESSION_TEST_2026-01-27.md
+
+================================================================================

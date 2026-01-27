@@ -1382,3 +1382,32 @@ Import traces:
 [Middleware] Refresh check: false User: undefined
 [Middleware] Token does not need refresh
  GET /api/user 200 in 77ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604635, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T04:37:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T04:40:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /dashboard/general 200 in 821ms
+ GET /api/user 200 in 76ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 159ms
+ GET /programs 200 in 456ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /placement Has session: false
+ ✓ Compiled /_not-found/page in 8ms
+ GET /placement 404 in 212ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /employers in 144ms
+ GET /employers 200 in 306ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 153ms
+ GET /candidates 200 in 311ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/candidates in 82ms
+ GET /api/candidates?page=1&limit=9 200 in 218ms
