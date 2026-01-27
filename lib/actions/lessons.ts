@@ -47,6 +47,7 @@ async function logActivity(
 /**
  * Update enrollment progress percentage based on completed lessons
  * This calculates progress by counting completed lessons vs total lessons in the program
+ * Feature #92: Automatically generates certificate when program reaches 100% completion
  */
 async function updateEnrollmentProgress(userId: string, programId: string) {
   // Get all lessons for this program through courses
@@ -83,18 +84,74 @@ async function updateEnrollmentProgress(userId: string, programId: string) {
   // Calculate percentage
   const progressPercentage = Math.round((completedCount / totalLessons) * 100);
 
-  // Update enrollment record
-  await db
-    .update(enrollments)
-    .set({ progressPercentage })
+  // Get the enrollment to check current status
+  const [enrollment] = await db
+    .select()
+    .from(enrollments)
     .where(
       and(
         eq(enrollments.userId, userId),
         eq(enrollments.programId, programId)
       )
-    );
+    )
+    .limit(1);
+
+  if (!enrollment) {
+    console.log('⚠️  No enrollment found for user/program');
+    return;
+  }
+
+  // Check if program is completed (100% progress)
+  const isCompleted = completedCount === totalLessons;
+
+  // Update enrollment record
+  const updateData: any = { progressPercentage };
+
+  if (isCompleted && enrollment.status !== 'completed') {
+    // Mark enrollment as completed
+    const completedAt = new Date();
+    updateData.status = 'completed';
+    updateData.completedAt = completedAt;
+
+    console.log(`🎉 PROGRAM COMPLETED! User: ${userId}, Program: ${programId}`);
+
+    await logActivity(userId, 'PROGRAM_COMPLETED', 'enrollment', enrollment.id, {
+      programId,
+      progressPercentage: 100,
+      completedAt: completedAt.toISOString(),
+    });
+  }
+
+  await db
+    .update(enrollments)
+    .set(updateData)
+    .where(eq(enrollments.id, enrollment.id));
 
   console.log(`✅ Updated enrollment progress: ${progressPercentage}% (${completedCount}/${totalLessons} lessons)`);
+
+  // Feature #92: Generate certificate when program is completed
+  if (isCompleted && enrollment.status !== 'completed') {
+    try {
+      // Dynamically import certificate utilities to avoid circular dependencies
+      const { checkAndGenerateCertificate } = await import('@/lib/utils/certificates');
+      const certificate = await checkAndGenerateCertificate(enrollment.id);
+
+      if (certificate) {
+        console.log(`✅ Certificate generated: ${certificate.id}`);
+
+        await logActivity(userId, 'CERTIFICATE_GENERATED', 'certificate', enrollment.id, {
+          programId,
+          enrollmentId: enrollment.id,
+          certificateId: certificate.id,
+        });
+      } else {
+        console.log('⚠️  Certificate generation returned null (may already exist)');
+      }
+    } catch (error: any) {
+      console.error('❌ Failed to generate certificate:', error);
+      // Don't fail the progress update if certificate generation fails
+    }
+  }
 }
 
 export const markLessonComplete = validatedActionWithUser(

@@ -142,15 +142,14 @@ export function CertificatesDisplay({ userId }: CertificatesDisplayProps) {
               </p>
 
               {/* Download/View Certificate Button */}
-              <button
-                className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out"
-                onClick={() => {
-                  // In a real implementation, this would download or view the PDF
-                  console.log('Download certificate:', certificate.certificateUrl);
-                }}
+              <a
+                href={`/api/certificates/${certificate.userId}/${certificate.programId}/download`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 ease-in-out text-center"
               >
                 Download Certificate
-              </button>
+              </a>
             </div>
           </CardContent>
         </Card>
