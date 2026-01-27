@@ -113,3 +113,70 @@ export async function getStripeProducts() {
         : product.default_price?.id
   }));
 }
+
+/**
+ * Create a Stripe checkout session for consultation booking
+ * @param consultationData - The consultation booking details
+ * @returns The checkout session URL
+ */
+export async function createConsultationCheckoutSession({
+  topic,
+  preferredDate,
+  preferredTime,
+  durationMinutes,
+  notes,
+}: {
+  topic: string;
+  preferredDate: string;
+  preferredTime: string;
+  durationMinutes: number;
+  notes?: string | null;
+}) {
+  const user = await getUser();
+
+  if (!user) {
+    throw new Error('User not authenticated');
+  }
+
+  // Calculate price based on duration (30min = $50, 60min = $90)
+  const priceInCents = durationMinutes === 30 ? 5000 : 9000;
+  const productName = durationMinutes === 30 ? '30-Minute Consultation' : '60-Minute Consultation';
+
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+
+  // Create a price object dynamically for the consultation
+  const priceData = {
+    currency: 'usd',
+    unit_amount: priceInCents,
+    product_data: {
+      name: productName,
+      description: `Topic: ${topic}`,
+    },
+  };
+
+  const session = await stripe.checkout.sessions.create({
+    customer_email: user.email,
+    client_reference_id: user.id,
+    mode: 'payment',
+    payment_method_types: ['card'],
+    line_items: [
+      {
+        price_data: priceData,
+        quantity: 1,
+      },
+    ],
+    metadata: {
+      type: 'consultation',
+      userId: user.id,
+      topic,
+      preferredDate,
+      preferredTime,
+      durationMinutes: durationMinutes.toString(),
+      notes: notes || '',
+    },
+    success_url: `${baseUrl}/consultations/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${baseUrl}/consultations?cancelled=true`,
+  });
+
+  return session.url;
+}

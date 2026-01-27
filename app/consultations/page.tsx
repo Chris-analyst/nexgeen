@@ -39,11 +39,11 @@ export default function BookConsultationPage() {
     setError('');
 
     try {
-      const response = await fetch('/api/consultations', {
+      // Create Stripe checkout session
+      const response = await fetch('/api/consultations/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: 'student',
           topic,
           preferredDate,
           preferredTime,
@@ -53,17 +53,15 @@ export default function BookConsultationPage() {
       });
 
       if (response.ok) {
-        setSubmitted(true);
-        // Redirect to dashboard after 2 seconds
-        setTimeout(() => {
-          router.push('/dashboard');
-        }, 2000);
+        const data = await response.json();
+        // Redirect to Stripe checkout
+        window.location.href = data.checkoutUrl;
       } else {
         const data = await response.json();
-        setError(data.error || 'Failed to book consultation');
+        setError(data.error || 'Failed to create checkout session');
       }
     } catch (err) {
-      console.error('Failed to book consultation:', err);
+      console.error('Failed to create checkout:', err);
       setError('An error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -202,7 +200,16 @@ export default function BookConsultationPage() {
             <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
               <p className="text-sm text-blue-800">
                 <strong>Payment Required:</strong> Consultation booking requires payment via Stripe.
-                You'll be redirected to payment after submitting this form.
+              </p>
+              <p className="text-sm text-blue-800 mt-2">
+                <strong>Pricing:</strong>
+              </p>
+              <ul className="text-sm text-blue-800 mt-1 list-disc list-inside">
+                <li>30 minutes: ${duration === '30' ? '50.00' : '50.00'}</li>
+                <li>60 minutes: ${duration === '60' ? '90.00' : '90.00'}</li>
+              </ul>
+              <p className="text-sm text-blue-800 mt-2">
+                You'll be redirected to Stripe secure payment after submitting this form.
               </p>
             </div>
 

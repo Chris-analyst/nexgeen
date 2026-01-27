@@ -8,7 +8,7 @@ async function createAdmin() {
   const [newAdmin] = await db.insert(users).values({
     name: 'Feature 85 Test Admin',
     email: 'feature85admin@example.com',
-    password: hashedPassword,
+    passwordHash: hashedPassword,
     role: 'admin',
   }).returning();
 

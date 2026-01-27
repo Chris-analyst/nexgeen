@@ -3,7 +3,7 @@ import { stripe } from '@/lib/payments/stripe';
 import { NextRequest, NextResponse } from 'next/server';
 import { eq, and } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { users, orders, enrollments, programs, activityLogs, successTokens } from '@/lib/db/schema';
+import { users, orders, enrollments, programs, activityLogs, successTokens, consultations } from '@/lib/db/schema';
 import { randomBytes } from 'crypto';
 import { requireWebhookAuth } from '@/lib/api/webhook-auth';
 
@@ -27,7 +27,94 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   console.log('Processing checkout session completed:', session.id);
 
   const userId = session.client_reference_id;
-  const programId = session.metadata?.programId;
+  const metadata = session.metadata;
+
+  // Check if this is a consultation payment or program purchase
+  const isConsultation = metadata?.type === 'consultation';
+
+  if (isConsultation) {
+    await handleConsultationPayment(session, userId, metadata);
+  } else {
+    await handleProgramPurchase(session, userId, metadata?.programId);
+  }
+}
+
+/**
+ * Handle consultation payment
+ */
+async function handleConsultationPayment(session: Stripe.Checkout.Session, userId: string | null, metadata: any) {
+  console.log('Processing consultation payment:', session.id);
+
+  if (!userId) {
+    console.error('Missing userId in session');
+    return;
+  }
+
+  try {
+    // Extract consultation details from metadata
+    const { topic, preferredDate, preferredTime, durationMinutes, notes } = metadata;
+
+    if (!topic || !preferredDate || !preferredTime || !durationMinutes) {
+      console.error('Missing consultation details in metadata');
+      return;
+    }
+
+    // Verify user exists
+    const user = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (user.length === 0) {
+      console.error('User not found:', userId);
+      return;
+    }
+
+    // Create consultation record
+    const [consultation] = await db
+      .insert(consultations)
+      .values({
+        userId: userId,
+        type: 'student',
+        topic,
+        preferredDate,
+        preferredTime,
+        durationMinutes: parseInt(durationMinutes),
+        notes: notes || null,
+        status: 'pending',
+        paymentId: session.payment_intent as string,
+      })
+      .returning();
+
+    console.log('✅ Consultation created:', consultation.id);
+
+    // Log activity
+    await db.insert(activityLogs).values({
+      userId: userId,
+      action: 'CONSULTATION_BOOKED',
+      entityType: 'consultation',
+      entityId: consultation.id,
+      metadata: {
+        topic,
+        durationMinutes,
+        paymentAmount: session.amount_total ? (session.amount_total / 100).toString() : '0',
+        stripeSessionId: session.id,
+      },
+    });
+
+    console.log('✅ Activity logged for consultation');
+  } catch (error) {
+    console.error('Error processing consultation payment:', error);
+    throw error;
+  }
+}
+
+/**
+ * Handle program purchase
+ */
+async function handleProgramPurchase(session: Stripe.Checkout.Session, userId: string | null, programId: string | undefined) {
+  console.log('Processing program purchase:', session.id);
 
   if (!userId || !programId) {
     console.error('Missing userId or programId in session metadata');
