@@ -1,0 +1,280 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "N NexGeen" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]: "N"
+        - generic [ref=e9]: NexGeen
+      - generic [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "Benefits" [ref=e12] [cursor=pointer]:
+          - /url: "#benefits"
+        - button "Job Seekers" [ref=e14] [cursor=pointer]:
+          - text: Job Seekers
+          - img [ref=e15]
+        - link "For Employers" [ref=e17] [cursor=pointer]:
+          - /url: /employers
+        - link "Programs" [ref=e18] [cursor=pointer]:
+          - /url: /programs
+      - generic [ref=e19]:
+        - link "Login" [ref=e20] [cursor=pointer]:
+          - /url: /sign-in
+        - link "Sign Up" [ref=e21] [cursor=pointer]:
+          - /url: /sign-up
+  - generic [ref=e23]:
+    - link "Skip to main content" [ref=e24] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e26]:
+      - heading "Browse Candidates" [level=1] [ref=e27]
+      - paragraph [ref=e28]: Find the perfect talent for your team
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - generic [ref=e32]:
+            - generic [ref=e33]: Skills
+            - textbox "Skills" [active] [ref=e34]:
+              - /placeholder: e.g., react, python
+              - text: react
+          - generic [ref=e35]:
+            - generic [ref=e36]: Location
+            - textbox "Location" [ref=e37]:
+              - /placeholder: e.g., Austin, TX
+          - generic [ref=e38]:
+            - generic [ref=e39]: Employment Type
+            - combobox "Employment Type" [ref=e40]:
+              - option "All Types" [selected]
+              - option "Full-time"
+              - option "Contract"
+              - option "Freelance"
+              - option "Open to All"
+          - generic [ref=e41]:
+            - generic [ref=e42]: Availability
+            - combobox "Availability" [ref=e43]:
+              - option "All" [selected]
+              - option "Available"
+              - option "Not Available"
+              - option "Employed"
+          - generic [ref=e44]:
+            - generic [ref=e45]: Student Status
+            - combobox "Student Status" [ref=e46]:
+              - option "All" [selected]
+              - option "Students Only"
+              - option "Non-Students"
+        - button "Clear all filters" [ref=e633]
+      - generic [ref=e47]:
+        - paragraph [ref=e48]:
+          - text: Showing
+          - strong [ref=e634]: "9"
+          - text: of
+          - strong [ref=e635]: "141"
+          - text: candidates
+        - generic [ref=e221]:
+          - paragraph [ref=e636]:
+            - text: Page
+            - strong [ref=e637]: "1"
+            - text: of
+            - strong [ref=e638]: "16"
+          - button "Export CSV" [ref=e639]:
+            - img [ref=e640]
+            - text: Export CSV
+      - generic [ref=e642]:
+        - generic [ref=e643] [cursor=pointer]:
+          - generic [ref=e644]:
+            - heading "Feature U***" [level=3] [ref=e645]
+            - paragraph [ref=e646]:
+              - img [ref=e647]
+              - generic [ref=e650]: Test City, TX
+          - generic [ref=e651]:
+            - generic [ref=e652]: Available
+            - generic "Open to All" [ref=e653]
+          - generic [ref=e654]:
+            - paragraph [ref=e655]: Skills
+            - generic "JavaScript, React, Node.js" [ref=e657]
+          - button "View Profile" [ref=e658]
+        - generic [ref=e659] [cursor=pointer]:
+          - generic [ref=e660]:
+            - heading "Test 3*" [level=3] [ref=e661]
+            - paragraph [ref=e662]:
+              - img [ref=e663]
+              - generic [ref=e666]: San Francisco, CA
+          - generic [ref=e667]:
+            - generic [ref=e668]: Available
+            - generic "Full-time" [ref=e669]
+            - generic [ref=e670]: Student
+            - generic [ref=e671]: Graduate
+          - generic [ref=e672]:
+            - paragraph [ref=e673]: Skills
+            - generic [ref=e674]:
+              - generic "JavaScript" [ref=e675]
+              - generic "React" [ref=e676]
+              - generic "Node.js" [ref=e677]
+              - generic "TypeScript" [ref=e678]
+          - button "View Profile" [ref=e679]
+        - generic [ref=e680] [cursor=pointer]:
+          - generic [ref=e681]:
+            - heading "Jack T*****" [level=3] [ref=e682]
+            - paragraph [ref=e683]:
+              - img [ref=e684]
+              - generic [ref=e687]: Raleigh, NC
+          - generic [ref=e688]:
+            - generic [ref=e689]: Not Available
+            - generic "Freelance" [ref=e690]
+            - generic [ref=e691]: Student
+            - generic [ref=e692]: Graduate
+          - generic [ref=e693]:
+            - paragraph [ref=e694]: Skills
+            - generic "React" [ref=e696]
+          - button "View Profile" [ref=e697]
+        - generic [ref=e698] [cursor=pointer]:
+          - generic [ref=e699]:
+            - heading "Jonathan W***" [level=3] [ref=e700]
+            - paragraph [ref=e701]:
+              - img [ref=e702]
+              - generic [ref=e705]: Philadelphia, PA
+          - generic [ref=e706]:
+            - generic [ref=e707]: Not Available
+            - generic "Freelance" [ref=e708]
+          - generic [ref=e709]:
+            - paragraph [ref=e710]: Skills
+            - generic [ref=e711]:
+              - generic "Flask" [ref=e712]
+              - generic "React" [ref=e713]
+          - button "View Profile" [ref=e714]
+        - generic [ref=e715] [cursor=pointer]:
+          - generic [ref=e716]:
+            - heading "Daniel W*****" [level=3] [ref=e717]
+            - paragraph [ref=e718]:
+              - img [ref=e719]
+              - generic [ref=e722]: Phoenix, AZ
+          - generic [ref=e723]:
+            - generic [ref=e724]: Not Available
+            - generic "Freelance" [ref=e725]
+          - generic [ref=e726]:
+            - paragraph [ref=e727]: Skills
+            - generic "React" [ref=e729]
+          - button "View Profile" [ref=e730]
+        - generic [ref=e731] [cursor=pointer]:
+          - generic [ref=e732]:
+            - heading "Jonathan O****" [level=3] [ref=e733]
+            - paragraph [ref=e734]:
+              - img [ref=e735]
+              - generic [ref=e738]: Dallas, TX
+          - generic [ref=e739]:
+            - generic [ref=e740]: Available
+            - generic "Freelance" [ref=e741]
+          - generic [ref=e742]:
+            - paragraph [ref=e743]: Skills
+            - generic [ref=e744]:
+              - generic "React" [ref=e745]
+              - generic "Tailwind" [ref=e746]
+              - generic "PyTorch" [ref=e747]
+          - button "View Profile" [ref=e748]
+        - generic [ref=e749] [cursor=pointer]:
+          - generic [ref=e750]:
+            - heading "Nancy N*****" [level=3] [ref=e751]
+            - paragraph [ref=e752]:
+              - img [ref=e753]
+              - generic [ref=e756]: Minneapolis, MN
+          - generic [ref=e757]:
+            - generic [ref=e758]: Available
+            - generic "Freelance" [ref=e759]
+          - generic [ref=e760]:
+            - paragraph [ref=e761]: Skills
+            - generic [ref=e762]:
+              - generic "C#" [ref=e763]
+              - generic "React Native" [ref=e764]
+              - generic "Kubernetes" [ref=e765]
+          - button "View Profile" [ref=e766]
+        - generic [ref=e767] [cursor=pointer]:
+          - generic [ref=e768]:
+            - heading "Michelle R*****" [level=3] [ref=e769]
+            - paragraph [ref=e770]:
+              - img [ref=e771]
+              - generic [ref=e774]: Chicago, IL
+          - generic [ref=e775]:
+            - generic [ref=e776]: Not Available
+            - generic "Freelance" [ref=e777]
+          - generic [ref=e778]:
+            - paragraph [ref=e779]: Skills
+            - generic "React" [ref=e781]
+          - button "View Profile" [ref=e782]
+        - generic [ref=e783] [cursor=pointer]:
+          - generic [ref=e784]:
+            - heading "Amy C******" [level=3] [ref=e785]
+            - paragraph [ref=e786]:
+              - img [ref=e787]
+              - generic [ref=e790]: Washington, DC
+          - generic [ref=e791]:
+            - generic [ref=e792]: Employed
+            - generic "Open to All" [ref=e793]
+            - generic [ref=e794]: Student
+          - generic [ref=e795]:
+            - paragraph [ref=e796]: Skills
+            - generic [ref=e797]:
+              - generic "JavaScript" [ref=e798]
+              - generic "MongoDB" [ref=e799]
+              - generic "React Native" [ref=e800]
+              - generic "Python" [ref=e801]
+          - button "View Profile" [ref=e802]
+      - generic [ref=e804]:
+        - button "Previous" [disabled] [ref=e805]
+        - generic [ref=e806]:
+          - button "1" [ref=e807]
+          - button "2" [ref=e808]
+          - button "3" [ref=e809]
+          - button "4" [ref=e810]
+          - button "5" [ref=e811]
+        - button "Next" [ref=e812]
+  - contentinfo [ref=e170]:
+    - generic [ref=e171]:
+      - generic [ref=e172]:
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - generic [ref=e176]: "N"
+            - generic [ref=e177]: NexGeen
+          - paragraph [ref=e178]: Transforming tech careers through expert-led training and direct connections to top employers.
+          - link "Book Consultation" [ref=e180] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+        - generic [ref=e181]:
+          - heading "Quick Links" [level=3] [ref=e182]
+          - list [ref=e183]:
+            - listitem [ref=e184]:
+              - link "Home" [ref=e185] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e186]:
+              - link "Programs" [ref=e187] [cursor=pointer]:
+                - /url: /programs
+            - listitem [ref=e188]:
+              - link "Courses" [ref=e189] [cursor=pointer]:
+                - /url: /courses
+            - listitem [ref=e190]:
+              - link "For Candidates" [ref=e191] [cursor=pointer]:
+                - /url: /placement
+            - listitem [ref=e192]:
+              - link "For Employers" [ref=e193] [cursor=pointer]:
+                - /url: /employers
+        - generic [ref=e194]:
+          - heading "Company" [level=3] [ref=e195]
+          - list [ref=e196]:
+            - listitem [ref=e197]:
+              - link "About Us" [ref=e198] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e199]:
+              - link "Contact" [ref=e200] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e201]:
+              - link "Consultation" [ref=e202] [cursor=pointer]:
+                - /url: https://cal.com/wizerflow/15min
+      - generic [ref=e203]:
+        - paragraph [ref=e204]: © 2026 NexGeen. All rights reserved.
+        - generic [ref=e205]:
+          - link "About" [ref=e206] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=e207] [cursor=pointer]:
+            - /url: /contact
+          - link "Consultation" [ref=e208] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+  - button "Open Next.js Dev Tools" [ref=e214] [cursor=pointer]:
+    - img [ref=e215]
+  - alert [ref=e218]

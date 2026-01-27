@@ -150,3 +150,43 @@
  GET /candidates 200 in 19ms
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/candidates?page=1&limit=9 200 in 115ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 20ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 152ms
+ GET /api/saved-candidates?candidateId=3cc9fc79-5e14-4cdd-8d1a-2637127a6d50 401 in 9ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&employmentType=full_time&page=1 200 in 16ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&employmentType=full_time&page=1&limit=9 200 in 180ms
+[Middleware] Path: /admin/programs Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 231ms
+ GET /sign-in?returnTo=%2Fadmin%2Fprograms 200 in 384ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:34:42.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:34:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /admin/programs in 142ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 10ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:34:42.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:34:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 314ms
+ POST /sign-in?returnTo=%2Fadmin%2Fprograms 303 in 1180ms
+ GET /api/programs 200 in 116ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
