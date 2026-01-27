@@ -1,11 +1,29 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 
 export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    }
+
+    if (mobileMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [mobileMenuOpen]);
 
   const navItems = [
     { name: 'Home', href: '/' },
@@ -15,7 +33,7 @@ export default function MainNavigation() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm">
+    <nav ref={navRef} className="sticky top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo - Left side */}
@@ -30,7 +48,7 @@ export default function MainNavigation() {
             </Link>
           </div>
 
-          {/* Desktop Menu - Right side */}
+          {/* Desktop Menu - Center */}
           <div className="hidden md:flex md:items-center md:space-x-8">
             {navItems.map((item) => (
               <Link
@@ -41,6 +59,22 @@ export default function MainNavigation() {
                 {item.name}
               </Link>
             ))}
+          </div>
+
+          {/* Auth Buttons - Right side */}
+          <div className="hidden md:flex md:items-center md:space-x-4">
+            <Link
+              href="/sign-in"
+              className="text-gray-700 hover:text-[#0E7490] px-4 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center border border-transparent hover:border-gray-300 rounded-md"
+            >
+              Login
+            </Link>
+            <Link
+              href="/sign-up"
+              className="bg-[#0E7490] hover:bg-[#0C6490] text-white px-6 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center rounded-md shadow-sm hover:shadow"
+            >
+              Sign Up
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -76,6 +110,22 @@ export default function MainNavigation() {
                 {item.name}
               </Link>
             ))}
+            <div className="border-t border-gray-200 pt-4 pb-2 space-y-2">
+              <Link
+                href="/sign-in"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center border border-gray-300 rounded-md"
+              >
+                Login
+              </Link>
+              <Link
+                href="/sign-up"
+                onClick={() => setMobileMenuOpen(false)}
+                className="bg-[#0E7490] hover:bg-[#0C6490] text-white block px-3 py-2 text-base font-medium min-h-[44px] flex items-center justify-center rounded-md shadow-sm"
+              >
+                Sign Up
+              </Link>
+            </div>
           </div>
         </div>
       )}

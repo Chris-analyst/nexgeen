@@ -274,3 +274,29 @@
  GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 215ms
 [Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:33:17.033Z
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:33:17.268Z
+ ✓ Compiled in 168ms
+ ✓ Compiled in 130ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 464ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 12ms
+ GET /sign-in 200 in 101ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 314ms
+ GET /sign-up 200 in 340ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 107ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 130ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 785ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 37ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 129ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 113ms
+ ✓ Compiled in 192ms
+ ✓ Compiled in 85ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 251ms
