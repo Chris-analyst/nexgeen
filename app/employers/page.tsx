@@ -23,7 +23,7 @@ export default function EmployersPage() {
             <div className="flex gap-4 justify-center flex-wrap">
               {/* CTA Button 1: Book Consultation */}
               <a
-                href="https://cal.com/"
+                href="https://cal.com/wizerflow/15min"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition flex items-center gap-2"
@@ -152,7 +152,7 @@ export default function EmployersPage() {
             Book a free consultation today and discover the right talent for your team.
           </p>
           <a
-            href="https://cal.com/"
+            href="https://cal.com/wizerflow/15min"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
