@@ -11,7 +11,7 @@ async function deleteTestProgram() {
 
   const allPrograms = await db.select().from(programs);
 
-  const testPrograms = allPrograms.filter(p => p.name && p.name.includes('TEST_81_FIX_'));
+  const testPrograms = allPrograms.filter(p => p.title && p.title.includes('TEST_81_FIX_'));
 
   console.log(`Found ${testPrograms.length} programs matching "TEST_81_FIX_"\n`);
 
