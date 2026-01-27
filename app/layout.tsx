@@ -8,7 +8,10 @@ import MainNavigation from '@/components/main-navigation';
 
 export const metadata: Metadata = {
   title: 'NexGeen - Tech Recruitment & Training Platform',
-  description: 'Transform your career with expert-led tech training and connect with top employers.'
+  description: 'Transform your career with expert-led tech training and connect with top employers.',
+  icons: {
+    icon: '/favicon_nobg.png',
+  },
 };
 
 export const viewport: Viewport = {
