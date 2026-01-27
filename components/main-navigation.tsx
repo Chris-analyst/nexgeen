@@ -151,7 +151,8 @@ export default function MainNavigation() {
       href: '/placement',
       hasDropdown: true,
       dropdownItems: [
-        { name: 'Job Board', href: '/candidates' },
+        { name: 'Job Board', href: '/jobs' },
+        { name: 'Browse Candidates', href: '/candidates' },
         { name: 'Become a Candidate', href: '/placement' },
         {
           name: 'Training',
