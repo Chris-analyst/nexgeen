@@ -1,5 +1,6 @@
 import { db } from './lib/db/drizzle';
 import { courses } from './lib/db/schema';
+import { eq } from 'drizzle-orm';
 
 /**
  * Test script for Feature #357: Level Filter

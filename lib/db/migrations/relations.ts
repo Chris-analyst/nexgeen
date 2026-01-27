@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm/relations";
-import { users, consultations, orders, programs, certificates, savedCandidates, courses, lessons, cohorts, enrollments, lessonProgress, candidateProfiles, applications, activityLogs } from "./schema";
+import { users, consultations, orders, programs, certificates, savedCandidates, courses, lessons, modules, cohorts, enrollments, lessonProgress, candidateProfiles, applications, activityLogs, successTokens, passwordResetTokens, liveSessions, courseReviews, savedCourses } from "./schema";
 
 export const consultationsRelations = relations(consultations, ({one}) => ({
 	user: one(users, {
@@ -23,6 +23,10 @@ export const usersRelations = relations(users, ({many}) => ({
 	candidateProfiles: many(candidateProfiles),
 	applications: many(applications),
 	activityLogs: many(activityLogs),
+	successTokens: many(successTokens),
+	passwordResetTokens: many(passwordResetTokens),
+	courseReviews: many(courseReviews),
+	savedCourses: many(savedCourses),
 }));
 
 export const ordersRelations = relations(orders, ({one}) => ({
@@ -74,6 +78,9 @@ export const coursesRelations = relations(courses, ({one, many}) => ({
 		references: [programs.id]
 	}),
 	lessons: many(lessons),
+	modules: many(modules),
+	courseReviews: many(courseReviews),
+	savedCourses: many(savedCourses),
 }));
 
 export const lessonsRelations = relations(lessons, ({one, many}) => ({
@@ -81,7 +88,19 @@ export const lessonsRelations = relations(lessons, ({one, many}) => ({
 		fields: [lessons.courseId],
 		references: [courses.id]
 	}),
+	module: one(modules, {
+		fields: [lessons.moduleId],
+		references: [modules.id]
+	}),
 	lessonProgresses: many(lessonProgress),
+}));
+
+export const modulesRelations = relations(modules, ({one, many}) => ({
+	lessons: many(lessons),
+	course: one(courses, {
+		fields: [modules.courseId],
+		references: [courses.id]
+	}),
 }));
 
 export const cohortsRelations = relations(cohorts, ({one, many}) => ({
@@ -91,9 +110,10 @@ export const cohortsRelations = relations(cohorts, ({one, many}) => ({
 	}),
 	enrollments: many(enrollments),
 	applications: many(applications),
+	liveSessions: many(liveSessions),
 }));
 
-export const enrollmentsRelations = relations(enrollments, ({one}) => ({
+export const enrollmentsRelations = relations(enrollments, ({one, many}) => ({
 	user: one(users, {
 		fields: [enrollments.userId],
 		references: [users.id]
@@ -106,6 +126,7 @@ export const enrollmentsRelations = relations(enrollments, ({one}) => ({
 		fields: [enrollments.cohortId],
 		references: [cohorts.id]
 	}),
+	successTokens: many(successTokens),
 }));
 
 export const lessonProgressRelations = relations(lessonProgress, ({one}) => ({
@@ -141,5 +162,52 @@ export const activityLogsRelations = relations(activityLogs, ({one}) => ({
 	user: one(users, {
 		fields: [activityLogs.userId],
 		references: [users.id]
+	}),
+}));
+
+export const successTokensRelations = relations(successTokens, ({one}) => ({
+	user: one(users, {
+		fields: [successTokens.userId],
+		references: [users.id]
+	}),
+	enrollment: one(enrollments, {
+		fields: [successTokens.enrollmentId],
+		references: [enrollments.id]
+	}),
+}));
+
+export const passwordResetTokensRelations = relations(passwordResetTokens, ({one}) => ({
+	user: one(users, {
+		fields: [passwordResetTokens.userId],
+		references: [users.id]
+	}),
+}));
+
+export const liveSessionsRelations = relations(liveSessions, ({one}) => ({
+	cohort: one(cohorts, {
+		fields: [liveSessions.cohortId],
+		references: [cohorts.id]
+	}),
+}));
+
+export const courseReviewsRelations = relations(courseReviews, ({one}) => ({
+	course: one(courses, {
+		fields: [courseReviews.courseId],
+		references: [courses.id]
+	}),
+	user: one(users, {
+		fields: [courseReviews.userId],
+		references: [users.id]
+	}),
+}));
+
+export const savedCoursesRelations = relations(savedCourses, ({one}) => ({
+	user: one(users, {
+		fields: [savedCourses.userId],
+		references: [users.id]
+	}),
+	course: one(courses, {
+		fields: [savedCourses.courseId],
+		references: [courses.id]
 	}),
 }));

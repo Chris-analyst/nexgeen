@@ -1,4 +1,4 @@
-import { pgTable, index, foreignKey, uuid, varchar, date, integer, text, timestamp, uniqueIndex, unique, numeric, boolean, jsonb, serial, pgEnum } from "drizzle-orm/pg-core"
+import { pgTable, index, foreignKey, uuid, varchar, date, integer, text, timestamp, uniqueIndex, unique, numeric, boolean, jsonb, serial, check, pgEnum } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 export const applicationStatus = pgEnum("application_status", ['pending', 'approved', 'rejected', 'waitlisted'])
@@ -6,9 +6,13 @@ export const availabilityStatus = pgEnum("availability_status", ['available', 'n
 export const cohortStatus = pgEnum("cohort_status", ['upcoming', 'active', 'completed'])
 export const consultationStatus = pgEnum("consultation_status", ['pending', 'confirmed', 'completed', 'cancelled'])
 export const consultationType = pgEnum("consultation_type", ['employer', 'student'])
+export const courseCategory = pgEnum("course_category", ['cad', 'fea_analysis', 'design', 'programming', 'management', 'other'])
+export const courseLanguage = pgEnum("course_language", ['english', 'spanish', 'french', 'german', 'other'])
+export const courseLevel = pgEnum("course_level", ['beginner', 'intermediate', 'advanced'])
 export const employmentType = pgEnum("employment_type", ['full_time', 'contract', 'freelance', 'open_to_all'])
 export const enrollmentStatus = pgEnum("enrollment_status", ['active', 'completed', 'cancelled'])
 export const inquiryStatus = pgEnum("inquiry_status", ['new', 'contacted', 'resolved'])
+export const liveSessionStatus = pgEnum("live_session_status", ['upcoming', 'live', 'completed', 'cancelled'])
 export const orderStatus = pgEnum("order_status", ['pending', 'completed', 'failed', 'refunded'])
 export const programType = pgEnum("program_type", ['self_paced', 'instructor_led', 'both'])
 export const userRole = pgEnum("user_role", ['admin', 'student', 'public'])
@@ -118,6 +122,56 @@ export const employerInquiries = pgTable("employer_inquiries", {
 	index("employer_inquiries_status_idx").using("btree", table.status.asc().nullsLast().op("enum_ops")),
 ]);
 
+export const courses = pgTable("courses", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	programId: uuid("program_id").notNull(),
+	title: varchar({ length: 255 }).notNull(),
+	description: text().notNull(),
+	durationMinutes: integer("duration_minutes").default(0).notNull(),
+	orderIndex: integer("order_index").default(0).notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+	level: courseLevel().default('beginner').notNull(),
+	category: courseCategory().default('other').notNull(),
+	language: courseLanguage().default('english').notNull(),
+	hasCertificate: boolean("has_certificate").default(true).notNull(),
+	learningOutcomes: jsonb("learning_outcomes"),
+	averageRating: numeric("average_rating", { precision: 10, scale:  2 }).default('0').notNull(),
+	reviewCount: integer("review_count").default(0).notNull(),
+	prerequisites: jsonb(),
+}, (table) => [
+	index("courses_category_idx").using("btree", table.category.asc().nullsLast().op("enum_ops")),
+	index("courses_language_idx").using("btree", table.language.asc().nullsLast().op("enum_ops")),
+	index("courses_learning_outcomes_idx").using("gin", table.learningOutcomes.asc().nullsLast().op("jsonb_ops")),
+	index("courses_level_idx").using("btree", table.level.asc().nullsLast().op("enum_ops")),
+	index("courses_order_idx").using("btree", table.orderIndex.asc().nullsLast().op("int4_ops")),
+	index("courses_program_id_idx").using("btree", table.programId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.programId],
+			foreignColumns: [programs.id],
+			name: "courses_program_id_programs_id_fk"
+		}).onDelete("cascade"),
+]);
+
+export const users = pgTable("users", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	name: varchar({ length: 100 }),
+	email: varchar({ length: 255 }).notNull(),
+	passwordHash: text("password_hash").notNull(),
+	role: userRole().default('public').notNull(),
+	avatarUrl: varchar("avatar_url", { length: 500 }),
+	emailVerified: boolean("email_verified").default(false).notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+	deletedAt: timestamp("deleted_at", { mode: 'string' }),
+	totpSecret: varchar("totp_secret", { length: 255 }),
+	backupCodes: jsonb("backup_codes"),
+	twoFactorEnabled: boolean("two_factor_enabled").default(false).notNull(),
+}, (table) => [
+	index("users_email_idx").using("btree", table.email.asc().nullsLast().op("text_ops")),
+	unique("users_email_unique").on(table.email),
+]);
+
 export const programs = pgTable("programs", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	title: varchar({ length: 255 }).notNull(),
@@ -131,29 +185,13 @@ export const programs = pgTable("programs", {
 	whatsIncluded: jsonb("whats_included"),
 	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+	discountPercentage: integer("discount_percentage").default(0).notNull(),
+	discountValidUntil: timestamp("discount_valid_until", { mode: 'string' }),
+	instructorAvatarUrl: varchar("instructor_avatar_url", { length: 500 }),
 }, (table) => [
 	index("programs_published_idx").using("btree", table.isPublished.asc().nullsLast().op("bool_ops")),
 	index("programs_title_idx").using("btree", table.title.asc().nullsLast().op("text_ops")),
 	index("programs_type_idx").using("btree", table.type.asc().nullsLast().op("enum_ops")),
-]);
-
-export const courses = pgTable("courses", {
-	id: uuid().defaultRandom().primaryKey().notNull(),
-	programId: uuid("program_id").notNull(),
-	title: varchar({ length: 255 }).notNull(),
-	description: text().notNull(),
-	durationMinutes: integer("duration_minutes").default(0).notNull(),
-	orderIndex: integer("order_index").default(0).notNull(),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
-}, (table) => [
-	index("courses_order_idx").using("btree", table.orderIndex.asc().nullsLast().op("int4_ops")),
-	index("courses_program_id_idx").using("btree", table.programId.asc().nullsLast().op("uuid_ops")),
-	foreignKey({
-			columns: [table.programId],
-			foreignColumns: [programs.id],
-			name: "courses_program_id_programs_id_fk"
-		}).onDelete("cascade"),
 ]);
 
 export const lessons = pgTable("lessons", {
@@ -167,14 +205,21 @@ export const lessons = pgTable("lessons", {
 	resources: jsonb(),
 	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
 	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+	moduleId: uuid("module_id"),
 }, (table) => [
 	index("lessons_course_id_idx").using("btree", table.courseId.asc().nullsLast().op("uuid_ops")),
+	index("lessons_module_id_idx").using("btree", table.moduleId.asc().nullsLast().op("uuid_ops")),
 	index("lessons_order_idx").using("btree", table.orderIndex.asc().nullsLast().op("int4_ops")),
 	foreignKey({
 			columns: [table.courseId],
 			foreignColumns: [courses.id],
 			name: "lessons_course_id_courses_id_fk"
 		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.moduleId],
+			foreignColumns: [modules.id],
+			name: "lessons_module_id_fkey"
+		}).onDelete("set null"),
 ]);
 
 export const cohorts = pgTable("cohorts", {
@@ -196,22 +241,6 @@ export const cohorts = pgTable("cohorts", {
 			foreignColumns: [programs.id],
 			name: "cohorts_program_id_programs_id_fk"
 		}).onDelete("cascade"),
-]);
-
-export const users = pgTable("users", {
-	id: uuid().defaultRandom().primaryKey().notNull(),
-	name: varchar({ length: 100 }),
-	email: varchar({ length: 255 }).notNull(),
-	passwordHash: text("password_hash").notNull(),
-	role: userRole().default('public').notNull(),
-	avatarUrl: varchar("avatar_url", { length: 500 }),
-	emailVerified: boolean("email_verified").default(false).notNull(),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
-	deletedAt: timestamp("deleted_at", { mode: 'string' }),
-}, (table) => [
-	index("users_email_idx").using("btree", table.email.asc().nullsLast().op("text_ops")),
-	unique("users_email_unique").on(table.email),
 ]);
 
 export const enrollments = pgTable("enrollments", {
@@ -320,6 +349,7 @@ export const applications = pgTable("applications", {
 			foreignColumns: [cohorts.id],
 			name: "applications_cohort_id_cohorts_id_fk"
 		}).onDelete("cascade"),
+	unique("applications_user_cohort_unique").on(table.userId, table.cohortId),
 ]);
 
 export const activityLogs = pgTable("activity_logs", {
@@ -347,3 +377,138 @@ export const drizzleMigrations = pgTable("drizzle_migrations", {
 	hash: text().notNull(),
 	createdBy: text("created_by").default('unknown'),
 });
+
+export const successTokens = pgTable("success_tokens", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	token: varchar({ length: 255 }).notNull(),
+	userId: uuid("user_id").notNull(),
+	enrollmentId: uuid("enrollment_id").notNull(),
+	stripeSessionId: varchar("stripe_session_id", { length: 255 }).notNull(),
+	consumed: boolean().default(false).notNull(),
+	consumedAt: timestamp("consumed_at", { mode: 'string' }),
+	expiresAt: timestamp("expires_at", { mode: 'string' }).notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("success_tokens_consumed_idx").using("btree", table.consumed.asc().nullsLast().op("bool_ops")),
+	index("success_tokens_enrollment_id_idx").using("btree", table.enrollmentId.asc().nullsLast().op("uuid_ops")),
+	index("success_tokens_expires_at_idx").using("btree", table.expiresAt.asc().nullsLast().op("timestamp_ops")),
+	index("success_tokens_session_id_idx").using("btree", table.stripeSessionId.asc().nullsLast().op("text_ops")),
+	index("success_tokens_user_id_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "success_tokens_user_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.enrollmentId],
+			foreignColumns: [enrollments.id],
+			name: "success_tokens_enrollment_id_fkey"
+		}).onDelete("cascade"),
+	unique("success_tokens_token_key").on(table.token),
+]);
+
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	token: varchar({ length: 255 }).notNull(),
+	userId: uuid("user_id").notNull(),
+	expiresAt: timestamp("expires_at", { mode: 'string' }).notNull(),
+	consumed: boolean().default(false).notNull(),
+	consumedAt: timestamp("consumed_at", { mode: 'string' }),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("password_reset_tokens_consumed_idx").using("btree", table.consumed.asc().nullsLast().op("bool_ops")),
+	index("password_reset_tokens_expires_at_idx").using("btree", table.expiresAt.asc().nullsLast().op("timestamp_ops")),
+	uniqueIndex("password_reset_tokens_token_unique").using("btree", table.token.asc().nullsLast().op("text_ops")),
+	index("password_reset_tokens_user_id_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "password_reset_tokens_user_id_fkey"
+		}).onDelete("cascade"),
+	unique("password_reset_tokens_token_key").on(table.token),
+]);
+
+export const liveSessions = pgTable("live_sessions", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	cohortId: uuid("cohort_id").notNull(),
+	title: varchar({ length: 255 }).notNull(),
+	description: text(),
+	sessionDate: timestamp("session_date", { mode: 'string' }).notNull(),
+	durationMinutes: integer("duration_minutes").default(60).notNull(),
+	meetingUrl: varchar("meeting_url", { length: 500 }),
+	status: liveSessionStatus().default('upcoming').notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("live_sessions_cohort_id_idx").using("btree", table.cohortId.asc().nullsLast().op("uuid_ops")),
+	index("live_sessions_session_date_idx").using("btree", table.sessionDate.asc().nullsLast().op("timestamp_ops")),
+	index("live_sessions_status_idx").using("btree", table.status.asc().nullsLast().op("enum_ops")),
+	foreignKey({
+			columns: [table.cohortId],
+			foreignColumns: [cohorts.id],
+			name: "live_sessions_cohort_id_fkey"
+		}).onDelete("cascade"),
+]);
+
+export const modules = pgTable("modules", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	courseId: uuid("course_id").notNull(),
+	title: varchar({ length: 255 }).notNull(),
+	description: text(),
+	orderIndex: integer("order_index").default(0).notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("modules_course_id_idx").using("btree", table.courseId.asc().nullsLast().op("uuid_ops")),
+	index("modules_order_idx").using("btree", table.orderIndex.asc().nullsLast().op("int4_ops")),
+	foreignKey({
+			columns: [table.courseId],
+			foreignColumns: [courses.id],
+			name: "modules_course_id_fkey"
+		}).onDelete("cascade"),
+]);
+
+export const courseReviews = pgTable("course_reviews", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	courseId: uuid("course_id").notNull(),
+	userId: uuid("user_id").notNull(),
+	rating: integer().notNull(),
+	comment: text(),
+	isVerified: boolean("is_verified").default(false).notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("course_reviews_course_id_idx").using("btree", table.courseId.asc().nullsLast().op("uuid_ops")),
+	uniqueIndex("course_reviews_user_course_unique").using("btree", table.userId.asc().nullsLast().op("uuid_ops"), table.courseId.asc().nullsLast().op("uuid_ops")),
+	index("course_reviews_user_id_idx").using("btree", table.userId.asc().nullsLast().op("uuid_ops")),
+	foreignKey({
+			columns: [table.courseId],
+			foreignColumns: [courses.id],
+			name: "course_reviews_course_id_fkey"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "course_reviews_user_id_fkey"
+		}).onDelete("cascade"),
+	check("course_reviews_rating_check", sql`(rating >= 1) AND (rating <= 5)`),
+]);
+
+export const savedCourses = pgTable("saved_courses", {
+	id: uuid().defaultRandom().primaryKey().notNull(),
+	userId: uuid("user_id").notNull(),
+	courseId: uuid("course_id").notNull(),
+	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	foreignKey({
+			columns: [table.userId],
+			foreignColumns: [users.id],
+			name: "saved_courses_user_id_users_id_fk"
+		}).onDelete("cascade"),
+	foreignKey({
+			columns: [table.courseId],
+			foreignColumns: [courses.id],
+			name: "saved_courses_course_id_courses_id_fk"
+		}).onDelete("cascade"),
+	unique("saved_courses_user_course_unique").on(table.userId, table.courseId),
+]);

@@ -206,3 +206,23 @@ Expires At: 2026-01-27T01:01:23.885Z
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
  ✓ Compiled in 81ms
  ✓ Compiled in 82ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1310ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 51ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 133ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 680ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 72ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 55ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /api/auth/session 404 in 95ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 84ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
