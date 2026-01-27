@@ -24,6 +24,7 @@ import {
   logVerificationEmail
 } from '@/lib/auth/email-verification';
 import { isValidRedirectUrl } from '@/lib/security/url-validation';
+import { checkServerActionRateLimit } from '@/lib/auth/rate-limit-middleware';
 
 async function logActivity(
   userId: string,
@@ -49,6 +50,20 @@ const signInSchema = z.object({
 
 export const signIn = validatedAction(signInSchema, async (data, formData) => {
   const { email, password } = data;
+
+  // Feature #36: Rate limiting to prevent brute force attacks
+  // Check rate limit BEFORE attempting authentication
+  // Limit: 10 attempts per 15 minutes per IP address
+  const rateLimitResult = await checkServerActionRateLimit(
+    { windowMs: 15 * 60 * 1000, maxRequests: 10 }, // 10 requests per 15 minutes
+    'signin'
+  );
+
+  if (!rateLimitResult.success) {
+    return {
+      error: rateLimitResult.error || 'Too many sign-in attempts. Please try again later.',
+    };
+  }
 
   // Extract and validate redirect URLs from formData if present
   // Priority: returnTo (user's intended destination) > redirect (middleware's protected route) > default
