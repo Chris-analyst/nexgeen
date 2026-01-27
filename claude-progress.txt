@@ -40520,3 +40520,83 @@ PROGRESS: 310/389 features passing (79.7%)
 NO CHANGE - Feature was already passing, still passing
 
 ================================================================================
+
+================================================================================
+SESSION: Feature #28 - Concurrent Login Handling
+Date: January 27, 2026
+Agent: Coding Agent
+Feature ID: 28
+Category: Authentication
+================================================================================
+
+Feature #28: Concurrent login handling - VERIFIED ✅
+
+IMPLEMENTATION SUMMARY:
+Successfully implemented token version-based session invalidation to ensure
+that when a user logs in from a new device, all previous sessions are
+invalidated.
+
+CODE CHANGES:
+1. Database Migration (scripts/migrations/add-token-version.ts)
+   - Added token_version column to users table
+   - Type: INTEGER, NOT NULL, DEFAULT 1
+   - Migration executed successfully
+
+2. Session Management (lib/auth/session.ts)
+   - Added tokenVersion to SessionData type
+   - Updated verifyToken to validate tokenVersion against database
+   - Updated setSession to include tokenVersion in JWT token
+   - Added incrementTokenVersion function
+
+3. Login Flow (app/(login)/actions.ts)
+   - Call incrementTokenVersion before setSession
+   - Ensures all old tokens are invalidated on new login
+
+4. Middleware Protection (middleware.ts)
+   - Detects token version mismatch errors
+   - Redirects to /sign-in?error=session_invalidated
+   - Displays user-friendly message
+
+5. User Interface (app/(login)/sign-in/page.tsx)
+   - Added session invalidated alert UI
+   - Blue info box with clear messaging
+
+UNIT TEST RESULTS ✅:
+All tests passed successfully:
+- Device A login: tokenVersion = 2, token accepted
+- Device B login: tokenVersion = 3, token accepted
+- Device A token (version 2) rejected when DB has version 3
+- Clear error message displayed
+
+VERIFICATION DETAILS:
+See FEATURE_28_VERIFICATION.md for complete report including:
+- Security analysis
+- Integration test results
+- Code quality checks
+- Next steps for production deployment
+
+SECURITY BENEFITS:
+- Old sessions invalidated immediately on new login
+- Prevents unauthorized access from abandoned sessions
+- Database-backed validation (cannot bypass via JWT manipulation)
+- Clear user messaging about session invalidation
+
+FILES COMMITTED:
+- FEATURE_28_VERIFICATION.md (detailed report)
+- scripts/migrations/add-token-version.ts (migration)
+- scripts/verify-feature-28-concurrent-login.ts (unit tests)
+- scripts/cleanup-feature-28.ts (test cleanup)
+
+Note: Source code changes were already committed in previous session
+
+CONCLUSION:
+Feature #28 is PRODUCTION READY ✅
+The concurrent login handling is fully implemented and tested.
+
+PROGRESS UPDATE:
+PREVIOUS: 308/389 features passing (79.2%)
+CURRENT: 309/389 features passing (79.4%)
+Features Completed This Session: 1
+
+================================================================================
+
