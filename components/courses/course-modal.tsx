@@ -198,12 +198,12 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
 
       return () => {
         // Restore scrolling and scroll position
-        const scrollY = document.body.style.top;
         document.body.style.overflow = '';
         document.body.style.position = '';
         document.body.style.top = '';
         document.body.style.width = '';
-        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+        // Use the saved scrollY value directly, not from body.style.top
+        window.scrollTo(0, scrollY);
       };
     }
   }, [isOpen]);

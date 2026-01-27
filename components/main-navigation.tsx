@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -9,9 +9,13 @@ export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
+  const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const navRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const submenuRef = useRef<HTMLDivElement>(null);
+  const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
+  const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
+  const submenuItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -20,6 +24,7 @@ export default function MainNavigation() {
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
         setTrainingSubmenuOpen(false);
+        setFocusedItemIndex(-1);
       }
     }
 
@@ -31,6 +36,99 @@ export default function MainNavigation() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingSubmenuOpen]);
+
+  // Handle Escape key to close dropdowns
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        if (trainingSubmenuOpen) {
+          setTrainingSubmenuOpen(false);
+          setFocusedItemIndex(1); // Focus back on Training item
+        } else if (jobSeekersDropdownOpen) {
+          setJobSeekersDropdownOpen(false);
+          setFocusedItemIndex(-1);
+          jobSeekersButtonRef.current?.focus();
+        } else if (mobileMenuOpen) {
+          setMobileMenuOpen(false);
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [trainingSubmenuOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
+
+  // Focus trap in dropdown
+  const handleKeyDown = useCallback((event: React.KeyboardEvent, dropdownType: 'main' | 'submenu') => {
+    const items = dropdownType === 'main' ? dropdownItemRefs.current : submenuItemRefs.current;
+    const currentIndex = focusedItemIndex;
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIndex = (currentIndex + 1) % items.length;
+      setFocusedItemIndex(nextIndex);
+      items[nextIndex]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prevIndex = currentIndex <= 0 ? items.length - 1 : currentIndex - 1;
+      setFocusedItemIndex(prevIndex);
+      items[prevIndex]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setFocusedItemIndex(0);
+      items[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setFocusedItemIndex(items.length - 1);
+      items[items.length - 1]?.focus();
+    }
+  }, [focusedItemIndex]);
+
+  // Toggle Job Seekers dropdown
+  const toggleJobSeekersDropdown = () => {
+    const newState = !jobSeekersDropdownOpen;
+    setJobSeekersDropdownOpen(newState);
+    setTrainingSubmenuOpen(false);
+    if (newState) {
+      setFocusedItemIndex(0);
+      // Focus first item after dropdown opens
+      setTimeout(() => {
+        dropdownItemRefs.current[0]?.focus();
+      }, 100);
+    }
+  };
+
+  // Handle Job Seekers button keydown
+  const handleJobSeekersKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      toggleJobSeekersDropdown();
+    }
+  };
+
+  // Toggle Training submenu
+  const toggleTrainingSubmenu = () => {
+    const newState = !trainingSubmenuOpen;
+    setTrainingSubmenuOpen(newState);
+    if (newState) {
+      setFocusedItemIndex(0);
+      // Focus first item in submenu
+      setTimeout(() => {
+        submenuItemRefs.current[0]?.focus();
+      }, 100);
+    }
+  };
+
+  // Handle Training button keydown
+  const handleTrainingKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      toggleTrainingSubmenu();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setTrainingSubmenuOpen(false);
+    }
+  };
 
   const navItems = [
     { name: 'Home', href: '/' },
@@ -84,9 +182,12 @@ export default function MainNavigation() {
                   onMouseLeave={() => setJobSeekersDropdownOpen(false)}
                 >
                   <button
+                    ref={jobSeekersButtonRef}
                     className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center gap-1 bg-transparent border-0 cursor-pointer"
                     aria-expanded={jobSeekersDropdownOpen}
                     aria-haspopup="true"
+                    onClick={toggleJobSeekersDropdown}
+                    onKeyDown={handleJobSeekersKeyDown}
                   >
                     {item.name}
                     <ChevronDown className="h-4 w-4 transition-transform duration-200" />

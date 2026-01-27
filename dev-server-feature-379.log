@@ -67,3 +67,39 @@
  GET /api/auth/check 401 in 70ms
 [Middleware] Path: /programs Has session: false
  GET /programs 200 in 226ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 172ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 61ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 1125ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 374ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 129ms
+ ✓ Compiled /api/courses/[id] in 71ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:15:15.897Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:15:16.321Z
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 801ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:15:16.747Z
+ ✓ Compiled /api/saved-courses in 111ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 132ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:15:17.206Z
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 1148ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 210ms
+[Feature #321] API called for course: ebd0bea6-733e-485e-af0f-4a1ddba25edc
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/ebd0bea6-733e-485e-af0f-4a1ddba25edc 200 in 292ms
+ GET /api/saved-courses?courseId=ebd0bea6-733e-485e-af0f-4a1ddba25edc 401 in 5ms
+[Feature #341] API called for related courses of: ebd0bea6-733e-485e-af0f-4a1ddba25edc
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:15:34.422Z
+[Feature #341] Found 4 related courses for course ebd0bea6-733e-485e-af0f-4a1ddba25edc
+ GET /api/courses/ebd0bea6-733e-485e-af0f-4a1ddba25edc/related 200 in 210ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:15:34.735Z
