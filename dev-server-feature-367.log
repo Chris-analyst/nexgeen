@@ -300,3 +300,10 @@
  ✓ Compiled in 85ms
 [Middleware] Path: / Has session: false
  GET / 200 in 251ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 154ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 1625ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 434ms
