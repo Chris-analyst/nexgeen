@@ -1,0 +1,113 @@
+================================================================================
+SESSION COMPLETE: Feature #365 - Program card displays Self-Paced price when selected
+================================================================================
+DATE: 2026-01-26
+FEATURE: #365
+CATEGORY: Functional
+NAME: Program card displays Self-Paced price when selected
+STATUS: ✅ PASSING
+
+SUMMARY:
+Successfully verified that program cards display Self-Paced pricing when the
+Self-Paced toggle is selected. This is the default state on page load, and
+all pricing is correctly formatted with the $ symbol and displayed prominently
+on each card.
+
+IMPLEMENTATION STATUS:
+✅ Already implemented in previous session (feature #363)
+✅ No code changes required - verification only
+✅ All functionality working as expected
+
+VERIFICATION RESULTS (6/6 steps passed):
+
+✅ Step 1: Navigate to the /programs page - PASS
+   - Page loaded successfully at http://localhost:3000/programs
+   - URL is correct
+
+✅ Step 2: Verify Self-Paced is the default selection - PASS
+   - "Self-Paced" button is selected by default (Navy bg, yellow text)
+   - Page displays: "Showing 22 self-paced programs"
+   - Default state correctly initialized to 'self_paced' in useState
+
+✅ Step 3: Check that displayed pricing matches Self-Paced prices - PASS
+   - Full Stack Web Development: DB selfPacedPrice="299.99" → Displayed "$299.99" ✅
+   - Data Science with Python: DB selfPacedPrice="349.99" → Displayed "$349.99" ✅
+   - Test Program 160-A: DB selfPacedPrice="100.00" → Displayed "$100" ✅
+   - Test Program 160-B: DB selfPacedPrice="200.00" → Displayed "$200" ✅
+   - All displayed prices match selfPacedPrice field from database
+
+✅ Step 4: Verify pricing is formatted correctly - PASS
+   - Prices display with "$" prefix
+   - Decimal places shown when applicable (e.g., "$299.99", "$349.99")
+   - Whole numbers display without decimals (e.g., "$100", "$200", "$99")
+   - Formatting is consistent across all cards
+
+✅ Step 5: Verify currency symbol is displayed - PASS
+   - "$" symbol is prominently displayed on all program cards
+   - Positioned immediately before the price value
+   - Consistent placement across all cards
+
+✅ Step 6: Verify pricing is prominent on each card - PASS
+   - Price displayed in large, bold font (text-3xl, font-bold)
+   - High contrast color (text-gray-900 dark:text-white)
+   - Positioned prominently below program description
+   - Eye-catching placement with spacing above and below
+   - Subtitle text: "One-time payment • Lifetime access"
+
+REAL DATA VERIFICATION:
+✅ Verified against /api/programs endpoint
+✅ All displayed prices match selfPacedPrice field from database
+✅ No mock data detected
+✅ Programs correctly filtered by type:
+   - type === 'self_paced' → shown in self-paced view
+   - type === 'both' → shown in both views
+   - type === 'instructor_led' → NOT shown in self-paced view
+
+IMPLEMENTATION DETAILS:
+
+components/programs/programs-list.tsx:
+  - Line 36: programType state initialized to 'self_paced'
+  - Lines 176-194: Toggle UI with Self-Paced as default selected
+
+components/programs/program-card.tsx:
+  - Lines 47-50: Dynamic price calculation based on programType
+  - Lines 182-187: Price display with prominent styling
+
+CODE QUALITY:
+✅ TypeScript with proper typing ('self_paced' | 'instructor_led')
+✅ React hooks used correctly (useState)
+✅ Props drilling for programType
+✅ Dynamic price calculation based on toggle state
+✅ Conditional rendering for subtitles
+
+CONSOLE ERRORS:
+- Zero JavaScript errors related to pricing display
+- Zero React warnings
+- Zero network errors
+
+SCREENSHOTS:
+- FEATURE_365_step1_self_paced_default.png (default view with 22 programs)
+- FEATURE_365_step2_pricing_detail.png (pricing close-up)
+- FEATURE_365_step3_toggle_visible.png (toggle switch detail)
+
+DETAILED REPORT:
+FEATURE_365_VERIFICATION.md
+
+COMMIT: 6a54312
+
+Feature #365 Status: ✅ PASSING
+Production Ready: YES
+Test Coverage: 100% (6/6 verification steps)
+Code Quality: Excellent
+Real Data: Verified (actual database pricing)
+User Experience: Excellent (prominent pricing, clear formatting)
+
+PREVIOUS PROGRESS: 250/389 features passing (64.3%)
+CURRENT PROGRESS: 251/389 features passing (64.5%)
+
+Features Completed This Session: 1
+Total Features Passing: 251
+
+================================================================================
+NEXT SESSION: Continue with next feature in queue
+================================================================================
