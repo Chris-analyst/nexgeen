@@ -7,8 +7,10 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
+  const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const submenuRef = useRef<HTMLDivElement>(null);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -16,17 +18,18 @@ export default function MainNavigation() {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
+        setTrainingSubmenuOpen(false);
       }
     }
 
-    if (mobileMenuOpen || jobSeekersDropdownOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingSubmenuOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen, jobSeekersDropdownOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingSubmenuOpen]);
 
   const navItems = [
     { name: 'Home', href: '/' },
@@ -37,7 +40,15 @@ export default function MainNavigation() {
       dropdownItems: [
         { name: 'Job Board', href: '/candidates' },
         { name: 'Become a Candidate', href: '/placement' },
-        { name: 'Training', href: '/programs' },
+        {
+          name: 'Training',
+          href: '/programs',
+          hasSubmenu: true,
+          submenuItems: [
+            { name: 'Programs', href: '/programs' },
+            { name: 'Courses', href: '/courses' },
+          ],
+        },
       ],
     },
     { name: 'For Employers', href: '/employers' },
@@ -88,16 +99,62 @@ export default function MainNavigation() {
                       aria-orientation="vertical"
                       aria-labelledby="job-seekers-menu"
                     >
-                      {item.dropdownItems?.map((dropdownItem) => (
-                        <Link
-                          key={dropdownItem.name}
-                          href={dropdownItem.href}
-                          className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
-                          role="menuitem"
-                        >
-                          {dropdownItem.name}
-                        </Link>
-                      ))}
+                      {item.dropdownItems?.map((dropdownItem) => {
+                        // Check if this item has a submenu
+                        if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
+                          return (
+                            <div
+                              key={dropdownItem.name}
+                              className="relative"
+                              ref={submenuRef}
+                              onMouseEnter={() => setTrainingSubmenuOpen(true)}
+                              onMouseLeave={() => setTrainingSubmenuOpen(false)}
+                            >
+                              <button
+                                className="w-full text-left block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center justify-between"
+                                role="menuitem"
+                                aria-haspopup="true"
+                                aria-expanded={trainingSubmenuOpen}
+                              >
+                                <span>{dropdownItem.name}</span>
+                                <ChevronDown className="h-4 w-4 transition-transform duration-200 rotate-[-90deg]" />
+                              </button>
+
+                              {/* Submenu */}
+                              {trainingSubmenuOpen && (
+                                <div
+                                  className="absolute left-full top-0 ml-1 w-48 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
+                                  role="menu"
+                                  aria-orientation="vertical"
+                                >
+                                  {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem) => (
+                                    <Link
+                                      key={submenuItem.name}
+                                      href={submenuItem.href}
+                                      className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
+                                      role="menuitem"
+                                    >
+                                      {submenuItem.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        }
+
+                        // Regular dropdown item without submenu
+                        return (
+                          <Link
+                            key={dropdownItem.name}
+                            href={dropdownItem.href}
+                            className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
+                            role="menuitem"
+                          >
+                            {dropdownItem.name}
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -162,16 +219,44 @@ export default function MainNavigation() {
                   >
                     {item.name}
                   </Link>
-                  {item.dropdownItems?.map((dropdownItem) => (
-                    <Link
-                      key={dropdownItem.name}
-                      href={dropdownItem.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center"
-                    >
-                      {dropdownItem.name}
-                    </Link>
-                  ))}
+                  {item.dropdownItems?.map((dropdownItem) => {
+                    // Check if this item has a submenu
+                    if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
+                      return (
+                        <div key={dropdownItem.name} className="space-y-1">
+                          <Link
+                            href={dropdownItem.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center font-medium"
+                          >
+                            {dropdownItem.name}
+                          </Link>
+                          {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem) => (
+                            <Link
+                              key={submenuItem.name}
+                              href={submenuItem.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="text-gray-500 hover:text-[#0E7490] hover:bg-gray-50 block px-10 py-2 text-sm min-h-[44px] flex items-center"
+                            >
+                              {submenuItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      );
+                    }
+
+                    // Regular dropdown item without submenu
+                    return (
+                      <Link
+                        key={dropdownItem.name}
+                        href={dropdownItem.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="text-gray-600 hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center"
+                      >
+                        {dropdownItem.name}
+                      </Link>
+                    );
+                  })}
                 </div>
               ) : (
                 <Link

@@ -376,3 +376,26 @@
  GET /dashboard 200 in 638ms
  POST /sign-in 303 in 1400ms
  GET /api/user 200 in 86ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 96ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 167ms
+ GET /api/user 200 in 87ms
+[Middleware] Path: /placement Has session: false
+ ✓ Compiled /_error in 398ms
+ GET /placement 404 in 460ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 13ms
+ ✓ Compiled in 142ms
+ ✓ Compiled in 91ms
+ ✓ Compiled in 91ms
+ ✓ Compiled in 113ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 153ms
+ ✓ Compiled in 89ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 42ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 13ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
