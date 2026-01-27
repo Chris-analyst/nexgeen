@@ -37067,3 +37067,923 @@ Total Features Passing: 289
 ================================================================================
 NEXT SESSION: Continue with next feature in queue
 ================================================================================
+
+================================================================================
+SESSION COMPLETE - Feature #68: Cohort application persists
+Date: 2026-01-26 23:11:01
+================================================================================
+
+FEATURE COMPLETED: ✅ Feature #68 - Cohort application persists
+
+IMPLEMENTATION SUMMARY:
+- Created student applications page (/dashboard/applications)
+- Verified application creation via POST /api/applications
+- Verified database persistence with status 'pending'
+- Tested logout/login persistence
+- Full browser automation verification completed
+
+VERIFICATION RESULTS (8/8 steps passed):
+========================================
+✅ Step 1: Login as student - PASS
+✅ Step 2: Navigate to applications page - PASS
+✅ Step 3: Apply to cohort via API - PASS (status: 'pending')
+✅ Step 4: Verify application appears on page - PASS
+✅ Step 5: Query database for application - PASS (record exists)
+✅ Step 6: Verify status is 'pending' - PASS (DB and UI match)
+✅ Step 7: Logout and login - PASS
+✅ Step 8: Navigate to applications after login - PASS (application persists)
+
+KEY IMPLEMENTATION DETAILS:
+===========================
+Student Applications Page:
+- Route: /dashboard/applications
+- Server component with database access
+- Displays all user's applications with status badges
+- Shows cohort and program details
+- Status-specific messages (pending, approved, rejected, waitlisted)
+- Empty state with CTA to browse programs
+
+API Endpoint (Existing):
+- POST /api/applications
+- Creates application with status 'pending'
+- Handles race conditions with unique constraint
+- Returns complete application object
+
+Database Persistence:
+- PostgreSQL storage verified
+- Unique constraint on (userId, cohortId)
+- Indexes on userId, cohortId, status
+- Foreign key relationships maintained
+
+REAL DATA VERIFICATION:
+======================
+✅ Created unique test data with identifier: TEST_1769490534458_F68
+✅ Verified exact data appears in UI
+✅ Refreshed page - data persists
+✅ Logout and login - data persists
+✅ Deleted test data - verified removal
+✅ NO mock data detected
+
+SCREENSHOTS TAKEN:
+=================
+1. feature-68-step1-applications-page-empty.png - Applications page (empty state)
+2. feature-68-step2-application-visible.png - Application visible after creation
+3. feature-68-step3-application-persists-after-login.png - Application after logout/login
+
+VERIFICATION REPORT: FEATURE_68_VERIFICATION.md
+
+CONSOLE ERRORS: NONE
+NETWORK ERRORS: NONE
+
+PRODUCTION READY: YES
+
+FILES CREATED/MODIFIED:
+======================
+1. app/(dashboard)/dashboard/applications/page.tsx - NEW student applications page
+2. FEATURE_68_VERIFICATION.md - NEW comprehensive test report
+3. cleanup-feature-68.ts - NEW test data cleanup script
+4. Test scripts (create-test-student-f68.ts, setup-test-cohort-f68.ts, etc.)
+
+PREVIOUS PROGRESS: 287/389 features passing (73.8%)
+CURRENT PROGRESS: <!DOCTYPE html><html lang="en" class="outfit_ffcb6259-module__v1mPlW__variable inter_1191181b-module__eKQvHq__variable antialiased"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/><link rel="stylesheet" href="/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css" data-precedence="next_static/chunks/[root-of-the-server]__87b0edd2._.css"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_139cf5c3._.js"/><script src="/_next/static/chunks/ecfac_dist_compiled_react-dom-experimental_cjs_react-dom-client_development_5eab53fd.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_compiled_react-dom-experimental_cjs_react-dom_development_62dd5951.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_compiled_react-dom-experimental_28bbae8f._.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_compiled_react-server-dom-turbopack-experimental_3e6f8063._.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_compiled_next-devtools_index_f3fe52be.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_compiled_6c23547f._.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_client_1d4efde4._.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_7d438d26._.js" async=""></script><script src="/_next/static/chunks/69652_%40swc_helpers_cjs_679851cc._.js" async=""></script><script src="/_next/static/chunks/_a0ff3932._.js" async=""></script><script src="/_next/static/chunks/turbopack-_99293fa8._.js" async=""></script><script src="/_next/static/chunks/71449_next_dist_23a79cb6._.js" async=""></script><script src="/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js" async=""></script><script src="/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js" async=""></script><script src="/_next/static/chunks/_b463ac10._.js" async=""></script><script src="/_next/static/chunks/app_layout_tsx_249a1ecf._.js" async=""></script><script src="/_next/static/chunks/_e9436408._.js" async=""></script><script src="/_next/static/chunks/app_error_tsx_bef3090e._.js" async=""></script><script src="/_next/static/chunks/components_page-transition_tsx_d8782deb._.js" async=""></script><script src="/_next/static/chunks/app_template_tsx_bef3090e._.js" async=""></script><link rel="preload" href="/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css" as="stylesheet"/><link rel="expect" href="#_R_" blocking="render"/><meta name="robots" content="noindex"/><meta name="next-size-adjust" content=""/><title>NexGeen - Tech Recruitment &amp; Training Platform</title><meta name="description" content="Transform your career with expert-led tech training and connect with top employers."/><link rel="icon" href="/favicon.ico?favicon.0b3bf435.ico" sizes="256x256" type="image/x-icon"/><link rel="icon" href="/favicon_nobg.png"/><script src="/_next/static/chunks/71449_next_dist_build_polyfills_polyfill-nomodule.js" noModule=""></script></head><body class="min-h-screen bg-white text-gray-900"><div hidden=""><!--$--><!--/$--></div><nav class="sticky top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex-shrink-0"><a class="flex items-center gap-2" href="/"><div class="flex items-center justify-center w-10 h-10 bg-[#001A33] rounded-md"><span class="text-[#F8FF00] font-bold text-xl">N</span></div><span class="text-2xl font-bold text-[#001A33] font-outfit">NexGeen</span></a></div><div class="hidden md:flex md:items-center md:space-x-8"><a class="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center" href="/">Home</a><div class="relative"><button class="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center gap-1 bg-transparent border-0 cursor-pointer" aria-expanded="false" aria-haspopup="true">Job Seekers<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><a class="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center" href="/employers">For Employers</a><a class="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center" href="/programs">Programs</a></div><div class="hidden md:flex md:items-center md:space-x-4"><a class="text-gray-700 hover:text-[#0E7490] px-4 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center border border-transparent hover:border-gray-300 rounded-md" href="/sign-in">Login</a><a class="bg-[#0E7490] hover:bg-[#0C6490] text-white px-6 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center rounded-md shadow-sm hover:shadow" href="/sign-up">Sign Up</a></div><div class="md:hidden"><button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-[#0E7490] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#0E7490] min-h-[44px] min-w-[44px]" aria-expanded="false" aria-label="Main menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu block h-6 w-6" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg></button></div></div></div></nav><div style="opacity:0;transform:translateY(10px)"><div class="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4"><div class="max-w-2xl w-full"><div class="text-center mb-8"><div class="relative inline-block"><div class="absolute inset-0 bg-[#F8FF00] blur-3xl opacity-30 rounded-full"></div><h1 class="relative text-9xl font-bold text-[#001A33] tracking-tight">404</h1></div></div><div class="text-center mb-8"><h2 class="text-3xl font-bold text-gray-900 mb-4">Page Not Found</h2><p class="text-xl text-gray-600 max-w-xl mx-auto">The page you&#x27;re looking for might have been removed, had its name changed, or is temporarily unavailable.</p></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 mb-8"><div class="flex items-start gap-3"><div class="flex-shrink-0 mt-1"><div class="bg-[#00E5FF]/10 p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-5 w-5 text-[#00E5FF]" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div></div><div><h3 class="font-semibold text-gray-900 mb-1">What can you do?</h3><ul class="text-sm text-gray-600 space-y-1"><li>• Check the URL for typos and try again</li><li>• Use the navigation menu to find what you need</li><li>• Browse our programs or candidate database</li></ul></div></div></div><div class="flex flex-col sm:flex-row gap-4 justify-center mb-12"><a class="min-h-[48px] px-8 py-3 bg-[#001A33] text-[#F8FF00] rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 shadow-md hover:shadow-lg" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-5 w-5" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Go to Homepage</a><a class="min-h-[48px] px-8 py-3 border-2 border-[#001A33] text-[#001A33] rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 group" href="/programs">Browse Programs<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="bg-gradient-to-r from-[#001A33] to-[#002247] rounded-2xl p-8 text-white"><h3 class="text-lg font-semibold mb-4">Popular Pages</h3><div class="grid sm:grid-cols-2 gap-3"><a class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group" href="/programs"><div class="bg-[#F8FF00] p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-5 w-5 text-[#001A33]" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="flex-1"><p class="font-medium">Training Programs</p><p class="text-sm text-gray-300">Self-paced &amp; instructor-led</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group" href="/candidates"><div class="bg-[#00E5FF] p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-5 w-5 text-[#001A33]" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="flex-1"><p class="font-medium">Browse Candidates</p><p class="text-sm text-gray-300">Find top talent</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group" href="/placement"><div class="bg-[#F8FF00] p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-5 w-5 text-[#001A33]" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><div class="flex-1"><p class="font-medium">Placement Services</p><p class="text-sm text-gray-300">Get hired by top employers</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group" href="/employers"><div class="bg-[#00E5FF] p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-5 w-5 text-[#001A33]" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="flex-1"><p class="font-medium">Employer Services</p><p class="text-sm text-gray-300">Hire NexGeen graduates</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></div><!--$--><!--/$--></div><footer class="bg-[#001A33] text-gray-300"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><div class="grid grid-cols-1 md:grid-cols-4 gap-8"><div class="col-span-1 md:col-span-2"><div class="flex items-center gap-2 mb-4"><div class="flex items-center justify-center w-10 h-10 bg-[#001A33] rounded-md border border-[#F8FF00]"><span class="text-[#F8FF00] font-bold text-xl">N</span></div><span class="text-2xl font-bold text-white font-outfit">NexGeen</span></div><p class="text-gray-400 mb-4 max-w-md">Transforming tech careers through expert-led training and direct connections to top employers.</p><div class="flex gap-4"><a href="https://cal.com/wizerflow/15min" target="_blank" rel="noopener noreferrer" class="text-[#F8FF00] hover:text-[#00E5FF] transition-colors">Book Consultation</a></div></div><div><h3 class="text-white font-semibold mb-4">Quick Links</h3><ul class="space-y-2"><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/">Home</a></li><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/programs">Programs</a></li><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/courses">Courses</a></li><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/placement">For Candidates</a></li><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/employers">For Employers</a></li></ul></div><div><h3 class="text-white font-semibold mb-4">Company</h3><ul class="space-y-2"><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/about">About Us</a></li><li><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/contact">Contact</a></li><li><a href="https://cal.com/wizerflow/15min" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#F8FF00] transition-colors">Consultation</a></li></ul></div></div><div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-gray-400 text-sm">© <!-- -->2026<!-- --> NexGeen. All rights reserved.</p><div class="flex gap-6 text-sm"><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/about">About</a><a class="text-gray-400 hover:text-[#F8FF00] transition-colors" href="/contact">Contact</a><a href="https://cal.com/wizerflow/15min" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#F8FF00] transition-colors">Consultation</a></div></div></div></footer><script id="_R_">self.__next_r="ElbUdO3A09HnEBX6PftQJ"</script><script src="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_139cf5c3._.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"5:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"SegmentViewNode\"]
+7:\"$Sreact.fragment\"
+17:I[\"[project]/lib/cart/cart-context.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\"],\"CartProvider\"]
+19:I[\"[project]/node_modules/.pnpm/swr@2.3.3_react@19.1.0/node_modules/swr/dist/index/config-client-Bi4rgVRk.mjs [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\"],\"S\"]
+1c:I[\"[project]/components/main-navigation.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\"],\"default\"]
+1e:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"default\"]
+1f:I[\"[project]/app/error.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\",\"/_next/static/chunks/_e9436408._.js\",\"/_next/static/chunks/app_error_tsx_bef3090e._.js\"],\"default\"]
+2a:I[\"[project]/components/page-transition.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\",\"/_next/static/chunks/components_page-transition_tsx_d8782deb._.js\",\"/_next/static/chunks/app_templ"])</script><script>self.__next_f.push([1,"ate_tsx_bef3090e._.js\"],\"default\"]
+2c:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"default\"]
+4f:\"$Sreact.forward_ref\"
+54:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\"],\"\"]
+5e:\"$Sreact.forward_ref\"
+70:\"$Sreact.forward_ref\"
+18b:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"OutletBoundary\"]
+18d:\"$Sreact.suspense\"
+196:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"ViewportBoundary\"]
+19c:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"MetadataBoundary\"]
+1a1:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/components/builtin/global-error.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\""])</script><script>self.__next_f.push([1,"],\"default\"]
+1d1:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/lib/metadata/generate/icon-mark.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"IconMark\"]
+:HL[\"/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css\",\"style\"]
+:HL[\"/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css\",\"stylesheet\"]
+:N1769490661822.8718
+3:\"$EObject.defineProperty(()=>{ctx.componentMod.preloadStyle(fullHref,ctx.renderOpts.crossOrigin,ctx.nonce)},\\"name\\",{value:\\"\\"})\"
+2:{\"name\":\"Preloads\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"preloadCallbacks\":[\"$3\"]}}
+4:[]
+6:[]
+8:[[\"Array.map\",\"\",0,0,0,0,false]]
+9:[[\"Array.map\",\"\",0,0,0,0,false]]
+a:[[\"Array.map\",\"\",0,0,0,0,false]]
+b:[[\"Array.map\",\"\",0,0,0,0,false]]
+e:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"default\"]
+10:I[\"[project]/app/error.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"/_next/static/chunks/_b463ac10._.js\",\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\",\"/_next/static/chunks/_e9436408._.js\",\"/_next/static/chunks/app_error_tsx_bef3090e._.js\"],\"default\"]
+11:{\"type\":\"error\",\"pagePath\":\"error.tsx\",\"children\":[]}
+12:[[\"Promise.all\",\"\",0,0,0,0,true]]
+f:{\"parallelRouterKey\":\"children\",\"error\":\"$10\",\"errorStyles\":[\"$\",\"$L5\",null,\"$11\",null,\"$12\",0],\"errorScripts\":\"$Y\",\"template\":\"$Y\",\"templateStyles\":\"$Y\",\"templateScripts\":\"$Y\",\"notFound\":\"$Y\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":\"$Y\"}
+13:[[\"Promise.all\",\"\",0,0,0,0,true]]
+d:{\"name\":\"RootLayout\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"children\":[\"$\",\"$Le\",null,\"$f\",null,\"$13\",1],\"params\":\"$Y\"}}
+14:[[\"RootLa"])</script><script>self.__next_f.push([1,"yout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1793,406,1792,1,false]]
+15:[[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1796,413,1792,1,false]]
+16:[[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1798,417,1792,1,false]]
+18:[[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1799,421,1792,1,false]]
+1b:[[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1806,419,1792,1,false]]
+1d:[[\"Promise.all\",\"\",0,0,0,0,true]]
+20:[[\"Promise.all\",\"\",0,0,0,0,true]]
+21:[[\"Array.map\",\"\",0,0,0,0,false]]
+22:[[\"Array.map\",\"\",0,0,0,0,false]]
+23:[[\"Promise.all\",\"\",0,0,0,0,true]]
+26:I[\"[project]/node_modules/.pnpm/next@15.6.0-canary.59_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\",[\"/_next/static/chunks/71449_next_dist_23a79cb6._.js\",\"/_next/static/chunks/app_favicon_ico_mjs_f161644a._.js\"],\"default\"]
+27:{}
+28:[[\"Promise.all\",\"\",0,0,0,0,true]]
+25:{\"name\":\"RootTemplate\",\"key\":null,\"env\":\"Server\",\"stack\":[[\"Promise.all\",\"\",0,0,0,0,true]],\"props\":{\"children\":[\"$\",\"$L26\",null,\"$27\",null,\"$28\",1]}}
+29:[[\"RootTemplate\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_808b7d87._.js\",50,406,49,1,false]]
+2b:[[\"Promise.all\",\"\",0,0,0,0,true]]
+2d:[[\"Array.map\",\"\",0,0,0,0,false]]
+2e:[[\"Array.map\",\"\",0,0,0,0,false]]
+2f:[]
+31:{\"name\":\"NotFound\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}
+32:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",18,406,17,1,false]]
+33:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/de"])</script><script>self.__next_f.push([1,"v/server/chunks/ssr/_cbbaa6d0._.js\",20,413,17,1,false]]
+34:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",23,411,17,1,false]]
+35:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",25,425,17,1,false]]
+36:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",28,423,17,1,false]]
+37:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",35,423,17,1,false]]
+38:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",54,411,17,1,false]]
+39:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",57,419,17,1,false]]
+3a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",65,419,17,1,false]]
+3b:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",79,411,17,1,false]]
+3c:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",81,425,17,1,false]]
+3d:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",84,423,17,1,false]]
+3e:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",86,437,17,1,false]]
+40:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",88,441,17,1,false]],\"props\":{\"className\":\"h-5 w-5 text-[#00E5FF]\"}}
+41:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$40\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":[[\"path\",{\""])</script><script>self.__next_f.push([1,"d\":\"m21 21-4.34-4.34\",\"key\":\"14j7rj\"}],[\"circle\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\",\"key\":\"4ej97u\"}]],\"className\":\"lucide-search h-5 w-5 text-[#00E5FF]\"}}
+42:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+43:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+44:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+45:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",105,423,17,1,false]]
+46:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",107,431,17,1,false]]
+47:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",115,431,17,1,false]]
+48:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",118,439,17,1,false]]
+49:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",125,439,17,1,false]]
+4a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",132,439,17,1,false]]
+4b:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",162,411,17,1,false]]
+"])</script><script>self.__next_f.push([1,"50:\"$EObject.defineProperty(({ className, ...props }, ref)=>(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$6$2e$0$2d$canary$2e$59_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"createElement\\"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$Icon$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"default\\"], {\n            ref,\n            iconNode,\n            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"mergeClasses\\"])(`lucide-${(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toKebabCase\\"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toPascalCase\\"])(iconName))}`, `lucide-${iconName}`, className),\n            ...props\n        }),\\"name\\",{value:\\"House\\"})\"
+"])</script><script>self.__next_f.push([1,"4e:{\"$$typeof\":\"$4f\",\"render\":\"$50\"}
+51:{\"className\":\"h-5 w-5\"}
+52:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",169,427,17,1,false]]
+4d:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",165,419,17,1,false]],\"props\":{\"href\":\"/\",\"className\":\"min-h-[48px] px-8 py-3 bg-[#001A33] text-[#F8FF00] rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 shadow-md hover:shadow-lg\",\"children\":[[\"$\",\"$4e\",null,\"$51\",\"$31\",\"$52\",1],\"Go to Homepage\"]}}
+53:[]
+56:{\"name\":\"House\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",169,427,17,1,false]],\"props\":\"$51\"}
+57:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$56\",\"stack\":[[\"House\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":[[\"path\",{\"d\":\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\",\"key\":\"5wwlr5\"}],[\"path\",{\"d\":\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\",\"key\":\"1d0kgt\"}]],\"className\":\"lucide-house h-5 w-5\"}}
+58:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+59:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+"])</script><script>self.__next_f.push([1,"5f:\"$EObject.defineProperty(({ className, ...props }, ref)=>(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$6$2e$0$2d$canary$2e$59_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"createElement\\"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$Icon$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"default\\"], {\n            ref,\n            iconNode,\n            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"mergeClasses\\"])(`lucide-${(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toKebabCase\\"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toPascalCase\\"])(iconName))}`, `lucide-${iconName}`, className),\n            ...props\n        }),\\"name\\",{value:\\"ArrowRight\\"})\"
+"])</script><script>self.__next_f.push([1,"5d:{\"$$typeof\":\"$5e\",\"render\":\"$5f\"}
+60:{\"className\":\"h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\"}
+61:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",188,427,17,1,false]]
+5c:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",183,419,17,1,false]],\"props\":{\"href\":\"/programs\",\"className\":\"min-h-[48px] px-8 py-3 border-2 border-[#001A33] text-[#001A33] rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 group\",\"children\":[\"Browse Programs\",[\"$\",\"$5d\",null,\"$60\",\"$31\",\"$61\",1]]}}
+62:[]
+64:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",188,427,17,1,false]],\"props\":\"$60\"}
+65:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$64\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":[[\"path\",{\"d\":\"M5 12h14\",\"key\":\"1ays0h\"}],[\"path\",{\"d\":\"m12 5 7 7-7 7\",\"key\":\"xquz4c\"}]],\"className\":\"lucide-arrow-right h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\"}}
+66:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+69:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",207,411,17,1,false]]
+6a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",210,419,17,1,false]]
+6b:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",218,419,17,1,false]]
+"])</script><script>self.__next_f.push([1,"71:\"$EObject.defineProperty(({ className, ...props }, ref)=>(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$15$2e$6$2e$0$2d$canary$2e$59_react$2d$dom$40$19$2e$1$2e$0_react$40$19$2e$1$2e$0_$5f$react$40$19$2e$1$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"createElement\\"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$Icon$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"default\\"], {\n            ref,\n            iconNode,\n            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"mergeClasses\\"])(`lucide-${(0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toKebabCase\\"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$1$2e$0$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$shared$2f$src$2f$utils$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[\\"toPascalCase\\"])(iconName))}`, `lucide-${iconName}`, className),\n            ...props\n        }),\\"name\\",{value:\\"Search\\"})\"
+"])</script><script>self.__next_f.push([1,"6f:{\"$$typeof\":\"$70\",\"render\":\"$71\"}
+72:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+73:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",227,449,17,1,false]]
+6e:{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$72\",\"$31\",\"$73\",1]}
+74:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",225,435,17,1,false]]
+6d:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",221,427,17,1,false]],\"props\":{\"href\":\"/programs\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$6e\",\"$31\",\"$74\",1],\"$Y\",\"$Y\"]}}
+75:[]
+76:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",225,435,17,1,false]]
+78:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",227,449,17,1,false]],\"props\":\"$72\"}
+79:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$78\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+7a:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+7d:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",239,435,17,1,false]]
+7e:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",242,443,17,1,false]]
+84:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+85:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp"])</script><script>self.__next_f.push([1,"_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",283,449,17,1,false]]
+83:{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$84\",\"$31\",\"$85\",1]}
+86:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",281,435,17,1,false]]
+82:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",277,427,17,1,false]],\"props\":{\"href\":\"/candidates\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$83\",\"$31\",\"$86\",1],\"$Y\",\"$Y\"]}}
+87:[]
+88:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",281,435,17,1,false]]
+8a:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",283,449,17,1,false]],\"props\":\"$84\"}
+8b:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$8a\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+8c:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+8f:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",295,435,17,1,false]]
+90:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",298,443,17,1,false]]
+96:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+97:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",339,449,17,1,false]]
+95:{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":[\"$\",\"$4e"])</script><script>self.__next_f.push([1,"\",null,\"$96\",\"$31\",\"$97\",1]}
+98:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",337,435,17,1,false]]
+94:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",333,427,17,1,false]],\"props\":{\"href\":\"/placement\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$95\",\"$31\",\"$98\",1],\"$Y\",\"$Y\"]}}
+99:[]
+9a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",337,435,17,1,false]]
+9c:{\"name\":\"House\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",339,449,17,1,false]],\"props\":\"$96\"}
+9d:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$9c\",\"stack\":[[\"House\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$57:props:iconNode\",\"className\":\"lucide-house h-5 w-5 text-[#001A33]\"}}
+9e:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+a1:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",351,435,17,1,false]]
+a2:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",354,443,17,1,false]]
+a8:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+a9:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",395,449,17,1,false]]
+a7:{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$a8\",\"$31\",\"$a9\",1]}
+aa:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\""])</script><script>self.__next_f.push([1,",393,435,17,1,false]]
+a6:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",389,427,17,1,false]],\"props\":{\"href\":\"/employers\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$a7\",\"$31\",\"$aa\",1],\"$Y\",\"$Y\"]}}
+ab:[]
+ac:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",393,435,17,1,false]]
+ae:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",395,449,17,1,false]],\"props\":\"$a8\"}
+af:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ae\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+b0:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+b3:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",407,435,17,1,false]]
+b4:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",410,443,17,1,false]]
+b7:[[\"Promise.all\",\"\",0,0,0,0,true]]
+b8:[[\"Promise.all\",\"\",0,0,0,0,true]]
+ba:{\"name\":\"Footer\",\"key\":null,\"env\":\"Server\",\"owner\":\"$d\",\"stack\":[[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1812,419,1792,1,false]],\"props\":{}}
+bb:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1429,406,1428,1,false]]
+bc:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/rev"])</script><script>self.__next_f.push([1,"amp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1431,413,1428,1,false]]
+bd:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1434,411,1428,1,false]]
+be:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1437,419,1428,1,false]]
+bf:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1440,427,1428,1,false]]
+c0:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1443,435,1428,1,false]]
+c1:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1445,449,1428,1,false]]
+c2:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1458,435,1428,1,false]]
+c3:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1472,427,1428,1,false]]
+c4:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1480,427,1428,1,false]]
+c5:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1482,441,1428,1,false]]
+c6:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1504,419,1428,1,false]]
+c7:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1506,427,1428,1,false]]
+c8:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1514,427,1428,1,false]]
+c9:[[\"Footer\",\"/Users/chrisnjonjo/Docum"])</script><script>self.__next_f.push([1,"ents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1517,435,1428,1,false]]
+cb:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1518,449,1428,1,false]],\"props\":{\"href\":\"/\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Home\"}}
+cc:[]
+cd:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1532,435,1428,1,false]]
+cf:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1533,449,1428,1,false]],\"props\":{\"href\":\"/programs\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Programs\"}}
+d0:[]
+d1:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1547,435,1428,1,false]]
+d3:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1548,449,1428,1,false]],\"props\":{\"href\":\"/courses\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Courses\"}}
+d4:[]
+d5:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1562,435,1428,1,false]]
+d7:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1563,449,1428,1,false]],\"props\":{\"href\":\"/placement\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"For Candidates\"}}
+d8:[]
+d9:[[\"Footer\",\"/Users/chrisnjonjo/"])</script><script>self.__next_f.push([1,"Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1577,435,1428,1,false]]
+db:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1578,449,1428,1,false]],\"props\":{\"href\":\"/employers\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"For Employers\"}}
+dc:[]
+dd:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1604,419,1428,1,false]]
+de:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1606,427,1428,1,false]]
+df:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1614,427,1428,1,false]]
+e0:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1617,435,1428,1,false]]
+e2:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1618,449,1428,1,false]],\"props\":{\"href\":\"/about\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"About Us\"}}
+e3:[]
+e4:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1632,435,1428,1,false]]
+e6:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1633,449,1428,1,false]],\"props\":{\"href\":\"/contact\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Contact\"}}
+e7:[]
+e8:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/reva"])</script><script>self.__next_f.push([1,"mp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1647,435,1428,1,false]]
+e9:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1648,449,1428,1,false]]
+ea:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1682,411,1428,1,false]]
+eb:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1685,419,1428,1,false]]
+ec:[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1697,419,1428,1,false]]
+f0:[[\"Promise.all\",\"\",0,0,0,0,true]]
+f1:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]
+f2:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]
+f3:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]
+f4:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]
+f6:{\"name\":\"NotFound\",\"key\":null,\"env\":\"Server\",\"stack\":[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]],\"props\":{\"params\":\"$@f7\",\"searchParams\":\"$@f8\"}}
+f9:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",18,406,17,1,false]]
+fa:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",20,413,17,1,false]]
+fb:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",23,411,17,1,false]]
+fc:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",25,425,17,1,false]]
+fd:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",28,423,17,1,false]]
+fe:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",35,423,17,1,false]]
+ff:[[\"NotFou"])</script><script>self.__next_f.push([1,"nd\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",54,411,17,1,false]]
+100:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",57,419,17,1,false]]
+101:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",65,419,17,1,false]]
+102:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",79,411,17,1,false]]
+103:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",81,425,17,1,false]]
+104:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",84,423,17,1,false]]
+105:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",86,437,17,1,false]]
+107:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",88,441,17,1,false]],\"props\":{\"className\":\"h-5 w-5 text-[#00E5FF]\"}}
+108:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$107\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#00E5FF]\"}}
+109:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+10a:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+10b:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,5"])</script><script>self.__next_f.push([1,"66,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+10c:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",105,423,17,1,false]]
+10d:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",107,431,17,1,false]]
+10e:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",115,431,17,1,false]]
+10f:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",118,439,17,1,false]]
+110:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",125,439,17,1,false]]
+111:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",132,439,17,1,false]]
+112:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",162,411,17,1,false]]
+115:{\"className\":\"h-5 w-5\"}
+116:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",169,427,17,1,false]]
+114:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",165,419,17,1,false]],\"props\":{\"href\":\"/\",\"className\":\"min-h-[48px] px-8 py-3 bg-[#001A33] text-[#F8FF00] rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 shadow-md hover:shadow-lg\",\"children\":[[\"$\",\"$4e\",null,\"$115\",\"$f6\",\"$116\",1],\"Go to Homepage\"]}}
+117:[]
+119:{\"name\":\"House\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",169,427,17,1,false]],\"props\":\"$115\"}"])</script><script>self.__next_f.push([1,"
+11a:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$119\",\"stack\":[[\"House\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$57:props:iconNode\",\"className\":\"lucide-house h-5 w-5\"}}
+11b:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+11c:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+11d:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+120:{\"className\":\"h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\"}
+121:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",188,427,17,1,false]]
+11f:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",183,419,17,1,false]],\"props\":{\"href\":\"/programs\",\"className\":\"min-h-[48px] px-8 py-3 border-2 border-[#001A33] text-[#001A33] rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 group\",\"children\":[\"Browse Programs\",[\"$\",\"$5d\",null,\"$120\",\"$f6\",\"$121\",1]]}}
+122:[]
+124:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",188,427,17,1,false]],\"props\":\"$120\"}
+125:{\"name\":\"\",\"key\":null,\"env\":"])</script><script>self.__next_f.push([1,"\"Server\",\"owner\":\"$124\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\"}}
+126:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+127:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+128:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+129:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",207,411,17,1,false]]
+12a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",210,419,17,1,false]]
+12b:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",218,419,17,1,false]]
+12f:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+130:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",227,449,17,1,false]]
+12e:{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$12f\",\"$f6\",\"$130\",1]}
+131:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",225,435,17,1,false]]
+12d:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/serve"])</script><script>self.__next_f.push([1,"r/chunks/ssr/_cbbaa6d0._.js\",221,427,17,1,false]],\"props\":{\"href\":\"/programs\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$12e\",\"$f6\",\"$131\",1],\"$Y\",\"$Y\"]}}
+132:[]
+133:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",225,435,17,1,false]]
+135:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",227,449,17,1,false]],\"props\":\"$12f\"}
+136:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$135\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+137:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+138:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+139:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+13a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",239,435,17,1,false]]
+13b:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",242,443,17,1,false]]
+13c:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",250,44"])</script><script>self.__next_f.push([1,"3,17,1,false]]
+13e:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",264,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+13f:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$13e\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+140:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+141:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+142:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+146:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+147:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",283,449,17,1,false]]
+145:{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$146\",\"$f6\",\"$147\",1]}
+148:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",281,435,17,1,false]]
+144:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/serv"])</script><script>self.__next_f.push([1,"er/chunks/ssr/_cbbaa6d0._.js\",277,427,17,1,false]],\"props\":{\"href\":\"/candidates\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$145\",\"$f6\",\"$148\",1],\"$Y\",\"$Y\"]}}
+149:[]
+14a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",281,435,17,1,false]]
+14c:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",283,449,17,1,false]],\"props\":\"$146\"}
+14d:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$14c\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+14e:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+14f:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+150:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+151:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",295,435,17,1,false]]
+152:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",298,443,17,1,false]]
+153:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",306"])</script><script>self.__next_f.push([1,",443,17,1,false]]
+155:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",320,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+156:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$155\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+157:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+158:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+159:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+15d:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+15e:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",339,449,17,1,false]]
+15c:{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":[\"$\",\"$4e\",null,\"$15d\",\"$f6\",\"$15e\",1]}
+15f:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",337,435,17,1,false]]
+15b:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/s"])</script><script>self.__next_f.push([1,"erver/chunks/ssr/_cbbaa6d0._.js\",333,427,17,1,false]],\"props\":{\"href\":\"/placement\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$15c\",\"$f6\",\"$15f\",1],\"$Y\",\"$Y\"]}}
+160:[]
+161:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",337,435,17,1,false]]
+163:{\"name\":\"House\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",339,449,17,1,false]],\"props\":\"$15d\"}
+164:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$163\",\"stack\":[[\"House\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$57:props:iconNode\",\"className\":\"lucide-house h-5 w-5 text-[#001A33]\"}}
+165:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+166:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+167:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+168:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",351,435,17,1,false]]
+169:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",354,443,17,1,false]]
+16a:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",362,"])</script><script>self.__next_f.push([1,"443,17,1,false]]
+16c:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",376,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+16d:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$16c\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+16e:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+16f:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+170:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+174:{\"className\":\"h-5 w-5 text-[#001A33]\"}
+175:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",395,449,17,1,false]]
+173:{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":[\"$\",\"$6f\",null,\"$174\",\"$f6\",\"$175\",1]}
+176:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",393,435,17,1,false]]
+172:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/se"])</script><script>self.__next_f.push([1,"rver/chunks/ssr/_cbbaa6d0._.js\",389,427,17,1,false]],\"props\":{\"href\":\"/employers\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,\"$173\",\"$f6\",\"$176\",1],\"$Y\",\"$Y\"]}}
+177:[]
+178:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",393,435,17,1,false]]
+17a:{\"name\":\"Search\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",395,449,17,1,false]],\"props\":\"$174\"}
+17b:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$17a\",\"stack\":[[\"Search\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$41:props:iconNode\",\"className\":\"lucide-search h-5 w-5 text-[#001A33]\"}}
+17c:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+17d:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+17e:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+17f:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",407,435,17,1,false]]
+180:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",410,443,17,1,false]]
+181:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",41"])</script><script>self.__next_f.push([1,"8,443,17,1,false]]
+183:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$f6\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",432,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+184:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$183\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+185:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+186:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+187:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+189:{\"name\":\"Next.MetadataOutlet\",\"key\":null,\"env\":\"Server\",\"stack\":[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]],\"props\":{}}
+18a:[]
+18c:[]
+18f:[]
+191:{\"name\":\"NonIndex\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"pagePath\":\"/_not-found\",\"statusCode\":404,\"isPossibleServerAction\":false}}
+192:[]
+194:{\"name\":\"Next.Viewport\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}
+195:[]
+199:{\"name\":\"Next.Metadata\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}
+19a:[]
+19b:[]
+19d:[]
+19f:[]
+1a2:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/"])</script><script>self.__next_f.push([1,".next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1a3:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1a4:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1a5:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1a6:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1a7:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",250,443,17,1,false]]
+1a8:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",264,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1a9:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$1a8\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593"])</script><script>self.__next_f.push([1,",383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1aa:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+1ab:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1ac:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1ad:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1ae:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1af:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",306,443,17,1,false]]
+1b0:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",320,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1b1:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$1b0\",\"stack\":["])</script><script>self.__next_f.push([1,"[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1b2:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+1b3:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1b4:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1b5:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1b6:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1b7:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",362,443,17,1,false]]
+1b8:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",376,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hov"])</script><script>self.__next_f.push([1,"er:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1b9:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$1b8\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1ba:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+1bb:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1bc:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1bd:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1be:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1bf:[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",418,443,17,1,false]]
+1c0:{\"name\":\"ArrowRight\",\"key\":null,\"env\":\"Server\",\"owner\":\"$31\",\"stack\":[[\"NotFound\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/ser"])</script><script>self.__next_f.push([1,"ver/chunks/ssr/_cbbaa6d0._.js\",432,435,17,1,false]],\"props\":{\"className\":\"h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1c1:{\"name\":\"\",\"key\":null,\"env\":\"Server\",\"owner\":\"$1c0\",\"stack\":[[\"ArrowRight\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",593,777,593,383,false]],\"props\":{\"ref\":\"$undefined\",\"iconNode\":\"$65:props:iconNode\",\"className\":\"lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\"}}
+1c2:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",553,865,553,374,false]]
+1c3:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1c4:[[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,403,566,25,false],[\"Array.map\",\"\",0,0,0,0,false],[\"\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/_cbbaa6d0._.js\",566,21,553,374,false]]
+1c5:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1700,427,1428,1,false]],\"props\":{\"href\":\"/about\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"About\"}}
+1c6:[]
+1c7:{\"name\":\"LinkComponent\",\"key\":null,\"env\":\"Server\",\"owner\":\"$ba\",\"stack\":[[\"Footer\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1709,427,1428,1,false]],\"props\":{\"href\":\"/contact\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Contact\"}}
+1c8:[]
+1c9:[[\"Footer\",\"/Users/chrisnjonjo/Doc"])</script><script>self.__next_f.push([1,"uments/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1718,427,1428,1,false]]
+f7:{}
+f8:
+1ca:[]
+1cb:[]
+1cc:[]
+1cd:[]
+1ce:[[\"Array.map\",\"\",0,0,0,0,false]]
+1cf:[[\"Array.map\",\"\",0,0,0,0,false]]
+1d0:[]
+1:D{\"time\":0.1266250000335276}
+1:D\"$2\"
+1:D{\"time\":0.13879200001247227}
+1:null
+c:D{\"time\":0.5407500000437722}
+c:D\"$d\"
+c:D{\"time\":0.762542000040412}
+24:D{\"time\":1.1300839999457821}
+24:D\"$25\"
+24:D{\"time\":1.172000000020489}
+24:[\"$\",\"$L2a\",null,{\"children\":[\"$\",\"$L2c\",null,{},null,\"$2b\",1]},\"$25\",\"$29\",1]
+30:D{\"time\":1.6886670000385493}
+30:D\"$31\"
+30:D{\"time\":3.73804199998267}
+3f:D{\"time\":3.9989170000189915}
+3f:D\"$40\"
+3f:D{\"time\":4.099249999970198}
+3f:D\"$41\"
+3f:D{\"time\":4.229167000041343}
+3f:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#00E5FF]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$41\",\"$43\",0],[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$41\",\"$44\",0],\"$undefined\"]},\"$41\",\"$42\",1]
+4c:D{\"time\":4.480749999987893}
+4c:D\"$4d\"
+4c:D{\"time\":4.533708999981172}
+55:D{\"time\":4.55012499995064}
+55:D\"$56\"
+55:D{\"time\":4.610749999992549}
+55:D\"$57\"
+55:D{\"time\":4.722458999953233}
+55:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-house h-5 w-5\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"5wwlr5\",{\"d\":\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"},\"$57\",\"$59\",0],\"$L5a\",\"$undefined\"]},\"$57\",\"$58\",1]
+4c:[\"$\",\"$L54\",null,{\"href\":\"/\",\"className\":\"min-h-[48px] px-8 py-3 bg-[#001A33] text-[#F8FF00] rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 shadow-md hov"])</script><script>self.__next_f.push([1,"er:shadow-lg\",\"children\":[\"$55\",\"Go to Homepage\"]},\"$4d\",\"$53\",1]
+5b:D{\"time\":4.814333999995142}
+5b:D\"$5c\"
+5b:D{\"time\":4.855458999983966}
+63:D{\"time\":4.864375000004657}
+63:D\"$64\"
+63:D{\"time\":4.924250000040047}
+63:D\"$65\"
+63:D{\"time\":5.033083999995142}
+63:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[\"$L67\",\"$L68\",\"$undefined\"]},\"$65\",\"$66\",1]
+5b:[\"$\",\"$L54\",null,{\"href\":\"/programs\",\"className\":\"min-h-[48px] px-8 py-3 border-2 border-[#001A33] text-[#001A33] rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 group\",\"children\":[\"Browse Programs\",\"$63\"]},\"$5c\",\"$62\",1]
+6c:D{\"time\":5.156583999982104}
+6c:D\"$6d\"
+6c:D{\"time\":5.1953750000102445}
+77:D{\"time\":5.208584000007249}
+77:D\"$78\"
+77:D{\"time\":5.260833999956958}
+77:D\"$79\"
+77:D{\"time\":5.367791999946348}
+77:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[\"$L7b\",\"$L7c\",\"$undefined\"]},\"$79\",\"$7a\",1]
+6c:[\"$\",\"$L54\",null,{\"href\":\"/programs\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":\"$77\"},\"$31\",\"$76\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Training Programs\"},\"$31\",\"$7e\",1],\"$L7f\"]},\"$31\",\"$7d\",1],\"$L80\"]},\"$6d\",\"$75\",1]
+81:D{\"time\":5.465250000008382}
+81:D\"$82\"
+81:D{\"time\":5.50"])</script><script>self.__next_f.push([1,"2709000022151}
+89:D{\"time\":5.515125000034459}
+89:D\"$8a\"
+89:D{\"time\":5.566041999962181}
+89:D\"$8b\"
+89:D{\"time\":5.672041999991052}
+89:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[\"$L8d\",\"$L8e\",\"$undefined\"]},\"$8b\",\"$8c\",1]
+81:[\"$\",\"$L54\",null,{\"href\":\"/candidates\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":\"$89\"},\"$31\",\"$88\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Browse Candidates\"},\"$31\",\"$90\",1],\"$L91\"]},\"$31\",\"$8f\",1],\"$L92\"]},\"$82\",\"$87\",1]
+93:D{\"time\":5.767333999974653}
+93:D\"$94\"
+93:D{\"time\":5.8047500000102445}
+9b:D{\"time\":5.818499999935739}
+9b:D\"$9c\"
+9b:D{\"time\":5.870250000036322}
+9b:D\"$9d\"
+9b:D{\"time\":5.9764999999897555}
+9b:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-house h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[\"$L9f\",\"$La0\",\"$undefined\"]},\"$9d\",\"$9e\",1]
+93:[\"$\",\"$L54\",null,{\"href\":\"/placement\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":\"$9b\"},\"$31\",\"$9a\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Placement Services\"},\"$31\",\"$a2\",1],\"$La3\"]},\"$31\",\"$a1\",1],\"$La4\"]},\"$94\",\"$99\",1]
+a5:D{\"time\":6.085333999944851}
+a5:D\"$a6\"
+a5:D{\"time\":6.125}
+ad:D{\"time\":6.137584000010975}
+ad:D\"$ae\"
+ad:D{\"time\""])</script><script>self.__next_f.push([1,":6.189541999949142}
+ad:D\"$af\"
+ad:D{\"time\":6.2958749999525025}
+ad:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[\"$Lb1\",\"$Lb2\",\"$undefined\"]},\"$af\",\"$b0\",1]
+a5:[\"$\",\"$L54\",null,{\"href\":\"/employers\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":\"$ad\"},\"$31\",\"$ac\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Employer Services\"},\"$31\",\"$b4\",1],\"$Lb5\"]},\"$31\",\"$b3\",1],\"$Lb6\"]},\"$a6\",\"$ab\",1]
+"])</script><script>self.__next_f.push([1,"30:[\"$\",\"div\",null,{\"className\":\"min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4\",\"children\":[\"$\",\"div\",null,{\"className\":\"max-w-2xl w-full\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-center mb-8\",\"children\":[\"$\",\"div\",null,{\"className\":\"relative inline-block\",\"children\":[[\"$\",\"div\",null,{\"className\":\"absolute inset-0 bg-[#F8FF00] blur-3xl opacity-30 rounded-full\"},\"$31\",\"$36\",1],[\"$\",\"h1\",null,{\"className\":\"relative text-9xl font-bold text-[#001A33] tracking-tight\",\"children\":\"404\"},\"$31\",\"$37\",1]]},\"$31\",\"$35\",1]},\"$31\",\"$34\",1],[\"$\",\"div\",null,{\"className\":\"text-center mb-8\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-3xl font-bold text-gray-900 mb-4\",\"children\":\"Page Not Found\"},\"$31\",\"$39\",1],[\"$\",\"p\",null,{\"className\":\"text-xl text-gray-600 max-w-xl mx-auto\",\"children\":\"The page you're looking for might have been removed, had its name changed, or is temporarily unavailable.\"},\"$31\",\"$3a\",1]]},\"$31\",\"$38\",1],[\"$\",\"div\",null,{\"className\":\"bg-white rounded-2xl p-6 shadow-sm border border-gray-200 mb-8\",\"children\":[\"$\",\"div\",null,{\"className\":\"flex items-start gap-3\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex-shrink-0 mt-1\",\"children\":[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF]/10 p-2 rounded-lg\",\"children\":\"$3f\"},\"$31\",\"$3e\",1]},\"$31\",\"$3d\",1],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold text-gray-900 mb-1\",\"children\":\"What can you do?\"},\"$31\",\"$46\",1],[\"$\",\"ul\",null,{\"className\":\"text-sm text-gray-600 space-y-1\",\"children\":[[\"$\",\"li\",null,{\"children\":\"• Check the URL for typos and try again\"},\"$31\",\"$48\",1],[\"$\",\"li\",null,{\"children\":\"• Use the navigation menu to find what you need\"},\"$31\",\"$49\",1],[\"$\",\"li\",null,{\"children\":\"• Browse our programs or candidate database\"},\"$31\",\"$4a\",1]]},\"$31\",\"$47\",1]]},\"$31\",\"$45\",1]]},\"$31\",\"$3c\",1]},\"$31\",\"$3b\",1],[\"$\",\"div\",null,{\"className\":\"flex flex-col sm:flex-row gap-4 justify-center mb-12\",\"children\":[\"$4c\",\"$5b\"]},\"$31\",\"$4b\",1],[\"$\",\"div\",null,{\"className\":\"bg-gradient-to-r from-[#001A33] to-[#002247] rounded-2xl p-8 text-white\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"text-lg font-semibold mb-4\",\"children\":\"Popular Pages\"},\"$31\",\"$6a\",1],[\"$\",\"div\",null,{\"className\":\"grid sm:grid-cols-2 gap-3\",\"children\":[\"$6c\",\"$81\",\"$93\",\"$a5\"]},\"$31\",\"$6b\",1]]},\"$31\",\"$69\",1]]},\"$31\",\"$33\",1]},\"$31\",\"$32\",1]
+"])</script><script>self.__next_f.push([1,"b9:D{\"time\":6.508874999941327}
+b9:D\"$ba\"
+b9:D{\"time\":7.192917000036687}
+ca:D{\"time\":7.456499999971129}
+ca:D\"$cb\"
+ca:D{\"time\":7.493459000019357}
+ca:[\"$\",\"$L54\",null,{\"href\":\"/\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Home\"},\"$cb\",\"$cc\",1]
+ce:D{\"time\":7.5305419999640435}
+ce:D\"$cf\"
+ce:D{\"time\":7.56574999995064}
+ce:[\"$\",\"$L54\",null,{\"href\":\"/programs\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Programs\"},\"$cf\",\"$d0\",1]
+d2:D{\"time\":7.603125000023283}
+d2:D\"$d3\"
+d2:D{\"time\":7.641124999965541}
+d2:[\"$\",\"$L54\",null,{\"href\":\"/courses\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Courses\"},\"$d3\",\"$d4\",1]
+d6:D{\"time\":7.6804589999374}
+d6:D\"$d7\"
+d6:D{\"time\":7.716833999962546}
+d6:[\"$\",\"$L54\",null,{\"href\":\"/placement\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"For Candidates\"},\"$d7\",\"$d8\",1]
+da:D{\"time\":7.753750000032596}
+da:D\"$db\"
+da:D{\"time\":7.791041999938898}
+da:[\"$\",\"$L54\",null,{\"href\":\"/employers\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"For Employers\"},\"$db\",\"$dc\",1]
+e1:D{\"time\":7.887084000045434}
+e1:D\"$e2\"
+e1:D{\"time\":7.925000000046566}
+e1:[\"$\",\"$L54\",null,{\"href\":\"/about\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"About Us\"},\"$e2\",\"$e3\",1]
+e5:D{\"time\":7.962583999964409}
+e5:D\"$e6\"
+e5:D{\"time\":7.999042000039481}
+e5:[\"$\",\"$L54\",null,{\"href\":\"/contact\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Contact\"},\"$e6\",\"$e7\",1]
+"])</script><script>self.__next_f.push([1,"b9:[\"$\",\"footer\",null,{\"className\":\"bg-[#001A33] text-gray-300\",\"children\":[\"$\",\"div\",null,{\"className\":\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"grid grid-cols-1 md:grid-cols-4 gap-8\",\"children\":[[\"$\",\"div\",null,{\"className\":\"col-span-1 md:col-span-2\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex items-center gap-2 mb-4\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex items-center justify-center w-10 h-10 bg-[#001A33] rounded-md border border-[#F8FF00]\",\"children\":[\"$\",\"span\",null,{\"className\":\"text-[#F8FF00] font-bold text-xl\",\"children\":\"N\"},\"$ba\",\"$c1\",1]},\"$ba\",\"$c0\",1],[\"$\",\"span\",null,{\"className\":\"text-2xl font-bold text-white font-outfit\",\"children\":\"NexGeen\"},\"$ba\",\"$c2\",1]]},\"$ba\",\"$bf\",1],[\"$\",\"p\",null,{\"className\":\"text-gray-400 mb-4 max-w-md\",\"children\":\"Transforming tech careers through expert-led training and direct connections to top employers.\"},\"$ba\",\"$c3\",1],[\"$\",\"div\",null,{\"className\":\"flex gap-4\",\"children\":[\"$\",\"a\",null,{\"href\":\"https://cal.com/wizerflow/15min\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"text-[#F8FF00] hover:text-[#00E5FF] transition-colors\",\"children\":\"Book Consultation\"},\"$ba\",\"$c5\",1]},\"$ba\",\"$c4\",1]]},\"$ba\",\"$be\",1],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"text-white font-semibold mb-4\",\"children\":\"Quick Links\"},\"$ba\",\"$c7\",1],[\"$\",\"ul\",null,{\"className\":\"space-y-2\",\"children\":[[\"$\",\"li\",null,{\"children\":\"$ca\"},\"$ba\",\"$c9\",1],[\"$\",\"li\",null,{\"children\":\"$ce\"},\"$ba\",\"$cd\",1],[\"$\",\"li\",null,{\"children\":\"$d2\"},\"$ba\",\"$d1\",1],[\"$\",\"li\",null,{\"children\":\"$d6\"},\"$ba\",\"$d5\",1],[\"$\",\"li\",null,{\"children\":\"$da\"},\"$ba\",\"$d9\",1]]},\"$ba\",\"$c8\",1]]},\"$ba\",\"$c6\",1],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"text-white font-semibold mb-4\",\"children\":\"Company\"},\"$ba\",\"$de\",1],[\"$\",\"ul\",null,{\"className\":\"space-y-2\",\"children\":[[\"$\",\"li\",null,{\"children\":\"$e1\"},\"$ba\",\"$e0\",1],[\"$\",\"li\",null,{\"children\":\"$e5\"},\"$ba\",\"$e4\",1],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://cal.com/wizerflow/15min\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Consultation\"},\"$ba\",\"$e9\",1]},\"$ba\",\"$e8\",1]]},\"$ba\",\"$df\",1]]},\"$ba\",\"$dd\",1]]},\"$ba\",\"$bd\",1],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4\",\"children\":[[\"$\",\"p\",null,{\"className\":\"text-gray-400 text-sm\",\"children\":[\"© \",2026,\" NexGeen. All rights reserved.\"]},\"$ba\",\"$eb\",1],[\"$\",\"div\",null,{\"className\":\"flex gap-6 text-sm\",\"children\":[\"$Led\",\"$Lee\",\"$Lef\"]},\"$ba\",\"$ec\",1]]},\"$ba\",\"$ea\",1]]},\"$ba\",\"$bc\",1]},\"$ba\",\"$bb\",1]
+"])</script><script>self.__next_f.push([1,"c:[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"outfit_ffcb6259-module__v1mPlW__variable inter_1191181b-module__eKQvHq__variable antialiased\",\"children\":[\"$\",\"body\",null,{\"className\":\"min-h-screen bg-white text-gray-900\",\"children\":[\"$\",\"$L17\",null,{\"children\":[\"$\",\"$L19\",null,{\"value\":{\"fallback\":{\"/api/user\":\"$@1a\"}},\"children\":[[\"$\",\"$L1c\",null,{},\"$d\",\"$1b\",1],[\"$\",\"$L1e\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$1f\",\"errorStyles\":[\"$\",\"$L5\",null,{\"type\":\"error\",\"pagePath\":\"error.tsx\",\"children\":[]},null,\"$20\",0],\"errorScripts\":[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/_e9436408._.js\",\"async\":true},null,\"$21\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/app_error_tsx_bef3090e._.js\",\"async\":true},null,\"$22\",0]],\"template\":[\"$\",\"$L5\",null,{\"type\":\"template\",\"pagePath\":\"template.tsx\",\"children\":\"$24\"},null,\"$23\",0],\"templateStyles\":[],\"templateScripts\":[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/components_page-transition_tsx_d8782deb._.js\",\"async\":true},null,\"$2d\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/app_template_tsx_bef3090e._.js\",\"async\":true},null,\"$2e\",0]],\"notFound\":[\"$\",\"$L5\",\"c-not-found\",{\"type\":\"not-found\",\"pagePath\":\"not-found.tsx\",\"children\":[\"$30\",[]]},null,\"$2f\",0],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":[[\"$\",\"$L5\",null,{\"type\":\"boundary:not-found\",\"pagePath\":\"not-found.tsx@boundary\"},null,\"$b7\",1],\"$undefined\",[\"$\",\"$L5\",null,{\"type\":\"boundary:error\",\"pagePath\":\"error.tsx@boundary\"},null,\"$b8\",1],\"$undefined\"]},null,\"$1d\",1],\"$b9\"]},\"$d\",\"$18\",1]},\"$d\",\"$16\",1]},\"$d\",\"$15\",1]},\"$d\",\"$14\",1]
+"])</script><script>self.__next_f.push([1,"f5:D{\"time\":8.511209000018425}
+f5:D\"$f6\"
+f5:D{\"time\":9.96841700002551}
+106:D{\"time\":10.341167000005953}
+106:D\"$107\"
+106:D{\"time\":10.436709000030532}
+106:D\"$108\"
+106:D{\"time\":10.770374999963678}
+106:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#00E5FF]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$108\",\"$10a\",0],[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$108\",\"$10b\",0],\"$undefined\"]},\"$108\",\"$109\",1]
+113:D{\"time\":11.09562499995809}
+113:D\"$114\"
+113:D{\"time\":11.161458999966271}
+118:D{\"time\":11.176749999984168}
+118:D\"$119\"
+118:D{\"time\":11.246874999953434}
+118:D\"$11a\"
+118:D{\"time\":11.369874999974854}
+118:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-house h-5 w-5\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"5wwlr5\",{\"d\":\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"},\"$11a\",\"$11c\",0],[\"$\",\"path\",\"1d0kgt\",{\"d\":\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"},\"$11a\",\"$11d\",0],\"$undefined\"]},\"$11a\",\"$11b\",1]
+113:[\"$\",\"$L54\",null,{\"href\":\"/\",\"className\":\"min-h-[48px] px-8 py-3 bg-[#001A33] text-[#F8FF00] rounded-lg font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 shadow-md hover:shadow-lg\",\"children\":[\"$118\",\"Go to Homepage\"]},\"$114\",\"$117\",1]
+11e:D{\"time\":11.482583999983035}
+11e:D\"$11f\"
+11e:D{\"time\":11.520708999945782}
+123:D{\"time\":11.531791999936104}
+123:D\"$124\"
+123:D{\"time\":11.593292000005022}
+123:D\"$125\"
+123:D{\"time\":11.696333999978378}
+123:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24"])</script><script>self.__next_f.push([1,",\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 group-hover:translate-x-1 transition-transform duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$125\",\"$127\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$125\",\"$128\",0],\"$undefined\"]},\"$125\",\"$126\",1]
+11e:[\"$\",\"$L54\",null,{\"href\":\"/programs\",\"className\":\"min-h-[48px] px-8 py-3 border-2 border-[#001A33] text-[#001A33] rounded-lg font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out flex items-center justify-center gap-2 group\",\"children\":[\"Browse Programs\",\"$123\"]},\"$11f\",\"$122\",1]
+12c:D{\"time\":11.875666999956593}
+12c:D\"$12d\"
+12c:D{\"time\":11.910708999959752}
+134:D{\"time\":11.926958999945782}
+134:D\"$135\"
+134:D{\"time\":11.976958999992348}
+134:D\"$136\"
+134:D{\"time\":12.077749999938533}
+134:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$136\",\"$138\",0],[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$136\",\"$139\",0],\"$undefined\"]},\"$136\",\"$137\",1]
+13d:D{\"time\":12.20512499997858}
+13d:D\"$13e\"
+13d:D{\"time\":12.257458999985829}
+13d:D\"$13f\"
+13d:D{\"time\":12.355709000024945}
+13d:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$13f\",\"$141\",0],[\"$\",\"path\",\"xquz"])</script><script>self.__next_f.push([1,"4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$13f\",\"$142\",0],\"$undefined\"]},\"$13f\",\"$140\",1]
+12c:[\"$\",\"$L54\",null,{\"href\":\"/programs\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":\"$134\"},\"$f6\",\"$133\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Training Programs\"},\"$f6\",\"$13b\",1],[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Self-paced & instructor-led\"},\"$f6\",\"$13c\",1]]},\"$f6\",\"$13a\",1],\"$13d\"]},\"$12d\",\"$132\",1]
+143:D{\"time\":12.467541999998502}
+143:D\"$144\"
+143:D{\"time\":12.503083999967203}
+14b:D{\"time\":12.519834000035189}
+14b:D\"$14c\"
+14b:D{\"time\":12.56741699995473}
+14b:D\"$14d\"
+14b:D{\"time\":12.666583999991417}
+14b:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$14d\",\"$14f\",0],[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$14d\",\"$150\",0],\"$undefined\"]},\"$14d\",\"$14e\",1]
+154:D{\"time\":12.822500000009313}
+154:D\"$155\"
+154:D{\"time\":12.871792000019923}
+154:D\"$156\"
+154:D{\"time\":12.968709000037052}
+154:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$156\",\"$158\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$156\",\"$159\",0],\"$undefined\"]},\"$156\",\"$157\",1]
+143:[\"$\",\"$L54\",null,{\"href\":\"/candidates\",\"className\":\"f"])</script><script>self.__next_f.push([1,"lex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF] p-2 rounded-lg\",\"children\":\"$14b\"},\"$f6\",\"$14a\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Browse Candidates\"},\"$f6\",\"$152\",1],[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Find top talent\"},\"$f6\",\"$153\",1]]},\"$f6\",\"$151\",1],\"$154\"]},\"$144\",\"$149\",1]
+15a:D{\"time\":13.082999999984168}
+15a:D\"$15b\"
+15a:D{\"time\":13.116124999942258}
+162:D{\"time\":13.131416999967769}
+162:D\"$163\"
+162:D{\"time\":13.178834000020288}
+162:D\"$164\"
+162:D{\"time\":13.277374999946915}
+162:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-house h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"5wwlr5\",{\"d\":\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"},\"$164\",\"$166\",0],[\"$\",\"path\",\"1d0kgt\",{\"d\":\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"},\"$164\",\"$167\",0],\"$undefined\"]},\"$164\",\"$165\",1]
+16b:D{\"time\":13.401959000038914}
+16b:D\"$16c\"
+16b:D{\"time\":13.449791999999434}
+16b:D\"$16d\"
+16b:D{\"time\":13.547584000043571}
+16b:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$16d\",\"$16f\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$16d\",\"$170\",0],\"$undefined\"]},\"$16d\",\"$16e\",1]
+15a:[\"$\",\"$L54\",null,{\"href\":\"/placement\",\"className\":\"flex items-center gap-3 p-3 roun"])</script><script>self.__next_f.push([1,"ded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#F8FF00] p-2 rounded-lg\",\"children\":\"$162\"},\"$f6\",\"$161\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Placement Services\"},\"$f6\",\"$169\",1],[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Get hired by top employers\"},\"$f6\",\"$16a\",1]]},\"$f6\",\"$168\",1],\"$16b\"]},\"$15b\",\"$160\",1]
+171:D{\"time\":13.658374999999069}
+171:D\"$172\"
+171:D{\"time\":13.690084000001661}
+179:D{\"time\":13.70279200002551}
+179:D\"$17a\"
+179:D{\"time\":13.750292000011541}
+179:D\"$17b\"
+179:D{\"time\":13.847959000035189}
+179:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-search h-5 w-5 text-[#001A33]\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$17b\",\"$17d\",0],[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$17b\",\"$17e\",0],\"$undefined\"]},\"$17b\",\"$17c\",1]
+182:D{\"time\":13.972166999941692}
+182:D\"$183\"
+182:D{\"time\":14.019542000023648}
+182:D\"$184\"
+182:D{\"time\":14.116334000020288}
+182:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$184\",\"$186\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$184\",\"$187\",0],\"$undefined\"]},\"$184\",\"$185\",1]
+171:[\"$\",\"$L54\",null,{\"href\":\"/employers\",\"className\":\"flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-colors duration-200 ease-in-out group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF] p"])</script><script>self.__next_f.push([1,"-2 rounded-lg\",\"children\":\"$179\"},\"$f6\",\"$178\",1],[\"$\",\"div\",null,{\"className\":\"flex-1\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-medium\",\"children\":\"Employer Services\"},\"$f6\",\"$180\",1],[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Hire NexGeen graduates\"},\"$f6\",\"$181\",1]]},\"$f6\",\"$17f\",1],\"$182\"]},\"$172\",\"$177\",1]
+"])</script><script>self.__next_f.push([1,"f5:[\"$\",\"div\",null,{\"className\":\"min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4\",\"children\":[\"$\",\"div\",null,{\"className\":\"max-w-2xl w-full\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-center mb-8\",\"children\":[\"$\",\"div\",null,{\"className\":\"relative inline-block\",\"children\":[[\"$\",\"div\",null,{\"className\":\"absolute inset-0 bg-[#F8FF00] blur-3xl opacity-30 rounded-full\"},\"$f6\",\"$fd\",1],[\"$\",\"h1\",null,{\"className\":\"relative text-9xl font-bold text-[#001A33] tracking-tight\",\"children\":\"404\"},\"$f6\",\"$fe\",1]]},\"$f6\",\"$fc\",1]},\"$f6\",\"$fb\",1],[\"$\",\"div\",null,{\"className\":\"text-center mb-8\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-3xl font-bold text-gray-900 mb-4\",\"children\":\"Page Not Found\"},\"$f6\",\"$100\",1],[\"$\",\"p\",null,{\"className\":\"text-xl text-gray-600 max-w-xl mx-auto\",\"children\":\"The page you're looking for might have been removed, had its name changed, or is temporarily unavailable.\"},\"$f6\",\"$101\",1]]},\"$f6\",\"$ff\",1],[\"$\",\"div\",null,{\"className\":\"bg-white rounded-2xl p-6 shadow-sm border border-gray-200 mb-8\",\"children\":[\"$\",\"div\",null,{\"className\":\"flex items-start gap-3\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex-shrink-0 mt-1\",\"children\":[\"$\",\"div\",null,{\"className\":\"bg-[#00E5FF]/10 p-2 rounded-lg\",\"children\":\"$106\"},\"$f6\",\"$105\",1]},\"$f6\",\"$104\",1],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold text-gray-900 mb-1\",\"children\":\"What can you do?\"},\"$f6\",\"$10d\",1],[\"$\",\"ul\",null,{\"className\":\"text-sm text-gray-600 space-y-1\",\"children\":[[\"$\",\"li\",null,{\"children\":\"• Check the URL for typos and try again\"},\"$f6\",\"$10f\",1],[\"$\",\"li\",null,{\"children\":\"• Use the navigation menu to find what you need\"},\"$f6\",\"$110\",1],[\"$\",\"li\",null,{\"children\":\"• Browse our programs or candidate database\"},\"$f6\",\"$111\",1]]},\"$f6\",\"$10e\",1]]},\"$f6\",\"$10c\",1]]},\"$f6\",\"$103\",1]},\"$f6\",\"$102\",1],[\"$\",\"div\",null,{\"className\":\"flex flex-col sm:flex-row gap-4 justify-center mb-12\",\"children\":[\"$113\",\"$11e\"]},\"$f6\",\"$112\",1],[\"$\",\"div\",null,{\"className\":\"bg-gradient-to-r from-[#001A33] to-[#002247] rounded-2xl p-8 text-white\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"text-lg font-semibold mb-4\",\"children\":\"Popular Pages\"},\"$f6\",\"$12a\",1],[\"$\",\"div\",null,{\"className\":\"grid sm:grid-cols-2 gap-3\",\"children\":[\"$12c\",\"$143\",\"$15a\",\"$171\"]},\"$f6\",\"$12b\",1]]},\"$f6\",\"$129\",1]]},\"$f6\",\"$fa\",1]},\"$f6\",\"$f9\",1]
+"])</script><script>self.__next_f.push([1,"188:D{\"time\":14.295749999932013}
+188:D\"$189\"
+188:D{\"time\":15.088709000032395}
+188:[\"$\",\"$L18b\",null,{\"children\":[\"$\",\"$18d\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@18e\"},\"$189\",\"$18c\",1]},\"$189\",\"$18a\",1]
+190:D{\"time\":15.261583999963477}
+190:D\"$191\"
+190:D{\"time\":15.297167000011541}
+190:[\"$\",\"meta\",null,{\"name\":\"robots\",\"content\":\"noindex\"},null,\"$192\",1]
+193:D{\"time\":15.335624999948777}
+193:D\"$194\"
+193:D{\"time\":15.383042000001296}
+193:[\"$\",\"$L196\",null,{\"children\":\"$@197\"},\"$194\",\"$195\",1]
+198:D{\"time\":15.479334000032395}
+198:D\"$199\"
+198:D{\"time\":15.550167000037618}
+198:[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$L19c\",null,{\"children\":[\"$\",\"$18d\",null,{\"name\":\"Next.Metadata\",\"children\":\"$@19e\"},\"$199\",\"$19d\",1]},\"$199\",\"$19b\",1]},\"$199\",\"$19a\",1]
+1a0:[]
+"])</script><script>self.__next_f.push([1,"0:{\"P\":\"$1\",\"b\":\"development\",\"c\":[\"\",\"api\",\"features\",\"stats\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"/_not-found\",{\"children\":[\"__PAGE__\",{}]}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$L5\",\"layout\",{\"type\":\"layout\",\"pagePath\":\"layout.tsx\",\"children\":[\"$\",\"$7\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css\",\"precedence\":\"next_static/chunks/[root-of-the-server]__87b0edd2._.css\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"},null,\"$8\",0],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/node_modules__pnpm_e8bf1f72._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$9\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/_b463ac10._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$a\",0],[\"$\",\"script\",\"script-2\",{\"src\":\"/_next/static/chunks/app_layout_tsx_249a1ecf._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$b\",0]],\"$c\"]},null,\"$6\",1]},null,\"$4\",0],{\"children\":[\"/_not-found\",[\"$\",\"$7\",\"c\",{\"children\":[null,[\"$\",\"$L1e\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L2c\",null,{},null,\"$f2\",1],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":[\"$undefined\",\"$undefined\",\"$undefined\",\"$undefined\"]},null,\"$f1\",1]]},null,\"$f0\",0],{\"children\":[\"__PAGE__\",[\"$\",\"$7\",\"c\",{\"children\":[[\"$\",\"$L5\",\"c-page\",{\"type\":\"page\",\"pagePath\":\"not-found.tsx\",\"children\":\"$f5\"},null,\"$f4\",1],null,\"$188\"]},null,\"$f3\",0],{},null,false,false]},null,false,false]},null,false,false],[\"$\",\"$7\",\"h\",{\"children\":[\"$190\",\"$193\",\"$198\",[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"},null,\"$19f\",1]]},null,\"$18f\",0],false]],\"m\":\"$W1a0\",\"G\":[\"$1a1\",\"$undefined\"],\"s\":false,\"S\":false}
+"])</script><script>self.__next_f.push([1,"5a:D{\"time\":15.753167000017129}
+5a:[\"$\",\"path\",\"1d0kgt\",{\"d\":\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"},\"$57\",\"$1a2\",0]
+67:D{\"time\":15.787041999981739}
+67:[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$65\",\"$1a3\",0]
+68:D{\"time\":15.816624999977648}
+68:[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$65\",\"$1a4\",0]
+7b:D{\"time\":15.84929199994076}
+7b:[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$79\",\"$1a5\",0]
+7c:D{\"time\":15.879583999980241}
+7c:[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$79\",\"$1a6\",0]
+7f:D{\"time\":15.902000000001863}
+7f:[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Self-paced & instructor-led\"},\"$31\",\"$1a7\",1]
+80:D{\"time\":15.92395900003612}
+80:D\"$1a8\"
+80:D{\"time\":15.960209000040777}
+80:D\"$1a9\"
+80:D{\"time\":16.01650000002701}
+80:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$1a9\",\"$1ab\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$1a9\",\"$1ac\",0],\"$undefined\"]},\"$1a9\",\"$1aa\",1]
+8d:D{\"time\":16.08229199994821}
+8d:[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$8b\",\"$1ad\",0]
+8e:D{\"time\":16.110833999933675}
+8e:[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$8b\",\"$1ae\",0]
+91:D{\"time\":16.12962499994319}
+91:[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Find top talent\"},\"$31\",\"$1af\",1]
+92:D{\"time\":16.149542000028305}
+92:D\"$1b0\"
+92:D{\"time\":16.17404199996963}
+92:D\"$1b1\"
+92:D{\"time\":16.22274999995716}
+92:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":"])</script><script>self.__next_f.push([1,"\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$1b1\",\"$1b3\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$1b1\",\"$1b4\",0],\"$undefined\"]},\"$1b1\",\"$1b2\",1]
+9f:D{\"time\":16.28754199994728}
+9f:[\"$\",\"path\",\"5wwlr5\",{\"d\":\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"},\"$9d\",\"$1b5\",0]
+a0:D{\"time\":16.31554199999664}
+a0:[\"$\",\"path\",\"1d0kgt\",{\"d\":\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"},\"$9d\",\"$1b6\",0]
+a3:D{\"time\":16.3339589999523}
+a3:[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Get hired by top employers\"},\"$31\",\"$1b7\",1]
+a4:D{\"time\":16.353958999970928}
+a4:D\"$1b8\"
+a4:D{\"time\":16.37820899998769}
+a4:D\"$1b9\"
+a4:D{\"time\":16.42649999994319}
+a4:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$1b9\",\"$1bb\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$1b9\",\"$1bc\",0],\"$undefined\"]},\"$1b9\",\"$1ba\",1]
+b1:D{\"time\":16.493917000014335}
+b1:[\"$\",\"path\",\"14j7rj\",{\"d\":\"m21 21-4.34-4.34\"},\"$af\",\"$1bd\",0]
+b2:D{\"time\":16.524124999996275}
+b2:[\"$\",\"circle\",\"4ej97u\",{\"cx\":\"11\",\"cy\":\"11\",\"r\":\"8\"},\"$af\",\"$1be\",0]
+b5:D{\"time\":16.543458999949507}
+b5:[\"$\",\"p\",null,{\"className\":\"text-sm text-gray-300\",\"children\":\"Hire NexGeen graduates\"},\"$31\",\"$1bf\",1]
+b6:D{\"time\":16.56216700002551}
+b6:D\"$1c0\"
+b6:D{\"time\":16.585250000003725}
+b6:D\"$1c1\"
+b6:D{\"time\":16.633459000033326}
+b6:[\"$\",\"svg\",null,{\"ref\":\"$undefined\",\"xmlns\":\"http://www.w3.org/2000/svg\",\"width\":24,\"height\":24,\"viewBox\":\"0 0 24 24\",\"fill\":\"none\","])</script><script>self.__next_f.push([1,"\"stroke\":\"currentColor\",\"strokeWidth\":2,\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"className\":\"lucide lucide-arrow-right h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 ease-in-out\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"path\",\"1ays0h\",{\"d\":\"M5 12h14\"},\"$1c1\",\"$1c3\",0],[\"$\",\"path\",\"xquz4c\",{\"d\":\"m12 5 7 7-7 7\"},\"$1c1\",\"$1c4\",0],\"$undefined\"]},\"$1c1\",\"$1c2\",1]
+ed:D{\"time\":16.691749999998137}
+ed:D\"$1c5\"
+ed:D{\"time\":16.709874999942258}
+ed:[\"$\",\"$L54\",null,{\"href\":\"/about\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"About\"},\"$1c5\",\"$1c6\",1]
+ee:D{\"time\":16.729792000027373}
+ee:D\"$1c7\"
+ee:D{\"time\":16.745374999940395}
+ee:[\"$\",\"$L54\",null,{\"href\":\"/contact\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Contact\"},\"$1c7\",\"$1c8\",1]
+ef:D{\"time\":16.763999999966472}
+ef:[\"$\",\"a\",null,{\"href\":\"https://cal.com/wizerflow/15min\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"text-gray-400 hover:text-[#F8FF00] transition-colors\",\"children\":\"Consultation\"},\"$ba\",\"$1c9\",1]
+197:D{\"time\":17.761458999942988}
+197:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"},\"$189\",\"$1ca\",0],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1, maximum-scale=1\"},\"$189\",\"$1cb\",0]]
+19e:D{\"time\":18.090834000031464}
+19e:[[\"$\",\"title\",\"0\",{\"children\":\"NexGeen - Tech Recruitment & Training Platform\"},\"$189\",\"$1cc\",0],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Transform your career with expert-led tech training and connect with top employers.\"},\"$189\",\"$1cd\",0],[\"$\",\"link\",\"2\",{\"rel\":\"icon\",\"href\":\"/favicon.ico?favicon.0b3bf435.ico\",\"sizes\":\"256x256\",\"type\":\"image/x-icon\"},\"$189\",\"$1ce\",0],[\"$\",\"link\",\"3\",{\"rel\":\"icon\",\"href\":\"/favicon_nobg.png\"},\"$189\",\"$1cf\",0],[\"$\",\"$L1d1\",\"4\",{},\"$189\",\"$1d0\",0]]
+18e:D{\"time\":18.151834000018425}
+18e:null
+"])</script><script>self.__next_f.push([1,"1d3:[[\"getUser\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1293,320,1292,1,false],[\"RootLayout\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1802,174,1792,1,false]]
+1d2:J{\"name\":\"cookies\",\"start\":0.6297499999636784,\"end\":63.01704199996311,\"env\":\"Server\",\"stack\":\"$1d3\",\"owner\":\"$d\",\"value\":\"$@1d4\"}
+1d5:[[\"Promise.then\",\"\",0,0,0,0,false],[\"getUser\",\"/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/chunks/ssr/[root-of-the-server]__88fc6613._.js\",1293,28,1292,1,true]]
+1d4:[]
+1a:D{\"time\":15.712749999947846}
+1a:D{\"awaited\":\"$1d2\",\"env\":\"Server\",\"owner\":\"$d\",\"stack\":\"$1d5\"}
+1a:D{\"time\":63.02512500004377}
+1a:D{\"time\":71.32999999995809}
+1a:null
+"])</script></body></html>
+
+Features Completed This Session: 1
+Total Features Passing: 288
+
+================================================================================
+NEXT SESSION: Continue with next feature in queue
+================================================================================
+
+
+
+================================================================================
+SESSION COMPLETE - Feature #12: Registration validates email format
+Date: 2026-01-27
+================================================================================
+
+FEATURE COMPLETED: ✅ Feature #12 - Registration validates email format
+
+VERIFICATION SUMMARY:
+Email validation is fully implemented and working correctly. The registration
+form provides real-time feedback, visual cues, and prevents form submission
+for invalid email formats.
+
+VERIFICATION RESULTS (6/6 steps passed):
+========================================
+✅ Step 1: Navigate to registration page - PASS
+   - Page loaded successfully
+   - Registration form visible with all fields
+
+✅ Step 2: Enter invalid email format - PASS
+   Tested 5 invalid formats:
+   - invalidemail (no @ symbol) → Error shown
+   - test@ (missing domain) → Error shown
+   - test@domain (missing TLD) → Error shown
+   - @@invalid.com (double @) → Error shown
+   - test @domain.com (space in email) → Error shown
+
+✅ Step 3: Enter valid password - PASS
+   - Password field accepts 8+ character passwords
+   - Input validated correctly
+
+✅ Step 4: Submit form - PASS
+   - Form submission blocked for invalid emails
+   - No POST requests sent to server
+   - Page remains on /sign-up
+
+✅ Step 5: Verify email validation error appears - PASS
+   - Error message: "Invalid email format"
+   - Red border around email field
+   - Red alert circle icon
+   - Bold red error text
+
+✅ Step 6: Verify form does not submit - PASS
+   - Multiple submit attempts all blocked
+   - URL remained /sign-up
+   - No user created in database
+   - Validation error persisted
+
+ADDITIONAL TEST CASES:
+=====================
+Valid Email Format:
+✅ test@domain.com → Green border, checkmark, "Valid email format" message
+
+Invalid Email Formats (All Correctly Rejected):
+✅ invalidemail → "Invalid email format"
+✅ test@ → "Invalid email format"
+✅ test@domain → "Invalid email format"
+✅ @@invalid.com → "Invalid email format"
+✅ test @domain.com → "Invalid email format"
+
+TECHNICAL IMPLEMENTATION:
+========================
+File: app/(login)/sign-up/page.tsx
+
+Client-Side Validation:
+- Email regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+- Validates on onChange (real-time)
+- Validates on onBlur (show errors)
+- Validates on onSubmit (prevent submission)
+- Idempotent implementation
+
+UI Feedback:
+- Invalid: Red border, alert icon, error message
+- Valid: Green border, checkmark, success message
+- Form submission blocked by e.preventDefault()
+
+Accessibility:
+- aria-invalid attribute set correctly
+- aria-describedby links to error message
+- role="alert" on error messages
+- aria-live="assertive" for screen readers
+- All ARIA attributes properly configured
+
+SECURITY VERIFICATION:
+=====================
+✅ Client-side validation prevents unnecessary server requests
+✅ Immediate user feedback reduces frustration
+✅ Form submission blocked at client level
+
+Note: Server-side validation also recommended for defense-in-depth
+
+INTEGRATION VERIFICATION:
+========================
+✅ Zero JavaScript errors
+✅ Zero network errors
+✅ No POST requests with invalid emails
+✅ Console clean (no warnings or errors)
+
+USER EXPERIENCE:
+===============
+Strengths:
+1. Immediate feedback on blur
+2. Clear visual cues (color-coded borders)
+3. Icon indicators (alert vs checkmark)
+4. Helpful error messages
+5. Accessible for screen readers
+6. Non-intrusive validation timing
+
+SCREENSHOTS TAKEN:
+=================
+1. FEATURE_12_step1_invalid_email_blur.png - Invalid email with error
+2. FEATURE_12_step2_form_not_submitted.png - Form submission blocked
+3. FEATURE_12_step3_valid_email.png - Valid email with success message
+4. FEATURE_12_step4_valid_email_ready.png - Form ready to submit
+5. FEATURE_12_final_verification.png - Complete verification
+
+VERIFICATION REPORT: FEATURE_12_VERIFICATION.md
+
+CONSOLE ERRORS: NONE
+NETWORK ERRORS: NONE
+
+PRODUCTION READY: YES ✅
+
+PREVIOUS PROGRESS: 289/389 features passing (74.3%)
+CURRENT PROGRESS: 290/389 features passing (74.6%)
+
+Features Completed This Session: 1
+Total Features Passing: 290
+
+================================================================================
+NEXT SESSION: Continue with next feature in queue
+================================================================================
+

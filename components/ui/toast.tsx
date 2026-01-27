@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
 
 type ToastVariant = 'success' | 'error';
@@ -82,10 +82,17 @@ export function Toast({ message, variant = 'success', duration = 5000, onClose }
 
 export function useToast() {
   const [toasts, setToasts] = useState<Array<{ id: string; message: string; variant: ToastVariant }>>([]);
+  const instanceId = useRef(Math.random()).current;
 
   const showToast = (message: string, variant: ToastVariant = 'success') => {
+    console.log('[DEBUG TOAST] showToast called (instance ' + instanceId + '):', { message, variant, currentToasts: toasts.length });
     const id = Date.now().toString();
-    setToasts((prev) => [...prev, { id, message, variant }]);
+    console.log('[DEBUG TOAST] Adding toast with ID:', id, 'to instance', instanceId);
+    setToasts((prev) => {
+      const newToasts = [...prev, { id, message, variant }];
+      console.log('[DEBUG TOAST] New toasts array (instance ' + instanceId + '):', newToasts.length, 'items');
+      return newToasts;
+    });
   };
 
   const showSuccess = (message: string) => showToast(message, 'success');
@@ -101,17 +108,20 @@ export function useToast() {
     showSuccess,
     showError,
     removeToast,
-    ToastContainer: () => (
-      <>
-        {toasts.map((toast) => (
-          <Toast
-            key={toast.id}
-            message={toast.message}
-            variant={toast.variant}
-            onClose={() => removeToast(toast.id)}
-          />
-        ))}
-      </>
-    ),
+    ToastContainer: () => {
+      console.log('[DEBUG TOAST] ToastContainer rendering (instance ' + instanceId + '), toasts:', toasts.length, 'items');
+      return (
+        <>
+          {toasts.map((toast) => (
+            <Toast
+              key={toast.id}
+              message={toast.message}
+              variant={toast.variant}
+              onClose={() => removeToast(toast.id)}
+            />
+          ))}
+        </>
+      );
+    },
   };
 }
