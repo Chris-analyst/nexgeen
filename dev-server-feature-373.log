@@ -116,3 +116,37 @@
 [Middleware] Path: /favicon_nobg.png Has session: false
  ✓ Compiled /api/auth/reset-password/confirm in 41ms
  POST /api/auth/reset-password/confirm 400 in 124ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 227ms
+ GET /candidates 200 in 420ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/candidates in 73ms
+ GET /api/candidates?page=1&limit=9 200 in 209ms
+ GET /api/candidates 200 in 116ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 127ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 116ms
+ ✓ Compiled /api/saved-candidates in 52ms
+ GET /api/saved-candidates?candidateId=986fba47-5287-427e-a814-6f986b1ce6e2 401 in 75ms
+ GET /api/saved-candidates?candidateId=11f6d473-fd8d-451a-ba3f-e1c40cf2d36b 401 in 9ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react%2C+node.js&page=1 200 in 18ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react%2C+node.js&page=1&limit=9 200 in 151ms
+[Middleware] Path: /placement Has session: false
+ ✓ Compiled /placement in 258ms
+ GET /placement 200 in 492ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react%2C+node.js&employmentType=full_time&page=1 200 in 19ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react%2C+node.js&employmentType=full_time&page=1&limit=9 200 in 148ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react%2C+node.js&employmentType=full_time&availabilityStatus=available&page=1 200 in 19ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react%2C+node.js&employmentType=full_time&availabilityStatus=available&page=1&limit=9 200 in 146ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 19ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 115ms
