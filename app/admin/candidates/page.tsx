@@ -393,7 +393,12 @@ function AdminCandidatesPageContent() {
                   {candidates.map((candidate) => (
                     <tr key={candidate.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-gray-900">{candidate.name}</div>
+                        <Link
+                          href={`/candidates/${candidate.id}`}
+                          className="text-sm font-medium text-[#00E5FF] hover:text-blue-800"
+                        >
+                          {candidate.name}
+                        </Link>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {candidate.isStudent && (
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800">
@@ -403,6 +408,11 @@ function AdminCandidatesPageContent() {
                           {candidate.isGraduate && (
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800">
                               Graduate
+                            </span>
+                          )}
+                          {candidate.resumeUrl && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                              Resume
                             </span>
                           )}
                         </div>
@@ -460,6 +470,29 @@ function AdminCandidatesPageContent() {
                               ? 'Freelance'
                               : 'Open to All'}
                           </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/candidates/${candidate.id}`}
+                            className="text-sm text-[#00E5FF] hover:text-blue-800 font-medium"
+                          >
+                            View Profile
+                          </Link>
+                          {candidate.resumeUrl && (
+                            <a
+                              href={candidate.resumeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm text-gray-600 hover:text-gray-900"
+                              title="Download Resume"
+                            >
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              </svg>
+                            </a>
+                          )}
                         </div>
                       </td>
                     </tr>

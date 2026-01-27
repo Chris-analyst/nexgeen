@@ -110,7 +110,7 @@ export async function middleware(request: NextRequest) {
     console.log('[Middleware] No session on protected route, redirecting to login');
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
-    url.searchParams.set('redirect', pathname);
+    url.searchParams.set('returnTo', pathname);
     const response = NextResponse.redirect(url);
     return applySecurityHeaders(response, nonce, isProduction);
   }
@@ -120,7 +120,7 @@ export async function middleware(request: NextRequest) {
     console.log('[Middleware] No session on admin route, redirecting to login');
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
-    url.searchParams.set('redirect', pathname);
+    url.searchParams.set('returnTo', pathname);
     const response = NextResponse.redirect(url);
     return applySecurityHeaders(response, nonce, isProduction);
   }
@@ -198,7 +198,7 @@ export async function middleware(request: NextRequest) {
       if (isProtectedRoute) {
         const url = request.nextUrl.clone();
         url.pathname = '/sign-in';
-        url.searchParams.set('redirect', pathname);
+        url.searchParams.set('returnTo', pathname);
 
         // Feature #28: Use specific error message for concurrent login
         if (isTokenVersionMismatch) {

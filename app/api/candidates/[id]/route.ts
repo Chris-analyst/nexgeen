@@ -57,6 +57,7 @@ export async function GET(
         portfolioUrl: candidateProfiles.portfolioUrl,
         githubUrl: candidateProfiles.githubUrl,
         linkedinUrl: candidateProfiles.linkedinUrl,
+        resumeUrl: candidateProfiles.resumeUrl,
       })
       .from(users)
       .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))
