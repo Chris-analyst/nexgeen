@@ -43773,3 +43773,48 @@ AFTER:  328/389 features passing (84.3%)
 GAIN:   +1 feature
 
 ================================================================================
+================================================================================
+[Testing] Session complete - Feature #347 regression test PASSED
+Date: 2026-01-27 05:18:51
+
+TESTING SUMMARY:
+- Feature ID: 347
+- Feature Name: Course card displays course title and description
+- Result: ✅ NO REGRESSION DETECTED
+- Total Tests: 6 verification steps
+- Pass Rate: 100%
+
+VERIFICATION COMPLETED:
+✅ Navigate to the /courses page
+✅ View any course card
+✅ Verify the course title is displayed prominently (20px, bold)
+✅ Verify a brief description excerpt is shown
+✅ Verify the title is bold and larger than description text (20px vs 14px)
+✅ Verify the description text is truncated with ellipsis (line-clamp-2)
+
+IMPLEMENTATION ANALYSIS:
+Feature #347 correctly displays course cards with proper visual hierarchy:
+- Title: text-xl (20px), font-bold (700 weight), prominent
+- Description: text-sm (14px), normal weight, secondary
+- Truncation: line-clamp-2 limits to 2 lines with ellipsis
+- Accessibility: Semantic HTML, proper color contrast
+
+TECHNICAL VERIFICATION:
+✅ Title is bold (font-weight: 700)
+✅ Title is larger (20px vs 14px = 42.8% larger)
+✅ Description displayed with proper styling
+✅ Ellipsis truncation implemented (WebkitLineClamp: 2)
+✅ Visual hierarchy maintained
+✅ Zero console errors related to feature
+
+SCREENSHOTS:
+- verification/feature-347-courses-page.png
+- verification/feature-347-course-card-detail.png
+- FEATURE_347_REGRESSION_TEST_2026-01-27.md
+
+DETAILED REPORT: FEATURE_347_REGRESSION_TEST_2026-01-27.md
+
+CONCLUSION:
+Feature #347 is PRODUCTION READY with NO REGRESSIONS
+Course cards display titles and descriptions correctly with proper hierarchy
+================================================================================
