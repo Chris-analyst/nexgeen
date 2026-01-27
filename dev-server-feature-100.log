@@ -5754,3 +5754,70 @@ Webhook request missing API key
 [Middleware] Path: /favicon_nobg.png Has session: false
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  PATCH /api/lessons/8159ccc3-f045-4458-9e96-98ebee7da7ea/draft 200 in 152ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 14ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 163ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 139ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 177ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 156ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 136ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /_error in 366ms
+ POST /sign-in 404 in 431ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 404 in 16ms
+[Middleware] Path: /admin/programs Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms 404 in 143ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 129ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: / Has session: false
+ GET / 200 in 222ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 239ms
+ GET /courses 200 in 1018ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /test-thumbnail.jpg 404 in 254ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 824ms
+ GET /courses 200 in 959ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/courses/[id] in 70ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T11:08:44.180Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T11:08:44.739Z
+[Feature #321] API called for course: 8862d988-8e4e-4535-9b5d-7b3f04759c25
+ GET /api/courses/8862d988-8e4e-4535-9b5d-7b3f04759c25 200 in 954ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T11:08:45.204Z
+ ✓ Compiled /api/saved-courses in 149ms
+ GET /api/saved-courses?courseId=8862d988-8e4e-4535-9b5d-7b3f04759c25 401 in 180ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T11:08:45.685Z
+[Feature #341] API called for related courses of: 8862d988-8e4e-4535-9b5d-7b3f04759c25
+[Feature #341] Found 4 related courses for course 8862d988-8e4e-4535-9b5d-7b3f04759c25
+ GET /api/courses/8862d988-8e4e-4535-9b5d-7b3f04759c25/related 200 in 1180ms
+[Middleware] Path: /programs/e79bd757-aa54-4a07-a383-017c148c9b0d Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/e79bd757-aa54-4a07-a383-017c148c9b0d 200 in 380ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/e79bd757-aa54-4a07-a383-017c148c9b0d 200 in 327ms
+ GET /api/auth/check 401 in 67ms

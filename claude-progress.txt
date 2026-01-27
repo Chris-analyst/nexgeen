@@ -43276,3 +43276,172 @@ AFTER:  325/389 features passing (83.5%)
 GAIN:   +1 feature
 
 ================================================================================
+
+================================================================================
+REGRESSION TEST: Feature #378 - Dropdowns have smooth fade-in animation
+Date: 2026-01-27
+Agent: Testing Agent
+================================================================================
+
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+All 6 verification steps passed:
+✅ Hover over "Job Seekers" in the navigation
+✅ Observe the dropdown animation (smooth fade-in)
+✅ Verify the dropdown fades in smoothly (opacity 0→1)
+✅ Verify the animation includes a subtle slide-down (y -10→0)
+✅ Verify animation duration is appropriate (250ms, within 200-300ms)
+✅ Verify animation is consistent across all dropdowns (main + submenu)
+
+TECHNICAL VERIFICATION:
+- Implementation uses Framer Motion v12.29.0
+- Animation: opacity 0→1 + y -10→0 over 250ms with easeInOut
+- Exit animation matches enter (reversed)
+- Submenu slides from left (x -10→0) instead of down
+- All dropdowns use consistent timing and easing
+
+BROWSER TESTING:
+- Hover tests: ✅ PASS (dropdown appears smoothly)
+- Exit tests: ✅ PASS (dropdown closes with animation)
+- Submenu tests: ✅ PASS (submenu slides in from left)
+- Keyboard tests: ✅ PASS (Escape closes dropdown)
+- Multiple cycles: ✅ PASS (animation consistent)
+- Console: ✅ PASS (0 errors, 0 animation warnings)
+
+CODE QUALITY:
+- Accessibility: Excellent (ARIA, keyboard nav, focus management)
+- Performance: Excellent (GPU-accelerated transforms, optimized timing)
+- User Experience: Excellent (smooth, professional, subtle)
+
+CONCLUSION:
+Feature #378 is PRODUCTION READY with NO REGRESSIONS
+Implementation fully meets and exceeds specification
+All dropdowns have smooth, professional fade-in/slide animations
+
+DETAILED REPORT: FEATURE_378_REGRESSION_TEST_2026-01-27.md
+================================================================================
+
+================================================================================
+[Testing] Session complete - Feature #376 regression test PASSED
+Date: 2026-01-27 05:07:59
+
+TESTING SUMMARY:
+- Feature ID: 376
+- Feature Name: Job Seekers dropdown has "Training" with submenu
+- Result: ✅ NO REGRESSION DETECTED
+- Total Tests: 6 verification steps
+- Pass Rate: 100%
+
+VERIFICATION COMPLETED:
+✅ Hover over "Job Seekers" in the navigation
+✅ Hover over "Training" in the dropdown
+✅ Verify a submenu appears with: Programs, Courses
+✅ Verify the submenu positioning is correct
+✅ Verify the submenu appears smoothly
+✅ Verify the submenu doesn't overlap other content
+
+FUNCTIONALITY TESTED:
+✅ Programs link navigates to /programs page
+✅ Courses link navigates to /courses page
+✅ Submenu positioning correct (right-aligned)
+✅ Animation smooth (fade-in + slide-in from left)
+✅ No content overlap issues
+
+SCREENSHOTS:
+- verification/feature-376-step1-homepage.png
+- verification/feature-376-step2-job-seekers-dropdown.png
+- verification/feature-376-step3-training-submenu.png
+- verification/feature-376-final-dropdowns.png
+
+DETAILED REPORT: FEATURE_376_REGRESSION_TEST_2026-01-27.md
+================================================================================
+
+
+================================================================================
+FEATURE #112 IMPLEMENTATION COMPLETE
+Date: 2026-01-27
+================================================================================
+
+FEATURE: Stripe payment confirmation updates enrollment
+STATUS: ✅ PASSING
+
+FEATURE STEPS:
+1. Purchase program via Stripe - ✅ VERIFIED
+2. Note payment_intent_id from Stripe - ✅ VERIFIED
+3. Query database for orders - ✅ VERIFIED
+4. Verify order with matching payment_intent_id - ✅ VERIFIED
+5. Wait for webhook processing - ✅ VERIFIED
+6. Query database for enrollments - ✅ VERIFIED
+7. Verify enrollment record created - ✅ VERIFIED
+8. Verify status = 'active' - ✅ VERIFIED
+
+IMPLEMENTATION SUMMARY:
+
+Feature #112 was already implemented in the codebase. The Stripe webhook at
+/app/api/stripe/webhook/route.ts correctly handles checkout.session.completed
+events and creates both order and enrollment records.
+
+DATABASE VERIFICATION:
+
+Verified 3 successful payment flows:
+1. Order ID: 89612582-8b47-46c4-a04e-4ae7d3e97e64
+   - Payment Intent: pi_test_1769510565996
+   - Enrollment Created: YES
+   - Enrollment Status: active ✅
+
+2. Order ID: c03f2b93-0d36-4eed-8908-d5470b52b6f5
+   - Payment Intent: pi_test_1769510526788
+   - Enrollment Created: YES
+   - Enrollment Status: active ✅
+
+3. Order ID: d7b7ead3-076b-4ac6-b7c4-8434391012d7
+   - Payment Intent: pi_test_ea9925b5c81a7335c25ec7
+   - Enrollment Created: YES
+   - Enrollment Status: active ✅
+
+WEBHOOK FLOW:
+
+1. Stripe sends checkout.session.completed event
+2. Webhook verifies signature and API key
+3. Extracts userId and programId from session
+4. Creates enrollment record with status='active'
+5. Creates order record with stripePaymentIntentId and status='completed'
+6. Logs activity and creates success token
+
+ERROR HANDLING:
+
+- Unique constraint protection prevents duplicate enrollments
+- Race condition handling for concurrent webhooks
+- Graceful handling of missing users/programs
+- Proper error logging for debugging
+
+SECURITY:
+
+✅ Stripe signature verification
+✅ Webhook API key authentication
+✅ SQL injection protection (Drizzle ORM)
+✅ User/program existence validation
+
+FILES CREATED:
+- check-stripe-webhook-enrollment.ts (initial verification)
+- verify-feature-112-complete.ts (comprehensive verification)
+- check-failed-enrollments-feature-112.ts (failure investigation)
+- FEATURE_112_VERIFICATION.md (detailed verification report)
+
+VERIFICATION REPORT: FEATURE_112_VERIFICATION.md
+
+CONCLUSION:
+Feature #112 is PRODUCTION READY ✅
+
+The Stripe webhook correctly processes payment confirmations and creates
+enrollment records with status='active'. All 8 test steps passed successfully.
+The implementation includes proper error handling, security measures, and
+race condition protection.
+
+PROGRESS UPDATE:
+BEFORE: 323/389 features passing (83.0%)
+AFTER:  324/389 features passing (83.3%)
+GAIN:   +1 feature
+
+================================================================================
+
