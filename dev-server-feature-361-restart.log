@@ -105,3 +105,17 @@
  GET /api/courses/245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435/related 200 in 262ms
 [Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:21:34.956Z
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:21:35.105Z
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 787ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 237ms
+ GET /api/programs 200 in 71ms
+ GET /api/programs 200 in 75ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 347ms
+ GET / 200 in 542ms
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 403ms
+ GET /sign-in?redirect=%2Fdashboard 200 in 575ms
