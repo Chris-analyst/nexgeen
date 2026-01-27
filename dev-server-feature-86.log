@@ -1,0 +1,1467 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 121ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 456ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 1348ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 1630ms
+ GET / 200 in 107ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /_not-found/page in 244ms
+ GET /(login)/sign-in/page 404 in 529ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 108ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 73ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 74ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 1ms
+ GET /sign-in 200 in 183ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /(login)/sign-in/page 404 in 84ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:31:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 92ms
+ ✓ Compiled /dashboard in 457ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:31:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 1139ms
+ POST /sign-in 303 in 2346ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /(login)/sign-in/page Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604798, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:31:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /(login)/sign-in/page 404 in 86ms
+ ✓ Compiled /api/user in 183ms
+ GET /api/user 200 in 737ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 96ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /programs/c0a328c2-c77e-478d-8962-154cee846d01 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:31:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled /programs/[id] in 301ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 541ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:31:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /api/programs/[id] in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 821ms
+ ✓ Compiled /api/auth/check in 39ms
+ GET /api/auth/check 200 in 199ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+ GET /api/health 404 in 45ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+ ✓ Compiled /api/resume-upload in 41ms
+ POST /api/resume-upload 401 in 56ms
+ POST /api/resume-upload 401 in 2ms
+[Middleware] Path: /resumes/resume-1769436276289-7muceygq4z.pdf Has session: false
+ GET /resumes/resume-1769436276289-7muceygq4z.pdf 404 in 72ms
+ ✓ Compiled /api/files/[...path] in 51ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+📄 File served: resume-1769436276289-7muceygq4z.pdf (15 bytes)
+ GET /api/files/resumes/resume-1769436276289-7muceygq4z.pdf 200 in 472ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604760, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+ GET /dashboard 200 in 491ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604759, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 149ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604759, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /programs/enrolled/c0a328c2-c77e-478d-8962-154cee846d01 Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604756, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs/enrolled/c0a328c2-c77e-478d-8962-154cee846d01 404 in 190ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /(login)/sign-in/page Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604756, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 79ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /placement Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604739, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /placement in 166ms
+ GET /placement 200 in 192ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604739, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604734, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+ GET /dashboard 200 in 509ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604734, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604734, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 174ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 93ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 82ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604722, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /dashboard 200 in 290ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604721, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:32:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 114ms
+ POST /dashboard 200 in 311ms
+📄 File served: resume-1769436276289-7muceygq4z.pdf (15 bytes)
+ GET /api/files/resumes/resume-1769436276289-7muceygq4z.pdf 200 in 7ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 70ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 74ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 80ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 89ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 85ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 44ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 45ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 44ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 44ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 45ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 44ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 45ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 177ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+ GET /courses 200 in 1070ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 447ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 79ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+ ✓ Compiled /api/courses/[id] in 70ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T11:34:08.756Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T11:34:09.255Z
+[Feature #321] API called for course: 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+ GET /api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405 200 in 905ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T11:34:09.667Z
+ ✓ Compiled /api/saved-courses in 79ms
+ GET /api/saved-courses?courseId=1c22c4a3-56ff-4d97-8338-10a3cad0f405 401 in 97ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T11:34:10.103Z
+[Feature #341] API called for related courses of: 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+[Feature #341] Found 4 related courses for course 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+ GET /api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/related 200 in 1078ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 79ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 76ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 90ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 76ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Feature #321] API called for course: 7956346d-12ee-4406-874e-0dbaaa44b6a1
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/7956346d-12ee-4406-874e-0dbaaa44b6a1 200 in 286ms
+ GET /api/saved-courses?courseId=7956346d-12ee-4406-874e-0dbaaa44b6a1 401 in 5ms
+[Feature #341] API called for related courses of: 7956346d-12ee-4406-874e-0dbaaa44b6a1
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T11:34:47.301Z
+[Feature #341] Found 4 related courses for course 7956346d-12ee-4406-874e-0dbaaa44b6a1
+ GET /api/courses/7956346d-12ee-4406-874e-0dbaaa44b6a1/related 200 in 221ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T11:34:47.511Z
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 76ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 81ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 96ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604577, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:35:05.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 426ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604576, threshold: 86400
+[Middleware] Token verified successfully
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Current time: 2026-01-27T11:35:06.000Z
+[shouldRefreshSession] secondsUntilExpiry: 604576, threshold: 86400
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[shouldRefreshSession] Token expires at: 2026-02-03T11:31:22.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:35:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 153ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 54ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 73ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 110ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 74ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 92ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 77ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 81ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 77ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 74ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 81ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 77ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 82ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 74ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 77ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 77ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 82ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 84ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 68ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 78ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 47ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 49ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 51ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 50ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 48ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 53ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 128ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 71ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 69ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 64ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 67ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 81ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 59ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 63ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 66ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 62ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 65ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 61ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 55ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 52ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 58ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 75ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 43ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 43ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 41ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 40ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 46ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 42ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 72ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 60ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 57ms
+[Middleware] Path: /(login)/sign-in/page Has session: false
+ GET /(login)/sign-in/page 404 in 56ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 100ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 11ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 138ms
+ GET /candidates 200 in 162ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/candidates in 42ms
+ GET /api/candidates?page=1&limit=9 200 in 1218ms
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /employers in 116ms
+ GET /employers 200 in 140ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+(node:8689) TimeoutNegativeWarning: -917990.5000177632 is a negative number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /courses 200 in 1137ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 573ms
+ GET /courses 200 in 749ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /about Has session: false
+ ✓ Compiled /about in 165ms
+ GET /about 200 in 184ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /contact Has session: false
+ ✓ Compiled /contact in 103ms
+ GET /contact 200 in 133ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 195ms
+ GET /programs 200 in 379ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 52ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 84ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /placement Has session: false
+ GET /placement 200 in 24ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 195ms
+ GET /sign-up 200 in 239ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /placement Has session: false
+ GET /placement 200 in 23ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 1053ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1108ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 587ms
+ GET /courses 200 in 755ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 159ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /employers Has session: false
+ GET /employers 200 in 15ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 14ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /placement Has session: false
+ GET /placement 200 in 18ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /employers Has session: false
+ GET /employers 200 in 12ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1942ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 456ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Feature #321] API called for course: 7956346d-12ee-4406-874e-0dbaaa44b6a1
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T14:17:04.936Z
+ GET /api/courses/7956346d-12ee-4406-874e-0dbaaa44b6a1 200 in 632ms
+ GET /api/saved-courses?courseId=7956346d-12ee-4406-874e-0dbaaa44b6a1 401 in 5ms
+[Feature #341] API called for related courses of: 7956346d-12ee-4406-874e-0dbaaa44b6a1
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T14:17:05.469Z
+[Feature #341] Found 4 related courses for course 7956346d-12ee-4406-874e-0dbaaa44b6a1
+ GET /api/courses/7956346d-12ee-4406-874e-0dbaaa44b6a1/related 200 in 554ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 175ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 145ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 146ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:26:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:26:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:26:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:26:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 674ms
+ POST /sign-in 303 in 1762ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:26:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:26:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 158ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 200 in 534ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604791, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:26:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:27:07.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /dashboard 200 in 236ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:26:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:27:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /dashboard 200 in 207ms
+[Feature #321] API called for course: 8862d988-8e4e-4535-9b5d-7b3f04759c25
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/8862d988-8e4e-4535-9b5d-7b3f04759c25 200 in 313ms
+ GET /api/saved-courses?courseId=8862d988-8e4e-4535-9b5d-7b3f04759c25 401 in 5ms
+[Feature #341] API called for related courses of: 8862d988-8e4e-4535-9b5d-7b3f04759c25
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T14:27:26.089Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T14:27:26.332Z
+[Feature #341] Found 4 related courses for course 8862d988-8e4e-4535-9b5d-7b3f04759c25
+ GET /api/courses/8862d988-8e4e-4535-9b5d-7b3f04759c25/related 200 in 596ms
+[Feature #321] API called for course: 731d2d8e-2b42-4ca9-baf7-d037490411a7
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 292ms
+ GET /api/saved-courses?courseId=731d2d8e-2b42-4ca9-baf7-d037490411a7 401 in 5ms
+[Feature #341] API called for related courses of: 731d2d8e-2b42-4ca9-baf7-d037490411a7
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T14:28:00.100Z
+[Feature #341] Found 4 related courses for course 731d2d8e-2b42-4ca9-baf7-d037490411a7
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7/related 200 in 228ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T14:28:00.319Z
+[Middleware] Path: /admin/programs/new Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fadmin%2Fprograms%2Fnew 200 in 206ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs/c0a328c2-c77e-478d-8962-154cee846d01 Has session: false
+ GET /programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 154ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 291ms
+ GET /api/auth/check 401 in 4ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 925ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /courses 200 in 483ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 189ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:28:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:28:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:28:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:28:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 324ms
+ POST /sign-in 303 in 795ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T14:28:30.000Z
+[shouldRefreshSession] Current time: 2026-01-27T14:28:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 139ms

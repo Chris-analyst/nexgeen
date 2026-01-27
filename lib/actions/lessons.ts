@@ -1,9 +1,9 @@
 'use server';
 
 import { z } from 'zod';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, sql } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { lessonProgress, lessons, enrollments } from '@/lib/db/schema';
+import { lessonProgress, lessons, enrollments, courses } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
 import {
   validatedActionWithUser
@@ -44,12 +44,65 @@ async function logActivity(
   await db.insert(activityLogs).values(newActivity);
 }
 
+/**
+ * Update enrollment progress percentage based on completed lessons
+ * This calculates progress by counting completed lessons vs total lessons in the program
+ */
+async function updateEnrollmentProgress(userId: string, programId: string) {
+  // Get all lessons for this program through courses
+  const allLessons = await db
+    .select({ id: lessons.id })
+    .from(lessons)
+    .innerJoin(courses, eq(lessons.courseId, courses.id))
+    .where(eq(courses.programId, programId));
+
+  const totalLessons = allLessons.length;
+
+  if (totalLessons === 0) {
+    return; // No lessons to track
+  }
+
+  // Get completed lesson IDs for this user
+  const completedLessons = await db
+    .select({ lessonId: lessonProgress.lessonId })
+    .from(lessonProgress)
+    .where(
+      and(
+        eq(lessonProgress.userId, userId),
+        eq(lessonProgress.isCompleted, true)
+      )
+    );
+
+  const completedLessonIds = new Set(completedLessons.map(l => l.lessonId));
+
+  // Count how many of the program's lessons are completed
+  const completedCount = allLessons.filter(lesson =>
+    completedLessonIds.has(lesson.id)
+  ).length;
+
+  // Calculate percentage
+  const progressPercentage = Math.round((completedCount / totalLessons) * 100);
+
+  // Update enrollment record
+  await db
+    .update(enrollments)
+    .set({ progressPercentage })
+    .where(
+      and(
+        eq(enrollments.userId, userId),
+        eq(enrollments.programId, programId)
+      )
+    );
+
+  console.log(`✅ Updated enrollment progress: ${progressPercentage}% (${completedCount}/${totalLessons} lessons)`);
+}
+
 export const markLessonComplete = validatedActionWithUser(
   markLessonCompleteSchema,
   async (data, _, user) => {
     const { lessonId } = data;
 
-    // Verify lesson exists
+    // Verify lesson exists and get course info
     const [lesson] = await db
       .select()
       .from(lessons)
@@ -61,6 +114,21 @@ export const markLessonComplete = validatedActionWithUser(
         error: 'Lesson not found.'
       };
     }
+
+    // Get course to find programId
+    const [course] = await db
+      .select()
+      .from(courses)
+      .where(eq(courses.id, lesson.courseId))
+      .limit(1);
+
+    if (!course) {
+      return {
+        error: 'Course not found.'
+      };
+    }
+
+    const programId = course.programId;
 
     // Check if progress record already exists
     const [existingProgress] = await db
@@ -75,6 +143,7 @@ export const markLessonComplete = validatedActionWithUser(
       .limit(1);
 
     const now = new Date();
+    let isNewCompletion = false;
 
     if (existingProgress) {
       // Already marked as complete - IDEMPOTENT
@@ -97,6 +166,9 @@ export const markLessonComplete = validatedActionWithUser(
           previousCompletedAt: existingProgress.completedAt
         });
 
+        // Still update enrollment progress in case it's out of sync
+        await updateEnrollmentProgress(user.id, programId);
+
         return {
           success: 'Lesson was already completed.',
           idempotent: true,
@@ -118,24 +190,23 @@ export const markLessonComplete = validatedActionWithUser(
           )
         );
 
+      isNewCompletion = true;
       await logActivity(user.id, 'LESSON_COMPLETE_UPDATED', 'lesson', lessonId);
+    } else {
+      // No existing progress record - create new one
+      await db.insert(lessonProgress).values({
+        userId: user.id,
+        lessonId,
+        isCompleted: true,
+        completedAt: now
+      });
 
-      return {
-        success: 'Lesson marked as complete.',
-        idempotent: false,
-        alreadyCompleted: false
-      };
+      isNewCompletion = true;
+      await logActivity(user.id, 'LESSON_COMPLETE_NEW', 'lesson', lessonId);
     }
 
-    // No existing progress record - create new one
-    await db.insert(lessonProgress).values({
-      userId: user.id,
-      lessonId,
-      isCompleted: true,
-      completedAt: now
-    });
-
-    await logActivity(user.id, 'LESSON_COMPLETE_NEW', 'lesson', lessonId);
+    // Feature #86: Update enrollment progress percentage
+    await updateEnrollmentProgress(user.id, programId);
 
     return {
       success: 'Lesson marked as complete.',
