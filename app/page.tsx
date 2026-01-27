@@ -40,7 +40,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-gray-50">
+      <section id="benefits" className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Why Choose NexGeen?</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -99,6 +99,58 @@ export default function HomePage() {
               </button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16 bg-gray-50">
+        <div className="max-w-2xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-8">Get in Touch</h2>
+          <p className="text-center text-gray-600 mb-8">
+            Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          </p>
+          <form className="space-y-4">
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#0E7490] focus:border-transparent"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#0E7490] focus:border-transparent"
+                placeholder="your.email@example.com"
+              />
+            </div>
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={4}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#0E7490] focus:border-transparent"
+                placeholder="Your message..."
+              />
+            </div>
+            <button
+              type="button"
+              className="w-full bg-[#001A33] text-[#F8FF00] px-6 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors"
+              onClick={() => alert('This is a demo form. For real inquiries, please use the contact page.')}
+            >
+              Send Message
+            </button>
+          </form>
         </div>
       </section>
     </main>
