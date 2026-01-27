@@ -60,6 +60,10 @@ function CandidatesPageContent() {
   const [savedCandidates, setSavedCandidates] = useState<Set<string>>(new Set());
   const [savingCandidateId, setSavingCandidateId] = useState<string | null>(null);
 
+  // Feature #129: Prevent rapid click issues with debouncing
+  const [isModalAnimating, setIsModalAnimating] = useState(false);
+  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   // Feature #306: Calculate total years of experience for the selected candidate
   const totalYearsExperience = useMemo(() => {
     if (!selectedCandidate?.experience || selectedCandidate.experience.length === 0) {
@@ -303,6 +307,56 @@ function CandidatesPageContent() {
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
   };
 
+  // Feature #129: Safe modal open with debouncing to prevent rapid-click issues
+  const openModal = useCallback((candidate: Candidate, triggerElement?: HTMLElement) => {
+    // Prevent multiple rapid opens
+    if (isModalAnimating) {
+      return;
+    }
+
+    // Clear any existing timeout
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+    }
+
+    setIsModalAnimating(true);
+
+    // Store trigger reference for focus return
+    if (triggerElement) {
+      triggerRef.current = triggerElement;
+    }
+
+    setSelectedCandidate(candidate);
+
+    // Reset animation lock after animation completes (200ms match with transition)
+    clickTimeoutRef.current = setTimeout(() => {
+      setIsModalAnimating(false);
+      clickTimeoutRef.current = null;
+    }, 200);
+  }, [isModalAnimating]);
+
+  // Feature #129: Safe modal close with debouncing
+  const closeModal = useCallback(() => {
+    // Prevent multiple rapid closes
+    if (isModalAnimating || !selectedCandidate) {
+      return;
+    }
+
+    // Clear any existing timeout
+    if (clickTimeoutRef.current) {
+      clearTimeout(clickTimeoutRef.current);
+    }
+
+    setIsModalAnimating(true);
+    setSelectedCandidate(null);
+
+    // Reset animation lock after animation completes
+    clickTimeoutRef.current = setTimeout(() => {
+      setIsModalAnimating(false);
+      clickTimeoutRef.current = null;
+    }, 200);
+  }, [isModalAnimating, selectedCandidate]);
+
   // Fetch candidates when filters or page changes
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -413,7 +467,7 @@ function CandidatesPageContent() {
     // Handle ESC key to close modal
     const handleEscapeKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedCandidate(null);
+        closeModal();
       }
     };
 
@@ -435,7 +489,16 @@ function CandidatesPageContent() {
         triggerRef.current.focus();
       }
     };
-  }, [selectedCandidate]);
+  }, [selectedCandidate, closeModal]);
+
+  // Feature #129: Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (clickTimeoutRef.current) {
+        clearTimeout(clickTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -729,12 +792,7 @@ function CandidatesPageContent() {
                 transition={{ duration: 0.2 }}
                 className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow duration-200 cursor-pointer"
                 onClick={() => {
-                  // Store reference via the first View Profile button we find
-                  const viewButton = document.activeElement as HTMLElement;
-                  if (viewButton && viewButton.tagName === 'BUTTON') {
-                    triggerRef.current = viewButton;
-                  }
-                  setSelectedCandidate(candidate);
+                  openModal(candidate, document.activeElement as HTMLElement);
                 }}
               >
                 {/* Name and Location */}
@@ -830,9 +888,7 @@ function CandidatesPageContent() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    // Store reference to this button for focus return
-                    triggerRef.current = e.currentTarget;
-                    setSelectedCandidate(candidate);
+                    openModal(candidate, e.currentTarget);
                   }}
                   className="w-full mt-2 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-blue-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out text-sm font-medium min-h-[44px] flex items-center justify-center"
                 >
@@ -910,7 +966,7 @@ function CandidatesPageContent() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-0 sm:p-4"
-            onClick={() => setSelectedCandidate(null)}
+            onClick={closeModal}
           >
             <motion.div
               ref={modalRef}
@@ -1012,7 +1068,7 @@ function CandidatesPageContent() {
                   </div>
 
                   <button
-                    onClick={() => setSelectedCandidate(null)}
+                    onClick={closeModal}
                     className="text-gray-400 hover:text-gray-600 transition-colors duration-200 ease-in-out p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
                     aria-label="Close modal"
                   >
