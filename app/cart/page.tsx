@@ -122,9 +122,16 @@ export default function CartPage() {
                       <button
                         onClick={() => handleCheckout(item.programId, item.priceId, index)}
                         disabled={isCheckingOut && checkoutItemIndex === index}
-                        className="bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors duration-200 ease-in-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors duration-200 ease-in-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                       >
-                        {isCheckingOut && checkoutItemIndex === index ? 'Processing...' : 'Checkout'}
+                        {isCheckingOut && checkoutItemIndex === index ? (
+                          <>
+                            <LoadingSpinner size="sm" className="border-white border-t-transparent" />
+                            Processing...
+                          </>
+                        ) : (
+                          'Checkout'
+                        )}
                       </button>
                     </div>
                   </div>
@@ -167,9 +174,16 @@ export default function CartPage() {
                     });
                   }}
                   disabled={isCheckingOut}
-                  className="w-full bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 ease-in-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed mb-2"
+                  className="w-full bg-gradient-to-r bg-[#001A33] hover:bg-[#003366] text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 ease-in-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed mb-2 flex items-center justify-center gap-2"
                 >
-                  {isCheckingOut ? 'Processing...' : 'Checkout All'}
+                  {isCheckingOut ? (
+                    <>
+                      <LoadingSpinner size="sm" className="border-white border-t-transparent" />
+                      Processing...
+                    </>
+                  ) : (
+                    'Checkout All'
+                  )}
                 </button>
 
                 <button
