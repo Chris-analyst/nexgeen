@@ -65,3 +65,5 @@
  GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 718ms
  ✓ Compiled /api/auth/check in 47ms
  GET /api/auth/check 401 in 70ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 226ms
