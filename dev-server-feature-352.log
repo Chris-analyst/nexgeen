@@ -189,3 +189,20 @@ Expires At: 2026-01-27T01:01:23.885Z
 [Middleware] Path: /test-thumbnail.jpg Has session: false
  GET /test-thumbnail.jpg 404 in 56ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1336ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 59ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 56ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 61ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled in 107ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 56ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ✓ Compiled in 81ms
+ ✓ Compiled in 82ms

@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import CourseCard from './course-card';
 import CourseModal from './course-modal';
-import { Search } from 'lucide-react';
+import { Search, Filter } from 'lucide-react';
 
 interface Course {
   id: string;
@@ -82,21 +82,55 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<string>('all');
 
-  // Filter courses based on search query (real-time filtering)
+  // Define category display names
+  const categoryNames: Record<string, string> = {
+    all: 'All Categories',
+    cad: 'CAD & Design',
+    fea_analysis: 'FEA & Analysis',
+    design: 'Design',
+    programming: 'Programming',
+    management: 'Management',
+    other: 'Other'
+  };
+
+  // Define level display names
+  const levelNames: Record<string, string> = {
+    all: 'All Levels',
+    beginner: 'Beginner',
+    intermediate: 'Intermediate',
+    advanced: 'Advanced'
+  };
+
+  // Filter courses based on search query, category, and level (real-time filtering)
   const filteredCourses = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return courses;
+    let filtered = courses;
+
+    // Apply category filter
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter((course) => course.category === selectedCategory);
     }
 
-    const query = searchQuery.toLowerCase().trim();
-    return courses.filter((course) => {
-      const titleMatch = course.title.toLowerCase().includes(query);
-      const descriptionMatch = course.description.toLowerCase().includes(query);
-      const programMatch = course.programTitle.toLowerCase().includes(query);
-      return titleMatch || descriptionMatch || programMatch;
-    });
-  }, [courses, searchQuery]);
+    // Apply level filter
+    if (selectedLevel !== 'all') {
+      filtered = filtered.filter((course) => course.level === selectedLevel);
+    }
+
+    // Apply search filter
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter((course) => {
+        const titleMatch = course.title.toLowerCase().includes(query);
+        const descriptionMatch = course.description.toLowerCase().includes(query);
+        const programMatch = course.programTitle.toLowerCase().includes(query);
+        return titleMatch || descriptionMatch || programMatch;
+      });
+    }
+
+    return filtered;
+  }, [courses, searchQuery, selectedCategory, selectedLevel]);
 
   const handleViewCourse = async (courseId: string) => {
     setLoading(true);
@@ -168,60 +202,178 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
           Each course is part of a larger program designed to help you master in-demand skills.
         </p>
 
-        {/* Search Bar - Feature #355 */}
-        <div className="max-w-2xl">
-          <div className="relative">
-            <Search
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
-              size={20}
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              placeholder="Search courses by title, description, or program..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-lg
-                         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-                         bg-white dark:bg-gray-800 text-gray-900 dark:text-white
-                         placeholder-gray-500 dark:placeholder-gray-400
-                         transition-all duration-200"
-              aria-label="Search courses"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600
-                           dark:hover:text-gray-200 transition-colors"
-                aria-label="Clear search"
+        {/* Search Bar - Feature #355 & Category Filter - Feature #356 & Level Filter - Feature #357 */}
+        <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center">
+          {/* Search Input */}
+          <div className="flex-1 w-full lg:max-w-2xl">
+            <div className="relative">
+              <Search
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                size={20}
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                placeholder="Search courses by title, description, or program..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-lg
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                           bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                           placeholder-gray-500 dark:placeholder-gray-400
+                           transition-all duration-200"
+                aria-label="Search courses"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600
+                             dark:hover:text-gray-200 transition-colors"
+                  aria-label="Clear search"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Category Filter Dropdown */}
+          <div className="w-full lg:w-auto">
+            <div className="relative">
+              <Filter
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                size={20}
+                aria-hidden="true"
+              />
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full lg:w-auto pl-12 pr-10 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-lg
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                           bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                           appearance-none cursor-pointer
+                           transition-all duration-200 min-w-[220px]"
+                aria-label="Filter by category"
               >
+                <option value="all">All Categories</option>
+                <option value="cad">CAD & Design</option>
+                <option value="fea_analysis">FEA & Analysis</option>
+                <option value="design">Design</option>
+                <option value="programming">Programming</option>
+                <option value="management">Management</option>
+                <option value="other">Other</option>
+              </select>
+              {/* Custom arrow icon */}
+              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
                 <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
+                  className="w-5 h-5 text-gray-400"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  viewBox="0 0 24 24"
                 >
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
-              </button>
-            )}
+              </div>
+            </div>
           </div>
-          {hasActiveSearch && (
-            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-              {hasResults ? (
-                <>Found {filteredCourses.length} course{filteredCourses.length !== 1 ? 's' : ''} matching "{searchQuery}"</>
-              ) : (
-                <>No courses found matching "{searchQuery}"</>
-              )}
-            </p>
-          )}
+
+          {/* Level Filter Dropdown - Feature #357 */}
+          <div className="w-full lg:w-auto">
+            <div className="relative">
+              <Filter
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                size={20}
+                aria-hidden="true"
+              />
+              <select
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value)}
+                className="w-full lg:w-auto pl-12 pr-10 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-lg
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                           bg-white dark:bg-gray-800 text-gray-900 dark:text-white
+                           appearance-none cursor-pointer
+                           transition-all duration-200 min-w-[220px]"
+                aria-label="Filter by level"
+              >
+                <option value="all">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              {/* Custom arrow icon */}
+              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <svg
+                  className="w-5 h-5 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* Filter Results Message */}
+        {(hasActiveSearch || selectedCategory !== 'all' || selectedLevel !== 'all') && (
+          <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+            {hasResults ? (
+              <>
+                {(() => {
+                  const filters = [];
+                  if (selectedCategory !== 'all') filters.push(`category "${categoryNames[selectedCategory]}"`);
+                  if (selectedLevel !== 'all') filters.push(`level "${levelNames[selectedLevel]}"`);
+                  if (hasActiveSearch) filters.push(`search "${searchQuery}"`);
+
+                  const filterText = filters.length > 1
+                    ? filters.slice(0, -1).join(', ') + ' and ' + filters[filters.length - 1]
+                    : filters[0];
+
+                  return <>Found {filteredCourses.length} course{filteredCourses.length !== 1 ? 's' : ''} matching {filterText}</>;
+                })()}
+              </>
+            ) : (
+              <>
+                {(() => {
+                  const filters = [];
+                  if (selectedCategory !== 'all') filters.push(`category "${categoryNames[selectedCategory]}"`);
+                  if (selectedLevel !== 'all') filters.push(`level "${levelNames[selectedLevel]}"`);
+                  if (hasActiveSearch) filters.push(`search "${searchQuery}"`);
+
+                  const filterText = filters.length > 1
+                    ? filters.slice(0, -1).join(', ') + ' and ' + filters[filters.length - 1]
+                    : filters[0];
+
+                  return <>No courses found matching {filterText}</>;
+                })()}
+              </>
+            )}
+          </p>
+        )}
       </div>
 
       {/* Course Grid - Responsive: 1 mobile, 2 tablet, 3 desktop, 4 large desktop */}
@@ -244,15 +396,21 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
             No courses found
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Try adjusting your search terms
+            {hasActiveSearch || selectedCategory !== 'all' || selectedLevel !== 'all'
+              ? `Try adjusting your search or selecting different filters`
+              : 'Try selecting different filters'}
           </p>
           <button
-            onClick={() => setSearchQuery('')}
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedCategory('all');
+              setSelectedLevel('all');
+            }}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg
                        transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:ring-offset-2"
           >
-            Clear Search
+            Clear All Filters
           </button>
         </div>
       )}
