@@ -5821,3 +5821,72 @@ Webhook request missing API key
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /api/programs/e79bd757-aa54-4a07-a383-017c148c9b0d 200 in 327ms
  GET /api/auth/check 401 in 67ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 168ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:37.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:10:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:37.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:10:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 311ms
+ POST /sign-in 303 in 742ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:37.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:10:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 147ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 160ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 6ms
+ GET /programs 200 in 581ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/auth/logout in 73ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 104ms
+[API Logout] Session cookie cleared via API
+ POST /api/auth/logout 200 in 108ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: / Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604781, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T11:10:37.000Z
+[shouldRefreshSession] Current time: 2026-01-27T11:10:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET / 200 in 269ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 34ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /dashboard Has session: false
+[Middleware] No session on protected route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in?redirect=%2Fdashboard 200 in 158ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 136ms
