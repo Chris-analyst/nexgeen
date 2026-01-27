@@ -3110,3 +3110,83 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /placement Has session: false
 [Middleware] Path: / Has session: false
 [Middleware] Path: /programs Has session: false
+ ✓ Compiled / in 29ms
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 200 in 329ms
+ GET /placement 200 in 338ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /programs 200 in 449ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /employers Has session: false
+ GET /employers 200 in 127ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 274ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 0ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 519ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled in 1100ms
+ GET /programs 200 in 873ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 517ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 502ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 86ms
+ GET /programs 200 in 39ms
+ GET /programs 200 in 313ms
+ GET /programs 200 in 511ms
+ GET /programs 200 in 575ms
+ GET /programs 200 in 222ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/programs 200 in 107ms
+ GET /api/candidates 200 in 121ms
+ ✓ Compiled in 72ms
+ ✓ Compiled in 79ms
+ ✓ Compiled in 66ms
+ ✓ Compiled in 65ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 9ms
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 500 in 253ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 500 in 156ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Event handlers cannot be passed to Client Component props.
+  <button type="button" className=... onClick={function onClick} children=...>
+                                              ^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1119001897'
+}
+ GET / 500 in 192ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled in 79ms

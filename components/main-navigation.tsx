@@ -27,6 +27,14 @@ export default function MainNavigation() {
     return pathname === href || pathname.startsWith(href + '/');
   };
 
+  // Handle smooth scroll to benefits section
+  const handleBenefitsClick = () => {
+    const benefitsSection = document.getElementById('benefits');
+    if (benefitsSection) {
+      benefitsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   // Close menu when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -142,6 +150,7 @@ export default function MainNavigation() {
 
   const navItems = [
     { name: 'Home', href: '/' },
+    { name: 'Benefits', href: '/#benefits', isAnchor: true },
     {
       name: 'Job Seekers',
       href: '/placement',
@@ -310,6 +319,7 @@ export default function MainNavigation() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={'isAnchor' in item && item.isAnchor ? handleBenefitsClick : undefined}
                   className={`px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center ${
                     isActive(item.href)
                       ? 'text-[#0E7490] border-b-2 border-[#0E7490]'
@@ -435,7 +445,12 @@ export default function MainNavigation() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    if ('isAnchor' in item && item.isAnchor) {
+                      handleBenefitsClick(e);
+                    }
+                    setMobileMenuOpen(false);
+                  }}
                   className={`hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center ${
                     isActive(item.href)
                       ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'

@@ -1,6 +1,23 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // If on homepage, scroll to contact section
+    if (pathname === '/') {
+      e.preventDefault();
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    // If not on homepage, let the default Link navigation happen
+  };
+
   return (
     <footer className="bg-[#001A33] text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -93,6 +110,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
+                  onClick={handleContactClick}
                   className="text-gray-400 hover:text-[#F8FF00] transition-colors"
                 >
                   Contact
@@ -126,6 +144,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/contact"
+              onClick={handleContactClick}
               className="text-gray-400 hover:text-[#F8FF00] transition-colors"
             >
               Contact
