@@ -65,3 +65,5 @@
  GET /courses 200 in 410ms
 [Middleware] Path: /favicon_nobg.png Has session: false
 [Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
