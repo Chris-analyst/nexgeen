@@ -806,3 +806,69 @@ If you did not create an account, please ignore this email.
 [shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
 [Middleware] Refresh check: false User: undefined
 [Middleware] Token does not need refresh
+[API] Program created: dd2e1c57-bf77-4dc7-bcb6-2594c42ff763
+ POST /api/programs 201 in 150ms
+[Middleware] Path: /admin/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604768, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763/edit 200 in 13ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604768, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:15.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763 200 in 158ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604764, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs 200 in 157ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604764, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/programs 200 in 84ms
+[Middleware] Path: /admin/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604760, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763/edit 200 in 17ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604760, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T05:29:43.000Z
+[shouldRefreshSession] Current time: 2026-01-27T05:30:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/dd2e1c57-bf77-4dc7-bcb6-2594c42ff763 200 in 152ms
