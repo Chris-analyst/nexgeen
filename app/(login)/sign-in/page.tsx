@@ -180,6 +180,14 @@ export default function SignInPage() {
                 </div>
               )}
             </div>
+            <div className="mt-2 text-right">
+              <Link
+                href="/auth/reset-password"
+                className="text-sm font-medium text-[#001A33] hover:text-[#00E5FF]"
+              >
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           {state?.error && (

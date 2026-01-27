@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import { cookies } from 'next/headers';
 
 interface Candidate {
   id: string;
@@ -31,8 +32,17 @@ interface PageProps {
 async function getCandidate(id: string): Promise<Candidate | null> {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get('session');
+
+    const headers: Record<string, string> = {};
+    if (sessionCookie) {
+      headers['Cookie'] = `session=${sessionCookie.value}`;
+    }
+
     const response = await fetch(`${baseUrl}/api/candidates/${id}`, {
       cache: 'no-store',
+      headers,
     });
 
     if (!response.ok) {
