@@ -75,15 +75,24 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      // Simulate API call - in production, this would be a real API endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Make real API call to persist employer inquiry
+      const response = await fetch('/api/employer/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName: formData.companyName,
+          contactName: formData.contactName,
+          email: formData.email,
+          phone: formData.phone,
+          requirements: formData.requirements,
+        }),
+      });
 
-      // Here you would normally make an API call:
-      // const response = await fetch('/api/contact', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData),
-      // });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit inquiry');
+      }
 
       setIsSubmitted(true);
 
@@ -96,7 +105,7 @@ export function ContactForm() {
         requirements: '',
       });
     } catch (error) {
-      setSubmitError('An error occurred while submitting the form. Please try again.');
+      setSubmitError(error instanceof Error ? error.message : 'An error occurred while submitting the form. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
