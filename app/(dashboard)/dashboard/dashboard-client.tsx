@@ -5,14 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Toast, useToast } from '@/components/ui/toast';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useEffect, useRef, useState } from 'react';
-import type { User, Enrollment, Program, Cohort } from '@/lib/db/schema';
+import type { User, Enrollment, Program, Cohort, Order } from '@/lib/db/schema';
 import { formatDateWithTimezone } from '@/lib/utils/date-format';
 import { CertificatesDisplay } from '@/components/certificates-display';
+import { StudentOrderHistory } from '@/components/student-order-history';
 import { Users, BookOpen } from 'lucide-react';
 
 interface DashboardContentProps {
   user: User;
   userEnrollments: Array<{ enrollment: Enrollment; program: Program; cohort: Cohort | null }>;
+  userOrders?: Array<Order & { program: { id: string; title: string } }>;
   showRegistrationSuccess?: boolean;
   showProfileUpdated?: boolean;
 }
@@ -20,13 +22,14 @@ interface DashboardContentProps {
 export function DashboardContent({
   user,
   userEnrollments,
+  userOrders = [],
   showRegistrationSuccess,
   showProfileUpdated,
 }: DashboardContentProps) {
   const { showToast, ToastContainer } = useToast();
   const hasShownRegistrationToast = useRef(false);
   const hasShownProfileToast = useRef(false);
-  const [activeTab, setActiveTab] = useState<'programs' | 'certificates'>('programs');
+  const [activeTab, setActiveTab] = useState<'programs' | 'certificates' | 'orders'>('programs');
 
   useEffect(() => {
     if (showRegistrationSuccess && !hasShownRegistrationToast.current) {
@@ -104,7 +107,7 @@ export function DashboardContent({
             <div className="flex space-x-4 border-b border-gray-200 dark:border-gray-700">
               <button
                 onClick={() => setActiveTab('programs')}
-                className={`pb-3 px-1 font-semibold transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ${
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
                   activeTab === 'programs'
                     ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
@@ -114,13 +117,23 @@ export function DashboardContent({
               </button>
               <button
                 onClick={() => setActiveTab('certificates')}
-                className={`pb-3 px-1 font-semibold transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ${
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
                   activeTab === 'certificates'
                     ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
                 }`}
               >
                 Certificates
+              </button>
+              <button
+                onClick={() => setActiveTab('orders')}
+                className={`pb-3 px-1 font-semibold transition-colors duration-200 ${
+                  activeTab === 'orders'
+                    ? 'text-[#00E5FF] dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                }`}
+              >
+                Order History
               </button>
             </div>
           </div>
@@ -235,6 +248,16 @@ export function DashboardContent({
                 My Certificates
               </h2>
               <CertificatesDisplay userId={user.id} />
+            </>
+          )}
+
+          {/* Order History Tab */}
+          {activeTab === 'orders' && (
+            <>
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+                Order History
+              </h2>
+              <StudentOrderHistory orders={userOrders} />
             </>
           )}
         </div>

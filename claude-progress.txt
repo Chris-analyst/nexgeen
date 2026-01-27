@@ -38509,3 +38509,55 @@ The "Enroll Now" button meets all requirements:
 CURRENT PROGRESS: 293/389 features passing (75.3%)
 ================================================================================
 
+
+================================================================================
+[Testing] Feature #158 verified - still passing (NO REGRESSION)
+================================================================================
+
+## Session: Feature #158 Regression Test - 2026-01-27
+
+### Feature #158: Program deletion cascades to courses
+
+**Status:** ✅ PASSING - NO REGRESSION DETECTED
+
+**Testing Method:** Browser automation with Playwright + Database verification
+
+**Verification Steps Completed:**
+1. ✅ Logged in as admin
+2. ✅ Created test program with courses and lessons
+3. ✅ Recorded all IDs (program: 1, courses: 2, lessons: 4)
+4. ✅ Deleted program through admin UI
+5. ✅ Verified program deleted from database
+6. ✅ Verified all 2 courses deleted (cascade worked)
+7. ✅ Verified all 4 lessons deleted (cascade worked)
+
+**Test Data:**
+- Program ID: 17c1e059-55c9-403c-9f02-fb934292b6bb
+- Course 1: 3b55ba30-e2e2-4ba6-9fb8-6ac87396c62f (2 lessons)
+- Course 2: d8eecf24-88b2-47ea-854c-3f92e28f28ca (2 lessons)
+- Lessons: 4 total
+
+**Database Verification:**
+- Program query: 0 records found ✅
+- Courses query: 0 records found ✅
+- Lessons query: 0 records found ✅
+
+**UI Behavior:**
+- Delete button works correctly ✅
+- Confirmation dialog appears ✅
+- Success message displayed ✅
+- Program removed from list ✅
+
+**Console Errors:** NONE
+**Network Errors:** NONE
+
+**CONCLUSION:** Feature #158 is WORKING CORRECTLY. No regressions detected.
+Cascade deletion from programs → courses → lessons works as designed.
+
+VERIFICATION REPORT: FEATURE_158_VERIFICATION.md
+
+PREVIOUS PROGRESS: 295/389 features passing (75.8%)
+CURRENT PROGRESS: 295/389 features passing (75.8%)
+
+================================================================================
+

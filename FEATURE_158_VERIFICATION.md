@@ -1,9 +1,21 @@
-# Feature #158 Verification Report
+# Feature #158 Regression Test Report
 
 **Feature:** Program deletion cascades to courses and lessons
 **Category:** Data Cleanup & Cascade
-**Status:** ✅ PASSING
-**Date:** 2026-01-25
+**Status:** ✅ PASSING - NO REGRESSION
+**Date:** 2026-01-27
+
+---
+
+## REGRESSION TEST SUMMARY
+
+This is a **regression test** to verify that Feature #158 continues to work correctly after recent code changes.
+
+**Test Result:** ✅ **NO REGRESSION DETECTED**
+
+The cascade deletion functionality continues to work as expected.
+
+---
 
 ## Implementation Summary
 
@@ -144,9 +156,101 @@ The cascade delete functionality works correctly:
 **Production Ready:** YES
 **Regression Risk:** LOW (database-level constraint ensures reliability)
 
+---
+
+## REGRESSION TEST DETAILS (January 27, 2026)
+
+### Test Environment
+- **Date:** 2026-01-27
+- **Testing Agent:** Regression testing agent
+- **Test Method:** Browser automation + Database verification
+- **Dev Server:** Running on port 3000
+
+### Test Data Created
+
+**Program:**
+- ID: `17c1e059-55c9-403c-9f02-fb934292b6bb`
+- Title: "FEATURE_158_CASCADE_TEST_"
+- Description: "Test program for verifying cascade delete feature #158"
+
+**Courses (2):**
+- Course 1 ID: `3b55ba30-e2e2-4ba6-9fb8-6ac87396c62f`
+  - Title: "Test Course 1 - Feature 158"
+  - 2 lessons
+- Course 2 ID: `d8eecf24-88b2-47ea-854c-3f92e28f28ca`
+  - Title: "Test Course 2 - Feature 158"
+  - 2 lessons
+
+**Lessons (4):**
+- Lesson 1.1: `34f973ec-d3eb-4286-a9cc-edf3d9f04232`
+- Lesson 1.2: `81f46ac9-b898-4b8f-9be5-8baa31fc7d73`
+- Lesson 2.1: `b3bb4cde-52ea-40ab-af91-3815d29179c0`
+- Lesson 2.2: `bf935ab8-926a-4f13-9871-498138e3f62f`
+
+### Regression Test Results
+
+#### Test 1: Program Deletion
+- **Action:** Deleted program via admin UI
+- **Expected:** Program removed from database
+- **Actual:** ✅ PASS - Program not found in database
+
+#### Test 2: Course Cascade
+- **Action:** Verified courses after program deletion
+- **Expected:** All courses deleted automatically
+- **Actual:** ✅ PASS - Both courses not found in database
+- Course 1: Deleted ✅
+- Course 2: Deleted ✅
+
+#### Test 3: Lesson Cascade
+- **Action:** Verified lessons after program deletion
+- **Expected:** All lessons deleted automatically via course cascade
+- **Actual:** ✅ PASS - All 4 lessons not found in database
+- Lesson 1.1: Deleted ✅
+- Lesson 1.2: Deleted ✅
+- Lesson 2.1: Deleted ✅
+- Lesson 2.2: Deleted ✅
+
+### UI Behavior Verification
+- ✅ Delete button works correctly
+- ✅ Confirmation dialog appears
+- ✅ Success message displayed: "Successfully deleted 'FEATURE_158_CASCADE_TEST_'"
+- ✅ Program removed from list after deletion
+- ✅ No JavaScript console errors
+- ✅ No network errors
+
+### Database Schema Verification
+Confirmed foreign key constraints in `/lib/db/schema.ts`:
+
+**Line 84 (Courses):**
+```typescript
+programId: uuid('program_id').notNull().references(() => programs.id, { onDelete: 'cascade' })
+```
+
+**Line 142 (Lessons):**
+```typescript
+courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' })
+```
+
+### Regression Test Conclusion
+
+✅ **NO REGRESSION DETECTED**
+
+Feature #158 continues to work correctly:
+- Cascade deletion from program → courses works
+- Cascade deletion from courses → lessons works
+- Database constraints properly enforced
+- UI provides appropriate user feedback
+- No errors in console or network
+
+**Feature Status:** PASSING ✅
+**Production Ready:** YES ✅
+
+---
+
 ## Notes
 
 - The cascade delete is implemented at the database schema level using PostgreSQL foreign key constraints
 - This is the most reliable approach as it guarantees data integrity even if application code fails
 - No application code changes were needed - the feature was already implemented
 - Verification confirms the existing implementation works correctly
+- Regression test confirms feature continues to work after recent code changes

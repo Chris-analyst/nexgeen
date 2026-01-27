@@ -1,7 +1,7 @@
 import { db } from '@/lib/db/drizzle';
-import { enrollments, programs, cohorts } from '@/lib/db/schema';
+import { enrollments, programs, cohorts, orders } from '@/lib/db/schema';
 import { getUser } from '@/lib/db/queries';
-import { eq } from 'drizzle-orm';
+import { eq, desc } from 'drizzle-orm';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DashboardContent } from './dashboard-client';
@@ -37,10 +37,26 @@ export default async function DashboardPage({
     .where(eq(enrollments.userId, user.id))
     .limit(10);
 
+  // Get user's orders with program details
+  const userOrders = await db.query.orders.findMany({
+    where: eq(orders.userId, user.id),
+    with: {
+      program: {
+        columns: {
+          id: true,
+          title: true,
+        },
+      },
+    },
+    orderBy: [desc(orders.createdAt)],
+    limit: 20,
+  });
+
   return (
     <DashboardContent
       user={user}
       userEnrollments={userEnrollments}
+      userOrders={userOrders}
       showRegistrationSuccess={showRegistrationSuccess}
       showProfileUpdated={showProfileUpdated}
     />
