@@ -7810,3 +7810,69 @@ If you did not create an account, please ignore this email.
 ✅ Virus scan passed for valid-resume.pdf (8ms, engine: unavailable)
 ✅ Upload lock released for user b99da63e-2f60-42d9-9f01-67ea8377e544
  POST /api/resume-upload 200 in 378ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:21:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:21:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:21:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:21:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 355ms
+ POST /sign-in 303 in 808ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:21:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:21:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 163ms
+[Middleware] Path: /profile/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604794, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:21:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:22:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /profile/edit 200 in 211ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604794, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T19:21:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T19:22:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidate-profile 200 in 238ms
+✅ Upload lock acquired for user 7cd53298-828e-4964-824c-3bbda18672f5
+✅ Magic number validation passed for test-resume-4mb-valid.pdf
+⚠️  ClamAV not installed - virus scanning unavailable
+⚠️  File test-resume-4mb-valid.pdf was NOT scanned for viruses
+💡 To enable virus scanning, install ClamAV:
+   macOS: brew install clamav
+   Ubuntu: sudo apt-get install clamav
+   Or set ENABLE_VIRUS_SCAN=false in .env
+✅ Virus scan passed for test-resume-4mb-valid.pdf (13ms, engine: unavailable)
+✅ Upload lock released for user 7cd53298-828e-4964-824c-3bbda18672f5
+ POST /api/resume-upload 200 in 339ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 632ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.

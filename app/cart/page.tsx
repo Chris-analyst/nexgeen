@@ -4,6 +4,7 @@ import { useCart } from '@/lib/cart/cart-context';
 import { checkoutAction } from '@/lib/payments/actions';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
 export default function CartPage() {
   const { cart, removeFromCart, clearCart } = useCart();
