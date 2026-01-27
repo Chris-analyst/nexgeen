@@ -631,3 +631,14 @@ If you did not create an account, please ignore this email.
  GET /auth/reset-password/confirm?token=890f47231e9e0d4601c70dc8a999bf7eaf5fca0d99931379909c3c7bf7323ef0 200 in 106ms
 [Middleware] Path: /favicon_nobg.png Has session: false
  POST /api/auth/reset-password/confirm 400 in 72ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_error in 322ms
+ GET /courses 404 in 374ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 18ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 19ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 17ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 14ms
