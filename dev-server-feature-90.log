@@ -8041,3 +8041,73 @@
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum/builder 200 in 161ms
  GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum 200 in 164ms
+ ✓ Compiled middleware in 1ms
+[Middleware] Path: /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum Has session: true
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604636, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:38:52.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:41:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604636, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:38:52.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:41:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum Has session: true
+ ✓ Compiled in 0ms
+ GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum 200 in 539ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604636, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:38:52.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:41:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604635, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:38:52.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:41:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum Has session: true
+ GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum 200 in 167ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604635, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:38:52.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:41:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum 200 in 330ms
+ GET /admin/programs/99d4deaf-98b2-4582-a31a-473780c8e7d2/curriculum 200 in 135ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 171ms
+ GET / 200 in 266ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 1ms
+ ✓ Compiled middleware in 1ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 0ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

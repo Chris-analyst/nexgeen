@@ -61,7 +61,7 @@ export async function createProgramCheckoutSession({
       userId: user.id,
     },
     success_url: `${baseUrl}/api/stripe/checkout?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${baseUrl}/programs?cancelled=true`,
+    cancel_url: `${baseUrl}/programs/cancel`,
   });
 
   return session.url;
@@ -175,7 +175,7 @@ export async function createConsultationCheckoutSession({
       notes: notes || '',
     },
     success_url: `${baseUrl}/consultations/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${baseUrl}/consultations?cancelled=true`,
+    cancel_url: `${baseUrl}/programs/cancel?type=consultation`,
   });
 
   return session.url;

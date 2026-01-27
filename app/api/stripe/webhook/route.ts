@@ -284,6 +284,16 @@ export async function POST(request: NextRequest) {
       const session = event.data.object as Stripe.Checkout.Session;
       await handleCheckoutSessionCompleted(session);
       break;
+    case 'checkout.session.expired':
+      const expiredSession = event.data.object as Stripe.Checkout.Session;
+      console.log('Checkout session expired:', expiredSession.id);
+      // Session expired - user will be redirected to cancel page by Stripe
+      break;
+    case 'payment_intent.payment_failed':
+      const failedPayment = event.data.object as Stripe.PaymentIntent;
+      console.log('Payment failed:', failedPayment.id);
+      // Payment failed - user can try again
+      break;
     case 'customer.subscription.updated':
     case 'customer.subscription.deleted':
       // Subscription events - not used for one-time program purchases
