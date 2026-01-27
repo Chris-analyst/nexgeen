@@ -115,3 +115,4 @@
  ✓ Compiled /candidates in 198ms
  GET /candidates 200 in 384ms
  ✓ Compiled /api/candidates in 53ms
+ GET /api/candidates?page=1&limit=9 200 in 206ms
