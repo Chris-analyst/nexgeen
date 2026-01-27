@@ -977,3 +977,24 @@ Error: aborted
 [Middleware] Path: /sign-in Has session: false
  GET /sign-in 200 in 162ms
 [Middleware] Path: /favicon_nobg.png Has session: false
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 8ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 9ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 5ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 7ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 3ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 5ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 4ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

@@ -17,6 +17,8 @@ export default function NewProgramPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [uploadingThumbnail, setUploadingThumbnail] = useState(false);
   const [selfPacedPrice, setSelfPacedPrice] = useState('0'); // ✅ Default: 0
   const [instructorLedPrice, setInstructorLedPrice] = useState('0'); // ✅ Default: 0
   const [type, setType] = useState<'self_paced' | 'instructor_led' | 'both'>('self_paced'); // ✅ Default: self_paced
@@ -28,12 +30,58 @@ export default function NewProgramPage() {
     setTitle('');
     setDescription('');
     setThumbnailUrl('');
+    setThumbnailFile(null);
     setSelfPacedPrice('0');
     setInstructorLedPrice('0');
     setType('self_paced');
     setIsPublished(false);
     setIsFeatured(false);
     setError('');
+  };
+
+  // Handle thumbnail file upload
+  const handleThumbnailUpload = async (file: File) => {
+    if (!file) return;
+
+    // Validate file type
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      setError('Only JPEG, PNG, GIF, and WebP images are allowed');
+      return;
+    }
+
+    // Validate file size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setError('File size must be less than 5MB');
+      return;
+    }
+
+    setUploadingThumbnail(true);
+    setError('');
+
+    try {
+      const formData = new FormData();
+      formData.append('thumbnail', file);
+
+      const response = await fetch('/api/admin/programs/upload-thumbnail', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setThumbnailUrl(data.url);
+        setThumbnailFile(file);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to upload thumbnail');
+      }
+    } catch (error) {
+      console.error('Failed to upload thumbnail:', error);
+      setError('Failed to upload thumbnail. Please try again.');
+    } finally {
+      setUploadingThumbnail(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -133,18 +181,70 @@ export default function NewProgramPage() {
               />
             </div>
 
-            {/* Thumbnail URL */}
+            {/* Thumbnail Upload */}
             <div>
-              <label htmlFor="thumbnailUrl" className="block text-sm font-medium text-gray-700 mb-2">
-                Thumbnail URL
+              <label htmlFor="thumbnailFile" className="block text-sm font-medium text-gray-700 mb-2">
+                Thumbnail Image
               </label>
-              <Input
-                id="thumbnailUrl"
-                value={thumbnailUrl}
-                onChange={(e) => setThumbnailUrl(e.target.value)}
-                placeholder="https://example.com/image.jpg"
-                className="w-full"
-              />
+              <div className="space-y-3">
+                {/* File Upload */}
+                <div className="flex items-center gap-3">
+                  <input
+                    id="thumbnailFile"
+                    type="file"
+                    accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleThumbnailUpload(file);
+                    }}
+                    disabled={uploadingThumbnail}
+                    className="block w-full text-sm text-gray-500
+                      file:mr-4 file:py-2 file:px-4
+                      file:rounded-md file:border-0
+                      file:text-sm file:font-semibold
+                      file:bg-blue-50 file:text-blue-700
+                      hover:file:bg-blue-100
+                      disabled:opacity-50 disabled:cursor-not-allowed"
+                  />
+                  {uploadingThumbnail && (
+                    <span className="text-sm text-gray-600">Uploading...</span>
+                  )}
+                </div>
+
+                {/* OR URL Input */}
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-gray-300"></div>
+                  </div>
+                  <div className="relative flex justify-center text-sm">
+                    <span className="px-2 bg-white text-gray-500">OR enter URL</span>
+                  </div>
+                </div>
+
+                {/* URL Input */}
+                <Input
+                  id="thumbnailUrl"
+                  value={thumbnailUrl}
+                  onChange={(e) => setThumbnailUrl(e.target.value)}
+                  placeholder="https://example.com/image.jpg"
+                  className="w-full"
+                />
+
+                {/* Preview */}
+                {thumbnailUrl && (
+                  <div className="mt-2">
+                    <p className="text-sm text-gray-600 mb-2">Preview:</p>
+                    <img
+                      src={thumbnailUrl}
+                      alt="Thumbnail preview"
+                      className="h-40 w-auto object-cover rounded-md border border-gray-300"
+                    />
+                  </div>
+                )}
+              </div>
+              <p className="mt-1 text-xs text-gray-500">
+                Upload an image or enter a URL. Allowed formats: JPEG, PNG, GIF, WebP. Max size: 5MB.
+              </p>
             </div>
 
             {/* Prices */}
