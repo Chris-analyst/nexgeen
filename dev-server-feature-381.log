@@ -116,3 +116,33 @@
  GET /candidates 200 in 384ms
  ✓ Compiled /api/candidates in 53ms
  GET /api/candidates?page=1&limit=9 200 in 206ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=2 200 in 12ms
+ GET /api/candidates?page=2&limit=9 200 in 114ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=50 200 in 104ms
+ GET /api/candidates?page=50&limit=9 200 in 113ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 151ms
+[Middleware] Path: /logo_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 93ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 146ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 15ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=119 200 in 150ms
+ GET /api/candidates?page=119&limit=9 200 in 143ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 220ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 17ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 127ms
+ GET /api/candidates?page=1&limit=9 200 in 139ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 14ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 133ms
+ GET /api/candidates?page=1&limit=9 200 in 132ms
