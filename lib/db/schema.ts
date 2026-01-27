@@ -34,6 +34,7 @@ export const courseLanguageEnum = pgEnum('course_language', ['english', 'spanish
 export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', 'resolved']);
 export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
 export const refundStatusEnum = pgEnum('refund_status', ['pending', 'approved', 'rejected', 'processed']);
+export const jobStatusEnum = pgEnum('job_status', ['active', 'closed', 'expired']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {
@@ -425,6 +426,29 @@ export const liveSessions = pgTable('live_sessions', {
   statusIdx: index('live_sessions_status_idx').on(table.status),
 }));
 
+// Jobs table (Feature #392)
+export const jobs = pgTable('jobs', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  title: varchar('title', { length: 255 }).notNull(),
+  company: varchar('company', { length: 255 }).notNull(),
+  location: varchar('location', { length: 255 }).notNull(),
+  employmentType: employmentTypeEnum('employment_type').notNull().default('full_time'),
+  description: text('description').notNull(),
+  requirements: text('requirements').notNull(),
+  salaryMin: decimal('salary_min', { precision: 10, scale: 2 }),
+  salaryMax: decimal('salary_max', { precision: 10, scale: 2 }),
+  applicationUrl: varchar('application_url', { length: 500 }),
+  applicationEmail: varchar('application_email', { length: 255 }),
+  status: jobStatusEnum('status').notNull().default('active'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  statusIdx: index('jobs_status_idx').on(table.status),
+  employmentTypeIdx: index('jobs_employment_type_idx').on(table.employmentType),
+  locationIdx: index('jobs_location_idx').on(table.location),
+  companyIdx: index('jobs_company_idx').on(table.company),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -624,6 +648,9 @@ export const liveSessionsRelations = relations(liveSessions, ({ one }) => ({
   }),
 }));
 
+// Jobs table doesn't have direct relations to other tables
+export const jobsRelations = relations(jobs, () => ({}));
+
 // Types
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -669,3 +696,5 @@ export type LiveSession = typeof liveSessions.$inferSelect;
 export type NewLiveSession = typeof liveSessions.$inferInsert;
 export type CourseReview = typeof courseReviews.$inferSelect;
 export type NewCourseReview = typeof courseReviews.$inferInsert;
+export type Job = typeof jobs.$inferSelect;
+export type NewJob = typeof jobs.$inferInsert;
