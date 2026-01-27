@@ -5,6 +5,7 @@ import { verifyToken } from '@/lib/auth/session';
 import { eq, and, desc } from 'drizzle-orm';
 import { createHash } from 'crypto';
 import { rateLimiters } from '@/lib/api/rate-limiter';
+import { handleDatabaseError } from '@/lib/db/error-handler';
 
 export async function GET(request: NextRequest) {
   // Apply rate limiting (100 requests per 15 minutes for public endpoints)
@@ -24,6 +25,19 @@ export async function GET(request: NextRequest) {
       return response;
     } catch (error) {
       console.error('Failed to fetch programs:', error);
+
+      // Feature #107: Handle database connection errors gracefully
+      const dbError = handleDatabaseError(error);
+      if (dbError.isConnectionError) {
+        return NextResponse.json(
+          {
+            error: dbError.userMessage,
+            retryable: dbError.shouldRetry,
+          },
+          { status: dbError.statusCode }
+        );
+      }
+
       return NextResponse.json(
         { error: 'Failed to fetch programs' },
         { status: 500 }
@@ -147,6 +161,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(newProgram, { status: 201 });
     } catch (error) {
       console.error('Failed to create program:', error);
+
+      // Feature #107: Handle database connection errors gracefully
+      const dbError = handleDatabaseError(error);
+      if (dbError.isConnectionError) {
+        return NextResponse.json(
+          {
+            error: dbError.userMessage,
+            retryable: dbError.shouldRetry,
+          },
+          { status: dbError.statusCode }
+        );
+      }
 
       // Handle unique constraint violations
       if (error instanceof Object && 'code' in error && error.code === '23505') {

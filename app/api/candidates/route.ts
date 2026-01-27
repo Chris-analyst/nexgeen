@@ -4,6 +4,7 @@ import { users, candidateProfiles } from '@/lib/db/schema';
 import { eq, or, and, sql, desc } from 'drizzle-orm';
 import { sanitizeUrlParam } from '@/lib/security/url-validation';
 import { rateLimiters } from '@/lib/api/rate-limiter';
+import { handleDatabaseError } from '@/lib/db/error-handler';
 
 export async function GET(request: NextRequest) {
   // Apply rate limiting (100 requests per 15 minutes for public endpoints)
@@ -175,6 +176,19 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error fetching candidates:', error);
+
+    // Feature #107: Handle database connection errors gracefully
+    const dbError = handleDatabaseError(error);
+    if (dbError.isConnectionError) {
+      return NextResponse.json(
+        {
+          error: dbError.userMessage,
+          retryable: dbError.shouldRetry,
+        },
+        { status: dbError.statusCode }
+      );
+    }
+
     return NextResponse.json(
       { error: 'Failed to fetch candidates' },
       { status: 500 }

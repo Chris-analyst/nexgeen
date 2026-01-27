@@ -5144,3 +5144,216 @@ https://nextjs.org/docs/messages/module-not-found
  POST /sign-in 404 in 16ms
  ✓ Compiled /api/programs in 47ms
  GET /api/programs 200 in 605ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 281ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 192ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 182ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 167ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 167ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 190ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 162ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 197ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 168ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 215ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 170ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 203ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 169ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 202ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 174ms
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 195ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 163ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 166ms
+[Middleware] Path: /sign-up Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/sign-up'
+}
+ GET /sign-up 500 in 188ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 180ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 193ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 173ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 197ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 166ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 211ms
+[Middleware] Path: / Has session: false
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames
+ ⨯ Error: Invariant: missing bootstrap script. This is a bug in Next.js
+    at ignore-listed frames {
+  page: '/'
+}
+ GET / 500 in 163ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
