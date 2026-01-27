@@ -258,3 +258,4 @@ Failed to create program: JWSSignatureVerificationFailed: signature verification
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 60ms
+[RateLimit] Cleaned up 1 expired entries

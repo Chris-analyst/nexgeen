@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { FolderOpen } from 'lucide-react';
 import { useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface Program {
   id: string;
@@ -145,56 +146,136 @@ export function ProgramsList({ programs, isAuthenticated, error, enrollmentRequi
             Master in-demand skills with our comprehensive training programs
           </p>
 
-          {/* Toggle Switch */}
+          {/* Toggle Switch with Smooth Animation */}
           <div className="flex items-center justify-center gap-4">
-            <div className="inline-flex items-center bg-gray-100 dark:bg-gray-800 rounded-full p-1">
+            <motion.div
+              className="inline-flex items-center bg-gray-100 dark:bg-gray-800 rounded-full p-1 relative"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+            >
+              {/* Animated sliding background indicator */}
+              <motion.div
+                className="absolute h-[calc(100%-8px)] rounded-full bg-[#001A33]"
+                initial={false}
+                animate={{
+                  x: programType === 'self_paced' ? 4 : 'calc(100% - 4px)',
+                  scaleX: programType === 'self_paced' ? 1 : -1,
+                }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 300,
+                  damping: 30,
+                  duration: 0.3,
+                }}
+                style={{
+                  width: 'calc(50% - 4px)',
+                  left: 0,
+                }}
+              />
               <button
                 onClick={() => setProgramType('self_paced')}
-                className={`px-8 py-3 rounded-full font-semibold transition-all duration-200 ${
+                className={`relative z-10 px-8 py-3 rounded-full font-semibold transition-colors duration-250 ${
                   programType === 'self_paced'
-                    ? 'bg-[#001A33] text-[#F8FF00] shadow-md'
+                    ? 'text-[#F8FF00] shadow-md'
                     : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                 }`}
+                style={{ transitionDuration: '250ms' }}
               >
-                Self-Paced
+                <motion.span
+                  initial={false}
+                  animate={{
+                    scale: programType === 'self_paced' ? 1.05 : 1,
+                  }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                >
+                  Self-Paced
+                </motion.span>
               </button>
               <button
                 onClick={() => setProgramType('instructor_led')}
-                className={`px-8 py-3 rounded-full font-semibold transition-all duration-200 ${
+                className={`relative z-10 px-8 py-3 rounded-full font-semibold transition-colors duration-250 ${
                   programType === 'instructor_led'
-                    ? 'bg-[#001A33] text-[#F8FF00] shadow-md'
+                    ? 'text-[#F8FF00] shadow-md'
                     : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                 }`}
+                style={{ transitionDuration: '250ms' }}
               >
-                Instructor-Led
+                <motion.span
+                  initial={false}
+                  animate={{
+                    scale: programType === 'instructor_led' ? 1.05 : 1,
+                  }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                >
+                  Instructor-Led
+                </motion.span>
               </button>
-            </div>
+            </motion.div>
           </div>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+          <motion.p
+            key={programType}
+            className="text-sm text-gray-500 dark:text-gray-400 mt-4"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
             Showing {filteredPrograms.length} {programType === 'self_paced' ? 'self-paced' : 'instructor-led'} program{filteredPrograms.length !== 1 ? 's' : ''}
-          </p>
+          </motion.p>
         </div>
 
-        {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPrograms.map((program) => (
-            <ProgramCard
-              key={program.id}
-              {...program}
-              programType={programType}
-              isAuthenticated={isAuthenticated}
-            />
-          ))}
-        </div>
+        {/* Programs Grid with Smooth Animation */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          layout
+          transition={{
+            duration: 0.3,
+            ease: 'easeInOut',
+          }}
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredPrograms.map((program, index) => (
+              <motion.div
+                key={program.id}
+                layout
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: -20 }}
+                transition={{
+                  duration: 0.25,
+                  delay: index * 0.03,
+                  ease: 'easeOut',
+                }}
+              >
+                <ProgramCard
+                  {...program}
+                  programType={programType}
+                  isAuthenticated={isAuthenticated}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
-        {/* Empty State */}
-        {filteredPrograms.length === 0 && (
-          <EmptyState
-            icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
-            title={`No ${programType === 'self_paced' ? 'self-paced' : 'instructor-led'} programs available`}
-            description="We're currently working on creating amazing training programs. Check back soon for new content!"
-          />
-        )}
+        {/* Empty State with Animation */}
+        <AnimatePresence mode="wait">
+          {filteredPrograms.length === 0 && (
+            <motion.div
+              key="empty-state"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+            >
+              <EmptyState
+                icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
+                title={`No ${programType === 'self_paced' ? 'self-paced' : 'instructor-led'} programs available`}
+                description="We're currently working on creating amazing training programs. Check back soon for new content!"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
