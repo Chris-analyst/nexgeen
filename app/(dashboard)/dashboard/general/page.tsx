@@ -8,8 +8,9 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Loader2, Camera, User as UserIcon } from 'lucide-react';
 import { updateAccount } from '@/app/(login)/actions';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import { Suspense } from 'react';
+import { useRouter } from 'next/navigation';
 
 // Define User type inline for client component
 type User = {
@@ -162,8 +163,16 @@ function AccountFormWithData({ state }: { state: ActionState }) {
 }
 
 export default function GeneralPage() {
+  const router = useRouter();
   const [state, formAction, isPending] = useActionState<ActionState, FormData>(
-    updateAccount,
+    async (prevState, formData) => {
+      const result = await updateAccount(prevState, formData);
+      // Revalidate SWR cache after successful update
+      if (result.success) {
+        mutate('/api/user');
+      }
+      return result;
+    },
     {}
   );
 
