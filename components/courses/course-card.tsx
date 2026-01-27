@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Clock, BookOpen, Users } from 'lucide-react';
+import { Clock, BookOpen, Users, Star } from 'lucide-react';
 
 interface CourseCardProps {
   id: string;
@@ -17,6 +17,8 @@ interface CourseCardProps {
   programSelfPacedPrice: string;
   programDiscountPercentage?: number | null;
   programDiscountValidUntil?: string | null;
+  averageRating: string;
+  reviewCount: number;
   onViewCourse: (id: string) => void;
 }
 
@@ -40,6 +42,8 @@ export default function CourseCard({
   programSelfPacedPrice,
   programDiscountPercentage,
   programDiscountValidUntil,
+  averageRating,
+  reviewCount,
   onViewCourse,
 }: CourseCardProps) {
   const price = parseFloat(programSelfPacedPrice);
@@ -110,8 +114,61 @@ export default function CourseCard({
     }
   };
 
+  // Render star rating display
+  const renderStarRating = () => {
+    const rating = parseFloat(averageRating);
+    const hasRating = rating > 0 && reviewCount > 0;
+
+    if (!hasRating) {
+      return null; // Don't show anything for unrated courses
+    }
+
+    // Calculate full stars, half star, and empty stars
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+    return (
+      <div className="flex items-center gap-1 mb-3">
+        {/* Full stars */}
+        {Array.from({ length: fullStars }).map((_, i) => (
+          <Star
+            key={`full-${i}`}
+            className="w-4 h-4 fill-yellow-400 text-yellow-400"
+          />
+        ))}
+
+        {/* Half star */}
+        {hasHalfStar && (
+          <div className="relative">
+            <Star className="w-4 h-4 text-gray-300 dark:text-gray-600" />
+            <div className="absolute inset-0 overflow-hidden" style={{ width: '50%' }}>
+              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+            </div>
+          </div>
+        )}
+
+        {/* Empty stars */}
+        {Array.from({ length: emptyStars }).map((_, i) => (
+          <Star
+            key={`empty-${i}`}
+            className="w-4 h-4 text-gray-300 dark:text-gray-600"
+          />
+        ))}
+
+        {/* Rating number and review count */}
+        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 ml-1">
+          {rating.toFixed(1)}
+        </span>
+        <span className="text-xs text-gray-500 dark:text-gray-400">
+          ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
+        </span>
+      </div>
+    );
+  };
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-200 flex flex-col">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border-2 border-transparent hover:border-[#00E5FF] hover:shadow-xl hover:shadow-[#00E5FF]/20 hover:scale-[1.02] transition-all duration-300 ease-out flex flex-col">
       {/* Thumbnail */}
       <div className="relative h-48 bg-gradient-to-br from-[#001A33] to-[#00E5FF]">
         {programThumbnailUrl ? (
@@ -151,6 +208,9 @@ export default function CourseCard({
         <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2 flex-1">
           {description}
         </p>
+
+        {/* Star Rating */}
+        {renderStarRating()}
 
         {/* Stats */}
         <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">

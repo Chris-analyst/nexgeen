@@ -23,3 +23,114 @@
  ✓ Compiled /_not-found/page in 330ms
  GET /test-thumbnail.jpg 404 in 445ms
  ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 5ms
+ GET /courses 200 in 922ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 204ms
+ GET / 200 in 379ms
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /sign-up in 298ms
+ GET /sign-up 200 in 492ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled /courses in 25ms
+ GET /sign-up 200 in 85ms
+ GET /courses 200 in 940ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-up Has session: false
+ ✓ Compiled in 98ms
+ GET /sign-up 200 in 38ms
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: test-user-271-regression@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...eq0UkyCM
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:00:53.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:00:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 370ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:00:53.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:00:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 558ms
+ POST /sign-up 303 in 855ms
+ ✓ Compiled /api/user in 149ms
+ GET /api/user 200 in 570ms
+ ✓ Compiled in 102ms
+ GET /api/health 404 in 52ms
+[Middleware] Path: /auth/forgot-password Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604779, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:00:53.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:01:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /auth/forgot-password 404 in 134ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 8ms
+ GET /courses 200 in 1379ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 66ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 543ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 48ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /auth/reset-password Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:00:53.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:01:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /auth/reset-password in 310ms
+ GET /auth/reset-password 200 in 465ms
+ ✓ Compiled /api/auth/reset-password/request in 128ms
+========================================
+PASSWORD RESET LINK (Development Mode)
+========================================
+Email: test@example.com
+Reset Link: http://localhost:3000/auth/reset-password/confirm?token=ffea702d5414da18...55e35f74
+Expires At: 2026-01-27T01:01:23.885Z
+========================================
+ POST /api/auth/reset-password/request 200 in 396ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 589ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 84ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null

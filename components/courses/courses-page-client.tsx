@@ -18,6 +18,8 @@ interface Course {
   programSelfPacedPrice: string;
   programDiscountPercentage: number | null;
   programDiscountValidUntil: string | null;
+  averageRating: string;
+  reviewCount: number;
 }
 
 interface CourseDetail extends Course {
