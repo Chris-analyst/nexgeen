@@ -81,8 +81,8 @@ async function verifyFeature118() {
     const [newCohort] = await db.insert(cohorts).values({
       programId: program.id,
       name: 'Feature 118 Cohort',
-      startDate,
-      endDate,
+      startDate: startDate.toISOString(),
+      endDate: endDate.toISOString(),
       capacity: 30,
       currentEnrollment: 0,
       status: 'upcoming',

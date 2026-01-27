@@ -16,6 +16,9 @@ const CourseModal = dynamic(() => import('@/components/courses/course-modal'), {
   loading: () => <div className="animate-pulse bg-gray-200 rounded-lg h-96" />,
 });
 
+// Feature #130: Import multi-step application wizard
+import { ApplicationWizard } from '@/components/applications/application-wizard';
+
 interface Lesson {
   id: string;
   title: string;
@@ -537,151 +540,76 @@ export default function ProgramDetailsPage() {
               ))}
             </div>
 
-            {/* Application Form Modal */}
+            {/* Feature #130: Multi-Step Application Wizard Modal */}
             {showApplicationForm && selectedCohort && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                        Apply for {selectedCohort.name}
-                      </h3>
-                      <button
-                        onClick={() => {
-                          setShowApplicationForm(false);
-                          setSelectedCohort(null);
-                          setApplicationError(null);
-                        }}
-                        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                      >
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                      </button>
+                {applicationSuccess ? (
+                  <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-8 text-center">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
+                      <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
                     </div>
-
-                    {applicationSuccess ? (
-                      <div className="text-center py-8">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
-                          <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                        <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                          Application Submitted!
-                        </h4>
-                        <p className="text-gray-600 dark:text-gray-300 mb-6">
-                          Your application for <span className="font-semibold">{selectedCohort.name}</span> has been submitted successfully.
-                          We'll review your application and get back to you soon.
-                        </p>
-                        <button
-                          onClick={() => {
-                            setShowApplicationForm(false);
-                            setSelectedCohort(null);
-                            setApplicationSuccess(false);
-                          }}
-                          className="bg-[#001A33] text-white hover:bg-[#001A33]/90 font-semibold py-2 px-6 rounded-lg transition-colors duration-200"
-                        >
-                          Close
-                        </button>
-                      </div>
-                    ) : (
-                      <form onSubmit={async (e) => {
-                        e.preventDefault();
-                        setIsApplying(true);
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                      Application Submitted!
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-300 mb-6">
+                      Your application for <span className="font-semibold">{selectedCohort.name}</span> has been submitted successfully.
+                      We'll review your application and get back to you soon.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setShowApplicationForm(false);
+                        setSelectedCohort(null);
+                        setApplicationSuccess(false);
                         setApplicationError(null);
-
-                        try {
-                          const response = await fetch('/api/applications', {
-                            method: 'POST',
-                            headers: {
-                              'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({
-                              cohortId: selectedCohort.id,
-                            }),
-                          });
-
-                          const data = await response.json();
-
-                          if (!response.ok) {
-                            throw new Error(data.error || 'Failed to submit application');
-                          }
-
-                          setApplicationSuccess(true);
-                        } catch (err) {
-                          console.error('Application submission error:', err);
-                          setApplicationError(err instanceof Error ? err.message : 'Failed to submit application');
-                        } finally {
-                          setIsApplying(false);
-                        }
-                      }}>
-                        <div className="space-y-4">
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                              Cohort Details
-                            </label>
-                            <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 space-y-2 text-sm">
-                              <div>
-                                <span className="font-medium">Cohort:</span> {selectedCohort.name}
-                              </div>
-                              <div>
-                                <span className="font-medium">Dates:</span>{' '}
-                                {new Date(selectedCohort.startDate).toLocaleDateString()} - {new Date(selectedCohort.endDate).toLocaleDateString()}
-                              </div>
-                              <div>
-                                <span className="font-medium">Program:</span> {program.title}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                            <p className="text-sm text-blue-800 dark:text-blue-200">
-                              <strong>Note:</strong> Your application will be reviewed by the instructor. You'll receive a notification once your application is approved.
-                            </p>
-                          </div>
-
-                          {applicationError && (
-                            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-                              <p className="text-sm text-red-800 dark:text-red-200">
-                                {applicationError}
-                              </p>
-                            </div>
-                          )}
-
-                          <div className="flex gap-3 pt-4">
-                            <button
-                              type="submit"
-                              disabled={isApplying}
-                              className="flex-1 bg-[#001A33] text-white hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-lg transition-all duration-200 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                            >
-                              {isApplying ? (
-                                <>
-                                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                                  Submitting...
-                                </>
-                              ) : (
-                                'Submit Application'
-                              )}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setShowApplicationForm(false);
-                                setSelectedCohort(null);
-                                setApplicationError(null);
-                              }}
-                              disabled={isApplying}
-                              className="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </div>
-                      </form>
-                    )}
+                      }}
+                      className="bg-[#001A33] text-white hover:bg-[#001A33]/90 font-semibold py-3 px-8 rounded-lg transition-colors duration-200"
+                    >
+                      Close
+                    </button>
                   </div>
-                </div>
+                ) : (
+                  <ApplicationWizard
+                    cohort={selectedCohort}
+                    programTitle={program.title}
+                    onSubmit={async () => {
+                      setIsApplying(true);
+                      setApplicationError(null);
+
+                      try {
+                        const response = await fetch('/api/applications', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                          },
+                          body: JSON.stringify({
+                            cohortId: selectedCohort.id,
+                          }),
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                          throw new Error(data.error || 'Failed to submit application');
+                        }
+
+                        setApplicationSuccess(true);
+                      } catch (err) {
+                        console.error('Application submission error:', err);
+                        setApplicationError(err instanceof Error ? err.message : 'Failed to submit application');
+                      } finally {
+                        setIsApplying(false);
+                      }
+                    }}
+                    onCancel={() => {
+                      setShowApplicationForm(false);
+                      setSelectedCohort(null);
+                      setApplicationError(null);
+                    }}
+                    isSubmitting={isApplying}
+                  />
+                )}
               </div>
             )}
           </div>
