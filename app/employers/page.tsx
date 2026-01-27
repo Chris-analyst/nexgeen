@@ -1,6 +1,7 @@
-import { Calendar, Users, Mail, Phone, CheckCircle, Target, Briefcase } from 'lucide-react';
+import { Calendar, Users, CheckCircle, Target, Briefcase } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ScrollToContactButton } from '@/components/scroll-to-contact-button';
+import { ContactForm } from '@/components/contact-form';
 
 export const metadata: Metadata = {
   title: 'Employers - NexGeen',
@@ -162,113 +163,7 @@ export default function EmployersPage() {
       </section>
 
       {/* Contact Form Section */}
-      <section id="contact" className="py-32 bg-secondary/20 relative">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto rounded-[3rem] bg-white dark:bg-slate-900 shadow-2xl overflow-hidden border border-border">
-            <div className="grid md:grid-cols-5">
-              {/* Left Side - Contact Info */}
-              <div className="md:col-span-2 bg-primary p-12 text-white space-y-12">
-                <div className="space-y-4">
-                  <h3 className="text-white">Send Us Your Requirements</h3>
-                  <p className="text-white/70">
-                    Ready to find your next engineer? Tell us what you need and we'll match you with the
-                    best talent.
-                  </p>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <span className="text-sm font-bold">employers@nexgeen.com</span>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <span className="text-sm font-bold">Contact Support</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Side - Form */}
-              <div className="md:col-span-3 p-12">
-                <form className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div>
-                      <label htmlFor="companyName" className="block text-sm font-medium text-gray-700 mb-1">
-                        Company Name<span className="text-red-500 ml-1">*</span>
-                      </label>
-                      <input
-                        id="companyName"
-                        type="text"
-                        placeholder="Your company name"
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent transition border-gray-300 focus:ring-blue-500 bg-secondary/50 border-none rounded-2xl"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contactName" className="block text-sm font-medium text-gray-700 mb-1">
-                        Contact Person<span className="text-red-500 ml-1">*</span>
-                      </label>
-                      <input
-                        id="contactName"
-                        type="text"
-                        placeholder="Your name"
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent transition border-gray-300 focus:ring-blue-500 bg-secondary/50 border-none rounded-2xl"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                        Email<span className="text-red-500 ml-1">*</span>
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        placeholder="your.email@company.com"
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent transition border-gray-300 focus:ring-blue-500 bg-secondary/50 border-none rounded-2xl"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                        Phone (Optional)
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        placeholder="+1 234 567 8900"
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent transition border-gray-300 focus:ring-blue-500 bg-secondary/50 border-none rounded-2xl"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="requirements" className="block text-sm font-medium text-gray-700 mb-1">
-                      Hiring Requirements<span className="text-red-500 ml-1">*</span>
-                    </label>
-                    <textarea
-                      id="requirements"
-                      rows={4}
-                      placeholder="Describe the positions you're looking to fill and required skills..."
-                      className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent transition border-gray-300 focus:ring-blue-500 bg-secondary/50 border-none rounded-2xl"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-primary text-white py-4 rounded-2xl font-black uppercase tracking-widest hover:shadow-xl hover:shadow-primary/30 transition-all disabled:opacity-50"
-                  >
-                    Submit Inquiry
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactForm />
     </main>
   );
 }
