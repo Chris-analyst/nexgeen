@@ -205,8 +205,9 @@ export default function MainNavigation() {
                         role="menu"
                         aria-orientation="vertical"
                         aria-labelledby="job-seekers-menu"
+                        onKeyDown={(e) => handleKeyDown(e, 'main')}
                       >
-                      {item.dropdownItems?.map((dropdownItem) => {
+                      {item.dropdownItems?.map((dropdownItem, index) => {
                         // Check if this item has a submenu
                         if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
                           return (
@@ -218,10 +219,15 @@ export default function MainNavigation() {
                               onMouseLeave={() => setTrainingSubmenuOpen(false)}
                             >
                               <button
+                                ref={(el) => {
+                                  if (el) dropdownItemRefs.current[index] = el;
+                                }}
                                 className="w-full text-left block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center justify-between"
                                 role="menuitem"
                                 aria-haspopup="true"
                                 aria-expanded={trainingSubmenuOpen}
+                                onClick={toggleTrainingSubmenu}
+                                onKeyDown={handleTrainingKeyDown}
                               >
                                 <span>{dropdownItem.name}</span>
                                 <ChevronDown className="h-4 w-4 transition-transform duration-200 rotate-[-90deg]" />
@@ -239,12 +245,16 @@ export default function MainNavigation() {
                                     role="menu"
                                     aria-orientation="vertical"
                                   >
-                                  {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem) => (
+                                  {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem, subIndex) => (
                                     <Link
                                       key={submenuItem.name}
                                       href={submenuItem.href}
+                                      ref={(el) => {
+                                        if (el) submenuItemRefs.current[subIndex] = el;
+                                      }}
                                       className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
                                       role="menuitem"
+                                      tabIndex={trainingSubmenuOpen ? 0 : -1}
                                     >
                                       {submenuItem.name}
                                     </Link>
@@ -261,8 +271,12 @@ export default function MainNavigation() {
                           <Link
                             key={dropdownItem.name}
                             href={dropdownItem.href}
+                            ref={(el) => {
+                              if (el) dropdownItemRefs.current[index] = el;
+                            }}
                             className="block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center"
                             role="menuitem"
+                            tabIndex={jobSeekersDropdownOpen ? 0 : -1}
                           >
                             {dropdownItem.name}
                           </Link>

@@ -1,36 +1,117 @@
-🚀 Initializing NexGeen Development Environment...
 
-[0;34mChecking Node.js version...[0m
-[0;32m✅ Node.js version: v25.2.1[0m
+> dev
+> next dev --turbopack
 
-[0;34mChecking package manager...[0m
-[0;32m✅ Using pnpm: 10.27.0[0m
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.247:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
 
-[0;34mChecking PostgreSQL...[0m
-[1;33m⚠️  PostgreSQL is not installed locally.[0m
-You can use a cloud PostgreSQL service (Supabase, Neon, Railway)
-Or install PostgreSQL locally: https://www.postgresql.org/download/
-
-[0;34mSetting up environment variables...[0m
-[0;32m✅ .env file already exists[0m
-
-[0;34mInstalling dependencies...[0m
-This may take a few minutes...
-Lockfile is up to date, resolution step is skipped
-Already up to date
-
-╭ Warning ─────────────────────────────────────────────────────────────────────╮
-│                                                                              │
-│   Ignored build scripts: @tailwindcss/oxide@4.1.7, esbuild@0.18.20,          │
-│   esbuild@0.25.4, sharp@0.34.5.                                              │
-│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
-│   to run scripts.                                                            │
-│                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────╯
-Done in 375ms using pnpm v10.27.0
-[0;32m✅ Dependencies installed[0m
-
-[0;34mSetting up database...[0m
-Make sure your PostgreSQL database is running!
-Database URL should be set in .env file
-
+ ✓ Starting...
+ ✓ Compiled middleware in 119ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 428ms
+[Middleware] Path: /courses Has session: false
+ ○ Compiling /courses ...
+ ✓ Compiled /courses in 1199ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 176ms
+ GET / 200 in 246ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /courses 200 in 2545ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_not-found/page in 387ms
+ GET /test-thumbnail.jpg 404 in 477ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 425ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 70ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 624ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 360ms
+ ✓ Compiled /api/courses/[id] in 171ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:18:39.305Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:18:39.727Z
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 1559ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:18:40.800Z
+ ✓ Compiled /api/saved-courses in 122ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 141ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:18:41.227Z
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 1114ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 169ms
+ GET /programs 200 in 300ms
+[Feature #321] API called for course: 731d2d8e-2b42-4ca9-baf7-d037490411a7
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7 200 in 289ms
+ GET /api/saved-courses?courseId=731d2d8e-2b42-4ca9-baf7-d037490411a7 401 in 4ms
+[Feature #341] API called for related courses of: 731d2d8e-2b42-4ca9-baf7-d037490411a7
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:18:58.022Z
+[Feature #341] Found 4 related courses for course 731d2d8e-2b42-4ca9-baf7-d037490411a7
+ GET /api/courses/731d2d8e-2b42-4ca9-baf7-d037490411a7/related 200 in 217ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:18:58.321Z
+[Middleware] Path: / Has session: false
+ GET / 200 in 100ms
+[Feature #321] API called for course: fa210bb9-2253-4afc-b759-13139cf7ef2d
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/fa210bb9-2253-4afc-b759-13139cf7ef2d 200 in 295ms
+ GET /api/saved-courses?courseId=fa210bb9-2253-4afc-b759-13139cf7ef2d 401 in 5ms
+[Feature #341] API called for related courses of: fa210bb9-2253-4afc-b759-13139cf7ef2d
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:19:19.006Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course fa210bb9-2253-4afc-b759-13139cf7ef2d
+ GET /api/courses/fa210bb9-2253-4afc-b759-13139cf7ef2d/related 200 in 232ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:19:19.341Z
+[Middleware] Path: /programs/a494eed5-65de-46c3-b969-db2a4531fbdd Has session: false
+ ✓ Compiled /programs/[id] in 207ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 592ms
+ ✓ Compiled /api/programs/[id] in 46ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/a494eed5-65de-46c3-b969-db2a4531fbdd 200 in 695ms
+ ✓ Compiled /api/auth/check in 81ms
+ GET /api/auth/check 401 in 106ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 59ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 554ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 372ms
+[Feature #321] API called for course: 245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435 200 in 315ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /api/saved-courses?courseId=245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435 401 in 4ms
+[Feature #341] API called for related courses of: 245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435
+ GET /test-thumbnail.jpg 404 in 61ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T04:19:38.854Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435
+ GET /api/courses/245eb5ca-dc4c-48a9-bb09-5a7a2e8fa435/related 200 in 263ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T04:19:39.214Z
+[Middleware] Path: / Has session: false
+ GET / 200 in 53ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 154ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 242ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 280ms
+ GET /sign-in 200 in 463ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 198ms
+ GET /candidates 200 in 384ms
+ ✓ Compiled /api/candidates in 53ms
