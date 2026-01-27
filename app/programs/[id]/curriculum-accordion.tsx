@@ -97,45 +97,57 @@ export default function CurriculumAccordion({ programId, courses, onCourseClick 
             className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden"
           >
             {/* Course Header (Accordion Trigger) */}
-            <button
-              onClick={() => {
-                // Feature #337: If onCourseClick is provided, open modal instead of accordion
-                if (onCourseClick) {
-                  onCourseClick(course.id);
-                } else {
-                  toggleCourse(course.id);
-                }
-              }}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
-              aria-expanded={isExpanded}
-            >
-              <div className="flex-1">
-                <div className="flex items-center gap-3">
-                  {isExpanded ? (
-                    <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                  ) : (
-                    <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                  )}
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    {course.title}
-                  </h3>
+            <div className="w-full px-6 py-4 flex items-center justify-between">
+              <button
+                onClick={() => toggleCourse(course.id)}
+                className="flex-1 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out -mx-6 px-6 py-4 rounded"
+                aria-expanded={isExpanded}
+              >
+                <div className="flex-1">
+                  <div className="flex items-center gap-3">
+                    {isExpanded ? (
+                      <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    ) : (
+                      <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    )}
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                      {course.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 ml-8">
+                    {course.description}
+                  </p>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 ml-8">
-                  {course.description}
-                </p>
-              </div>
 
-              <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                <div className="flex items-center">
-                  <BookOpen className="w-4 h-4 mr-1" />
-                  {course.lessons.length} lessons
+                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                  <div className="flex items-center">
+                    <BookOpen className="w-4 h-4 mr-1" />
+                    {course.lessons.length} lessons
+                  </div>
+                  <div className="flex items-center">
+                    <Clock className="w-4 h-4 mr-1" />
+                    {course.durationMinutes}m
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <Clock className="w-4 h-4 mr-1" />
-                  {course.durationMinutes}m
-                </div>
-              </div>
-            </button>
+              </button>
+
+              {/* Feature #337: Course details button */}
+              {onCourseClick && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCourseClick(course.id);
+                  }}
+                  className="ml-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                  aria-label="View course details"
+                  title="View course details"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </button>
+              )}
+            </div>
 
             {/* Course Content (Accordion Panel) */}
             {isExpanded && (
