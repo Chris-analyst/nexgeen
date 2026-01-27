@@ -238,13 +238,24 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
       const firstElement = focusableElements[0] as HTMLElement;
       const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
 
+      // Check if the active element is outside the modal or if we're at the boundaries
+      const activeElement = document.activeElement as HTMLElement;
+      const isOutsideModal = !modal.contains(activeElement);
+
+      // If active element is outside modal, bring focus back to first element
+      if (isOutsideModal) {
+        e.preventDefault();
+        firstElement?.focus();
+        return;
+      }
+
       // If shift + tab on first element, move to last
-      if (e.shiftKey && document.activeElement === firstElement) {
+      if (e.shiftKey && activeElement === firstElement) {
         e.preventDefault();
         lastElement?.focus();
       }
       // If tab on last element, move to first
-      else if (!e.shiftKey && document.activeElement === lastElement) {
+      else if (!e.shiftKey && activeElement === lastElement) {
         e.preventDefault();
         firstElement?.focus();
       }

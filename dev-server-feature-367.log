@@ -89,3 +89,188 @@
  POST /dashboard 200 in 138ms
 [Middleware] Path: /programs Has session: false
  GET /programs 200 in 729ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 200ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 333ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /courses 200 in 1237ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_not-found/page in 230ms
+ GET /test-thumbnail.jpg 404 in 310ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 440ms
+ ✓ Compiled /api/courses/[id] in 122ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:30:52.830Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:30:53.360Z
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 1283ms
+ ✓ Compiled /api/saved-courses in 117ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:30:54.125Z
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 132ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:30:54.551Z
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 1133ms
+ ✓ Compiled in 142ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 855ms
+[Middleware] Path: /programs/d9ceca96-5519-45ad-820c-c602cfc2afca Has session: false
+ ✓ Compiled /programs/[id] in 362ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/d9ceca96-5519-45ad-820c-c602cfc2afca?type=self_paced 200 in 787ms
+ ✓ Compiled /api/programs/[id] in 62ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/d9ceca96-5519-45ad-820c-c602cfc2afca 200 in 746ms
+ ✓ Compiled /api/auth/check in 43ms
+ GET /api/auth/check 401 in 58ms
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 310ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 7ms
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 224ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:32:00.356Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:32:00.559Z
+[Middleware] Path: /programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 Has session: false
+ GET /programs/af0d3bca-ffc0-400e-850b-5b2a23a47509?type=instructor_led 200 in 21ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 139ms
+ GET /api/auth/check 401 in 9ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 444ms
+ GET /sign-in?redirect=%2Fprograms%2Faf0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 494ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in?redirect=/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 165ms
+ ✓ Compiled in 210ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 256ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled in 130ms
+ ✓ Compiled /programs in 145ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /programs 200 in 771ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 505ms
+ GET /programs 200 in 564ms
+ GET /programs 200 in 480ms
+ GET /programs 200 in 87ms
+ GET /programs 200 in 427ms
+ GET /programs 200 in 413ms
+ GET /courses 200 in 1759ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1552ms
+ GET /courses 200 in 1602ms
+ GET /courses 200 in 1649ms
+ GET /courses 200 in 1632ms
+ GET /courses 200 in 1677ms
+ GET /courses 200 in 704ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /courses in 30ms
+ ✓ Compiled in 801ms
+ GET /courses 200 in 180ms
+ GET /programs 200 in 179ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /programs 200 in 944ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 427ms
+ GET /programs 200 in 495ms
+ GET /programs 200 in 360ms
+ GET /programs 200 in 293ms
+ GET /programs 200 in 158ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 694ms
+ GET /courses 200 in 2249ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 1767ms
+ GET /courses 200 in 1836ms
+ GET /courses 200 in 1700ms
+ GET /courses 200 in 1904ms
+ GET /courses 200 in 254ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ✓ Compiled /_not-found/page in 9ms
+ GET /test-thumbnail.jpg 404 in 153ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 2221ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 666ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ ✓ Compiled /programs/[id] in 12ms
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6?type=self_paced 200 in 118ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 161ms
+ GET /api/auth/check 401 in 6ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 28ms
+ GET / 200 in 414ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 271ms
+[Middleware] Path: /programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 Has session: false
+ GET /programs/af0d3bca-ffc0-400e-850b-5b2a23a47509?type=instructor_led 200 in 93ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 156ms
+ GET /api/auth/check 401 in 7ms
+ ✓ Compiled in 188ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 117ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ GET /courses 200 in 1454ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 124ms
+ GET /courses 200 in 445ms
+[Feature #321] API called for course: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434 200 in 304ms
+ GET /api/saved-courses?courseId=8d540a1f-8735-4a91-a087-5f44989e8434 401 in 5ms
+[Feature #341] API called for related courses of: 8d540a1f-8735-4a91-a087-5f44989e8434
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 8d540a1f-8735-4a91-a087-5f44989e8434
+ GET /api/courses/8d540a1f-8735-4a91-a087-5f44989e8434/related 200 in 215ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T00:33:17.033Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T00:33:17.268Z

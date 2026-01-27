@@ -4,6 +4,7 @@ import { Outfit, Inter } from 'next/font/google';
 import { getUser } from '@/lib/db/queries';
 import { SWRConfig } from 'swr';
 import { CartProvider } from '@/lib/cart/cart-context';
+import MainNavigation from '@/components/main-navigation';
 
 export const metadata: Metadata = {
   title: 'NexGeen - Tech Recruitment & Training Platform',
@@ -47,6 +48,7 @@ export default function RootLayout({
               }
             }}
           >
+            <MainNavigation />
             {children}
           </SWRConfig>
         </CartProvider>
