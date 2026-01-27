@@ -146,7 +146,6 @@ export default function MainNavigation() {
 
   const navItems = [
     { name: 'Home', href: '/' },
-    { name: 'Benefits', href: '#benefits', isAnchor: true },
     {
       name: 'Job Seekers',
       href: '/placement',
