@@ -3592,3 +3592,186 @@ If you did not create an account, please ignore this email.
 [Middleware] Path: /sign-in Has session: false
  GET /sign-in 200 in 142ms
 [Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 166ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 214ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature78_activity_log_test@nexgeen.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...HoiTTSe0
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:06:02.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:06:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:06:02.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:06:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 328ms
+ POST /sign-up 303 in 712ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:06:02.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:06:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 180ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 267ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 207ms
+ GET /courses 200 in 1224ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 92ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 412ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604741, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:06:02.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:07:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /programs 200 in 393ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604741, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:06:02.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:07:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /api/courses/[id] in 79ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T10:07:38.804Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T10:07:39.300Z
+[Feature #321] API called for course: bddf29c9-1d4d-46d0-b1c9-9bf8e6325891
+ GET /api/courses/bddf29c9-1d4d-46d0-b1c9-9bf8e6325891 200 in 1234ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T10:07:40.054Z
+ ✓ Compiled /api/saved-courses in 97ms
+ GET /api/saved-courses?courseId=bddf29c9-1d4d-46d0-b1c9-9bf8e6325891 401 in 115ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T10:07:40.479Z
+[Feature #341] API called for related courses of: bddf29c9-1d4d-46d0-b1c9-9bf8e6325891
+[Feature #341] Found 4 related courses for course bddf29c9-1d4d-46d0-b1c9-9bf8e6325891
+ GET /api/courses/bddf29c9-1d4d-46d0-b1c9-9bf8e6325891/related 200 in 1108ms
+[Feature #321] API called for course: 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405 200 in 315ms
+ GET /api/saved-courses?courseId=1c22c4a3-56ff-4d97-8338-10a3cad0f405 401 in 4ms
+[Feature #341] API called for related courses of: 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T10:08:03.405Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T10:08:03.745Z
+[Feature #341] Found 4 related courses for course 1c22c4a3-56ff-4d97-8338-10a3cad0f405
+ GET /api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/related 200 in 569ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 57ms
+[Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 161ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-up Has session: false
+
+======================================================================
+📧 EMAIL VERIFICATION (Development Mode)
+======================================================================
+To: feature_83_test_1740636993108@example.com
+Subject: Verify your email address
+
+----------------------------------------------------------------------
+Thank you for registering with NexGeen!
+
+Please verify your email address by clicking the link below:
+
+http://localhost:3000/auth/verify-email?token=eyJhbGciOiJIUzI1...YHXY_Bqg
+
+This link will expire in 24 hours.
+
+If you did not create an account, please ignore this email.
+======================================================================
+
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:08:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:08:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:08:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:08:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard?registration=success 200 in 335ms
+ POST /sign-up 303 in 691ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T10:08:58.000Z
+[shouldRefreshSession] Current time: 2026-01-27T10:08:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/user 200 in 197ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 238ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 Has session: false
+ ✓ Compiled /programs/[id] in 313ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8?type=self_paced 200 in 619ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 232ms
+ ✓ Compiled /api/auth/check in 43ms
+ GET /api/auth/check 401 in 57ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 312ms
+[Middleware] Path: /favicon_nobg.png Has session: false
