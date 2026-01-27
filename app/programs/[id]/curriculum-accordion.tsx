@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ChevronDown, ChevronRight, Clock, BookOpen } from 'lucide-react';
+import Link from 'next/link';
 
 interface Lesson {
   id: string;
@@ -141,13 +142,14 @@ export default function CurriculumAccordion({ programId, courses, onCourseClick 
               <div className="border-t border-gray-200 dark:border-gray-700">
                 <div className="px-6 py-4 space-y-2">
                   {course.lessons.map((lesson) => (
-                    <div
+                    <Link
                       key={lesson.id}
-                      className="flex items-center justify-between py-2 px-3 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out"
+                      href={`/lessons/${lesson.id}`}
+                      className="flex items-center justify-between py-2 px-3 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ease-in-out group"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" />
-                        <span className="text-gray-700 dark:text-gray-200">
+                        <span className="text-gray-700 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {lesson.title}
                         </span>
                       </div>
@@ -155,7 +157,7 @@ export default function CurriculumAccordion({ programId, courses, onCourseClick 
                         <Clock className="w-3 h-3 mr-1" />
                         {lesson.durationMinutes}m
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>

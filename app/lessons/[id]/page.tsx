@@ -1,10 +1,11 @@
 import { notFound, redirect } from 'next/navigation';
 import { db } from '@/lib/db/drizzle';
-import { lessons, lessonProgress, courses, enrollments } from '@/lib/db/schema';
+import { lessons, lessonProgress, courses, enrollments, programs } from '@/lib/db/schema';
 import { eq, and, asc } from 'drizzle-orm';
 import { getUser } from '@/lib/db/queries';
 import { LessonCompleteButton } from '@/components/lesson-complete-button';
 import Link from 'next/link';
+import { ChevronRight, Home } from 'lucide-react';
 
 interface LessonPageProps {
   params: {
@@ -42,6 +43,15 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   const course = courseResults[0];
   const programId = course.programId;
+
+  // Get program for breadcrumb
+  const programResults = await db
+    .select()
+    .from(programs)
+    .where(eq(programs.id, programId))
+    .limit(1);
+
+  const program = programResults.length > 0 ? programResults[0] : null;
 
   // Get all lessons in this course (ordered by order field)
   const allCourseLessons = await db
@@ -122,6 +132,58 @@ export default async function LessonPage({ params }: LessonPageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-4xl mx-auto p-8">
+        {/* Breadcrumb Navigation */}
+        <nav className="mb-6" aria-label="Breadcrumb">
+          <ol className="flex items-center space-x-2 text-sm">
+            <li>
+              <Link
+                href="/"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 flex items-center"
+              >
+                <Home className="w-4 h-4" />
+              </Link>
+            </li>
+            <li>
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            </li>
+            <li>
+              <Link
+                href="/programs"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              >
+                Programs
+              </Link>
+            </li>
+            <li>
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            </li>
+            {program && (
+              <>
+                <li>
+                  <Link
+                    href={`/programs/${program.id}`}
+                    className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                  >
+                    {program.title}
+                  </Link>
+                </li>
+                <li>
+                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                </li>
+              </>
+            )}
+            <li>
+              <span className="text-gray-900 dark:text-white font-medium">{course.title}</span>
+            </li>
+            <li>
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            </li>
+            <li>
+              <span className="text-gray-900 dark:text-white font-medium">{lesson.title}</span>
+            </li>
+          </ol>
+        </nav>
+
         {/* Lesson Navigation Header */}
         <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
           <div className="flex items-center justify-between">

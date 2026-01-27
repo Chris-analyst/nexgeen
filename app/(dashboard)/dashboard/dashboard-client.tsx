@@ -17,6 +17,8 @@ interface DashboardContentProps {
   userOrders?: Array<Order & { program: { id: string; title: string } }>;
   showRegistrationSuccess?: boolean;
   showProfileUpdated?: boolean;
+  errorParam?: string;
+  messageParam?: string;
 }
 
 export function DashboardContent({
@@ -25,10 +27,13 @@ export function DashboardContent({
   userOrders = [],
   showRegistrationSuccess,
   showProfileUpdated,
+  errorParam,
+  messageParam,
 }: DashboardContentProps) {
   const { showToast, ToastContainer } = useToast();
   const hasShownRegistrationToast = useRef(false);
   const hasShownProfileToast = useRef(false);
+  const hasShownErrorToast = useRef(false);
   const [activeTab, setActiveTab] = useState<'programs' | 'certificates' | 'orders'>('programs');
 
   useEffect(() => {
@@ -44,6 +49,13 @@ export function DashboardContent({
       hasShownProfileToast.current = true;
     }
   }, [showProfileUpdated, showToast]);
+
+  useEffect(() => {
+    if (errorParam === 'access_denied' && !hasShownErrorToast.current) {
+      showToast(messageParam || 'Access denied', 'error');
+      hasShownErrorToast.current = true;
+    }
+  }, [errorParam, messageParam, showToast]);
 
   return (
     <>
