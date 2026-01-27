@@ -290,3 +290,98 @@ If you did not create an account, please ignore this email.
 [Middleware] Token does not need refresh
  ✓ Compiled /api/candidates in 44ms
  GET /api/candidates?page=1&limit=9 200 in 185ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 159ms
+ GET / 200 in 286ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 242ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 Has session: false
+ GET /programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8?type=self_paced 200 in 22ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/cb1529c4-24fa-4acc-b884-0f27e0f8d6b8 200 in 226ms
+ GET /api/auth/check 401 in 4ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 171ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /courses 200 in 1122ms
+ GET /test-thumbnail.jpg 404 in 76ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 385ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Feature #321] API called for course: 1fb85d6c-adc6-463d-9d90-c985302bf12c
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/1fb85d6c-adc6-463d-9d90-c985302bf12c 200 in 335ms
+ GET /api/saved-courses?courseId=1fb85d6c-adc6-463d-9d90-c985302bf12c 401 in 6ms
+[Feature #341] API called for related courses of: 1fb85d6c-adc6-463d-9d90-c985302bf12c
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T09:16:55.044Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 1fb85d6c-adc6-463d-9d90-c985302bf12c
+ GET /api/courses/1fb85d6c-adc6-463d-9d90-c985302bf12c/related 200 in 228ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T09:16:55.407Z
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 227ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 143ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 80ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604375, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:10:16.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:17:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /candidates 200 in 159ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604374, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T09:10:16.000Z
+[shouldRefreshSession] Current time: 2026-01-27T09:17:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /api/candidates?page=1&limit=9 200 in 150ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 79ms
+ ✓ Compiled /api/saved-candidates in 51ms
+ GET /api/saved-candidates?candidateId=cf3866d8-2efb-4329-b9e7-32f85618819a 401 in 68ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /courses 200 in 619ms
+ GET /test-thumbnail.jpg 404 in 65ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 396ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Feature #321] API called for course: 1fb85d6c-adc6-463d-9d90-c985302bf12c
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/1fb85d6c-adc6-463d-9d90-c985302bf12c 200 in 293ms
+ GET /api/saved-courses?courseId=1fb85d6c-adc6-463d-9d90-c985302bf12c 401 in 5ms
+[Feature #341] API called for related courses of: 1fb85d6c-adc6-463d-9d90-c985302bf12c
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T09:19:39.100Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 1fb85d6c-adc6-463d-9d90-c985302bf12c
+ GET /api/courses/1fb85d6c-adc6-463d-9d90-c985302bf12c/related 200 in 217ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T09:19:39.441Z
+[Feature #321] API called for course: 20acafd2-62e4-4d37-abf5-503ca6430a2e
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/20acafd2-62e4-4d37-abf5-503ca6430a2e 200 in 283ms
+ GET /api/saved-courses?courseId=20acafd2-62e4-4d37-abf5-503ca6430a2e 401 in 8ms
+[Feature #341] API called for related courses of: 20acafd2-62e4-4d37-abf5-503ca6430a2e
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T09:19:55.552Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T09:19:55.842Z
+[Feature #341] Found 4 related courses for course 20acafd2-62e4-4d37-abf5-503ca6430a2e
+ GET /api/courses/20acafd2-62e4-4d37-abf5-503ca6430a2e/related 200 in 530ms

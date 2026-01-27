@@ -39450,3 +39450,249 @@ Features Completed This Session: 1
 Total Features Passing: 301
 ================================================================================
 
+
+================================================================================
+SESSION: Feature #70 - Course and lesson order persists
+Date: 2026-01-27
+Agent: Coding Agent
+Feature ID: 70
+Category: Real Data Verification
+================================================================================
+
+Feature #70: Course and lesson order persists - VERIFIED ✅
+
+TEST RESULTS:
+✅ Login as admin - Success
+✅ Navigate to curriculum page - Success
+✅ Reorder courses (Course 2 down, Course 3 up) - Visual update immediate
+✅ Save course order - Success message displayed
+✅ Database verification: Course orderIndex values correct
+  - Course 1: orderIndex = 0 (correct)
+  - Course 2: orderIndex = 2 (moved down)
+  - Course 3: orderIndex = 1 (moved up)
+✅ Reorder lessons (Lesson 2.2 down, Lesson 2.3 up) - Visual update immediate
+✅ Save lesson order - Success message displayed
+✅ Database verification: Lesson orderIndex values correct
+  - Lesson 2.1: orderIndex = 0 (unchanged)
+  - Lesson 2.3: orderIndex = 1 (moved up)
+  - Lesson 2.2: orderIndex = 2 (moved down)
+✅ Public view verification - Courses display in new order
+✅ Public view verification - Lessons display in new order
+
+SECURITY VERIFICATION:
+✅ API endpoints verify admin role before allowing reorder
+✅ Input validation on all IDs and orderIndex values
+✅ Database transactions ensure all-or-nothing updates
+✅ Drizzle ORM prevents SQL injection
+
+INTEGRATION VERIFICATION:
+✅ Zero JavaScript console errors
+✅ Zero network errors
+✅ API endpoints return 200 OK on success
+✅ Proper loading states during save operations
+✅ Success/error messages display correctly
+
+REAL DATA VERIFICATION:
+✅ Created unique test data (admin_feature_70@test.com)
+✅ Created test program with 3 courses and 3 lessons
+✅ Verified database state before reorder
+✅ Verified database state after reorder
+✅ Confirmed data persists across page refreshes
+✅ Confirmed public view reflects database state
+
+SCREENSHOTS: verification/feature-70-step*.png (6 screenshots)
+VERIFICATION REPORT: FEATURE_70_VERIFICATION.md
+
+CONCLUSION:
+Feature #70 is PRODUCTION READY ✅
+All test steps passed successfully
+
+Implementation:
+- Created PUT /api/courses/reorder endpoint
+- Created PUT /api/lessons/reorder endpoint
+- Built admin curriculum editor UI
+- Database transactions ensure consistency
+- Immediate visual feedback on reordering
+
+PROGRESS UPDATE:
+PREVIOUS: 303/389 features passing (77.9%)
+CURRENT: 304/389 features passing (78.1%)
+Features Completed This Session: 1
+Total Features Passing: 304
+
+================================================================================
+================================================================================
+SESSION: Feature #324 Regression Test
+Date: 2026-01-27 03:18:03
+Agent: Testing Agent
+Feature ID: 324
+Category: Functional
+================================================================================
+
+Feature #324: Course modal has "Enroll Now" button as primary CTA - VERIFIED ✅
+
+TEST RESULTS:
+✅ Step 1: Open a course details modal - PASS
+   - Modal opened successfully when clicking "View Course" button
+   - Modal displays course title, description, and details
+
+✅ Step 2: Locate the action buttons at the bottom of the modal - PASS
+   - Footer section found with action buttons
+   - Buttons properly positioned at bottom of modal
+
+✅ Step 3: Verify "Enroll Now" button is displayed - PASS
+   - Button text: "Enroll Now"
+   - Button is clearly visible in modal footer
+
+✅ Step 4: Verify the button is large and prominent - PASS
+   - Font size: 18px (text-lg)
+   - Font weight: 700 (font-bold)
+   - Height: 56px
+   - Padding: 12px 24px (py-2.5 sm:py-3 px-4 sm:px-6)
+
+✅ Step 5: Verify the button has a prominent background color - PASS
+   - Background: #001A33 (dark blue)
+   - Text color: #F8FF00 (bright yellow)
+   - High contrast, very prominent
+   - Hover state: bg-[#001A33]/90
+
+✅ Step 6: Verify the button text is clear and actionable - PASS
+   - Text: "Enroll Now" - clear, actionable call-to-action
+   - First-person imperative verb
+   - Unambiguous next step
+
+TECHNICAL VERIFICATION:
+- Code location: components/courses/course-modal.tsx (lines 867-875)
+- CSS classes: flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200
+- Button positioning: First button in footer (primary CTA position)
+- Responsive design: text-base on mobile, text-lg on desktop
+- Accessibility: Clear contrast ratio, readable text
+
+CONSOLE ERRORS:
+- Missing test image (not related to this feature)
+- Unauthorized wishlist API call (expected for non-logged-in users)
+- NO errors related to Enroll Now button or modal
+
+SCREENSHOT:
+verification/feature-324-course-modal.png
+
+CONCLUSION:
+Feature #324 is PRODUCTION READY ✅
+All verification steps passed successfully. The "Enroll Now" button is:
+- Large and prominent (18px, bold font)
+- High contrast colors (#001A33 background, #F8FF00 text)
+- Clear, actionable text ("Enroll Now")
+- Positioned as primary CTA in modal footer
+
+NO REGRESSION DETECTED
+
+PROGRESS UPDATE:
+PREVIOUS: 303/389 features passing (77.9%)
+CURRENT: 303/389 features passing (77.9%)
+Features Tested This Session: 1
+Regressions Found: 0
+================================================================================
+
+
+================================================================================
+SESSION: Feature #324 Regression Test - COMPLETE
+Date: 2026-01-27
+Agent: Testing Agent
+================================================================================
+
+Feature #324: Course modal has "Enroll Now" button as primary CTA
+
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+VERIFICATION SUMMARY:
+- Course modal opens correctly
+- "Enroll Now" button displayed in footer
+- Button styling: 18px font, bold (700 weight)
+- Colors: Dark blue background (#001A33), bright yellow text (#F8FF00)
+- Clear, actionable text: "Enroll Now"
+- Positioned as primary CTA
+
+CONSOLE: No errors related to this feature
+SCREENSHOT: verification/feature-324-course-modal.png
+
+CONCLUSION: Feature #324 verified - still passing
+================================================================================
+
+
+================================================================================
+SESSION: Feature #17 - Login rejects non-existent email
+Date: 2026-01-27
+Agent: Coding Agent
+Feature ID: 17
+Category: Authentication
+================================================================================
+
+Feature #17: Login rejects non-existent email - VERIFIED ✅
+
+TEST RESULTS:
+✅ Navigate to login page - Success
+✅ Enter non-existent email (nonexistent_user_feature_17@test.com) - Form accepts input
+✅ Submit login form - API call returns 200 OK
+✅ Verify error message appears - "Invalid email or password. Please try again."
+✅ Verify no access granted - User remains on /sign-in page
+✅ Test with valid email + wrong password - Same error message (prevents enumeration)
+
+SECURITY VERIFICATION:
+✅ Email enumeration prevention - Same generic error for both:
+  - Non-existent email addresses
+  - Valid email with wrong password
+✅ Access control - No session created, no redirect
+✅ Input validation - Zod schema validates email format and password length
+✅ SQL injection prevention - Drizzle ORM parameterized queries
+✅ XSS prevention - React escapes content by default
+
+INTEGRATION VERIFICATION:
+✅ Zero JavaScript console errors
+✅ API endpoint working correctly (POST /sign-in)
+✅ Proper loading states during submission
+✅ Error message displays immediately
+✅ Accessibility: role="alert", aria-live="assertive", aria-atomic="true"
+
+REAL DATA VERIFICATION:
+✅ Tested with non-existent email: nonexistent_user_feature_17@test.com
+✅ Tested with valid email (admin@test.com) + wrong password
+✅ Verified both scenarios return same generic error message
+✅ NO mock data - all behavior from real database queries
+
+CODE IMPLEMENTATION:
+File: app/(login)/actions.ts
+Lines 62-74: Check if user exists
+Lines 76-87: Verify password
+Both return identical error: "Invalid email or password. Please try again."
+
+SECURITY BEST PRACTICE:
+Using the same error message for both scenarios prevents attackers from
+enumerating valid email addresses. This is a critical security feature.
+
+SCREENSHOTS:
+- verification/feature-17-step1-signin-page.png
+- verification/feature-17-step2-error-message.png
+- verification/feature-17-step3-same-error.png
+
+VERIFICATION REPORT: FEATURE_17_VERIFICATION.md
+
+CONCLUSION:
+Feature #17 is PRODUCTION READY ✅
+All test steps passed successfully
+
+Implementation correctly:
+- Rejects non-existent email addresses
+- Displays helpful, generic error message
+- Prevents email enumeration attacks (same error for both scenarios)
+- Does not grant access or create session
+- Maintains security best practices
+- Provides good user experience
+- Follows accessibility guidelines
+
+PROGRESS UPDATE:
+PREVIOUS: 304/389 features passing (78.1%)
+CURRENT: 305/389 features passing (78.4%)
+Features Completed This Session: 1
+Total Features Passing: 305
+
+================================================================================
