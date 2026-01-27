@@ -348,3 +348,31 @@
  GET /candidates 200 in 18ms
  GET /api/candidates?page=1&limit=9 200 in 6ms
  GET /api/candidates?page=1&limit=9 200 in 157ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 79ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 57ms
+ GET /sign-in 200 in 470ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:41:36.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:41:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 20ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:41:36.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:41:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 638ms
+ POST /sign-in 303 in 1400ms
+ GET /api/user 200 in 86ms
