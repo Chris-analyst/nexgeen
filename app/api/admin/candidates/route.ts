@@ -117,6 +117,8 @@ export async function GET(request: NextRequest) {
         isStudent: candidateProfiles.isStudent,
         isGraduate: candidateProfiles.isGraduate,
         about: candidateProfiles.about,
+        resumeUrl: candidateProfiles.resumeUrl,
+        phone: candidateProfiles.phone,
       })
       .from(users)
       .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Users } from 'lucide-react';
@@ -18,6 +19,8 @@ interface Candidate {
   isStudent: boolean;
   isGraduate: boolean;
   about: string | null;
+  resumeUrl: string | null;
+  phone: string | null;
 }
 
 function AdminCandidatesPageContent() {
@@ -380,6 +383,9 @@ function AdminCandidatesPageContent() {
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Status
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Actions
                     </th>
                   </tr>
                 </thead>

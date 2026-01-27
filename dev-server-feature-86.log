@@ -2837,3 +2837,73 @@ Error: aborted
  POST /sign-in 200 in 9ms
  ✓ Compiled /api/courses/reorder in 78ms
  PUT /api/courses/reorder 200 in 390ms
+ PUT /api/courses/reorder 200 in 301ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 181ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 672ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 530ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Feature #321] API called for course: a1664382-0943-4413-9a49-8dd2c9a64b70
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/a1664382-0943-4413-9a49-8dd2c9a64b70 200 in 295ms
+ GET /api/saved-courses?courseId=a1664382-0943-4413-9a49-8dd2c9a64b70 401 in 5ms
+[Feature #341] API called for related courses of: a1664382-0943-4413-9a49-8dd2c9a64b70
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course a1664382-0943-4413-9a49-8dd2c9a64b70
+ GET /api/courses/a1664382-0943-4413-9a49-8dd2c9a64b70/related 200 in 218ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T14:51:58.724Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T14:51:58.903Z
+ ✓ Compiled /_error in 371ms
+ GET /api/courses/ed464e7e-4273-4609-89fd-a016035d26e9 404 in 425ms
+ GET /api/candidates 404 in 13ms
+ GET /api/courses/ed464e7e-4273-4609-89fd-a016035d26e9 404 in 12ms
+ ✓ Compiled /api/consultations in 41ms
+ GET /api/consultations 401 in 68ms
+[Feature #321] API called for course: a9ded504-5630-4676-88ad-afe20d65f1a6
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/a9ded504-5630-4676-88ad-afe20d65f1a6 200 in 299ms
+ GET /api/saved-courses?courseId=a9ded504-5630-4676-88ad-afe20d65f1a6 401 in 6ms
+[Feature #341] API called for related courses of: a9ded504-5630-4676-88ad-afe20d65f1a6
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-27T14:53:15.094Z
+[Feature #341] Found 4 related courses for course a9ded504-5630-4676-88ad-afe20d65f1a6
+ GET /api/courses/a9ded504-5630-4676-88ad-afe20d65f1a6/related 200 in 224ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-27T14:53:15.403Z
+ GET /api/consultations 401 in 5ms
+ ✓ Compiled /api/admin/students in 35ms
+ GET /api/admin/students 401 in 53ms
+ ✓ Compiled /api/admin/candidates in 38ms
+ GET /api/admin/candidates 401 in 57ms
+ GET /api/candidate-profile 401 in 4ms
+ GET /api/saved-candidates 401 in 5ms
+ ✓ Compiled /api/applications in 33ms
+ GET /api/applications 401 in 53ms
+ POST /api/consultations 401 in 5ms
+ GET /api/candidates 200 in 145ms
+ POST /api/auth/login 404 in 64ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 405ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+Error: Failed to find Server Action "7f026a1a5d7810e5e5ba06c466e02313038ae1603a". This request might be from an older or newer deployment.
+Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+    at ignore-listed frames
+ POST /sign-in 404 in 161ms
+ GET /api/consultations 401 in 8ms
+ GET /api/admin/students 401 in 20ms
+ GET /api/admin/candidates 401 in 5ms
+ GET /api/candidate-profile 401 in 8ms
+ GET /api/saved-candidates 401 in 10ms
+ GET /api/applications 401 in 23ms
+ GET /api/candidates 200 in 111ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
