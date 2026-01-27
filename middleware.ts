@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken, shouldRefreshSession, createNewSessionToken } from '@/lib/auth/session';
+import { verifyToken } from '@/lib/auth/session';
 
 const protectedRoutes = '/dashboard';
 const adminRoutes = '/admin';
@@ -125,7 +125,7 @@ export async function middleware(request: NextRequest) {
     return applySecurityHeaders(response, nonce, isProduction);
   }
 
-  // If session exists, verify it's still valid and refresh if needed
+  // If session exists, verify it's still valid
   if (sessionCookie) {
     try {
       // Verify the token - will throw if expired
@@ -144,46 +144,9 @@ export async function middleware(request: NextRequest) {
         return applySecurityHeaders(response, nonce, isProduction);
       }
 
-      // Session is valid - check if we need to refresh it
-      // (if within 24 hours of expiration)
-      const refreshCheck = await shouldRefreshSession(sessionCookie.value);
-      console.log('[Middleware] Refresh check:', refreshCheck.shouldRefresh, 'User:', refreshCheck.userId);
-
-      if (refreshCheck.shouldRefresh && refreshCheck.userId) {
-        console.log('[Middleware] Token needs refresh, creating new token...');
-        // Token is valid but will expire within 24 hours - refresh it
-        const newToken = await createNewSessionToken(refreshCheck.userId);
-
-        if (newToken) {
-          console.log('[Middleware] New token created, setting cookie');
-          // Calculate new cookie expiration (7 days from now)
-          const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-
-          // Create response and set the new token
-          const response = NextResponse.next();
-          response.cookies.set('session', newToken, {
-            expires: expiresInSevenDays,
-            httpOnly: true,
-            secure: true,
-            sameSite: 'lax',
-          });
-
-          // Add debug header
-          response.headers.set('x-session-refreshed', 'true');
-
-          // Log refresh for debugging (remove in production)
-          console.log('[Session Refresh] SUCCESS - Token refreshed for user:', refreshCheck.userId);
-          return applySecurityHeaders(response, nonce, isProduction);
-        } else {
-          console.log('[Middleware] Failed to create new token');
-        }
-      } else {
-        console.log('[Middleware] Token does not need refresh');
-      }
-
-      // No refresh needed, continue normally
+      // Session is valid, continue normally
+      // Feature #43: NO AUTO-REFRESH - sessions expire after 7 days
       const response = NextResponse.next();
-      response.headers.set('x-session-refreshed', 'false');
       return applySecurityHeaders(response, nonce, isProduction);
     } catch (error) {
       console.log('[Middleware] Token verification failed:', error);

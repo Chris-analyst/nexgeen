@@ -125,7 +125,7 @@ export function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <section className="py-32 bg-secondary/20 relative">
+      <section id="contact" className="py-32 bg-secondary/20 relative">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto rounded-[3rem] bg-white dark:bg-slate-900 shadow-2xl overflow-hidden border border-border">
             <div className="grid md:grid-cols-5">
@@ -195,7 +195,7 @@ export function ContactForm() {
   }
 
   return (
-    <section className="py-32 bg-secondary/20 relative">
+    <section id="contact" className="py-32 bg-secondary/20 relative">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto rounded-[3rem] bg-white dark:bg-slate-900 shadow-2xl overflow-hidden border border-border">
           <div className="grid md:grid-cols-5">
