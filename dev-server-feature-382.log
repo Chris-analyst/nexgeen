@@ -2000,3 +2000,10 @@ Expires At: 2026-01-27T05:44:34.177Z
  GET /sign-up?name=test&email=test2@example.com&password=12345678 200 in 195ms
 [Middleware] Path: /favicon_nobg.png Has session: false
 [Middleware] Path: /sign-up Has session: false
+ GET /sign-up 200 in 148ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 133ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ HEAD / 200 in 47ms
