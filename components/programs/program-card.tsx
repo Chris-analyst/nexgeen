@@ -109,8 +109,9 @@ export function ProgramCard({
       clearTimeout(navigationTimeoutRef.current);
     }
 
-    // Navigate to program detail page
-    router.push(`/programs/${id}`);
+    // Navigate to program detail page with programType parameter
+    // Feature #369: Pass selected format to details page so pricing is consistent
+    router.push(`/programs/${id}?type=${programType}`);
 
     // Reset navigation state after 2 seconds (safe timeout for navigation to complete)
     navigationTimeoutRef.current = setTimeout(() => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams, notFound, useRouter } from 'next/navigation';
+import { useParams, notFound, useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import CurriculumAccordion from './curriculum-accordion';
 import { useCart } from '@/lib/cart/cart-context';
@@ -46,6 +46,7 @@ interface Program {
 export default function ProgramDetailsPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { addToCart, removeFromCart, isInCart } = useCart();
   const [program, setProgram] = useState<Program | null>(null);
   const [loading, setLoading] = useState(true);
@@ -56,6 +57,18 @@ export default function ProgramDetailsPage() {
   // Feature #337: State for course modal
   const [selectedCourse, setSelectedCourse] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Feature #369: Read programType from URL params, default to 'self_paced'
+  // This ensures the pricing matches the selected format from the programs page
+  const [programType, setProgramType] = useState<'self_paced' | 'instructor_led'>('self_paced');
+
+  useEffect(() => {
+    // Read program type from URL on mount and when URL changes
+    const typeParam = searchParams.get('type');
+    if (typeParam === 'self_paced' || typeParam === 'instructor_led') {
+      setProgramType(typeParam);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -173,13 +186,19 @@ export default function ProgramDetailsPage() {
   const totalLessons = program.courses.reduce((sum, c) => sum + c.lessons.length, 0);
   const totalMinutes = program.courses.reduce((sum, c) => sum + c.durationMinutes, 0);
   const inCart = program ? isInCart(program.id) : false;
-  const price = parseFloat(program.selfPacedPrice);
+
+  // Feature #369: Calculate price based on selected program type
+  // This ensures the cart uses the correct pricing for the selected format
+  const price = programType === 'self_paced'
+    ? parseFloat(program.selfPacedPrice)
+    : parseFloat(program.instructorLedPrice);
 
   const handleAddToCart = () => {
     if (!program) return;
 
     setIsAdding(true);
 
+    // Feature #369: Pass programType to cart so the correct price is used for checkout
     const item: CartItem = {
       programId: program.id,
       title: program.title,
@@ -187,6 +206,7 @@ export default function ProgramDetailsPage() {
       thumbnailUrl: program.thumbnailUrl || undefined,
       price,
       priceId: program.priceId || 'price_1StViuPJEvpHpmA9bbqrkrJ3',
+      programType, // Feature #369: Include the selected format type
     };
 
     addToCart(item);
@@ -285,26 +305,30 @@ export default function ProgramDetailsPage() {
                 </div>
               )}
 
-              {/* Pricing */}
-              <div className="flex items-center gap-6 mb-6">
-                <div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white">
-                    ${program.selfPacedPrice}
-                  </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Self-Paced
-                  </div>
+              {/* Pricing - Feature #369: Show selected format pricing prominently */}
+              <div className="mb-6">
+                <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                  Selected Format: <span className="font-semibold">{programType === 'self_paced' ? 'Self-Paced' : 'Instructor-Led'}</span>
                 </div>
-                {program.instructorLedPrice && program.type !== 'self_paced' && (
-                  <div>
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white">
-                      ${program.instructorLedPrice}
-                    </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
-                      Instructor-Led
-                    </div>
+                <div className="text-5xl font-bold text-gray-900 dark:text-white">
+                  {price === 0 ? 'Free' : `$${price % 1 === 0 ? price.toFixed(0) : price.toFixed(2)}`}
+                </div>
+                <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  {programType === 'self_paced' ? 'One-time payment • Lifetime access' : 'Instructor-led • Live sessions included'}
+                </div>
+                {/* Show both prices with indicator for selected format */}
+                <div className="flex items-center gap-4 mt-3 text-sm">
+                  <div className={`flex items-center gap-2 ${programType === 'self_paced' ? 'text-[#001A33] font-semibold' : 'text-gray-400'}`}>
+                    <span className={`w-2 h-2 rounded-full ${programType === 'self_paced' ? 'bg-[#001A33]' : 'bg-gray-300'}`}></span>
+                    Self-Paced: ${program.selfPacedPrice}
                   </div>
-                )}
+                  {program.instructorLedPrice && program.type !== 'self_paced' && (
+                    <div className={`flex items-center gap-2 ${programType === 'instructor_led' ? 'text-[#001A33] font-semibold' : 'text-gray-400'}`}>
+                      <span className={`w-2 h-2 rounded-full ${programType === 'instructor_led' ? 'bg-[#001A33]' : 'bg-gray-300'}`}></span>
+                      Instructor-Led: ${program.instructorLedPrice}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* CTA Buttons - Primary and Secondary Actions */}
