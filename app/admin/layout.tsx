@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Users, BarChart3, Menu, X } from 'lucide-react';
+import { BookOpen, Users, BarChart3, Menu, X, Briefcase } from 'lucide-react';
 
 export default function AdminLayout({
   children
@@ -18,6 +18,7 @@ export default function AdminLayout({
     { href: '/admin', icon: BarChart3, label: 'Overview' },
     { href: '/admin/programs', icon: BookOpen, label: 'Programs' },
     { href: '/admin/students', icon: Users, label: 'Students' },
+    { href: '/admin/jobs/upload', icon: Briefcase, label: 'Jobs' },
     { href: '/admin/analytics', icon: BarChart3, label: 'Analytics' }
   ];
 

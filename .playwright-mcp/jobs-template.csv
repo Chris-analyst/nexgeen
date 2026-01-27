@@ -1,0 +1,3 @@
+title,company,location,employment_type,description,requirements,salary_min,salary_max,application_url,application_email
+"Senior Software Engineer","Tech Corp","San Francisco, CA","full_time","We are looking for a senior software engineer to join our team.","5+ years of experience in software development","100000","150000","https://example.com/apply","jobs@techcorp.com"
+"Product Designer","Design Studio","Remote","contract","Design beautiful user interfaces for our clients.","3+ years of UI/UX experience","80","120","https://example.com/design-jobs","design@designstudio.com"

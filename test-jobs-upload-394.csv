@@ -1,0 +1,4 @@
+title,company,location,employment_type,description,requirements,salary_min,salary_max,application_url,application_email
+"Senior Software Engineer FEATURE_394_TEST","Test Company","San Francisco, CA","full_time","We are looking for a senior software engineer to join our team. FEATURE_394_TEST","5+ years of experience in software development","100000","150000","https://example.com/apply","jobs@testcompany.com"
+"Product Designer FEATURE_394_TEST","Design Studio","Remote","contract","Design beautiful user interfaces for our clients. FEATURE_394_TEST","3+ years of UI/UX experience","80","120","https://example.com/design-jobs","design@designstudio.com"
+"Frontend Developer FEATURE_394_TEST","Tech Corp","New York, NY","full_time","Build modern web applications. FEATURE_394_TEST","React, TypeScript, Tailwind CSS experience required","90000","130000","https://techcorp.com/careers","careers@techcorp.com"
