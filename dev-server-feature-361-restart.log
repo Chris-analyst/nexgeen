@@ -119,3 +119,59 @@
 [Middleware] Path: /sign-in Has session: false
  ✓ Compiled /sign-in in 403ms
  GET /sign-in?redirect=%2Fdashboard 200 in 575ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 230ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 155ms
+ ✓ Compiled in 91ms
+ ✓ Compiled in 105ms
+ ✓ Compiled in 125ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 152ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604800, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:26:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /dashboard in 388ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:26:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /dashboard 200 in 914ms
+ POST /sign-in 303 in 1150ms
+ ✓ Compiled /api/user in 86ms
+ GET /api/user 200 in 181ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604781, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:26:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /_error in 401ms
+ POST /dashboard 404 in 485ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604780, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:26:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ POST /dashboard 404 in 18ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 25ms

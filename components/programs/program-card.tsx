@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface ProgramCardProps {
   id: string;
@@ -48,6 +49,9 @@ export function ProgramCard({
   const price = programType === 'self_paced'
     ? parseFloat(selfPacedPrice)
     : parseFloat(instructorLedPrice);
+
+  // Format price for display
+  const formattedPrice = price === 0 ? 'Free' : `$${price % 1 === 0 ? price.toFixed(0) : price.toFixed(2)}`;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     // Prevent action if navigation is in progress
@@ -157,6 +161,38 @@ export function ProgramCard({
 
       {/* Content */}
       <div className="p-6">
+        {/* Format Indicator Badge */}
+        <motion.div
+          key={`format-badge-${programType}`}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="mb-3"
+        >
+          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
+            programType === 'self_paced'
+              ? 'bg-blue-50 text-blue-700 border border-blue-200'
+              : 'bg-purple-50 text-purple-700 border border-purple-200'
+          }`}>
+            {programType === 'self_paced' ? (
+              <>
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Self-Paced
+              </>
+            ) : (
+              <>
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Instructor-Led
+              </>
+            )}
+          </div>
+        </motion.div>
+
         <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{title}</h3>
         <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">{description}</p>
 
@@ -178,12 +214,47 @@ export function ProgramCard({
           </ul>
         )}
 
-        {/* Price */}
+        {/* Price with Animation */}
         <div className="mb-4">
-          <div className="text-3xl font-bold text-gray-900 dark:text-white">${price}</div>
-          <div className="text-sm text-gray-500 dark:text-gray-400">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`price-${programType}`}
+              initial={{ opacity: 0, scale: 0.8, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 10 }}
+              transition={{
+                duration: 0.3,
+                ease: [0.4, 0, 0.2, 1]
+              }}
+            >
+              <motion.div
+                className="text-3xl font-bold text-gray-900 dark:text-white inline-block"
+                animate={{
+                  textShadow: [
+                    '0 0 0px rgba(0, 229, 255, 0)',
+                    '0 0 20px rgba(0, 229, 255, 0.5)',
+                    '0 0 0px rgba(0, 229, 255, 0)'
+                  ]
+                }}
+                transition={{
+                  duration: 0.6,
+                  ease: 'easeOut'
+                }}
+              >
+                {formattedPrice}
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+          <motion.div
+            key={`subtitle-${programType}`}
+            className="text-sm text-gray-500 dark:text-gray-400"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, delay: 0.1 }}
+          >
             {programType === 'self_paced' ? 'One-time payment • Lifetime access' : 'Instructor-led • Live sessions included'}
-          </div>
+          </motion.div>
         </div>
 
         {/* Action Buttons */}

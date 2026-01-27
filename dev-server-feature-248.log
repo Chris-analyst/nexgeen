@@ -259,3 +259,115 @@ Failed to create program: JWSSignatureVerificationFailed: signature verification
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 60ms
 [RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604742, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ ✓ Compiled /sign-in in 13ms
+ ✓ Compiled /_not-found/page in 7ms
+ GET /sign-in 404 in 54ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604742, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 8ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604741, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 4ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604740, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 4ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604739, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604738, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604737, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604736, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 4ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604735, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 4ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604734, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /sign-in Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604733, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-03T00:26:27.000Z
+[shouldRefreshSession] Current time: 2026-01-27T00:27:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Refresh check: false User: undefined
+[Middleware] Token does not need refresh
+ GET /sign-in 404 in 7ms
