@@ -106,3 +106,13 @@
  ✓ Compiled /auth/reset-password in 173ms
  GET /auth/reset-password 200 in 314ms
 [Middleware] Path: /favicon_nobg.png Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 278ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/programs 200 in 116ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 238ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/auth/reset-password/confirm in 41ms
+ POST /api/auth/reset-password/confirm 400 in 124ms
