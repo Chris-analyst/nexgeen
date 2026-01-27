@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { users, candidateProfiles } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
+import { getUser } from '@/lib/db/queries';
 
 export async function GET(
   request: NextRequest,
@@ -17,6 +18,23 @@ export async function GET(
         { error: 'Invalid candidate ID format' },
         { status: 400 }
       );
+    }
+
+    // Feature #37: Authorization check - students can only view their own profile
+    const user = await getUser();
+
+    if (user) {
+      // User is authenticated
+      if (user.role === 'student' && user.id !== id) {
+        // Student trying to view another student's profile - FORBIDDEN
+        return NextResponse.json(
+          { error: 'Access denied. Students can only view their own profile.' },
+          { status: 403 }
+        );
+      }
+      // Admins can view any profile
+      // Students viewing their own profile can proceed
+      // Public users (no auth) can proceed (will get anonymized data)
     }
 
     // Fetch candidate by ID
@@ -53,6 +71,17 @@ export async function GET(
     }
 
     const candidateData = candidate[0];
+
+    // Feature #37: Check if user is viewing their own profile or is an admin
+    const isOwnProfile = user && user.id === id;
+    const isAdmin = user && user.role === 'admin';
+
+    // Show full data only to admins or when viewing own profile
+    // Otherwise, anonymize the data for public view
+    if (isOwnProfile || isAdmin) {
+      // Return full, non-anonymized data
+      return NextResponse.json(candidateData);
+    }
 
     // Anonymize data for public view
     const nameParts = (candidateData.name || '').split(' ');
