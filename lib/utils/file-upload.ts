@@ -65,7 +65,7 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResult> {
   if (file.size > MAX_FILE_SIZE) {
     return {
       success: false,
-      error: 'File size must be less than 5MB'
+      error: 'File size exceeds 5MB limit'
     };
   }
 

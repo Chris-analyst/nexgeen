@@ -169,7 +169,7 @@ export default function EditProfilePage() {
 
     // Validate file size (5MB)
     if (file.size > 5 * 1024 * 1024) {
-      setError('File size must be less than 5MB');
+      setError('File size exceeds 5MB limit');
       return;
     }
 
