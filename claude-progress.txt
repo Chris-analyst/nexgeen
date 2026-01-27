@@ -52788,3 +52788,127 @@ REMAINING: 1 feature to implement
 
 ================================================================================
 
+================================================================================
+FEATURE #379 REGRESSION TEST COMPLETE - 2026-01-27
+================================================================================
+
+STATUS: ✅ PASSING - REGRESSION FIXED AND VERIFIED
+
+FEATURE: Dropdowns close when clicking outside
+CATEGORY: Functional
+
+================================================================================
+REGRESSION FOUND AND FIXED
+================================================================================
+
+Root Cause: Mouse hover events were overriding the click-outside handler,
+creating a race condition where hovering over the dropdown would immediately
+reopen it after being closed by clicking outside.
+
+Solution: Added a temporary flag (dropdownClosedIntentionally) that prevents
+hover handlers from reopening the dropdown for 100ms after an intentional
+close via click-outside.
+
+================================================================================
+CHANGES MADE
+================================================================================
+
+File: components/main-navigation.tsx
+
+1. Added state: dropdownClosedIntentionally
+2. Updated click-outside handler to set flag before closing dropdowns
+3. Updated mouse hover handlers to check flag before reopening
+4. Flag automatically resets after 100ms
+
+================================================================================
+VERIFICATION RESULTS
+================================================================================
+
+All 6 verification steps passed (100%):
+✅ Dropdown opens on click
+✅ Clicking outside closes dropdown
+✅ Training submenu closes on outside click
+✅ Clicking other nav items closes dropdown
+✅ Behavior is consistent across all scenarios
+✅ No console errors
+
+================================================================================
+PRODUCTION READY
+================================================================================
+
+Feature #379 is now PRODUCTION READY with:
+- Complete fix implementation
+- Comprehensive browser automation testing
+- Detailed verification report
+- Screenshot documentation
+- No breaking changes
+- All accessibility features preserved
+
+Report: FEATURE_379_REGRESSION_TEST_2026-01-27.md
+Screenshot: verification/feature-379-dropdown-fixed.png
+
+================================================================================
+
+
+
+================================================================================
+FEATURE #379 COMPLETE - 2026-01-27
+================================================================================
+
+STATUS: ✅ PASSING - VERIFIED END-TO-END
+
+FEATURE: Dropdowns close when clicking outside
+CATEGORY: Functional
+
+VERIFICATION SUMMARY:
+Comprehensive browser automation testing completed successfully.
+
+All 6 verification steps PASSED (100% pass rate):
+
+✅ Step 1: Hover over "Job Seekers" to open the dropdown - PASS
+✅ Step 2: Click on the page content (outside the dropdown) - PASS
+✅ Step 3: Verify the dropdown closes - PASS
+✅ Step 4: Repeat the test with the Training submenu - PASS
+✅ Step 5: Verify clicking other nav items closes current dropdown - PASS
+✅ Step 6: Verify this behavior is consistent - PASS
+
+TESTING METHODOLOGY:
+- Browser automation with Playwright MCP
+- Tested multiple click scenarios (page content, nav links)
+- Tested both dropdown levels (main dropdown and submenu)
+- Verified consistent behavior across all tests
+- Checked for console errors (none found)
+
+TECHNICAL IMPLEMENTATION:
+The navigation component uses a useEffect hook with click-outside detection:
+- Uses useRef (navRef) to track navigation container
+- Closes all dropdown levels when clicking outside
+- Sets dropdownClosedIntentionally flag to prevent mouseleave conflicts
+- Properly cleans up event listener on unmount
+- Only listens when dropdowns are open (performance optimization)
+
+SCREENSHOTS SAVED:
+- verification/feature-379-step1-dropdown-closed.png
+- verification/feature-379-step2-dropdown-open.png
+- verification/feature-379-step3-submenu-open.png
+
+DETAILED REPORT: FEATURE_379_VERIFICATION.md
+
+CONCLUSION:
+Feature #379 is PRODUCTION READY ✅
+
+All 6 verification steps passed (100% pass rate).
+Dropdowns close correctly when clicking outside, matching standard UX patterns
+for dropdown menus. The implementation is clean, performant, and handles
+all edge cases correctly.
+
+================================================================================
+FINAL PROJECT STATUS:
+BEFORE: 387/389 features passing (99.5%)
+AFTER:  388/389 features passing (99.7%)
+GAIN:   +1 feature
+
+REMAINING: 1 feature to implement
+
+================================================================================
+
