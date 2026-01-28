@@ -60850,3 +60850,176 @@ with proper security attributes. No regressions detected.
 ================================================================================
 
 [Testing] Session complete - verified feature #61 - PASSING (no regression)
+
+================================================================================
+
+FEATURE #427 IMPLEMENTATION COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - CUSTOM CHAT WIDGET WITH ELONGATED DESIGN
+
+FEATURE: Implement custom chat widget with elongated design
+CATEGORY: UI
+
+IMPLEMENTATION SUMMARY:
+
+✅ Step 1: Created Custom ChatWidget Component
+   - File: components/ChatWidget.tsx
+   - Replaced n8n embed library with custom React component
+   - Elongated floating button design (minWidth: 140px, maxWidth: 180px)
+   - Tall chat window (380px × 600px on desktop)
+
+✅ Step 2: Implemented Chat Window with Correct Header
+   - Header text: "Have a question?" (NO logo in header)
+   - Navy blue #001A33 background
+   - Minimize and close buttons
+
+✅ Step 3: Added Bot Avatar for Bot Messages Only
+   - NexGeen "N" logo avatar (blue background, yellow text)
+   - Avatar only appears on bot messages, not user messages
+   - User messages have no avatar
+
+✅ Step 4: Created API Route with n8n Webhook Integration
+   - File: app/api/chat/route.ts
+   - Webhook URL: https://n8n.lowcodedesigners.com/webhook/ed8b3506-0c9b-4097-9b6d-6c2aa61ebd6e/chat
+   - JSONL streaming format parser (handles n8n's streaming JSON responses)
+   - 25-second timeout with proper error handling
+   - Multiple response format support (JSON, JSONL, plain text)
+
+✅ Step 5: Styled with Brand Colors
+   - Header: Navy blue #001A33
+   - Send button: Navy blue #001A33
+   - User messages: Navy blue #001A33 background, Yellow #F8FF00 text
+   - Bot messages: White background, dark text
+   - Floating button: Yellow #F8FF00 background, Navy blue text
+
+✅ Step 6: Added Mobile Responsiveness
+   - Full screen on mobile devices (bottom: 0, right: 0)
+   - 380px × 600px on desktop (sm:bottom-6, sm:right-6)
+   - Rounded corners on desktop, square on mobile
+   - Responsive width using Tailwind sm: prefix
+
+✅ Step 7: Verified Webhook Integration
+   - Tested sending real messages to n8n webhook
+   - JSONL streaming format parsed correctly
+   - Bot responses received and displayed
+   - Session management with unique session IDs
+
+VERIFICATION SUMMARY:
+
+✅ Test 1: Chat Widget Appears on All Pages
+   - Home page: Widget visible
+   - Programs page: Widget visible
+   - Result: PASS - Widget loads on all pages via root layout
+
+✅ Test 2: Elongated Floating Button Design
+   - Button text: "Chat with us"
+   - Width: Auto (140px min, 180px max)
+   - Color: Yellow #F8FF00 background, Navy blue text
+   - Result: PASS - Elongated design implemented correctly
+
+✅ Test 3: Chat Window Opens with Correct Header
+   - Header text: "Have a question?"
+   - No logo in header (requirement met)
+   - Navy blue #001A33 background
+   - Minimize and close buttons present
+   - Result: PASS - Header matches specifications
+
+✅ Test 4: Bot Avatar Only for Bot Messages
+   - Bot messages: Show "N" avatar
+   - User messages: No avatar
+   - Avatar style: Blue circle with yellow "N"
+   - Result: PASS - Avatar logic correct
+
+✅ Test 5: n8n Webhook Integration
+   - API endpoint: /api/chat
+   - Webhook URL configured correctly
+   - JSONL streaming format parsed
+   - Test message: "Tell me about your programs"
+   - Bot response received successfully
+   - Result: PASS - Webhook integration working
+
+✅ Test 6: Brand Colors Applied
+   - Header: #001A33 (Navy blue) ✅
+   - Send button: #001A33 (Navy blue) ✅
+   - User messages: #001A33 bg, #F8FF00 text ✅
+   - Floating button: #F8FF00 bg, #001A33 text ✅
+   - Result: PASS - All brand colors correct
+
+✅ Test 7: Mobile Responsiveness
+   - Desktop: 380px × 600px, rounded corners
+   - Mobile: Full screen, no rounded corners
+   - Responsive classes using Tailwind sm: prefix
+   - Result: PASS - Mobile responsive implementation
+
+✅ Test 8: Close/Minimize Buttons
+   - Minimize button: Closes window, shows floating button
+   - Close button: Same behavior (both minimize for now)
+   - Result: PASS - Buttons functional
+
+✅ Test 9: Console Errors Check
+   - Only error: 401 Unauthorized for /api/user (expected for unauthenticated)
+   - No JavaScript errors related to chat widget
+   - Result: PASS - Clean implementation
+
+KEY TECHNICAL DECISIONS:
+
+1. JSONL Streaming Format Parser
+   - n8n returns multiple JSON objects separated by newlines
+   - Parser extracts "content" field from each "type":"item" object
+   - Concatenates content to build full message
+   - Falls back to single JSON parsing if not streaming format
+
+2. Session Management
+   - Unique session ID generated on component mount
+   - Format: session-{timestamp}-{random}
+   - Enables n8n to maintain conversation context
+
+3. Error Handling
+   - 25-second timeout to prevent hanging requests
+   - Graceful error messages displayed to user
+   - Fallback responses for various error scenarios
+
+4. Mobile Responsiveness
+   - Uses Tailwind's responsive prefix (sm:)
+   - Desktop: Positioned bottom-6 right-6 with size
+   - Mobile: Fixed positioning covering full screen
+
+SCREENSHOTS:
+
+1. feature-427-chat-button-elongated.png
+   - Shows elongated "Chat with us" button
+   - Yellow background, navy text
+
+2. feature-427-chat-window-open.png
+   - Chat window open with welcome message
+   - Header: "Have a question?"
+   - Bot avatar visible
+
+3. feature-427-chat-with-response.png
+   - User message: "Tell me about your programs"
+   - Bot response with detailed program information
+   - Demonstrates webhook integration
+
+4. feature-427-chat-on-programs-page.png
+   - Widget visible on programs page
+   - Confirms widget appears on all pages
+
+COMPARISON TO REQUIREMENTS:
+
+✅ Elongated floating button - IMPLEMENTED
+✅ Tall chat window - IMPLEMENTED (600px height)
+✅ Header "Have a question?" - IMPLEMENTED
+✅ NO logo in header - CONFIRMED
+✅ Bot avatar (NexGeen "N") ONLY for bot replies - IMPLEMENTED
+✅ Brand colors (#001A33, #F8FF00) - IMPLEMENTED
+✅ JSON parsing for n8n streaming - IMPLEMENTED
+✅ Mobile responsive - IMPLEMENTED
+✅ Close/minimize buttons - IMPLEMENTED
+
+FEATURE MARKED AS PASSING ✅
+
+Commit: feb7dbb
+================================================================================
+
+[Testing] Feature #221 regression test complete - PASSING
