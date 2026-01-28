@@ -47,3 +47,7 @@
  GET / 200 in 148ms
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/user 401 in 6ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 207ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 247ms

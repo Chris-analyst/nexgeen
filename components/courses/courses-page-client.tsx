@@ -422,10 +422,10 @@ export default function CoursesPageClient({ initialCourses }: CoursesPageClientP
         )}
       </div>
 
-      {/* Course Grid - Responsive: 1 mobile, 2 tablet, 3 desktop, 4 large desktop */}
+      {/* Course Grid - Responsive: 1 mobile, 2 tablet, 3 desktop */}
       {hasResults ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {paginatedCourses.map((course, index) => (
               <CourseCard
                 key={course.id}

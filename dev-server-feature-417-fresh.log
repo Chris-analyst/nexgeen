@@ -24,3 +24,60 @@
 [Middleware] Path: /favicon_nobg.png Has session: false
  ✓ Compiled /api/user in 210ms
  GET /api/user 401 in 253ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 200 in 145ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 200 in 157ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 12ms
+ ✓ Compiled in 259ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 548ms
+ GET / 200 in 762ms
+ GET /api/user 401 in 6ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 158ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 298ms
+ GET /candidates 200 in 321ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 11ms
+ ✓ Compiled /api/candidates in 76ms
+ GET /api/candidates?page=1&limit=9 200 in 666ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 22ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 269ms
+ GET /programs 200 in 732ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 175ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /placement Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /placement 200 in 400ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+ ○ Compiling /placement ...
+ ✓ Compiled /placement in 621ms
+ GET /courses 200 in 1596ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/user 401 in 5ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 745ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.

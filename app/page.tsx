@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Code, Users, Zap } from 'lucide-react';
 import type { Metadata } from 'next';
 import { EmployerHero } from '@/components/home/employer-hero';
+import { EmployerBenefits } from '@/components/home/employer-benefits';
 
 export const metadata: Metadata = {
   title: 'Home - NexGeen',
@@ -11,30 +12,33 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main>
-      {/* Employer Hero Section - NEW */}
+      {/* Section 1: Employer Hero */}
       <EmployerHero />
 
-      {/* Student Hero Section */}
-      <section className="py-20 px-4 bg-white">
+      {/* Section 2: Employer Benefits & Stats */}
+      <EmployerBenefits />
+
+      {/* Section 3: Student Hero (Compacted - was original hero) */}
+      <section className="py-12 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-6">
               Transform Your Tech Career
               <span className="block text-[#0E7490]">With NexGeen</span>
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
               Expert-led training programs, hands-on projects, and direct connections to top employers.
               Your path to a successful tech career starts here.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link href="/programs">
-                <button className="min-h-[44px] bg-[#001A33] text-[#F8FF00] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 ease-in-out duration-200 ease-in-out flex items-center gap-2">
+                <button className="min-h-[44px] bg-[#001A33] text-[#F8FF00] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33]/90 transition-colors duration-200 flex items-center gap-2">
                   Explore Programs
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
               <Link href="/placement">
-                <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out">
+                <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200">
                   Become a Candidate
                 </button>
               </Link>
