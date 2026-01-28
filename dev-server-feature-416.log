@@ -68,3 +68,7 @@
  ✓ Compiled in 356ms
  ✓ Compiled in 401ms
  ✓ Compiled in 494ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 172ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 308ms
