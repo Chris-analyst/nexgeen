@@ -62,7 +62,7 @@ export function EmployerHero() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/employers">
-                <button className="min-h-[44px] bg-white text-blue-600 px-8 py-3 rounded-md font-semibold hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
+                <button className="min-h-[44px] bg-[#F8FF00] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#F8FF00]/90 transition-colors duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
                   Hire Talent
                   <ArrowRight className="h-5 w-5" />
                 </button>
