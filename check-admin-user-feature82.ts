@@ -11,15 +11,13 @@ async function checkAdmin() {
     `);
 
     console.log('Result:', users);
-    console.log('Rows:', users?.rows);
 
-    if (users && users.rows && users.rows.length > 0) {
-      console.log('Admin users found:', users.rows);
+    if (users && users.length > 0) {
+      console.log('Admin users found:', users);
     } else {
       console.log('No admin users found. Checking for any users...');
       const allUsers = await db.execute(`SELECT id, email, role FROM users LIMIT 5`);
       console.log('All users result:', allUsers);
-      console.log('All users rows:', allUsers?.rows);
     }
   } catch (error) {
     console.error('Error checking admin:', error);

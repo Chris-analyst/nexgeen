@@ -30,6 +30,7 @@ interface Course {
   prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
   learningOutcomes: string[] | null;
   updatedAt: string | null;
+  price: string;
 }
 
 export default async function CoursesPage() {

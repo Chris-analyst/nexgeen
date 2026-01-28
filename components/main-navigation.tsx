@@ -19,19 +19,19 @@ export default function MainNavigation() {
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
-  const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
+  const [trainingDropdownOpen, setTrainingDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const [dropdownClosedIntentionally, setDropdownClosedIntentionally] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const navRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const submenuRef = useRef<HTMLDivElement>(null);
-  const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
+  const jobSeekersDropdownRef = useRef<HTMLDivElement>(null);
+  const trainingDropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
+  const trainingButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
-  const submenuItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
 
   // Helper function to check if a route is active
   const isActive = (href: string): boolean => {
@@ -82,7 +82,7 @@ export default function MainNavigation() {
         setDropdownClosedIntentionally(true);
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
-        setTrainingSubmenuOpen(false);
+        setTrainingDropdownOpen(false);
         setUserDropdownOpen(false);
         setFocusedItemIndex(-1);
         // Reset the flag after a short delay
@@ -90,14 +90,14 @@ export default function MainNavigation() {
       }
     }
 
-    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingSubmenuOpen || userDropdownOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingDropdownOpen || userDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingSubmenuOpen, userDropdownOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingDropdownOpen, userDropdownOpen]);
 
   // Handle Escape key to close dropdowns
   useEffect(() => {
@@ -105,8 +105,8 @@ export default function MainNavigation() {
       if (event.key === 'Escape') {
         if (userDropdownOpen) {
           setUserDropdownOpen(false);
-        } else if (trainingSubmenuOpen) {
-          setTrainingSubmenuOpen(false);
+        } else if (trainingDropdownOpen) {
+          setTrainingDropdownOpen(false);
           setFocusedItemIndex(1); // Focus back on Training item
         } else if (jobSeekersDropdownOpen) {
           setJobSeekersDropdownOpen(false);
@@ -120,11 +120,11 @@ export default function MainNavigation() {
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [userDropdownOpen, trainingSubmenuOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
+  }, [userDropdownOpen, trainingDropdownOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
 
   // Focus trap in dropdown
-  const handleKeyDown = useCallback((event: React.KeyboardEvent, dropdownType: 'main' | 'submenu') => {
-    const items = dropdownType === 'main' ? dropdownItemRefs.current : submenuItemRefs.current;
+  const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
+    const items = dropdownItemRefs.current;
     const currentIndex = focusedItemIndex;
 
     if (event.key === 'ArrowDown') {
@@ -152,7 +152,7 @@ export default function MainNavigation() {
   const toggleJobSeekersDropdown = () => {
     const newState = !jobSeekersDropdownOpen;
     setJobSeekersDropdownOpen(newState);
-    setTrainingSubmenuOpen(false);
+    setTrainingDropdownOpen(false);
     if (newState) {
       setFocusedItemIndex(0);
       // Focus first item after dropdown opens
@@ -170,27 +170,25 @@ export default function MainNavigation() {
     }
   };
 
-  // Toggle Training submenu
-  const toggleTrainingSubmenu = () => {
-    const newState = !trainingSubmenuOpen;
-    setTrainingSubmenuOpen(newState);
+  // Toggle Training dropdown
+  const toggleTrainingDropdown = () => {
+    const newState = !trainingDropdownOpen;
+    setTrainingDropdownOpen(newState);
+    setJobSeekersDropdownOpen(false);
     if (newState) {
       setFocusedItemIndex(0);
-      // Focus first item in submenu
+      // Focus first item after dropdown opens
       setTimeout(() => {
-        submenuItemRefs.current[0]?.focus();
+        dropdownItemRefs.current[0]?.focus();
       }, 100);
     }
   };
 
   // Handle Training button keydown
   const handleTrainingKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
       event.preventDefault();
-      toggleTrainingSubmenu();
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setTrainingSubmenuOpen(false);
+      toggleTrainingDropdown();
     }
   };
 
@@ -204,19 +202,19 @@ export default function MainNavigation() {
         { name: 'Job Board', href: '/jobs' },
         { name: 'Browse Candidates', href: '/candidates' },
         { name: 'Become a Candidate', href: '/placement' },
-        {
-          name: 'Training',
-          href: '/programs',
-          hasSubmenu: true,
-          submenuItems: [
-            { name: 'Programs', href: '/programs' },
-            { name: 'Courses', href: '/courses' },
-          ],
-        },
       ],
     },
     { name: 'For Employers', href: '/employers' },
-    { name: 'Programs', href: '/programs' },
+    {
+      name: 'Training',
+      href: '/programs',
+      hasDropdown: true,
+      dropdownItems: [
+        { name: 'Self-Paced', href: '/programs?type=self-paced' },
+        { name: 'Instructor-Led', href: '/programs?type=instructor-led' },
+        { name: 'All Courses', href: '/courses' },
+      ],
+    },
   ];
 
   return (
@@ -237,22 +235,31 @@ export default function MainNavigation() {
 
           {/* Desktop Menu - Center */}
           <div className="hidden md:flex md:items-center md:space-x-8">
-            {navItems.map((item) =>
-              item.hasDropdown ? (
+            {navItems.map((item) => {
+              // Determine which dropdown state and handlers to use
+              const isJobSeekers = item.name === 'Job Seekers';
+              const isTraining = item.name === 'Training';
+              const dropdownOpen = isJobSeekers ? jobSeekersDropdownOpen : isTraining ? trainingDropdownOpen : false;
+              const dropdownRef = isJobSeekers ? jobSeekersDropdownRef : isTraining ? trainingDropdownRef : null;
+              const buttonRef = isJobSeekers ? jobSeekersButtonRef : isTraining ? trainingButtonRef : null;
+              const toggleDropdown = isJobSeekers ? toggleJobSeekersDropdown : isTraining ? toggleTrainingDropdown : undefined;
+              const handleKeyDown = isJobSeekers ? handleJobSeekersKeyDown : isTraining ? handleTrainingKeyDown : undefined;
+
+              return item.hasDropdown ? (
                 <div
                   key={item.name}
                   className="relative"
                   ref={dropdownRef}
-                  onMouseEnter={() => !dropdownClosedIntentionally && setJobSeekersDropdownOpen(true)}
-                  onMouseLeave={() => !dropdownClosedIntentionally && setJobSeekersDropdownOpen(false)}
+                  onMouseEnter={() => !dropdownClosedIntentionally && (isJobSeekers ? setJobSeekersDropdownOpen(true) : setTrainingDropdownOpen(true))}
+                  onMouseLeave={() => !dropdownClosedIntentionally && (isJobSeekers ? setJobSeekersDropdownOpen(false) : setTrainingDropdownOpen(false))}
                 >
                   <button
-                    ref={jobSeekersButtonRef}
+                    ref={buttonRef}
                     className="text-gray-700 hover:text-[#0E7490] px-3 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center gap-1 bg-transparent border-0 cursor-pointer"
-                    aria-expanded={jobSeekersDropdownOpen}
+                    aria-expanded={dropdownOpen}
                     aria-haspopup="true"
-                    onClick={toggleJobSeekersDropdown}
-                    onKeyDown={handleJobSeekersKeyDown}
+                    onClick={toggleDropdown}
+                    onKeyDown={handleKeyDown}
                   >
                     {item.name}
                     <ChevronDown className="h-4 w-4 transition-transform duration-200" />
@@ -260,7 +267,7 @@ export default function MainNavigation() {
 
                   {/* Dropdown Menu */}
                   <AnimatePresence>
-                    {jobSeekersDropdownOpen && (
+                    {dropdownOpen && (
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -269,75 +276,10 @@ export default function MainNavigation() {
                         className="absolute left-0 mt-0 w-56 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
                         role="menu"
                         aria-orientation="vertical"
-                        aria-labelledby="job-seekers-menu"
-                        onKeyDown={(e) => handleKeyDown(e, 'main')}
+                        aria-labelledby={`${item.name.toLowerCase()}-menu`}
+                        onKeyDown={(e) => handleKeyDown(e)}
                       >
-                      {item.dropdownItems?.map((dropdownItem, index) => {
-                        // Check if this item has a submenu
-                        if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
-                          return (
-                            <div
-                              key={dropdownItem.name}
-                              className="relative"
-                              ref={submenuRef}
-                              onMouseEnter={() => !dropdownClosedIntentionally && setTrainingSubmenuOpen(true)}
-                              onMouseLeave={() => !dropdownClosedIntentionally && setTrainingSubmenuOpen(false)}
-                            >
-                              <button
-                                ref={(el) => {
-                                  if (el) dropdownItemRefs.current[index] = el;
-                                }}
-                                className="w-full text-left block px-4 py-3 text-base text-gray-700 hover:bg-gray-50 hover:text-[#0E7490] transition-colors duration-150 min-h-[44px] flex items-center justify-between"
-                                role="menuitem"
-                                aria-haspopup="true"
-                                aria-expanded={trainingSubmenuOpen}
-                                onClick={toggleTrainingSubmenu}
-                                onKeyDown={handleTrainingKeyDown}
-                              >
-                                <span>{dropdownItem.name}</span>
-                                <ChevronDown className="h-4 w-4 transition-transform duration-200 rotate-[-90deg]" />
-                              </button>
-
-                              {/* Submenu */}
-                              <AnimatePresence>
-                                {trainingSubmenuOpen && (
-                                  <motion.div
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -10 }}
-                                    transition={{ duration: 0.25, ease: 'easeInOut' }}
-                                    className="absolute left-full top-0 ml-1 w-48 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
-                                    role="menu"
-                                    aria-orientation="vertical"
-                                  >
-                                  {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem, subIndex) => (
-                                    <Link
-                                      key={submenuItem.name}
-                                      href={submenuItem.href}
-                                      ref={(el) => {
-                                        if (el) submenuItemRefs.current[subIndex] = el;
-                                      }}
-                                      className={`block px-4 py-3 text-base transition-colors duration-150 min-h-[44px] flex items-center ${
-                                        isActive(submenuItem.href)
-                                          ? 'bg-[#0E7490] text-white'
-                                          : 'text-gray-700 hover:bg-gray-50 hover:text-[#0E7490]'
-                                        }`}
-                                      role="menuitem"
-                                      tabIndex={trainingSubmenuOpen ? 0 : -1}
-                                      aria-current={isActive(submenuItem.href) ? 'page' : undefined}
-                                    >
-                                      {submenuItem.name}
-                                    </Link>
-                                  ))}
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-                            </div>
-                          );
-                        }
-
-                        // Regular dropdown item without submenu
-                        return (
+                        {item.dropdownItems?.map((dropdownItem, index) => (
                           <Link
                             key={dropdownItem.name}
                             href={dropdownItem.href}
@@ -350,13 +292,12 @@ export default function MainNavigation() {
                                 : 'text-gray-700 hover:bg-gray-50 hover:text-[#0E7490]'
                               }`}
                             role="menuitem"
-                            tabIndex={jobSeekersDropdownOpen ? 0 : -1}
+                            tabIndex={dropdownOpen ? 0 : -1}
                             aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
                           >
                             {dropdownItem.name}
                           </Link>
-                        );
-                      })}
+                        ))}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -384,8 +325,8 @@ export default function MainNavigation() {
                     {item.name}
                   </Link>
                 )
-              )
-            )}
+              );
+            })}
           </div>
 
           {/* Auth Buttons - Right side */}
@@ -519,59 +460,21 @@ export default function MainNavigation() {
                   >
                     {item.name}
                   </Link>
-                  {item.dropdownItems?.map((dropdownItem) => {
-                    // Check if this item has a submenu
-                    if ('hasSubmenu' in dropdownItem && dropdownItem.hasSubmenu) {
-                      return (
-                        <div key={dropdownItem.name} className="space-y-1">
-                          <Link
-                            href={dropdownItem.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className={`hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center font-medium ${
-                              isActive(dropdownItem.href)
-                                ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
-                                : 'text-gray-600'
-                            }`}
-                            aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
-                          >
-                            {dropdownItem.name}
-                          </Link>
-                          {'submenuItems' in dropdownItem && dropdownItem.submenuItems?.map((submenuItem) => (
-                            <Link
-                              key={submenuItem.name}
-                              href={submenuItem.href}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className={`hover:text-[#0E7490] hover:bg-gray-50 block px-10 py-2 text-sm min-h-[44px] flex items-center ${
-                                isActive(submenuItem.href)
-                                  ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
-                                  : 'text-gray-500'
-                              }`}
-                              aria-current={isActive(submenuItem.href) ? 'page' : undefined}
-                            >
-                              {submenuItem.name}
-                            </Link>
-                          ))}
-                        </div>
-                      );
-                    }
-
-                    // Regular dropdown item without submenu
-                    return (
-                      <Link
-                        key={dropdownItem.name}
-                        href={dropdownItem.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center ${
-                          isActive(dropdownItem.href)
-                            ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
-                            : 'text-gray-600'
-                        }`}
-                        aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
-                      >
-                        {dropdownItem.name}
-                      </Link>
-                    );
-                  })}
+                  {item.dropdownItems?.map((dropdownItem) => (
+                    <Link
+                      key={dropdownItem.name}
+                      href={dropdownItem.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`hover:text-[#0E7490] hover:bg-gray-50 block px-6 py-2 text-sm min-h-[44px] flex items-center ${
+                        isActive(dropdownItem.href)
+                          ? 'text-[#0E7490] bg-gray-50 border-l-4 border-[#0E7490]'
+                          : 'text-gray-600'
+                      }`}
+                      aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
+                    >
+                      {dropdownItem.name}
+                    </Link>
+                  ))}
                 </div>
               ) : (
                 'isAnchor' in item && item.isAnchor ? (

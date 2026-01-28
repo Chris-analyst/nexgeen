@@ -21,13 +21,14 @@ interface Course {
   programSelfPacedPrice: string;
   programDiscountPercentage: number | null;
   programDiscountValidUntil: string | null;
-  averageRating: string;
+  averageRating: number;
   reviewCount: number;
   language: string;
   hasCertificate: boolean;
   prerequisites: Array<{ courseId: string } | { requirement: string }> | null;
   learningOutcomes: string[] | null;
   updatedAt: string | null;
+  price: string;
 }
 
 interface CourseDetail extends Course {
@@ -43,6 +44,8 @@ interface CourseDetail extends Course {
   programWhatsIncluded: string[] | null;
   programDiscountPercentage: number;
   programDiscountValidUntil: string | null;
+  // Feature #400: Individual course price
+  price: string;
   // Feature #319: Modules support
   modules: Array<{
     id: string;

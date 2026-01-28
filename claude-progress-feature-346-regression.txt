@@ -1,0 +1,110 @@
+
+=============================================================================
+REGRESSION TEST REPORT - Feature #346
+=============================================================================
+
+Feature Name: Course card displays thumbnail image
+Category: functional
+Status: PASSING ✅
+
+VERIFICATION STEPS:
+-------------------
+
+✅ Step 1: Navigate to the /courses page
+   - Page loads successfully at http://localhost:3000/courses
+   - Screenshot: feature-346-final-verification-desktop.png
+
+✅ Step 2: View any course card
+   - Multiple course cards displayed (12 cards on page 1 of 4)
+   - Cards show program title, category, level, title, description
+
+✅ Step 3: Verify a thumbnail image is displayed
+   - CONFIRMED: Course cards WITH programThumbnailUrl display thumbnail images
+   - CONFIRMED: Course cards WITHOUT programThumbnailUrl show gradient fallback
+   - Example cards with thumbnails:
+     * Test Course 105_DIFFERENT_1769542076537 (img: Feature 92 Test Program 1769530541603)
+     * Test Course 105_1769542074811 (img: Feature 92 Test Program 1769530541603)
+     * Test Course 1 (img: Feature 92 Test Program 1769530541603)
+
+✅ Step 4: Verify the thumbnail is properly sized and responsive
+   - Thumbnail container: h-48 (192px height)
+   - Image uses object-cover for proper sizing
+   - Responsive sizing: sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+   - Desktop screenshot: feature-346-final-verification-desktop.png
+   - Mobile screenshot: feature-346-final-verification-mobile.png
+
+✅ Step 5: Verify the thumbnail has a consistent aspect ratio across cards
+   - All thumbnail containers use h-48 (fixed height)
+   - Images use fill prop to cover the container
+   - object-cover ensures consistent aspect ratio display
+
+✅ Step 6: Verify alt text is present for accessibility
+   - Code shows alt={programTitle} on line 197 of course-card.tsx
+   - Proper accessibility attribute for screen readers
+
+ADDITIONAL FINDINGS:
+-------------------
+
+✅ Fallback Design:
+   - Gradient background: bg-gradient-to-br from-[#001A33] to-[#00E5FF]
+   - Provides visual appeal even without custom images
+   - Shows when programThumbnailUrl is null
+
+✅ Lazy Loading (Feature #361):
+   - First 6 images load eagerly (index < 6)
+   - Rest load lazy (index >= 6)
+   - Priority loading for first 4 images (index < 4)
+
+✅ Responsive Design:
+   - Verified on desktop viewport
+   - Verified on mobile viewport (375px × 667px)
+   - Thumbnails scale appropriately on all screen sizes
+
+✅ No Critical Errors:
+   - Only expected 401 Unauthorized for unauthenticated /api/user request
+   - No JavaScript errors related to course card thumbnails
+   - Console clean (no errors affecting thumbnail display)
+
+TECHNICAL IMPLEMENTATION:
+------------------------
+
+Component: components/courses/course-card.tsx
+Lines: 192-205 (thumbnail section)
+
+Code Structure:
+- Container: div.relative.h-48 with gradient background
+- Image: Next.js Image component with:
+  * src={programThumbnailUrl}
+  * alt={programTitle}
+  * fill (covers container)
+  * className="object-cover"
+  * sizes for responsive images
+  * loading={index < 6 ? 'eager' : 'lazy'}
+  * priority={index < 4}
+
+VERIFICATION METHOD:
+-------------------
+
+- Manual visual inspection via browser automation
+- Screenshots captured for desktop and mobile views
+- Console error checking
+- Network request monitoring
+- Code review of implementation
+
+CONCLUSION:
+-----------
+
+Feature #346 is WORKING CORRECTLY and shows NO REGRESSION.
+
+Course cards properly display thumbnail images when available, and show an
+attractive gradient fallback when not. The implementation includes:
+
+- Proper accessibility (alt text)
+- Responsive design (works on all screen sizes)
+- Performance optimization (lazy loading)
+- Visual fallback (gradient background)
+
+The feature is production-ready and meets all requirements.
+
+=============================================================================
+

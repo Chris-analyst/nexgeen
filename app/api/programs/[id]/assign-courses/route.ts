@@ -108,8 +108,9 @@ export async function POST(
           hasCertificate: sourceCourse.hasCertificate,
           learningOutcomes: sourceCourse.learningOutcomes,
           prerequisites: sourceCourse.prerequisites,
-          rating: sourceCourse.rating,
-          ratingCount: sourceCourse.ratingCount,
+          averageRating: sourceCourse.averageRating,
+          reviewCount: sourceCourse.reviewCount,
+          price: sourceCourse.price,
         })
         .returning();
 

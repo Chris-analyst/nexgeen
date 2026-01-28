@@ -108,6 +108,7 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
   // Feature #398: State for course purchase
   const [isPurchasingCourse, setIsPurchasingCourse] = useState(false);
   const [purchaseError, setPurchaseError] = useState<string | null>(null);
+  const [showSavingsNotification, setShowSavingsNotification] = useState(false);
 
   // Feature #340: Refs for focus management
   const modalRef = useRef<HTMLDivElement>(null);
@@ -989,7 +990,7 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
                     {hasCoursePrice && savingsPercentage > 0 ? (
                       <>
                         • All {avgCoursesPerProgram} courses (value ${estimatedProgramCoursePrice.toFixed(2)})<br />
-                        • <span className="font-semibold text-green-700">You save ${estimatedProgramCoursePrice.toFixed(2) - discountedPrice.toFixed(2)}</span><br />
+                        • <span className="font-semibold text-green-700">You save ${(parseFloat(estimatedProgramCoursePrice.toFixed(2)) - parseFloat(discountedPrice.toFixed(2))).toFixed(2)}</span><br />
                         • Program certificate<br />
                         • Priority support
                       </>
@@ -1081,15 +1082,67 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
               {/* Buy Course Button */}
               {hasCoursePrice && (
                 <button
-                  onClick={() => {
-                    // TODO: Implement buy course functionality
-                    console.log('Buy course:', course.id);
+                  onClick={async () => {
+                    setIsPurchasingCourse(true);
+                    setPurchaseError(null);
+
+                    try {
+                      // Show savings notification if applicable
+                      if (savingsPercentage > 0) {
+                        setShowSavingsNotification(true);
+                        // Auto-hide notification after 5 seconds
+                        setTimeout(() => setShowSavingsNotification(false), 5000);
+                      }
+
+                      // TODO: Redirect to Stripe checkout for course
+                      console.log('Initiating course purchase for:', course.id);
+
+                      // For now, just show an alert
+                      alert(`Course purchase flow coming soon!\n\nYou'll save ${savingsPercentage}% by getting the full program instead.`);
+                    } catch (error) {
+                      setPurchaseError('Failed to initiate course purchase');
+                      console.error('Purchase error:', error);
+                    } finally {
+                      setIsPurchasingCourse(false);
+                    }
                   }}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                  disabled={isPurchasingCourse}
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ShoppingCart className="w-5 h-5" />
-                  Buy This Course - ${coursePrice}
+                  {isPurchasingCourse ? 'Processing...' : `Buy This Course - $${coursePrice}`}
                 </button>
+              )}
+
+              {/* Savings Notification */}
+              {showSavingsNotification && savingsPercentage > 0 && (
+                <div className="mt-3 p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-yellow-900">
+                        💰 Save {savingsPercentage}% with the full program!
+                      </p>
+                      <p className="text-sm text-yellow-800 mt-1">
+                        Get all {course.lessonCount} lessons for ${discountedPrice.toFixed(2)} instead of ${coursePrice}.
+                      </p>
+                      <button
+                        onClick={() => {
+                          window.location.href = `/programs/${course.programId}`;
+                        }}
+                        className="mt-2 text-sm font-semibold text-yellow-900 hover:text-yellow-700 underline"
+                      >
+                        View Full Program →
+                      </button>
+                    </div>
+                    <button
+                      onClick={() => setShowSavingsNotification(false)}
+                      className="text-yellow-600 hover:text-yellow-800"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>

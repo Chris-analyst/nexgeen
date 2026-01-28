@@ -93,7 +93,7 @@ export default async function CourseSuccessPage({ searchParams }: PageProps) {
               You purchased this course individually. The complete <span className="font-semibold">{programTitle}</span> program includes additional courses and resources.
             </p>
             <Link
-              href={`/programs/${searchParams.program_id || ''}`}
+              href={`/programs/${searchParams.program || ''}`}
               className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
             >
               View Full Program

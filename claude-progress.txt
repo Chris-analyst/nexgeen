@@ -61699,3 +61699,100 @@ Feature #430 is PRODUCTION READY
 All features have been successfully implemented and verified!
 
 ================================================================================
+[Testing] Feature #346 regression test complete - VERIFIED PASSING ✅
+
+================================================================================
+FEATURE #432 IMPLEMENTATION COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - TRAINING NAVIGATION MENU UPDATE
+
+FEATURE: Update main navigation to replace standalone 'Programs' link with 'Training' dropdown menu
+CATEGORY: UI/Navigation
+
+VERIFICATION SUMMARY:
+
+✅ Step 1: Verified 'Training' Menu Item in Main Navigation
+   - 'Training' button appears in top navigation (not standalone 'Programs')
+   - Confirmed: Navigation shows 'Training' with dropdown icon ✅
+   - Screenshot: feature-432-training-dropdown.png
+
+✅ Step 2: Verified Training Dropdown Contents
+   - Dropdown appears on hover with three options:
+     1. 'Self-Paced' → /programs?type=self-paced
+     2. 'Instructor-Led' → /programs?type=instructor-led
+     3. 'All Courses' → /courses
+   - All links functional and navigate correctly ✅
+
+✅ Step 3: Tested 'Self-Paced Programs' Link
+   - Clicked dropdown item
+   - Navigated to: /programs?type=self-paced ✅
+   - Page loaded: 'Training Programs' with 'Showing 70 self-paced programs'
+   - Self-Paced toggle button active ✅
+   - Screenshot: feature-432-self-paced-link.png
+
+✅ Step 4: Tested 'Instructor-Led Programs' Link
+   - Clicked dropdown item
+   - Navigated to: /programs?type=instructor-led ✅
+   - Page loaded: 'Training Programs' with proper filter applied
+   - Instructor-Led toggle button active ✅
+   - Screenshot: feature-432-instructor-led-link.png
+
+✅ Step 5: Tested 'All Courses' Link
+   - Clicked dropdown item
+   - Navigated to: /courses ✅
+   - Page loaded: 'Explore Our Courses' with course listings
+   - 'All Courses' menu item marked as active ✅
+   - Screenshot: feature-432-all-courses-link.png
+
+✅ Step 6: Verified 'Job Seekers' Dropdown Structure
+   - Hovered over 'Job Seekers' button
+   - Dropdown shows three items:
+     1. Job Board → /jobs
+     2. Browse Candidates → /candidates
+     3. Become a Candidate → /placement
+   - Confirmed: NO 'Training' submenu in Job Seekers dropdown ✅
+   - Screenshot: feature-432-job-seekers-dropdown-no-training.png
+
+✅ Step 7: Tested Mobile Responsive Menu
+   - Resized browser to 375x667 (iPhone SE)
+   - Opened mobile menu (hamburger icon)
+   - Mobile menu shows same structure with Training sub-links
+   - All mobile links functional ✅
+   - Screenshot: feature-432-mobile-menu.png
+
+✅ Step 8: Console Verification
+   - Zero JavaScript errors related to navigation
+   - Only expected 401 error for unauthenticated /api/user
+   - Clean implementation with no issues
+
+CODE REVIEW:
+
+File: components/main-navigation.tsx (lines 208-217)
+Training dropdown implemented with:
+- Self-Paced Programs → /programs?type=self-paced
+- Instructor-Led Programs → /programs?type=instructor-led
+- All Courses → /courses
+
+KEY TECHNICAL DETAILS:
+
+1. Navigation Structure
+   - Desktop: Hover-based dropdown with smooth animations
+   - Mobile: Expandable menu with sub-links
+   - Active state highlighting for current page
+
+2. Accessibility Features
+   - aria-expanded, aria-haspopup attributes
+   - Keyboard navigation support (Arrow keys, Enter, Space, Escape)
+   - Focus trap within dropdown when open
+   - Proper ARIA roles for screen readers
+
+FEATURE MARKED AS PASSING ✅
+
+Feature #432 is PRODUCTION READY
+
+🎉🎉🎉 PROJECT MILESTONE: 431/433 features passing (99.5% COMPLETE!) 🎉🎉🎉
+
+Only 2 features remaining!
+
+================================================================================

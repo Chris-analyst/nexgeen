@@ -11,11 +11,11 @@ async function applyMigration() {
       CREATE TYPE refund_status AS ENUM ('pending', 'approved', 'rejected', 'processed');
     `);
     console.log('   ✅ Enum created');
-  } catch (error) {
-    if (error.message.includes('already exists')) {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message.includes('already exists')) {
       console.log('   ✅ Enum already exists');
     } else {
-      console.log('   ⚠️  Enum creation:', error.message);
+      console.log('   ⚠️  Enum creation:', error instanceof Error ? error.message : error);
     }
   }
 
@@ -38,8 +38,8 @@ async function applyMigration() {
       )
     `);
     console.log('   ✅ Table created');
-  } catch (error) {
-    console.log('   ⚠️  Table creation:', error.message);
+  } catch (error: unknown) {
+    console.log('   ⚠️  Table creation:', error instanceof Error ? error.message : error);
   }
 
   try {
@@ -50,8 +50,8 @@ async function applyMigration() {
     await db.execute(sql`CREATE INDEX IF NOT EXISTS refunds_status_idx ON refunds(status)`);
     await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS refunds_stripe_refund_idx ON refunds(stripe_refund_id)`);
     console.log('   ✅ Indexes created');
-  } catch (error) {
-    console.log('   ⚠️  Index creation:', error.message);
+  } catch (error: unknown) {
+    console.log('   ⚠️  Index creation:', error instanceof Error ? error.message : error);
   }
 
   console.log('\n✅ Migration applied successfully!');
