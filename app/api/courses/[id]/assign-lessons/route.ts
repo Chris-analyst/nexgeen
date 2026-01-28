@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/drizzle';
 import { lessons, courses } from '@/lib/db/schema';
-import { eq, and, max } from 'drizzle-orm';
+import { eq, and, max, inArray } from 'drizzle-orm';
 
 /**
  * POST /api/courses/[id]/assign-lessons
@@ -80,7 +80,7 @@ export async function POST(
     const sourceLessons = await db
       .select()
       .from(lessons)
-      .where(and(...lessonIds.map((id) => eq(lessons.id, id)));
+      .where(inArray(lessons.id, lessonIds));
 
     if (sourceLessons.length === 0) {
       return NextResponse.json(

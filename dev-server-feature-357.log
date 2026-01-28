@@ -1,0 +1,40 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.248:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 122ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 466ms
+[Middleware] Path: /courses Has session: false
+ ○ Compiling /courses ...
+ ✓ Compiled /courses in 1481ms
+ GET /courses 200 in 3149ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /api/user in 169ms
+ GET /api/user 401 in 213ms
+ GET /courses 200 in 717ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 806ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 665ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

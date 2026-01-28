@@ -114,3 +114,55 @@
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:21:42.153Z
 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
  POST /api/courses/a29484f0-9ea0-41c6-9b4e-28922f945826/duplicate 201 in 297ms
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 227ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 10ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 200 in 580ms
+ GET /api/auth/check 401 in 5ms
+[Feature #321] API called for course: b0a39a8d-2bf3-411d-96c1-3fc315e50701
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 200 in 287ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T10:22:57.445Z
+ GET /api/saved-courses?courseId=b0a39a8d-2bf3-411d-96c1-3fc315e50701 401 in 4ms
+[Feature #341] API called for related courses of: b0a39a8d-2bf3-411d-96c1-3fc315e50701
+ GET /api/saved-courses?courseId=b0a39a8d-2bf3-411d-96c1-3fc315e50701 401 in 6ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course b0a39a8d-2bf3-411d-96c1-3fc315e50701
+ GET /api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701/related 200 in 219ms
+[Feature #341] API called for related courses of: b0a39a8d-2bf3-411d-96c1-3fc315e50701
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 85ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:22:58.027Z
+[Feature #341] Found 4 related courses for course b0a39a8d-2bf3-411d-96c1-3fc315e50701
+ GET /api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701/related 200 in 669ms
+ ✓ Compiled /_error in 401ms
+ GET /api/courses/e3a37de8-a922-4908-9614-81ef88261594 404 in 454ms
+ GET /api/courses/e3a37de8-a922-4908-9614-81ef88261594 404 in 11ms
+[Middleware] Path: /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 Has session: false
+ GET /programs/827911f6-3376-4e45-bf7b-3a7f7823bd41 404 in 20ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 404 in 16ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 166ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+[Middleware] Path: /courses Has session: false
+Could not find files for /_error in .next/build-manifest.json
+Could not find files for /_error in .next/build-manifest.json
+ GET /courses 404 in 45ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 11ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /courses Has session: false
+ GET /courses 404 in 20ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ GET / 404 in 11ms
