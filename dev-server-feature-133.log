@@ -339,3 +339,9 @@ Error duplicating course: Error: UNDEFINED_VALUE: Undefined values are not allow
 [Feature #341] Found 4 related courses for course ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe
  GET /api/courses/ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe/related 200 in 228ms
 [Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:14:55.664Z
+[Middleware] Path: /register Has session: false
+ GET /register 404 in 167ms
+ GET /api/user 401 in 5ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

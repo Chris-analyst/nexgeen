@@ -1,0 +1,37 @@
+
+> dev
+> next dev --turbopack
+
+ ⚠ Port 3000 is in use by process 89324, using available port 3001 instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.1.248:3001
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 259ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 880ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+ ○ Compiling / ...
+ ✓ Compiled / in 1589ms
+ ✓ Compiled /api/user in 162ms
+ GET / 200 in 2284ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/user 200 in 666ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 55ms
+[Middleware] Path: /sign-in Has session: false
+ ○ Compiling /sign-in ...
+ ✓ Compiled /sign-in in 678ms
+ GET /sign-in 200 in 928ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 159ms

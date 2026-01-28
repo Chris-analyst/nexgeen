@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
 import { ChevronUp, ChevronDown, Save, ArrowLeft, BookOpen, Video, Plus, Trash2, Edit, Copy } from 'lucide-react';
+import { MultiSelectModal } from '@/components/admin/multi-select-modal';
 
 interface Lesson {
   id: string;
@@ -49,6 +50,21 @@ export default function CurriculumBuilderPage() {
   const [newCourseDescription, setNewCourseDescription] = useState('');
   const [newCourseDuration, setNewCourseDuration] = useState('');
   const [addingCourse, setAddingCourse] = useState(false);
+
+  // Add Existing Courses modal state
+  const [showAddExistingCourses, setShowAddExistingCourses] = useState(false);
+  const [availableCourses, setAvailableCourses] = useState<any[]>([]);
+  const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>([]);
+  const [loadingAvailableCourses, setLoadingAvailableCourses] = useState(false);
+  const [assigningCourses, setAssigningCourses] = useState(false);
+
+  // Add Existing Lessons modal state
+  const [showAddExistingLessons, setShowAddExistingLessons] = useState(false);
+  const [selectedCourseForLessons, setSelectedCourseForLessons] = useState<string | null>(null);
+  const [availableLessons, setAvailableLessons] = useState<any[]>([]);
+  const [selectedLessonIds, setSelectedLessonIds] = useState<string[]>([]);
+  const [loadingAvailableLessons, setLoadingAvailableLessons] = useState(false);
+  const [assigningLessons, setAssigningLessons] = useState(false);
 
   // Add Lesson modal state
   const [showAddLesson, setShowAddLesson] = useState(false);
@@ -257,6 +273,210 @@ export default function CurriculumBuilderPage() {
     setShowAddLesson(true);
   };
 
+  // Open Add Existing Courses modal
+  const openAddExistingCourses = async () => {
+    setShowAddExistingCourses(true);
+    setSelectedCourseIds([]);
+    setLoadingAvailableCourses(true);
+
+    try {
+      const response = await fetch(`/api/courses/unassigned?programId=${programId}`);
+      if (response.ok) {
+        const data = await response.json();
+        setAvailableCourses(data);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to load available courses');
+      }
+    } catch (err) {
+      console.error('Error loading available courses:', err);
+      setError('Failed to load available courses');
+    } finally {
+      setLoadingAvailableCourses(false);
+    }
+  };
+
+  // Handle assigning existing courses to program
+  const handleAssignCourses = async () => {
+    if (selectedCourseIds.length === 0) {
+      setError('No courses selected');
+      return;
+    }
+
+    setAssigningCourses(true);
+    setError('');
+
+    try {
+      const response = await fetch(`/api/programs/${programId}/assign-courses`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseIds: selectedCourseIds }),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+
+        // Reload the curriculum to show the assigned courses
+        const coursesRes = await fetch(`/api/courses?programId=${programId}`);
+        if (coursesRes.ok) {
+          const coursesData = await coursesRes.json();
+
+          // Fetch lessons for each course
+          const coursesWithLessons = await Promise.all(
+            coursesData.map(async (course: any) => {
+              const lessonsRes = await fetch(`/api/courses/${course.id}/lessons`);
+              let lessons: Lesson[] = [];
+              if (lessonsRes.ok) {
+                const lessonsData = await lessonsRes.json();
+                lessons = lessonsData.map((l: any) => ({
+                  id: l.id,
+                  title: l.title,
+                  content: l.content,
+                  videoUrl: l.videoUrl,
+                  durationMinutes: l.durationMinutes,
+                  orderIndex: l.orderIndex,
+                }));
+              }
+
+              return {
+                id: course.id,
+                title: course.title,
+                description: course.description,
+                durationMinutes: course.durationMinutes,
+                orderIndex: course.orderIndex,
+                lessons: lessons.sort((a: Lesson, b: Lesson) => a.orderIndex - b.orderIndex),
+              };
+            })
+          );
+
+          setProgram((prev) => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              courses: coursesWithLessons.sort((a: Course, b: Course) => a.orderIndex - b.orderIndex),
+            };
+          });
+        }
+
+        setShowAddExistingCourses(false);
+        setSelectedCourseIds([]);
+        setSuccessMessage(`Successfully added ${result.assigned} course${result.assigned !== 1 ? 's' : ''}!`);
+        setTimeout(() => setSuccessMessage(''), 3000);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to assign courses');
+      }
+    } catch (err) {
+      console.error('Error assigning courses:', err);
+      setError('Failed to assign courses');
+    } finally {
+      setAssigningCourses(false);
+    }
+  };
+
+  // Open Add Existing Lessons modal for a specific course
+  const openAddExistingLessons = async (courseId: string) => {
+    setSelectedCourseForLessons(courseId);
+    setShowAddExistingLessons(true);
+    setSelectedLessonIds([]);
+    setLoadingAvailableLessons(true);
+
+    try {
+      const response = await fetch(`/api/lessons/unassigned?courseId=${courseId}`);
+      if (response.ok) {
+        const data = await response.json();
+        setAvailableLessons(data);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to load available lessons');
+      }
+    } catch (err) {
+      console.error('Error loading available lessons:', err);
+      setError('Failed to load available lessons');
+    } finally {
+      setLoadingAvailableLessons(false);
+    }
+  };
+
+  // Handle assigning existing lessons to course
+  const handleAssignLessons = async () => {
+    if (!selectedCourseForLessons || selectedLessonIds.length === 0) {
+      setError('No lessons selected');
+      return;
+    }
+
+    setAssigningLessons(true);
+    setError('');
+
+    try {
+      const response = await fetch(`/api/courses/${selectedCourseForLessons}/assign-lessons`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lessonIds: selectedLessonIds }),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+
+        // Reload the curriculum to show the assigned lessons
+        const coursesRes = await fetch(`/api/courses?programId=${programId}`);
+        if (coursesRes.ok) {
+          const coursesData = await coursesRes.json();
+
+          // Fetch lessons for each course
+          const coursesWithLessons = await Promise.all(
+            coursesData.map(async (course: any) => {
+              const lessonsRes = await fetch(`/api/courses/${course.id}/lessons`);
+              let lessons: Lesson[] = [];
+              if (lessonsRes.ok) {
+                const lessonsData = await lessonsRes.json();
+                lessons = lessonsData.map((l: any) => ({
+                  id: l.id,
+                  title: l.title,
+                  content: l.content,
+                  videoUrl: l.videoUrl,
+                  durationMinutes: l.durationMinutes,
+                  orderIndex: l.orderIndex,
+                }));
+              }
+
+              return {
+                id: course.id,
+                title: course.title,
+                description: course.description,
+                durationMinutes: course.durationMinutes,
+                orderIndex: course.orderIndex,
+                lessons: lessons.sort((a: Lesson, b: Lesson) => a.orderIndex - b.orderIndex),
+              };
+            })
+          );
+
+          setProgram((prev) => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              courses: coursesWithLessons.sort((a: Course, b: Course) => a.orderIndex - b.orderIndex),
+            };
+          });
+        }
+
+        setShowAddExistingLessons(false);
+        setSelectedCourseForLessons(null);
+        setSelectedLessonIds([]);
+        setSuccessMessage(`Successfully added ${result.assigned} lesson${result.assigned !== 1 ? 's' : ''}!`);
+        setTimeout(() => setSuccessMessage(''), 3000);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to assign lessons');
+      }
+    } catch (err) {
+      console.error('Error assigning lessons:', err);
+      setError('Failed to assign lessons');
+    } finally {
+      setAssigningLessons(false);
+    }
+  };
+
   // Duplicate Course
   const handleDuplicateCourse = async (courseId: string) => {
     setDuplicatingCourseId(courseId);
@@ -383,11 +603,15 @@ export default function CurriculumBuilderPage() {
           </div>
         )}
 
-        {/* Add Course Button */}
-        <div className="mb-6">
+        {/* Add Course Buttons */}
+        <div className="mb-6 flex gap-3">
           <Button onClick={() => setShowAddCourse(true)} className="gap-2">
             <Plus className="h-4 w-4" />
-            Add Course
+            Create New Course
+          </Button>
+          <Button onClick={openAddExistingCourses} variant="outline" className="gap-2">
+            <Plus className="h-4 w-4" />
+            Add Existing Courses
           </Button>
         </div>
 
@@ -427,11 +651,21 @@ export default function CurriculumBuilderPage() {
                     </Button>
                     <Button
                       size="sm"
+                      variant="outline"
+                      onClick={() => openAddExistingLessons(course.id)}
+                      disabled={assigningLessons && selectedCourseForLessons === course.id}
+                      className="gap-2"
+                    >
+                      <Plus className="h-4 w-4" />
+                      {assigningLessons && selectedCourseForLessons === course.id ? 'Adding...' : 'Add Existing'}
+                    </Button>
+                    <Button
+                      size="sm"
                       onClick={() => openAddLesson(course.id)}
                       className="gap-2"
                     >
                       <Plus className="h-4 w-4" />
-                      Add Lesson
+                      Create New
                     </Button>
                   </div>
                 </div>
@@ -605,6 +839,51 @@ export default function CurriculumBuilderPage() {
             </Card>
           </div>
         )}
+
+        {/* Add Existing Courses Modal */}
+        <MultiSelectModal
+          isOpen={showAddExistingCourses}
+          onClose={() => {
+            setShowAddExistingCourses(false);
+            setSelectedCourseIds([]);
+            setError('');
+          }}
+          title="Add Existing Courses"
+          items={availableCourses.map((c) => ({
+            id: c.id,
+            title: c.title,
+            description: `${c.programTitle} • ${c.durationMinutes || 0} min`,
+          }))}
+          selectedIds={selectedCourseIds}
+          onSelect={setSelectedCourseIds}
+          onConfirm={handleAssignCourses}
+          loading={assigningCourses || loadingAvailableCourses}
+          searchPlaceholder="Search courses by title..."
+          emptyMessage={loadingAvailableCourses ? 'Loading courses...' : 'No other courses available'}
+        />
+
+        {/* Add Existing Lessons Modal */}
+        <MultiSelectModal
+          isOpen={showAddExistingLessons}
+          onClose={() => {
+            setShowAddExistingLessons(false);
+            setSelectedCourseForLessons(null);
+            setSelectedLessonIds([]);
+            setError('');
+          }}
+          title="Add Existing Lessons"
+          items={availableLessons.map((l) => ({
+            id: l.id,
+            title: l.title,
+            description: `${l.courseTitle} • ${l.durationMinutes || 0} min`,
+          }))}
+          selectedIds={selectedLessonIds}
+          onSelect={setSelectedLessonIds}
+          onConfirm={handleAssignLessons}
+          loading={assigningLessons || loadingAvailableLessons}
+          searchPlaceholder="Search lessons by title..."
+          emptyMessage={loadingAvailableLessons ? 'Loading lessons...' : 'No other lessons available'}
+        />
       </div>
     </div>
   );

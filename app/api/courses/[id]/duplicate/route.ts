@@ -12,10 +12,10 @@ import { eq, max, desc } from 'drizzle-orm';
  */
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const courseId = params.id;
+    const { id: courseId } = await params;
 
     // Fetch the original course
     const [originalCourse] = await db
