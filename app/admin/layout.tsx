@@ -18,7 +18,7 @@ export default function AdminLayout({
     { href: '/admin', icon: BarChart3, label: 'Overview' },
     { href: '/admin/programs', icon: BookOpen, label: 'Programs' },
     { href: '/admin/students', icon: Users, label: 'Students' },
-    { href: '/admin/jobs/upload', icon: Briefcase, label: 'Jobs' },
+    { href: '/admin/jobs', icon: Briefcase, label: 'Jobs' },
     { href: '/admin/analytics', icon: BarChart3, label: 'Analytics' }
   ];
 

@@ -3,10 +3,10 @@ import { createCourseCheckoutSession } from '@/lib/payments/stripe';
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const courseId = params.id;
+    const { id: courseId } = await params;
 
     if (!courseId) {
       return NextResponse.json(

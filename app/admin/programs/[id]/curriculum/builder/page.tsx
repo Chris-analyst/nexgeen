@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
-import { ChevronUp, ChevronDown, Save, ArrowLeft, BookOpen, Video, Plus, Trash2, Edit } from 'lucide-react';
+import { ChevronUp, ChevronDown, Save, ArrowLeft, BookOpen, Video, Plus, Trash2, Edit, Copy } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -58,6 +58,9 @@ export default function CurriculumBuilderPage() {
   const [newLessonVideoUrl, setNewLessonVideoUrl] = useState('');
   const [newLessonDuration, setNewLessonDuration] = useState('');
   const [addingLesson, setAddingLesson] = useState(false);
+
+  // Duplicate course state
+  const [duplicatingCourseId, setDuplicatingCourseId] = useState<string | null>(null);
 
   // Load program with courses and lessons
   useEffect(() => {
@@ -254,6 +257,75 @@ export default function CurriculumBuilderPage() {
     setShowAddLesson(true);
   };
 
+  // Duplicate Course
+  const handleDuplicateCourse = async (courseId: string) => {
+    setDuplicatingCourseId(courseId);
+    setError('');
+
+    try {
+      const response = await fetch(`/api/courses/${courseId}/duplicate`, {
+        method: 'POST',
+      });
+
+      if (response.ok) {
+        const duplicatedCourse = await response.json();
+
+        // Reload the curriculum to show the duplicated course
+        const coursesRes = await fetch(`/api/courses?programId=${programId}`);
+        if (coursesRes.ok) {
+          const coursesData = await coursesRes.json();
+
+          // Fetch lessons for each course
+          const coursesWithLessons = await Promise.all(
+            coursesData.map(async (course: any) => {
+              const lessonsRes = await fetch(`/api/courses/${course.id}/lessons`);
+              let lessons: Lesson[] = [];
+              if (lessonsRes.ok) {
+                const lessonsData = await lessonsRes.json();
+                lessons = lessonsData.map((l: any) => ({
+                  id: l.id,
+                  title: l.title,
+                  content: l.content,
+                  videoUrl: l.videoUrl,
+                  durationMinutes: l.durationMinutes,
+                  orderIndex: l.orderIndex,
+                }));
+              }
+
+              return {
+                id: course.id,
+                title: course.title,
+                description: course.description,
+                durationMinutes: course.durationMinutes,
+                orderIndex: course.orderIndex,
+                lessons: lessons.sort((a: Lesson, b: Lesson) => a.orderIndex - b.orderIndex),
+              };
+            })
+          );
+
+          setProgram((prev) => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              courses: coursesWithLessons.sort((a: Course, b: Course) => a.orderIndex - b.orderIndex),
+            };
+          });
+        }
+
+        setSuccessMessage('Course duplicated successfully!');
+        setTimeout(() => setSuccessMessage(''), 3000);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error || 'Failed to duplicate course');
+      }
+    } catch (err) {
+      console.error('Error duplicating course:', err);
+      setError('Failed to duplicate course');
+    } finally {
+      setDuplicatingCourseId(null);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -342,14 +414,26 @@ export default function CurriculumBuilderPage() {
                       <p className="text-sm text-gray-500">{course.description}</p>
                     )}
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => openAddLesson(course.id)}
-                    className="gap-2"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add Lesson
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleDuplicateCourse(course.id)}
+                      disabled={duplicatingCourseId === course.id}
+                      className="gap-2"
+                    >
+                      <Copy className="h-4 w-4" />
+                      {duplicatingCourseId === course.id ? 'Duplicating...' : 'Duplicate'}
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => openAddLesson(course.id)}
+                      className="gap-2"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add Lesson
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Lessons */}

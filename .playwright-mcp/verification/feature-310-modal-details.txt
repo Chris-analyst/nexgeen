@@ -1,0 +1,301 @@
+- generic [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - link "N NexGeen" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]: "N"
+        - generic [ref=e10]: NexGeen
+      - generic [ref=e11]:
+        - link "Home" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - button "Job Seekers" [ref=e14] [cursor=pointer]:
+          - text: Job Seekers
+          - img [ref=e15]
+        - link "For Employers" [ref=e17] [cursor=pointer]:
+          - /url: /employers
+        - link "Programs" [ref=e18] [cursor=pointer]:
+          - /url: /programs
+      - generic [ref=e19]:
+        - link "Login" [ref=e20] [cursor=pointer]:
+          - /url: /sign-in
+        - link "Sign Up" [ref=e21] [cursor=pointer]:
+          - /url: /sign-up
+  - generic [ref=e24]:
+    - link "Skip to main content" [ref=e25] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e27]:
+      - heading "Browse Candidates" [level=1] [ref=e28]
+      - paragraph [ref=e29]: Find the perfect talent for your team
+    - generic [ref=e30]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]: Skills
+          - textbox "Skills" [ref=e35]:
+            - /placeholder: e.g., react, python
+        - generic [ref=e36]:
+          - generic [ref=e37]: Location
+          - textbox "Location" [ref=e38]:
+            - /placeholder: e.g., Austin, TX
+        - generic [ref=e39]:
+          - generic [ref=e40]: Employment Type
+          - combobox "Employment Type" [ref=e41]:
+            - option "All Types" [selected]
+            - option "Full-time"
+            - option "Contract"
+            - option "Freelance"
+            - option "Open to All"
+        - generic [ref=e42]:
+          - generic [ref=e43]: Availability
+          - combobox "Availability" [ref=e44]:
+            - option "All" [selected]
+            - option "Available"
+            - option "Not Available"
+            - option "Employed"
+        - generic [ref=e45]:
+          - generic [ref=e46]: Student Status
+          - combobox "Student Status" [ref=e47]:
+            - option "All" [selected]
+            - option "Students Only"
+            - option "Non-Students"
+      - generic [ref=e48]:
+        - paragraph [ref=e49]:
+          - text: Showing
+          - strong [ref=e220]: "9"
+          - text: of
+          - strong [ref=e221]: "1077"
+          - text: candidates
+        - generic [ref=e222]:
+          - paragraph [ref=e223]:
+            - text: Page
+            - strong [ref=e224]: "1"
+            - text: of
+            - strong [ref=e225]: "120"
+          - button "Export CSV" [ref=e226]:
+            - img [ref=e227]
+            - text: Export CSV
+      - generic [ref=e229]:
+        - generic [ref=e230] [cursor=pointer]:
+          - generic [ref=e231]:
+            - heading "XSS U***" [level=3] [ref=e232]
+            - paragraph [ref=e233]:
+              - img [ref=e234]
+              - generic [ref=e237]: <script>alert('XSS in Location')</script>Test City
+          - generic [ref=e238]:
+            - generic [ref=e239]: Available
+            - generic "Open to All" [ref=e240]
+          - generic [ref=e241]:
+            - paragraph [ref=e242]: Skills
+            - generic "<script>alert('XSS in Skills')</script>,JavaScript,React" [ref=e244]
+          - button "View Profile" [ref=e245]
+        - generic [ref=e246] [cursor=pointer]:
+          - generic [ref=e247]:
+            - heading "Test 1******" [level=3] [ref=e248]
+            - paragraph [ref=e249]:
+              - img [ref=e250]
+              - generic [ref=e253]: Test City, Feature 110
+          - generic [ref=e254]:
+            - generic [ref=e255]: Available
+            - generic "Full-time" [ref=e256]
+            - generic [ref=e257]: Student
+          - generic [ref=e258]:
+            - paragraph [ref=e259]: Skills
+            - generic [ref=e260]:
+              - generic "JavaScript" [ref=e261]
+              - generic "React" [ref=e262]
+              - generic "TypeScript" [ref=e263]
+          - button "View Profile" [ref=e264]
+        - generic [ref=e265] [cursor=pointer]:
+          - generic [ref=e266]:
+            - heading "Feature U***" [level=3] [ref=e267]
+            - paragraph [ref=e268]:
+              - img [ref=e269]
+              - generic [ref=e272]: Test City, TX
+          - generic [ref=e273]:
+            - generic [ref=e274]: Available
+            - generic "Open to All" [ref=e275]
+          - generic [ref=e276]:
+            - paragraph [ref=e277]: Skills
+            - generic "JavaScript, React, Node.js" [ref=e279]
+          - button "View Profile" [ref=e280]
+        - generic [ref=e281] [cursor=pointer]:
+          - generic [ref=e282]:
+            - heading "Test 3*" [level=3] [ref=e283]
+            - paragraph [ref=e284]:
+              - img [ref=e285]
+              - generic [ref=e288]: San Francisco, CA
+          - generic [ref=e289]:
+            - generic [ref=e290]: Available
+            - generic "Full-time" [ref=e291]
+            - generic [ref=e292]: Student
+            - generic [ref=e293]: Graduate
+          - generic [ref=e294]:
+            - paragraph [ref=e295]: Skills
+            - generic [ref=e296]:
+              - generic "JavaScript" [ref=e297]
+              - generic "React" [ref=e298]
+              - generic "Node.js" [ref=e299]
+              - generic "TypeScript" [ref=e300]
+          - button "View Profile" [ref=e301]
+        - generic [ref=e302] [cursor=pointer]:
+          - generic [ref=e303]:
+            - heading "<script>alert('XSS')</script> <******" [level=3] [ref=e304]
+            - paragraph [ref=e305]:
+              - img [ref=e306]
+              - generic [ref=e309]: <img src=x onerror=alert("XSS1")>
+          - generic [ref=e310]:
+            - generic [ref=e311]: Available
+            - generic "Open to All" [ref=e312]
+          - generic [ref=e313]:
+            - paragraph [ref=e314]: Skills
+            - generic "<script>alert(\"XSS3\")</script>" [ref=e316]
+          - button "View Profile" [ref=e317]
+        - generic [ref=e318] [cursor=pointer]:
+          - generic [ref=e319]:
+            - heading "Feature U***" [level=3] [ref=e320]
+            - paragraph [ref=e321]:
+              - img [ref=e322]
+              - generic [ref=e325]: San Francisco, CA
+          - generic [ref=e326]:
+            - generic [ref=e327]: Available
+            - generic "Open to All" [ref=e328]
+          - button "View Profile" [ref=e329]
+        - generic [ref=e330] [cursor=pointer]:
+          - generic [ref=e331]:
+            - heading "Toast 2**" [level=3] [ref=e332]
+            - paragraph [ref=e333]:
+              - img [ref=e334]
+              - generic [ref=e337]: Toast Test City
+          - generic [ref=e338]:
+            - generic [ref=e339]: Available
+            - generic "Open to All" [ref=e340]
+          - button "View Profile" [ref=e341]
+        - generic [ref=e342] [cursor=pointer]:
+          - generic [ref=e343]:
+            - heading "Test 6*" [level=3] [ref=e344]
+            - paragraph [ref=e345]:
+              - img [ref=e346]
+              - generic [ref=e349]: TEST_LOCATION_65_FEATURE
+          - generic [ref=e350]:
+            - generic [ref=e351]: Available
+            - generic "Open to All" [ref=e352]
+          - generic [ref=e353]:
+            - paragraph [ref=e354]: Skills
+            - generic [ref=e355]:
+              - generic "TEST_SKILL_65_A" [ref=e356]
+              - generic "TEST_SKILL_65_B" [ref=e357]
+          - button "View Profile" [ref=e358]
+        - generic [ref=e359] [cursor=pointer]:
+          - generic [ref=e360]:
+            - heading "Test 2**" [level=3] [ref=e361]
+            - paragraph [ref=e362]:
+              - img [ref=e363]
+              - generic [ref=e366]: Test City
+          - generic [ref=e367]:
+            - generic [ref=e368]: Available
+            - generic "Full-time" [ref=e369]
+          - generic [ref=e370]:
+            - paragraph [ref=e371]: Skills
+            - generic [ref=e372]:
+              - generic "TypeScript" [ref=e373]
+              - generic "Node.js" [ref=e374]
+          - button "View Profile" [ref=e375]
+      - generic [ref=e377]:
+        - button "Previous" [disabled] [ref=e378]
+        - generic [ref=e379]:
+          - button "1" [ref=e380]
+          - button "2" [ref=e381]
+          - button "3" [ref=e382]
+          - button "4" [ref=e383]
+          - button "5" [ref=e384]
+        - button "Next" [ref=e385]
+    - dialog "Test 3*" [active] [ref=e387]:
+      - generic [ref=e389]:
+        - generic [ref=e390]:
+          - img [ref=e393]
+          - generic [ref=e395]:
+            - heading "Test 3*" [level=2] [ref=e396]
+            - paragraph [ref=e397]: Senior Developer
+            - generic [ref=e398]:
+              - generic [ref=e399]: Available
+              - generic [ref=e400]: Full-time
+              - generic [ref=e401]: Student
+              - generic [ref=e402]: Graduate
+        - button "Close modal" [ref=e403]:
+          - img [ref=e404]
+      - generic [ref=e406]:
+        - generic [ref=e407]:
+          - heading "Contact Information" [level=3] [ref=e408]
+          - paragraph [ref=e410]: c***@example.com
+          - paragraph [ref=e412]:
+            - img [ref=e413]
+            - generic [ref=e415]: "***-***-3456"
+          - paragraph [ref=e417]:
+            - img [ref=e418]
+            - generic [ref=e421]: San Francisco, CA
+        - generic [ref=e422]:
+          - heading "About" [level=3] [ref=e423]
+          - paragraph [ref=e424]: "This is a test candidate for Feature #38 verification. Admin should see full details including email: candidate-feature-38-1769525237577@example.com"
+        - generic [ref=e425]:
+          - heading "Skills" [level=3] [ref=e426]
+          - generic [ref=e427]:
+            - generic "JavaScript" [ref=e428]
+            - generic "React" [ref=e429]
+            - generic "Node.js" [ref=e430]
+            - generic "TypeScript" [ref=e431]
+        - generic [ref=e432]:
+          - button "Contact Candidate" [ref=e433]
+          - button "Save to Favorites" [ref=e434]
+  - contentinfo [ref=e171]:
+    - generic [ref=e172]:
+      - generic [ref=e173]:
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - generic [ref=e177]: "N"
+            - generic [ref=e178]: NexGeen
+          - paragraph [ref=e179]: Transforming tech careers through expert-led training and direct connections to top employers.
+          - link "Book Consultation" [ref=e181] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+        - generic [ref=e182]:
+          - heading "Quick Links" [level=3] [ref=e183]
+          - list [ref=e184]:
+            - listitem [ref=e185]:
+              - link "Home" [ref=e186] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e187]:
+              - link "Programs" [ref=e188] [cursor=pointer]:
+                - /url: /programs
+            - listitem [ref=e189]:
+              - link "Courses" [ref=e190] [cursor=pointer]:
+                - /url: /courses
+            - listitem [ref=e191]:
+              - link "For Candidates" [ref=e192] [cursor=pointer]:
+                - /url: /placement
+            - listitem [ref=e193]:
+              - link "For Employers" [ref=e194] [cursor=pointer]:
+                - /url: /employers
+        - generic [ref=e195]:
+          - heading "Company" [level=3] [ref=e196]
+          - list [ref=e197]:
+            - listitem [ref=e198]:
+              - link "About Us" [ref=e199] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e200]:
+              - link "Contact" [ref=e201] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e202]:
+              - link "Consultation" [ref=e203] [cursor=pointer]:
+                - /url: https://cal.com/wizerflow/15min
+      - generic [ref=e204]:
+        - paragraph [ref=e205]: © 2026 NexGeen. All rights reserved.
+        - generic [ref=e206]:
+          - link "About" [ref=e207] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=e208] [cursor=pointer]:
+            - /url: /contact
+          - link "Consultation" [ref=e209] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+  - button "Open Next.js Dev Tools" [ref=e215] [cursor=pointer]:
+    - img [ref=e216]
+  - alert [ref=e219]
