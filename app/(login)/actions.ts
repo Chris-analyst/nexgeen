@@ -83,8 +83,7 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
   if (!foundUser) {
     return {
       error: 'Invalid email or password. Please try again.',
-      email,
-      password
+      email
     };
   }
 
@@ -96,8 +95,7 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
   if (!isPasswordValid) {
     return {
       error: 'Invalid email or password. Please try again.',
-      email,
-      password
+      email
     };
   }
 
@@ -175,7 +173,6 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     return {
       error: 'User already exists. Please sign in.',
       email,
-      password,
       name
     };
   }
@@ -204,7 +201,6 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
         return {
           error: 'User already exists. Please sign in.',
           email,
-          password,
           name
         };
       }
@@ -214,7 +210,6 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     return {
       error: 'Failed to create user. Please try again.',
       email,
-      password,
       name
     };
   }
@@ -223,7 +218,6 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     return {
       error: 'Failed to create user. Please try again.',
       email,
-      password,
       name
     };
   }
@@ -287,27 +281,18 @@ export const updatePassword = validatedActionWithUser(
 
     if (!isPasswordValid) {
       return {
-        currentPassword,
-        newPassword,
-        confirmPassword,
         error: 'Current password is incorrect.'
       };
     }
 
     if (currentPassword === newPassword) {
       return {
-        currentPassword,
-        newPassword,
-        confirmPassword,
         error: 'New password must be different from the current password.'
       };
     }
 
     if (confirmPassword !== newPassword) {
       return {
-        currentPassword,
-        newPassword,
-        confirmPassword,
         error: 'New password and confirmation password do not match.'
       };
     }
@@ -340,7 +325,6 @@ export const deleteAccount = validatedActionWithUser(
     const isPasswordValid = await comparePasswords(password, user.passwordHash);
     if (!isPasswordValid) {
       return {
-        password,
         error: 'Incorrect password. Account deletion failed.'
       };
     }
