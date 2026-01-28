@@ -8,9 +8,9 @@
  * 4. No app crashes or console errors
  */
 
-import { db } from './lib/db/drizzle';
-import { users, programs, enrollments, orders } from './lib/db/schema';
-import { eq } from 'drizzle-orm';
+import { db } from '@/lib/db/drizzle';
+import { users, programs, enrollments, orders } from '@/lib/db/schema';
+import { eq, and } from 'drizzle-orm';
 
 async function setupTestData() {
   console.log('🔧 Setting up test data...');
@@ -106,8 +106,10 @@ async function simulateConcurrentEnrollmentAttempts(userId: string, programId: s
   // Check database state
   const userEnrollments = await db.select()
     .from(enrollments)
-    .where(eq(enrollments.userId, userId))
-    .where(eq(enrollments.programId, programId));
+    .where(and(
+      eq(enrollments.userId, userId),
+      eq(enrollments.programId, programId)
+    ));
 
   console.log(`\n✅ Enrollments in database: ${userEnrollments.length}`);
 

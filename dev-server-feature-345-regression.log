@@ -1,0 +1,340 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.248:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 203ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 889ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: / Has session: false
+ ○ Compiling /courses ...
+ ✓ Compiled /courses in 1897ms
+ GET / 200 in 2127ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/user in 316ms
+ GET /api/user 401 in 368ms
+ GET /courses 200 in 3595ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /api/user 401 in 10ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /courses 200 in 723ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /_not-found/page in 203ms
+ GET /courses 404 in 344ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 917ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /courses Has session: false
+ GET /api/user 401 in 6ms
+ GET /courses 200 in 744ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 366ms
+ GET /candidates 200 in 582ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+ ✓ Compiled /api/candidates in 94ms
+ GET /api/candidates?page=1&limit=9 200 in 556ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?page=3 200 in 9ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=3&limit=9 200 in 109ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 26ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 496ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 199ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 9ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 302ms
+ GET /programs 200 in 476ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 90ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 147ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+ GET /api/candidates?page=1&limit=9 200 in 141ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ ✓ Compiled /programs/[id] in 283ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6?type=self_paced 200 in 720ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+ ✓ Compiled /api/programs/[id] in 108ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 830ms
+ ✓ Compiled /api/auth/check in 49ms
+ GET /api/auth/check 401 in 65ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=3 200 in 23ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&page=3&limit=9 200 in 180ms
+ ✓ Compiled /api/saved-candidates in 52ms
+ GET /api/saved-candidates?candidateId=9ccfed37-de62-4083-8ea5-072aa75e2cc1 401 in 75ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=python&page=1 200 in 26ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=python&page=1&limit=9 200 in 168ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/notifications in 285ms
+ POST /api/notifications 401 in 339ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 229ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+ GET /api/candidates?page=1&limit=9 200 in 115ms
+ GET /api/saved-candidates?candidateId=9ccfed37-de62-4083-8ea5-072aa75e2cc1 401 in 7ms
+[Middleware] Path: /auth/login Has session: false
+ GET /auth/login 404 in 165ms
+ GET /api/user 401 in 5ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 888ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /courses Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /sign-in Has session: false
+ ○ Compiling /sign-in ...
+ ✓ Compiled /sign-in in 527ms
+ GET /sign-in 200 in 722ms
+ GET /courses 200 in 823ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+ ✓ Compiled /api/courses/[id] in 70ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T17:14:55.902Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T17:14:56.487Z
+[Feature #321] API called for course: 6c04c165-ed74-4393-ad20-21bbc0375e38
+[Middleware] Path: /sign-in Has session: false
+ GET /api/courses/6c04c165-ed74-4393-ad20-21bbc0375e38 200 in 1011ms
+ POST /sign-in 200 in 89ms
+ ✓ Compiled /api/saved-courses in 102ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T17:14:56.970Z
+ GET /api/saved-courses?courseId=6c04c165-ed74-4393-ad20-21bbc0375e38 401 in 120ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ POST /api/notifications 200 in 598ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T17:14:57.428Z
+[Feature #341] API called for related courses of: 6c04c165-ed74-4393-ad20-21bbc0375e38
+[Feature #341] Found 4 related courses for course 6c04c165-ed74-4393-ad20-21bbc0375e38
+ GET /api/courses/6c04c165-ed74-4393-ad20-21bbc0375e38/related 200 in 1142ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 178ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Feature #321] API called for course: 1c47dee5-fd00-49d5-87f2-6d21cb24fad2
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/1c47dee5-fd00-49d5-87f2-6d21cb24fad2 200 in 279ms
+ GET /api/saved-courses?courseId=1c47dee5-fd00-49d5-87f2-6d21cb24fad2 401 in 6ms
+[Feature #341] API called for related courses of: 1c47dee5-fd00-49d5-87f2-6d21cb24fad2
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T17:15:15.414Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T17:15:15.577Z
+[Feature #341] Found 4 related courses for course 1c47dee5-fd00-49d5-87f2-6d21cb24fad2
+ GET /api/courses/1c47dee5-fd00-49d5-87f2-6d21cb24fad2/related 200 in 570ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 163ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604799, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard in 411ms
+ GET /dashboard 200 in 729ms
+ POST /sign-in 303 in 1550ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604798, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 147ms
+[Middleware] Path: /dashboard/admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/admin/programs 404 in 248ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604790, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 159ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604773, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:49.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin in 384ms
+ GET /admin 200 in 841ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604772, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 154ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 288ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604767, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs in 209ms
+ GET /admin/programs 200 in 232ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/programs in 60ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 604766, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T17:15:22.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:15:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 170ms
+ GET /api/programs 200 in 189ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ DELETE /api/programs/edb8d57f-9006-46f9-a40b-689fac0d9568 200 in 319ms
+ GET /api/notifications?limit=20 200 in 292ms
+ GET /api/notifications?limit=20 200 in 294ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 391ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 92ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 198ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 16ms
+ GET /api/candidates?page=1&limit=9 200 in 150ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 194ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+ GET /api/candidates?page=1&limit=9 200 in 151ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async getUser (lib/db/queries.ts:13:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 | {
+  digest: '2789673448'
+}
+ GET / 200 in 283ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async getUser (lib/db/queries.ts:13:23)
+    at async GET (app/api/user/route.ts:5:16)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /api/user 500 in 258ms
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 32ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 78ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 25ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 149ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 171ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 173ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Middleware] Path: /candidates Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 23ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 24ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 149ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 309ms
+ GET /api/candidates?page=1&limit=9 200 in 146ms
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 193ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 432ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 368ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 751ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+ GET /api/candidates?page=1&limit=9 200 in 115ms

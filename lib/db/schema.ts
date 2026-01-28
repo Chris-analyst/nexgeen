@@ -36,7 +36,7 @@ export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 
 export const refundStatusEnum = pgEnum('refund_status', ['pending', 'approved', 'rejected', 'processed']);
 export const jobStatusEnum = pgEnum('job_status', ['active', 'closed', 'expired']);
 export const jobApplicationStatusEnum = pgEnum('job_application_status', ['pending', 'reviewed', 'accepted', 'rejected']);
-export const notificationTypeEnum = pgEnum('notification_type', ['job_application', 'consultation_booking', 'new_user', 'new_enrollment', 'new_inquiry', 'refund_request', 'system_alert', 'other']);
+export const notificationTypeEnum = pgEnum('notification_type', ['job_application', 'consultation_booking', 'new_user', 'new_enrollment', 'new_inquiry', 'refund_request', 'system_alert', 'candidate_interest', 'other']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {

@@ -1,6 +1,6 @@
 import { getUser } from '@/lib/db/queries';
 import { db } from '@/lib/db/drizzle';
-import { notifications } from '@/lib/db/schema';
+import { notifications, users } from '@/lib/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
@@ -47,6 +47,97 @@ export async function GET(request: Request) {
     console.error('Error fetching notifications:', error);
     return NextResponse.json(
       { error: 'Failed to fetch notifications' },
+      { status: 500 }
+    );
+  }
+}
+
+// POST /api/notifications - Create a new notification
+// Feature #420: In-app notification system for employer candidate interest
+export async function POST(request: Request) {
+  const user = await getUser();
+
+  try {
+    const body = await request.json();
+    const { type, title, message, relatedEntityType, relatedEntityId } = body;
+
+    // Validate required fields
+    if (!type || !title || !message) {
+      return NextResponse.json(
+        { error: 'Missing required fields: type, title, message' },
+        { status: 400 }
+      );
+    }
+
+    // Feature #420: Allow public users to create candidate_interest notifications
+    // This enables employers to express interest without logging in
+    if (type === 'candidate_interest') {
+      // Find admin users to send the notification to
+      const adminUsers = await db
+        .select()
+        .from(users)
+        .where(eq(users.role, 'admin'))
+        .limit(1);
+
+      if (adminUsers.length === 0) {
+        return NextResponse.json(
+          { error: 'No admin users found to notify' },
+          { status: 404 }
+        );
+      }
+
+      const targetUserId = adminUsers[0].id;
+
+      // Create the notification
+      const [newNotification] = await db
+        .insert(notifications)
+        .values({
+          userId: targetUserId,
+          type,
+          title,
+          message,
+          relatedEntityType: relatedEntityType || null,
+          relatedEntityId: relatedEntityId || null,
+          isRead: false,
+        })
+        .returning();
+
+      return NextResponse.json({
+        notification: newNotification,
+        message: 'Notification created successfully',
+      });
+    }
+
+    // For other notification types, user must be authenticated
+    if (!user) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
+    // Create the notification for authenticated user
+    const [newNotification] = await db
+      .insert(notifications)
+      .values({
+        userId: user.id,
+        type,
+        title,
+        message,
+        relatedEntityType: relatedEntityType || null,
+        relatedEntityId: relatedEntityId || null,
+        isRead: false,
+      })
+      .returning();
+
+    return NextResponse.json({
+      notification: newNotification,
+      message: 'Notification created successfully',
+    });
+  } catch (error) {
+    console.error('Error creating notification:', error);
+    return NextResponse.json(
+      { error: 'Failed to create notification' },
       { status: 500 }
     );
   }

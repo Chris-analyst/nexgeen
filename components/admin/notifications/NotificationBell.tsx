@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Bell, Briefcase, Calendar, UserCheck, UserPlus, AlertCircle, CheckCircle, X } from 'lucide-react';
+import { Bell, Briefcase, Calendar, UserCheck, UserPlus, AlertCircle, CheckCircle, X, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useRouter } from 'next/navigation';
@@ -80,6 +80,7 @@ export function NotificationBell() {
         enrollment: '/admin/students',
         user: '/admin/students',
         refund: '/admin/refunds',
+        candidate: '/admin/candidates', // Feature #420
       };
 
       const route = routes[notification.relatedEntityType];
@@ -118,6 +119,7 @@ export function NotificationBell() {
       new_inquiry: <AlertCircle className="h-4 w-4 text-orange-600" />,
       refund_request: <X className="h-4 w-4 text-red-600" />,
       system_alert: <AlertCircle className="h-4 w-4 text-yellow-600" />,
+      candidate_interest: <Heart className="h-4 w-4 text-pink-600" />, // Feature #420
     };
 
     return icons[type] || <Bell className="h-4 w-4 text-gray-600" />;

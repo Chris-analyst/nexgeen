@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback, Suspense, useMemo } from 'rea
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CandidatesGridSkeleton } from '@/components/candidates/candidates-skeleton';
+import { EmployerInterestDialog, EmployerDetails } from '@/components/candidates/employer-interest-dialog';
 
 interface Candidate {
   id: string;
@@ -60,6 +61,10 @@ function CandidatesPageContent() {
   const [savedCandidates, setSavedCandidates] = useState<Set<string>>(new Set());
   const [savingCandidateId, setSavingCandidateId] = useState<string | null>(null);
 
+  // Feature #420: Employer interest dialog state
+  const [employerDialogOpen, setEmployerDialogOpen] = useState(false);
+  const [sendingInterest, setSendingInterest] = useState(false);
+
   // Feature #129: Prevent rapid click issues with debouncing
   const [isModalAnimating, setIsModalAnimating] = useState(false);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -103,42 +108,10 @@ function CandidatesPageContent() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Feature #126 & #171: Hybrid filter persistence
-  // - URL params always work (primary mechanism)
-  // - localStorage saves filters for restoration when returning from navigation
-  // - localStorage restored only when NO URL params present (user navigated back)
-  useEffect(() => {
-    // Check if searchParams has any filter values (not page)
-    const hasUrlParams = ['skills', 'location', 'employmentType', 'availabilityStatus', 'isStudent']
-      .some(key => searchParams.get(key));
-
-    if (!hasUrlParams) {
-      // Feature #126: No URL params means user navigated from different page
-      // Try to restore filters from localStorage
-      try {
-        const savedFilters = localStorage.getItem('candidates-filters');
-        if (savedFilters) {
-          const parsed = JSON.parse(savedFilters);
-          // Only restore if saved filters exist
-          if (parsed && Object.values(parsed).some(v => v !== '')) {
-            console.log('Feature #126: Restoring filters from localStorage:', parsed);
-            setFilters(parsed);
-
-            // Update URL with restored filters
-            const params = new URLSearchParams();
-            Object.entries(parsed).forEach(([k, v]) => {
-              if (v) params.set(k, v);
-            });
-            params.set('page', '1');
-            const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
-            router.push(newUrl, { scroll: false });
-          }
-        }
-      } catch (error) {
-        console.error('Error restoring filters from localStorage:', error);
-      }
-    }
-  }, [searchParams, pathname, router]);
+  // Feature #171: Filters should reset when changing contexts
+  // - URL params work as primary mechanism
+  // - NO localStorage restoration - filters reset when navigating away
+  // This ensures filters are cleared when user navigates to other pages
 
   // Update URL when filters change
   const updateFilters = (key: string, value: string) => {
@@ -171,13 +144,6 @@ function CandidatesPageContent() {
     // Update URL without causing a full navigation
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: false });
-
-    // Feature #126: Save filters to localStorage for persistence across navigation
-    try {
-      localStorage.setItem('candidates-filters', JSON.stringify(newFilters));
-    } catch (error) {
-      console.error('Error saving filters to localStorage:', error);
-    }
   };
 
   // Update page number and URL
@@ -195,14 +161,6 @@ function CandidatesPageContent() {
     // Update URL
     const newUrl = `${pathname}${params.toString() ? '?' + params.toString() : ''}`;
     router.push(newUrl, { scroll: true }); // Scroll to top when changing pages
-
-    // Feature #126: Save filters to localStorage for persistence across navigation
-    try {
-      localStorage.setItem('candidates-filters', JSON.stringify(filters));
-      localStorage.setItem('candidates-page', page.toString());
-    } catch (error) {
-      console.error('Error saving filters to localStorage:', error);
-    }
   };
 
   // Feature #247: Export filtered candidates to CSV
@@ -301,11 +259,50 @@ function CandidatesPageContent() {
 
   // Feature #311: Handle contact candidate (open mailto)
   const handleContactCandidate = (candidate: Candidate) => {
-    const email = candidate.email;
-    const subject = encodeURIComponent(`Inquiry about ${candidate.name}'s profile`);
-    const body = encodeURIComponent(`Hi ${candidate.name.split(' ')[0]},\n\nI came across your profile and am interested in learning more about your background and experience.\n\nBest regards`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    // Feature #420: Open employer interest dialog instead of mailto
+    setEmployerDialogOpen(true);
   };
+
+  // Feature #420: Handle employer interest form submission
+  const handleEmployerInterestSubmit = async (employerDetails: EmployerDetails) => {
+    if (!selectedCandidate) return;
+
+    setSendingInterest(true);
+
+    try {
+      const response = await fetch('/api/notifications', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          type: 'candidate_interest',
+          title: `Employer Interest: ${selectedCandidate.name}`,
+          message: `${employerDetails.name}${employerDetails.company ? ` from ${employerDetails.company}` : ''} is interested in ${selectedCandidate.name}.${employerDetails.message ? `\n\nMessage: ${employerDetails.message}` : ''}\n\nContact: ${employerDetails.email}`,
+          relatedEntityType: 'candidate',
+          relatedEntityId: selectedCandidate.id,
+        }),
+      });
+
+      if (response.ok) {
+        // Close both dialogs
+        setEmployerDialogOpen(false);
+        setSelectedCandidate(null);
+
+        // Show success message (could use a toast here)
+        alert('Thank you for your interest! An administrator will contact you shortly.');
+      } else {
+        const error = await response.json();
+        alert(`Failed to send interest: ${error.error || 'Unknown error'}`);
+      }
+    } catch (error) {
+      console.error('Error sending employer interest:', error);
+      alert('Failed to send interest. Please try again.');
+    } finally {
+      setSendingInterest(false);
+    }
+  };
+
 
   // Feature #129: Safe modal open with debouncing to prevent rapid-click issues
   const openModal = useCallback((candidate: Candidate, triggerElement?: HTMLElement) => {
@@ -1187,6 +1184,15 @@ function CandidatesPageContent() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Feature #420: Employer Interest Dialog */}
+      <EmployerInterestDialog
+        isOpen={employerDialogOpen}
+        onClose={() => setEmployerDialogOpen(false)}
+        onSubmit={handleEmployerInterestSubmit}
+        candidateName={selectedCandidate?.name || ''}
+        isLoading={sendingInterest}
+      />
     </div>
   );
 }
