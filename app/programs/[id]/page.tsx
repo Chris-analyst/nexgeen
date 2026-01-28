@@ -103,10 +103,15 @@ export default function ProgramDetailsPage() {
           signal: abortController.signal,
         });
         if (!programResponse.ok) {
-          if (programResponse.status === 404 || programResponse.status === 400) {
-            notFound();
+          // Set error state to trigger the error UI
+          if (programResponse.status === 404) {
+            setError('Program not found');
+          } else if (programResponse.status === 400) {
+            setError('Invalid program ID format');
+          } else {
+            throw new Error('Program not found or invalid ID');
           }
-          throw new Error('Program not found or invalid ID');
+          return;
         }
         const data = await programResponse.json();
         setProgram(data);
@@ -170,17 +175,21 @@ export default function ProgramDetailsPage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={1.5}
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                  d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"
                 />
               </svg>
             </div>
 
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Unable to Load Program
+              {error === 'Program not found' ? 'Program Not Found' : 'Unable to Load Program'}
             </h1>
 
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              {error || 'We encountered an issue while loading this program.'}
+              {error === 'Program not found'
+                ? 'The training program you\'re looking for doesn\'t exist, has been removed, or the URL may be incorrect.'
+                : error === 'Invalid program ID format'
+                ? 'The program ID format is invalid. Please check the URL.'
+                : error || 'We encountered an issue while loading this program.'}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
