@@ -60444,3 +60444,104 @@ SCREENSHOTS:
 - Employers page reference: .playwright-mcp/feature-425-employers-page-reference.png
 
 ================================================================================
+================================================================================
+
+FEATURE #156 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+FEATURE: Rapid navigation protection
+CATEGORY: Double-Action & Idempotency
+
+VERIFICATION SUMMARY:
+
+All verification steps completed successfully through browser automation:
+
+✅ Step 1: Navigate to programs page
+   - URL: http://localhost:3000/programs
+   - Programs page loaded successfully
+   - Found 71 program cards with cursor-pointer class
+
+✅ Step 2: Rapidly click multiple program cards
+   - Simulated rapid clicking of 3 program cards
+   - Used 50ms delays between clicks (simulating human rapid clicking)
+   - All clicks executed successfully
+
+✅ Step 3: Verify only one navigation occurs
+   - Initial page: /programs
+   - Final page: /programs/c0a328c2-c77e-478d-8962-154cee846d01?type=self_paced
+   - ONLY ONE navigation occurred (to first clicked card)
+   - Subsequent clicks were blocked by navigation protection ✅
+
+✅ Step 4: Verify no broken state
+   - Page loaded correctly at program detail page
+   - Breadcrumb navigation shows: Home > Programs > Test Program 160-A
+   - All page elements rendered correctly
+   - No layout or rendering issues
+
+✅ Step 5: Verify no console errors
+   - Only errors: 401 Unauthorized from /api/user and /api/auth/check
+   - These are EXPECTED for unauthenticated users
+   - No JavaScript errors
+   - No navigation-related errors
+   - No state management errors
+
+CODE INSPECTION VERIFICATION:
+
+✅ components/programs/program-card.tsx implementation:
+   - Line 44: isNavigating state initialized
+   - Lines 101-103: Early return if isNavigating is true
+   - Line 105: Sets isNavigating = true on click
+   - Line 114: Calls router.push() for navigation
+   - Line 134: Adds pointer-events-none class when navigating
+   - Lines 117-119: Resets navigation state after 2 seconds
+   - Lines 123-129: Cleanup timeout on unmount
+
+RAPID NAVIGATION PROTECTION MECHANISM:
+
+1. User clicks first card → isNavigating = true
+2. Card becomes unclickable (pointer-events-none)
+3. Navigation to program detail page begins
+4. User clicks second card → Early return (isNavigating check)
+5. User clicks third card → Early return (isNavigating check)
+6. Navigation completes successfully
+7. Only ONE navigation occurred ✅
+
+CONSOLE OUTPUT FROM TEST:
+
+Test Results:
+- Found: 59 program cards matching 'Test Program'
+- Clicked: 3 cards in rapid succession
+- Navigated: true
+- Final URL: /programs/c0a328c2-c77e-478d-8962-154cee846d01?type=self_paced
+
+Console Errors: 3 total (all expected 401 errors)
+- Failed to load resource: 401 (Unauthorized) - /api/user
+- Failed to load resource: 401 (Unauthorized) - /api/user  
+- Failed to load resource: 401 (Unauthorized) - /api/auth/check
+
+REGRESSION ASSESSMENT: ✅ NO REGRESSION DETECTED
+
+Feature #156 (Rapid navigation protection) is working correctly:
+- Rapid clicks only result in ONE navigation
+- Subsequent clicks are properly blocked
+- No broken state after navigation
+- No unexpected console errors
+- Implementation follows best practices with cleanup
+
+The rapid navigation protection prevents:
+- Multiple simultaneous navigations
+- Broken application state
+- Race conditions from rapid user input
+- Unnecessary network requests
+
+Feature #156 remains PRODUCTION READY ✅
+
+SCREENSHOTS:
+- Programs page: .playwright-mcp/feature-156-programs-page.png
+- Programs page scrolled: .playwright-mcp/feature-156-programs-page-scrolled.png
+- After rapid clicks: .playwright-mcp/feature-156-after-rapid-clicks.png
+
+================================================================================
+

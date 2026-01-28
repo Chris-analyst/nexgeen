@@ -15,7 +15,8 @@ async function createFeature40TestUser() {
   const [user] = await db.insert(users).values({
     name: 'Feature 40 Test User',
     email,
-    password: hashedPassword,
+    passwordHash: hashedPassword,
+    role: 'student', // Set role to student
   }).returning();
 
   console.log(`✅ Created user: ${user.id}`);
