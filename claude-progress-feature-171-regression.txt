@@ -132,3 +132,48 @@ filters should reset when changing contexts. The fix removes the localStorage
 logic entirely, ensuring filters only persist via URL parameters.
 
 ================================================================================
+================================================================================
+FEATURE #171 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+FEATURE: Filter reset on context change
+CATEGORY: Default & Reset
+
+VERIFICATION SUMMARY:
+
+✅ Step 1: Navigated to candidates page
+✅ Step 2: Applied filters - skills='react', location='austin'
+✅ Step 3: Verified filtered results - 9 of 12 candidates (Austin + React)
+   - URL: /candidates?skills=react&location=austin&page=1
+   - Filters properly applied
+   - Results correctly filtered
+
+✅ Step 4: Navigated to programs page
+✅ Step 5: Returned to candidates page
+✅ Step 6: Verified filters cleared
+   - URL: /candidates (no query parameters)
+   - Skills textbox: empty
+   - Location textbox: empty
+
+✅ Step 7: Verified all candidates showing
+   - Showing 9 of 1079 candidates (back to unfiltered)
+   - Full dataset available
+
+REGRESSION ASSESSMENT: ✅ NO REGRESSION DETECTED
+Feature #171 remains PRODUCTION READY
+
+EVIDENCE:
+- Screenshot: feature-171-step1-filters-applied.png
+- Screenshot: feature-171-step2-filters-cleared.png
+- Console: Only expected 401 error (unauthenticated user)
+
+TECHNICAL VERIFICATION:
+✓ Filter state correctly resets when navigating away and back
+✓ URL query parameters properly cleared
+✓ Filter input fields properly cleared
+✓ Candidate count returns to full database (1079 total)
+
+================================================================================
+

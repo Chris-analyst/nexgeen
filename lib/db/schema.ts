@@ -376,6 +376,19 @@ export const employerInquiries = pgTable('employer_inquiries', {
   createdAtIdx: index('employer_inquiries_created_at_idx').on(table.createdAt),
 }));
 
+// Contact Messages table (general inquiries from home page)
+export const contactMessages = pgTable('contact_messages', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  message: text('message').notNull(),
+  status: inquiryStatusEnum('status').notNull().default('new'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => ({
+  statusIdx: index('contact_messages_status_idx').on(table.status),
+  createdAtIdx: index('contact_messages_created_at_idx').on(table.createdAt),
+}));
+
 // Activity Logs table
 export const activityLogs = pgTable('activity_logs', {
   id: uuid('id').defaultRandom().primaryKey(),

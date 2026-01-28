@@ -28,11 +28,11 @@ async function analyzeTableStatistics() {
   const stats = await sql`
     SELECT
       schemaname,
-      tablename,
+      relname as table_name,
       n_live_tup as row_count,
-      pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as size
+      pg_size_pretty(pg_total_relation_size(schemaname||'.'||relname)) as size
     FROM pg_stat_user_tables
-    WHERE tablename = 'candidate_profiles'
+    WHERE relname = 'candidate_profiles'
   `;
 
   console.log('Candidate Profiles Table Statistics:');

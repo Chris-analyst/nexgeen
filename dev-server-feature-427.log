@@ -1,0 +1,69 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.248:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 124ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 537ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /sign-up Has session: false
+[Middleware] Path: /sign-in Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 2.3s
+ GET /sign-up 200 in 3239ms
+ GET /sign-in 200 in 3241ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET / 200 in 3259ms
+ GET / 200 in 3264ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/user in 491ms
+ GET /api/user 401 in 490ms
+ GET /api/user 401 in 496ms
+ GET /api/user 401 in 520ms
+ GET /api/user 401 in 557ms
+ ✓ Compiled /api/chat in 45ms
+[Chat API] Sending message to n8n: { message: 'Hi', sessionId: 'test' }
+[Chat API] n8n response status: 200
+[Chat API] n8n response text (first 500 chars): {"type":"begin","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626291985}}
+{"type":"item","content":"","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626293019}}
+{"type":"item","content":"","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626294002}}
+{"type":
+[Chat API] Extracted message: Hello! How can I assist you today? Are you looking to improve your skills, create a profile, or something else?
+ POST /api/chat 200 in 3032ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 612ms
+ ✓ Compiled /api/contact in 95ms
+ POST /api/contact 201 in 668ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 229ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+[Chat API] Sending message to n8n: {
+  message: 'Tell me about your programs',
+  sessionId: 'session-1769626299210-t8dvpbvih'
+}
+[Chat API] n8n response status: 200
+[Chat API] n8n response text (first 500 chars): {"type":"begin","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626312728}}
+{"type":"item","content":"","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626313029}}
+{"type":"item","content":"","metadata":{"nodeId":"b93e093a-7137-4db4-bb1c-02106e361bab","nodeName":"Nexgeen bot","itemIndex":0,"runIndex":0,"timestamp":1769626313502}}
+{"type":
+[Chat API] Extracted message: Certainly! At NexGen Engineering, we offer a variety of programs designed to help job seekers enhance their technical skills and increase their chances of landing top engineering roles. Here’s an over
+ POST /api/chat 200 in 5169ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /programs in 278ms
+ GET /programs 200 in 708ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms

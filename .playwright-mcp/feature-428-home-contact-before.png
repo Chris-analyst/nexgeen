@@ -1,0 +1,207 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - link "N NexGeen" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]: "N"
+        - generic [ref=e10]: NexGeen
+      - generic [ref=e11]:
+        - link "Home" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - button "Job Seekers" [ref=e14] [cursor=pointer]:
+          - text: Job Seekers
+          - img [ref=e15]
+        - link "For Employers" [ref=e17] [cursor=pointer]:
+          - /url: /employers
+        - link "Programs" [ref=e18] [cursor=pointer]:
+          - /url: /programs
+      - generic [ref=e19]:
+        - link "Login" [ref=e20] [cursor=pointer]:
+          - /url: /sign-in
+        - link "Sign Up" [ref=e21] [cursor=pointer]:
+          - /url: /sign-up
+  - main [ref=e24]:
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - img [ref=e30]
+          - generic [ref=e34]: For Employers
+        - heading "Hire Top Skilled Talent" [level=1] [ref=e35]
+        - paragraph [ref=e36]: Access our curated database of trained, job-ready developers. NexGeen graduates are prepared to make an immediate impact on your team.
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - img [ref=e39]
+            - generic [ref=e42]:
+              - heading "Pre-Vetted Candidates" [level=3] [ref=e43]
+              - paragraph [ref=e44]: All graduates complete rigorous training programs and hands-on projects
+          - generic [ref=e45]:
+            - img [ref=e46]
+            - generic [ref=e49]:
+              - heading "Ready to Deploy" [level=3] [ref=e50]
+              - paragraph [ref=e51]: Practical skills in modern frameworks and best practices
+          - generic [ref=e52]:
+            - img [ref=e53]
+            - generic [ref=e56]:
+              - heading "Risk-Free Hiring" [level=3] [ref=e57]
+              - paragraph [ref=e58]: Review detailed profiles, skills, and project portfolios before engaging
+        - generic [ref=e59]:
+          - link "Hire Talent" [ref=e60] [cursor=pointer]:
+            - /url: /employers
+            - button "Hire Talent" [ref=e61]:
+              - text: Hire Talent
+              - img [ref=e62]
+          - button "Book Consultation" [ref=e64]
+      - generic [ref=e65]:
+        - img "Team collaborating on technology projects" [ref=e67]
+        - generic [ref=e70]:
+          - img [ref=e72]
+          - generic [ref=e76]:
+            - paragraph [ref=e77]: 500+
+            - paragraph [ref=e78]: Companies Hiring
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - heading "Why Companies Partner With NexGeen" [level=2] [ref=e82]
+        - paragraph [ref=e83]: We bridge the gap between talented graduates and leading tech companies, making hiring faster, smarter, and more effective.
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - img [ref=e87]
+          - heading "2,500+" [level=3] [ref=e92]
+          - paragraph [ref=e93]: Trained Graduates
+        - generic [ref=e94]:
+          - img [ref=e96]
+          - heading "500+" [level=3] [ref=e100]
+          - paragraph [ref=e101]: Hiring Companies
+        - generic [ref=e102]:
+          - img [ref=e104]
+          - heading "14 Days" [level=3] [ref=e107]
+          - paragraph [ref=e108]: Average Hiring Time
+        - generic [ref=e109]:
+          - img [ref=e111]
+          - heading "95%" [level=3] [ref=e114]
+          - paragraph [ref=e115]: Retention Rate
+      - generic [ref=e116]:
+        - generic [ref=e117]:
+          - img [ref=e119]
+          - heading "Data-Driven Matching" [level=3] [ref=e121]
+          - paragraph [ref=e122]: Our algorithm matches your requirements with candidates based on skills, experience, and cultural fit preferences.
+        - generic [ref=e123]:
+          - img [ref=e125]
+          - heading "Curated Talent Pool" [level=3] [ref=e130]
+          - paragraph [ref=e131]: Every candidate has completed rigorous training and real-world projects, ensuring job-ready skills from day one.
+        - generic [ref=e132]:
+          - img [ref=e134]
+          - heading "Reduced Time-to-Hire" [level=3] [ref=e137]
+          - paragraph [ref=e138]: Skip the sourcing bottleneck. Access pre-vetted candidates ready to join your team and contribute immediately.
+    - generic [ref=e141]:
+      - heading "Transform Your Tech Career With NexGeen" [level=2] [ref=e142]:
+        - text: Transform Your Tech Career
+        - generic [ref=e143]: With NexGeen
+      - paragraph [ref=e144]: Expert-led training programs, hands-on projects, and direct connections to top employers. Your path to a successful tech career starts here.
+      - generic [ref=e145]:
+        - link "Explore Programs" [ref=e146] [cursor=pointer]:
+          - /url: /programs
+          - button "Explore Programs" [ref=e147]:
+            - text: Explore Programs
+            - img [ref=e148]
+        - link "Become a Candidate" [ref=e150] [cursor=pointer]:
+          - /url: /placement
+          - button "Become a Candidate" [ref=e151]
+    - generic [ref=e153]:
+      - heading "Why Choose NexGeen?" [level=2] [ref=e154]
+      - generic [ref=e155]:
+        - generic [ref=e156]:
+          - img [ref=e158]
+          - heading "Expert-Led Training" [level=3] [ref=e161]
+          - paragraph [ref=e162]: Learn from industry experts with years of real-world experience. Our curriculum is designed to make you job-ready.
+        - generic [ref=e163]:
+          - img [ref=e165]
+          - heading "Connect with Employers" [level=3] [ref=e170]
+          - paragraph [ref=e171]: Get discovered by top tech companies actively seeking skilled graduates. Our candidate database puts you in front of hiring managers.
+        - generic [ref=e172]:
+          - img [ref=e174]
+          - heading "Hands-On Projects" [level=3] [ref=e176]
+          - paragraph [ref=e177]: Build real-world projects that showcase your skills to employers. Graduate with a portfolio that stands out from the crowd.
+    - generic [ref=e179]:
+      - heading "Ready to Start Your Journey?" [level=2] [ref=e180]
+      - paragraph [ref=e181]: Join thousands of graduates who have transformed their careers with NexGeen.
+      - generic [ref=e182]:
+        - link "Get Started Free" [ref=e183] [cursor=pointer]:
+          - /url: /sign-up
+          - button "Get Started Free" [ref=e184]
+        - link "Browse Jobs" [ref=e185] [cursor=pointer]:
+          - /url: /jobs
+          - button "Browse Jobs" [ref=e186]
+    - generic [ref=e188]:
+      - heading "Get in Touch" [level=2] [ref=e189]
+      - paragraph [ref=e190]: Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+      - generic [ref=e191]:
+        - generic [ref=e192]:
+          - generic [ref=e193]: Name
+          - textbox "Name" [ref=e194]:
+            - /placeholder: Your name
+        - generic [ref=e195]:
+          - generic [ref=e196]: Email
+          - textbox "Email" [ref=e197]:
+            - /placeholder: your.email@example.com
+        - generic [ref=e198]:
+          - generic [ref=e199]: Message
+          - textbox "Message" [ref=e200]:
+            - /placeholder: Your message...
+        - link "Send Message" [ref=e201] [cursor=pointer]:
+          - /url: /contact
+          - button "Send Message" [ref=e202]
+  - contentinfo [ref=e203]:
+    - generic [ref=e204]:
+      - generic [ref=e205]:
+        - generic [ref=e206]:
+          - generic [ref=e207]:
+            - generic [ref=e209]: "N"
+            - generic [ref=e210]: NexGeen
+          - paragraph [ref=e211]: Transforming tech careers through expert-led training and direct connections to top employers.
+          - link "Book Consultation" [ref=e213] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+        - generic [ref=e214]:
+          - heading "Quick Links" [level=3] [ref=e215]
+          - list [ref=e216]:
+            - listitem [ref=e217]:
+              - link "Home" [ref=e218] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e219]:
+              - link "Programs" [ref=e220] [cursor=pointer]:
+                - /url: /programs
+            - listitem [ref=e221]:
+              - link "Courses" [ref=e222] [cursor=pointer]:
+                - /url: /courses
+            - listitem [ref=e223]:
+              - link "For Candidates" [ref=e224] [cursor=pointer]:
+                - /url: /placement
+            - listitem [ref=e225]:
+              - link "For Employers" [ref=e226] [cursor=pointer]:
+                - /url: /employers
+        - generic [ref=e227]:
+          - heading "Company" [level=3] [ref=e228]
+          - list [ref=e229]:
+            - listitem [ref=e230]:
+              - link "About Us" [ref=e231] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e232]:
+              - link "Contact" [ref=e233] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=e234]:
+              - link "Consultation" [ref=e235] [cursor=pointer]:
+                - /url: https://cal.com/wizerflow/15min
+      - generic [ref=e236]:
+        - paragraph [ref=e237]: © 2026 NexGeen. All rights reserved.
+        - generic [ref=e238]:
+          - link "About" [ref=e239] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=e240] [cursor=pointer]:
+            - /url: "#contact"
+          - link "Consultation" [ref=e241] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+  - button "Open Next.js Dev Tools" [ref=e247] [cursor=pointer]:
+    - img [ref=e248]
+  - alert [ref=e251]
+  - img [ref=e254] [cursor=pointer]
