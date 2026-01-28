@@ -15,16 +15,16 @@ const getCSPPolicy = () => {
   const isDevelopment = process.env.NODE_ENV === 'development';
 
   const policy = [
-    // Script sources: allow own domain, inline scripts (required for Next.js client components)
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-    // Style sources: allow own domain, inline styles (for Tailwind CSS)
-    "style-src 'self' 'unsafe-inline'",
+    // Script sources: allow own domain, inline scripts (required for Next.js), n8n chat CDN
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net",
+    // Style sources: allow own domain, inline styles (for Tailwind CSS), n8n chat CDN
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
     // Image sources: allow own domain, Unsplash, DiceBear avatars, data URIs
     "img-src 'self' data: https://images.unsplash.com https://*.unsplash.com https://api.dicebear.com",
     // Font sources: allow own domain and Google Fonts
     "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-    // Connect sources: allow own domain for API calls
-    "connect-src 'self'",
+    // Connect sources: allow own domain for API calls and n8n webhook
+    "connect-src 'self' https://n8n.lowcodedesigners.com",
     // Frame sources: none (prevent clickjacking)
     "frame-src 'none'",
     // Object sources: none (prevent plugin vulnerabilities)

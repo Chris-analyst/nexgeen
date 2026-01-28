@@ -76,3 +76,8 @@
  ✓ Compiled in 218ms
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ✓ Compiled in 197ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 174ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 452ms
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...

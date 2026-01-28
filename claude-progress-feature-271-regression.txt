@@ -1,0 +1,100 @@
+================================================================================
+FEATURE #271 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ REGRESSION FOUND AND FIXED
+
+FEATURE: Sensitive data in logs redacted
+CATEGORY: Security & Access Control
+
+REGRESSION DETAILS:
+
+🔴 CRITICAL SECURITY ISSUE FOUND:
+
+Server actions in app/(login)/actions.ts were returning password values
+in error responses. This is a security vulnerability because:
+
+1. Passwords should NEVER be returned from server responses
+2. These responses could be logged by middleware or monitoring tools
+3. Not following security best practices
+
+AFFECTED CODE:
+
+Lines in app/(login)/actions.ts:
+- Lines 86-88: Sign-in error returns password
+- Lines 99-101: Sign-in validation error returns password
+- Lines 177-180: Sign-up error returns password
+- Lines 206-209: Sign-up duplicate user error returns password
+- Lines 226-228: Sign-up creation error returns password
+- Lines 289-294: Update password validation errors return passwords (3 locations)
+- Line 342-345: Delete account error returns password
+
+FIX APPLIED:
+
+Removed all password values from server action return statements.
+Passwords are now only used on the server side for validation and
+are never included in responses sent back to the client.
+
+VERIFICATION SUMMARY:
+
+✅ Step 1: Check application logs
+   - No plaintext passwords found in server logs
+   - Only passwordHash values present (bcrypt hashes)
+
+✅ Step 2: Search for password strings in code
+   - Server actions no longer return password values
+   - 0 occurrences of "password" in return statements
+
+✅ Step 3: Verify no passwords in logs
+   - Tested sign-in with invalid credentials
+   - Server logs show: POST /sign-in 200
+   - No password visible in logs
+
+✅ Step 4: Search for credit card numbers
+   - Stripe webhook logs only show session IDs
+   - No credit card numbers or payment details logged
+   - Only payment statuses and amounts logged
+
+✅ Step 5: Verify payment details redaction
+   - Webhook route.ts logs session IDs only
+   - No card numbers, CVV, or expiration dates logged
+
+✅ Step 6: Verify tokens redacted or omitted
+   - Email verification tokens: Partially redacted (first 16 + last 8 chars)
+   - Success tokens: Partially redacted (first 16 + last 8 chars)
+   - JWT tokens: Only expiration dates logged, not full tokens
+
+SECURITY IMPROVEMENTS:
+
+Before Fix:
+- Server actions returned passwords in error responses
+- Risk of exposure in logs, monitoring tools, or error trackers
+
+After Fix:
+- Passwords never leave the server
+- Only error messages returned to client
+- Follows security best practices
+
+FILES MODIFIED:
+
+app/(login)/actions.ts
+- Removed password from 9 server action return statements
+- Total change: -18 lines (password fields removed)
+
+COMMIT:
+
+284cbf0 - Fix regression in Feature #271: Remove passwords from server action responses
+
+FEATURE STATUS:
+
+Feature #271 is now PASSING ✅
+
+All sensitive data is properly redacted:
+- ✅ Passwords not in logs or responses
+- ✅ Credit card numbers not logged
+- ✅ Tokens partially redacted
+- ✅ Payment details minimal in logs
+
+REGRESSION TEST COMPLETE
+
+================================================================================

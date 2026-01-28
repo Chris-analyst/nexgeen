@@ -6,6 +6,7 @@ import { SWRConfig } from 'swr';
 import { CartProvider } from '@/lib/cart/cart-context';
 import MainNavigation from '@/components/main-navigation';
 import Footer from '@/components/footer';
+import ChatWidget from '@/components/ChatWidget';
 
 export const metadata: Metadata = {
   title: 'NexGeen - Tech Recruitment & Training Platform',
@@ -63,6 +64,7 @@ export default function RootLayout({
               {children}
             </div>
             <Footer />
+            <ChatWidget />
           </SWRConfig>
         </CartProvider>
       </body>
