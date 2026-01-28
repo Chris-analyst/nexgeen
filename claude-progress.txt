@@ -59938,3 +59938,93 @@ SCREENSHOTS:
 - Verification complete: .playwright-mcp/feature-224-verification-complete.png
 
 ================================================================================
+
+================================================================================
+SESSION SUMMARY: Feature #420 Implementation
+Date: 2026-01-28
+Status: ✅ COMPLETE
+
+## Feature: Implement in-app notification system for employer candidate interest
+
+### What Was Built
+
+1. Database Schema Update:
+   - Added 'candidate_interest' notification type to enum
+   - Created and applied migration 0020
+
+2. API Endpoint Enhancement:
+   - Modified POST /api/notifications to allow public access for candidate_interest
+   - Automatically routes notifications to admin users
+   - Maintains authentication for other notification types
+
+3. New Component: EmployerInterestDialog
+   - Modal dialog for collecting employer interest details
+   - Fields: Name (required), Email (required), Company (optional), Message (optional)
+   - Full validation and accessibility support
+   - Smooth animations with Framer Motion
+
+4. Candidates Page Integration:
+   - Replaced mailto: link with employer interest dialog
+   - Added notification creation on form submission
+   - Success feedback to user
+
+5. Admin Notification Enhancement:
+   - Added candidate_interest icon (Heart in pink)
+   - Routes to /admin/candidates
+   - Displays full employer and candidate details
+
+### Testing Results
+
+✅ End-to-end browser automation testing completed
+✅ Employer interest dialog opens correctly
+✅ Form validation works
+✅ Notification created in database with all details
+✅ Notification routed to admin users
+✅ Screenshot verification: feature-420-employer-interest-dialog.png
+
+### Database Verification
+- Type: candidate_interest ✓
+- Title: "Employer Interest: [Candidate Name]" ✓
+- Message: Contains employer name, company, email, message ✓
+- Related Entity: candidate with correct ID ✓
+- Is Read: false (unread) ✓
+
+### Feature Marked As Passing
+- Feature #420: PASSING ✓
+
+### Git Commit
+- Commit: 45e6df7
+- Message: "Implement Feature #420: In-app notification system for employer candidate interest"
+- 55 files changed, 3079 insertions
+
+### Next Steps
+- No immediate follow-up required
+- Feature is fully functional and verified
+- Admin can now review employer interests and facilitate introductions
+
+================================================================================
+
+================================================================================
+FEATURE #171 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ REGRESSION FOUND AND FIXED
+
+FEATURE: Filter reset on context change
+CATEGORY: Default & Reset
+
+REGRESSION DETAILS:
+Feature #126 (localStorage filter persistence) was breaking Feature #171.
+The code was saving filters to localStorage and restoring them when users
+returned to the candidates page, which is the OPPOSITE of what Feature #171
+requires.
+
+FIX VERIFICATION:
+✅ Filters now correctly reset when changing contexts
+✅ No localStorage restoration interfering
+✅ Filters only persist via URL parameters
+
+Feature #171 is PRODUCTION READY ✅
+================================================================================
+
+[Testing] Feature #67 regression test complete - VERIFIED PASSING - All lesson progress functionality working correctly

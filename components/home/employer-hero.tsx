@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Building2 } from 'lucide-react';
 
@@ -16,7 +18,7 @@ export function EmployerHero() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Hire Top Tech Talent
+              Hire Top Skilled Talent
             </h1>
 
             <p className="text-xl text-gray-300 mb-8 max-w-2xl">
@@ -59,17 +61,18 @@ export function EmployerHero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/candidates">
+              <Link href="/employers">
                 <button className="min-h-[44px] bg-[#F8FF00] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#F8FF00]/90 transition-colors duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
                   Hire Talent
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
-              <Link href="/programs">
-                <button className="min-h-[44px] border-2 border-white text-white px-8 py-3 rounded-md font-semibold hover:bg-white hover:text-[#001A33] transition-colors duration-200 flex items-center justify-center w-full sm:w-auto">
-                  Explore Programs
-                </button>
-              </Link>
+              <button
+                onClick={() => window.open('https://cal.com/wizerflow/15min', '_blank')}
+                className="min-h-[44px] border-2 border-white text-white px-8 py-3 rounded-md font-semibold hover:bg-white hover:text-[#001A33] transition-colors duration-200 flex items-center justify-center w-full sm:w-auto"
+              >
+                Book Consultation
+              </button>
             </div>
           </div>
 

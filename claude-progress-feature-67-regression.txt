@@ -1,0 +1,113 @@
+
+================================================================================
+FEATURE #67 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+FEATURE: Lesson progress saves correctly
+CATEGORY: Real Data Verification
+
+VERIFICATION SUMMARY:
+
+All verification steps completed successfully through browser automation:
+
+✅ Step 1: Login as enrolled student
+   - Email: feature67-test@example.com
+   - Password: TestPass123
+   - Successfully logged in and redirected to dashboard
+   - Dashboard showed enrolled program: "Feature 67 Test Program"
+
+✅ Step 2: Navigate to lesson
+   - Clicked "Start Learning" from dashboard
+   - Navigated to program details page
+   - Opened course to view lessons
+   - Clicked on lesson: "Feature 67 Test Lesson"
+   - Lesson page loaded successfully with Course Progress: 0%
+
+✅ Step 3: Mark lesson as complete
+   - Clicked "Mark as Complete" button
+   - Lesson marked as completed immediately
+
+✅ Step 4: Verify success message
+   - Success message displayed: "Great job! You've completed this lesson."
+   - "✓ Completed" badge appeared
+   - "Mark as Complete" button removed
+   - Course Progress updated to 100%
+
+✅ Step 5: Query database for lesson_progress
+   - Database query executed successfully
+   - Found lesson_progress record:
+     * ID: 1ac0b353-35a2-4279-9a71-1953025b6d80
+     * User ID: adf638c4-1792-4cb0-9480-af80053ecdff
+     * Lesson ID: 456bdef3-b9ea-4793-be3e-a68a54b3e2de
+     * Is Completed: true ✅
+     * Completed At: 2026-01-28T17:25:58.360Z
+
+✅ Step 6: Refresh page
+   - Page refreshed successfully
+   - Lesson still marked as "✓ Completed"
+   - Course Progress still showing 100%
+   - Success message persisted
+
+✅ Step 7: Navigate to course view
+   - Navigated back to program page
+   - Re-opened lesson from program curriculum
+   - Progress bar still showing 100%
+   - Lesson completion status persisted
+
+DATABASE VERIFICATION:
+
+SQL Query Result:
+SELECT * FROM lesson_progress WHERE lesson_id = '456bdef3-b9ea-4793-be3e-a68a54b3e2de';
+
+Result: 1 record found
+- is_completed: true ✅
+- completed_at: 2026-01-28 17:25:58.360 ✅
+
+UI VERIFICATION:
+
+Before marking complete:
+- Course Progress: 0%
+- Button: "Mark as Complete"
+- Status: Not completed
+
+After marking complete:
+- Course Progress: 100% ✅
+- Badge: "✓ Completed" ✅
+- Success message: "Great job! You've completed this lesson." ✅
+- Button removed ✅
+
+After page refresh:
+- Course Progress: 100% (persisted) ✅
+- Badge: "✓ Completed" (persisted) ✅
+- Completion status persisted across navigation ✅
+
+CONSOLE ERRORS: None ✅
+NETWORK REQUESTS: All successful ✅
+
+REGRESSION ASSESSMENT: ✅ NO REGRESSION DETECTED
+
+Feature #67 is working correctly:
+- Lesson completion status persists to database
+- Progress bar updates correctly (0% → 100%)
+- Success message displays appropriately
+- Completion status persists across page refreshes
+- Completion status persists across navigation
+- Database record correctly stores is_completed = true
+
+Feature #67 remains PRODUCTION READY ✅
+
+SCREENSHOTS:
+- Lesson marked complete: .playwright-mcp/feature-67-lesson-complete.png
+- Progress 100% persisted: .playwright-mcp/feature-67-progress-100-percent.png
+- Console messages: .playwright-mcp/feature-67-console-messages.txt
+
+TEST DATA:
+- Test User: feature67-test@example.com
+- Test Program: Feature 67 Test Program (ID: 97f29ba9-cbc4-47ae-aae9-5c32e0449100)
+- Test Course: Feature 67 Test Course (ID: 2936633f-73b2-4b6a-b233-962dd994342b)
+- Test Lesson: Feature 67 Test Lesson (ID: 456bdef3-b9ea-4793-be3e-a68a54b3e2de)
+- Progress Record ID: 1ac0b353-35a2-4279-9a71-1953025b6d80
+
+================================================================================

@@ -338,3 +338,76 @@ Error: Session invalidated: You have logged in from another device
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/user 401 in 8ms
  GET /api/candidates?page=1&limit=9 200 in 115ms
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=react&page=1 200 in 35ms
+ GET /api/candidates?skills=react&page=1&limit=9 200 in 21ms
+ GET /candidates?skills=react&location=austin&page=1 200 in 18ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=react&location=austin&page=1&limit=9 200 in 610ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /candidates 200 in 27ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async getUser (lib/db/queries.ts:13:23)
+    at async GET (app/api/user/route.ts:5:16)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /api/user 500 in 412ms
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /api/candidates?page=1&limit=9 200 in 384ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 261ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 37ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 732ms
+ GET /api/user 404 in 797ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 16ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 92ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 35ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 30ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 34ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h
