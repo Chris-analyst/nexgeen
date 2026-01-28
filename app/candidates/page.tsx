@@ -882,6 +882,13 @@ function CandidatesPageContent() {
                   </div>
                 )}
 
+                {/* Description Preview */}
+                {candidate.about && (
+                  <p className="text-sm text-gray-600 line-clamp-2 mb-3">
+                    {candidate.about}
+                  </p>
+                )}
+
                 {/* View Profile Button */}
                 <button
                   onClick={(e) => {

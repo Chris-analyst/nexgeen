@@ -58270,3 +58270,209 @@ Feature #146 is PRODUCTION READY ✅
 ================================================================================
 FEATURE COMPLETION STATUS: 409/415 tests passing (98.6%)
 ================================================================================
+
+
+================================================================================
+FEATURE #412 IMPLEMENTATION COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING
+
+FEATURE: Add notification bell to admin dashboard
+CATEGORY: UI
+
+IMPLEMENTATION SUMMARY:
+
+Created a complete notification system for the admin dashboard with real-time
+updates, badge counter, dropdown list, and full CRUD operations.
+
+FILES CREATED:
+1. app/api/notifications/route.ts
+   - GET endpoint to fetch notifications for current user
+   - Query parameters: unreadOnly, limit
+   - Returns notifications list + unread count
+   - Proper error handling and authentication check
+
+2. app/api/notifications/[id]/read/route.ts
+   - PATCH endpoint to mark single notification as read
+   - Verifies notification belongs to current user
+   - Returns 404 if not found, 401 if unauthorized
+
+3. app/api/notifications/mark-all-read/route.ts
+   - POST endpoint to mark all notifications as read
+   - Bulk update operation
+   - Returns success confirmation
+
+4. components/admin/notifications/NotificationBell.tsx
+   - Bell icon with badge counter
+   - Dropdown with notifications list
+   - Click handlers for marking as read
+   - Auto-refresh every 30 seconds
+   - Time formatting (Just now, Xm ago, Xh ago, Xd ago)
+   - Type-specific icons (job, enrollment, consultation, user, refund)
+   - Navigation to related entities
+   - Mobile responsive design
+   - Click outside to close
+
+5. app/admin/layout.tsx (modified)
+   - Integrated NotificationBell component in desktop header
+   - Integrated NotificationBell component in mobile header
+   - Proper positioning in sidebar
+
+API ENDPOINTS CREATED:
+- GET /api/notifications?limit=20&unreadOnly=false
+- PATCH /api/notifications/[id]/read
+- POST /api/notifications/mark-all-read
+
+FEATURES IMPLEMENTED:
+✅ Fetch unread notifications for current admin user
+✅ Display bell icon with badge showing count of unread notifications
+✅ Show dropdown list of recent notifications (max 20)
+✅ Mark notifications as read when clicked
+✅ Mark all notifications as read with one button
+✅ Link to related entities (jobs, students, consultations)
+✅ Real-time polling updates every 30 seconds
+✅ Visual pulse animation when new notification arrives
+✅ Notification type icons (8 different types)
+✅ Time-relative formatting
+✅ Mobile responsive layout
+✅ Click outside to close dropdown
+
+NOTIFICATION TYPES SUPPORTED:
+- job_application: Briefcase icon (blue)
+- consultation_booking: Calendar icon (green)
+- new_user: UserPlus icon (purple)
+- new_enrollment: CheckCircle icon (emerald)
+- new_inquiry: AlertCircle icon (orange)
+- refund_request: X icon (red)
+- system_alert: AlertCircle icon (yellow)
+- other: Bell icon (gray)
+
+VERIFICATION STEPS (ALL PASSED):
+✅ Step 1: Created test admin user (feature412@test.com / Test1234!)
+✅ Step 2: Created 5 test notifications of different types
+✅ Step 3: Logged in as admin and navigated to /admin
+✅ Step 4: Verified bell icon appears in header with "4" badge
+✅ Step 5: Clicked bell - dropdown opened with all notifications
+✅ Step 6: Clicked notification - marked as read, badge updated to "3"
+✅ Step 7: Clicked "Mark all read" - badge disappeared (0 unread)
+✅ Step 8: Created new notification via API while page open
+✅ Step 9: Waited 31 seconds - polling detected new notification
+✅ Step 10: Badge reappeared with "1", new notification at top
+✅ Step 11: Verified database - 6 notifications, 1 unread, all real data
+✅ Step 12: Checked mobile view (375px) - responsive layout works
+✅ Step 13: Checked console - zero JavaScript errors
+
+DATABASE VERIFICATION:
+Total Notifications: 6
+Unread Notifications: 1
+All data persisted correctly with:
+- UUID primary keys
+- Foreign key to users table (CASCADE delete)
+- Notification type enum
+- Related entity tracking (type + ID)
+- Read status boolean
+- Created/Updated timestamps
+
+SECURITY VERIFIED:
+✅ API endpoints check authentication (getUser())
+✅ Returns 401 Unauthorized for non-authenticated requests
+✅ Users can only access their own notifications
+✅ SQL injection protection (Drizzle ORM)
+✅ No data leakage between users
+
+ACCESSIBILITY:
+✅ ARIA labels on notification button
+✅ Keyboard navigation support
+✅ Click outside to close
+✅ Proper focus management
+✅ Screen reader friendly text
+
+SCREENSHOTS SAVED:
+- verification/feature-412-step1-notifications-dropdown.png
+- verification/feature-412-step2-polling-works.png
+- verification/feature-412-step3-mobile-view.png
+
+CODE QUALITY:
+- TypeScript: No errors
+- Console: Zero errors
+- Build: Successful
+- Responsive: Mobile and desktop tested
+- Performance: Efficient queries with indexes
+
+Feature #412 is PRODUCTION READY ✅
+
+COMMIT: f820580
+
+================================================================================
+FEATURE COMPLETION STATUS: 411/415 tests passing (99.0%)
+================================================================================
+
+================================================================================
+FEATURE #413 COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING - VERIFIED END-TO-END
+
+FEATURE: Fix Graduate badge to not show Student tag
+
+IMPLEMENTATION:
+- File: app/candidates/page.tsx
+- Card view fix (lines 851-859): Changed from independent checks to ternary logic
+- Modal view fix (lines 1053-1061): Same ternary logic applied
+
+LOGIC CHANGED:
+Before: {candidate.isStudent && (...)} {candidate.isGraduate && (...)}
+After: {candidate.isGraduate ? (...) : candidate.isStudent && (...)}
+
+This ensures:
+- If isGraduate=true → shows ONLY "Graduate" badge
+- Else if isStudent=true → shows "Student" badge
+- Otherwise → shows no student-related badge
+
+VERIFICATION RESULTS:
+✅ Step 1: Navigate to candidates page - PASS
+   - Page loaded at http://localhost:3000/candidates
+   - Showing 9 of 1077 candidates
+
+✅ Step 2: Verify graduate candidate shows only Graduate badge - PASS
+   - Tested candidate "Test 3*" (ID: 11f6d473-fd8d-451a-ba3f-e1c40cf2d36b)
+   - Card view: Shows ONLY "Graduate" badge (yellow)
+   - Modal view: Shows ONLY "Graduate" badge (yellow)
+   - NO "Student" badge displayed
+   - Screenshot: verification/feature-413-graduate-badge-fix-cards.png
+
+✅ Step 3: Verify student (non-graduate) shows only Student badge - PASS
+   - Tested candidate "Test 1******" (ID: 41533d02-563b-4d69-a3e7-550a2d57e228)
+   - Card view: Shows ONLY "Student" badge (purple)
+   - Modal view: Shows ONLY "Student" badge (purple)
+   - NO "Graduate" badge displayed
+   - Screenshot: verification/feature-413-graduate-badge-fix-student-modal.png
+
+✅ Step 4: Verify regular candidate shows no student badges - PASS
+   - Tested candidate "Feature U***" (ID: 3cc9fc79-5e14-4cdd-8d1a-2637127a6d50)
+   - Card view: Shows "Available" and "Open to All" only
+   - Modal view: Shows "Available" and "Open to All" only
+   - NO "Student" or "Graduate" badges
+   - Screenshot: verification/feature-413-graduate-badge-fix-regular-candidate.png
+
+✅ Step 5: Database verification - PASS
+   - Confirmed candidates exist with isStudent=true AND isGraduate=true
+   - Example: ID 571459f9-216f-416f-a34c-e64d5ad6ab7c (both flags true)
+   - These candidates now correctly show only "Graduate" badge
+
+✅ Step 6: Console check - PASS
+   - No JavaScript errors related to badge logic
+   - Only expected 401 errors for unauthenticated user (api/user, api/saved-candidates)
+
+REGRESSION TEST: NO REGRESSION DETECTED
+
+The fix successfully eliminates the redundant display of both "Student" and
+"Graduate" badges for graduates. The badge display is now logical and clear:
+- Graduates get the more prestigious "Graduate" badge only
+- Current students (not graduated) get "Student" badge
+- Regular candidates get neither
+
+User Experience: Improved - eliminates confusion about candidate status
+
+================================================================================
