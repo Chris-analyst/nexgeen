@@ -20,6 +20,7 @@ export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingDropdownOpen, setTrainingDropdownOpen] = useState(false);
+  const [trainingProgramsOpen, setTrainingProgramsOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const [dropdownClosedIntentionally, setDropdownClosedIntentionally] = useState(false);
@@ -28,9 +29,11 @@ export default function MainNavigation() {
   const navRef = useRef<HTMLDivElement>(null);
   const jobSeekersDropdownRef = useRef<HTMLDivElement>(null);
   const trainingDropdownRef = useRef<HTMLDivElement>(null);
+  const trainingProgramsRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
   const trainingButtonRef = useRef<HTMLButtonElement>(null);
+  const trainingProgramsButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
 
   // Helper function to check if a route is active
@@ -83,6 +86,7 @@ export default function MainNavigation() {
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
         setTrainingDropdownOpen(false);
+        setTrainingProgramsOpen(false);
         setUserDropdownOpen(false);
         setFocusedItemIndex(-1);
         // Reset the flag after a short delay
@@ -90,14 +94,14 @@ export default function MainNavigation() {
       }
     }
 
-    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingDropdownOpen || userDropdownOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingDropdownOpen || trainingProgramsOpen || userDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingDropdownOpen, userDropdownOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingDropdownOpen, trainingProgramsOpen, userDropdownOpen]);
 
   // Handle Escape key to close dropdowns
   useEffect(() => {
@@ -105,6 +109,9 @@ export default function MainNavigation() {
       if (event.key === 'Escape') {
         if (userDropdownOpen) {
           setUserDropdownOpen(false);
+        } else if (trainingProgramsOpen) {
+          setTrainingProgramsOpen(false);
+          trainingProgramsButtonRef.current?.focus();
         } else if (trainingDropdownOpen) {
           setTrainingDropdownOpen(false);
           setFocusedItemIndex(1); // Focus back on Training item
@@ -120,7 +127,7 @@ export default function MainNavigation() {
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [userDropdownOpen, trainingDropdownOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
+  }, [userDropdownOpen, trainingDropdownOpen, trainingProgramsOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
 
   // Focus trap in dropdown
   const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
@@ -210,9 +217,16 @@ export default function MainNavigation() {
       href: '/programs',
       hasDropdown: true,
       dropdownItems: [
-        { name: 'Self-Paced', href: '/programs?type=self-paced' },
-        { name: 'Instructor-Led', href: '/programs?type=instructor-led' },
-        { name: 'All Courses', href: '/courses' },
+        {
+          name: 'Programs',
+          href: '/programs',
+          hasNestedDropdown: true,
+          nestedItems: [
+            { name: 'Self-Paced', href: '/programs?type=self-paced' },
+            { name: 'Instructor-Led', href: '/programs?type=instructor-led' },
+          ],
+        },
+        { name: 'Courses', href: '/courses' },
       ],
     },
   ];
