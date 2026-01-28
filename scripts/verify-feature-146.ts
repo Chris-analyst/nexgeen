@@ -5,8 +5,8 @@
  * properly shows 404 / "Resource not found" messages.
  */
 
-import { db } from './lib/db/drizzle';
-import { programs, users, candidateProfiles } from './lib/db/schema';
+import { db } from '../lib/db/drizzle';
+import { programs, users, candidateProfiles } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 
 interface TestResult {
