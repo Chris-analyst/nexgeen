@@ -23,9 +23,25 @@ export async function GET(
     // Feature #37: Authorization check - students can only view their own profile
     const user = await getUser();
 
+    // First fetch the profile to get the userId for authorization check
+    const profileForAuth = await db
+      .select({ userId: candidateProfiles.userId })
+      .from(candidateProfiles)
+      .where(eq(candidateProfiles.id, id))
+      .limit(1);
+
+    if (!profileForAuth || profileForAuth.length === 0) {
+      return NextResponse.json(
+        { error: 'Candidate not found' },
+        { status: 404 }
+      );
+    }
+
+    const profileUserId = profileForAuth[0].userId;
+
     if (user) {
       // User is authenticated
-      if (user.role === 'student' && user.id !== id) {
+      if (user.role === 'student' && user.id !== profileUserId) {
         // Student trying to view another student's profile - FORBIDDEN
         return NextResponse.json(
           { error: 'Access denied. Students can only view their own profile.' },
@@ -37,10 +53,11 @@ export async function GET(
       // Public users (no auth) can proceed (will get anonymized data)
     }
 
-    // Fetch candidate by ID
+    // Fetch candidate by profile ID
     const candidate = await db
       .select({
         id: users.id,
+        profileId: candidateProfiles.id,
         name: users.name,
         email: users.email,
         avatarUrl: users.avatarUrl,
@@ -59,9 +76,9 @@ export async function GET(
         linkedinUrl: candidateProfiles.linkedinUrl,
         resumeUrl: candidateProfiles.resumeUrl,
       })
-      .from(users)
-      .innerJoin(candidateProfiles, eq(users.id, candidateProfiles.userId))
-      .where(eq(users.id, id))
+      .from(candidateProfiles)
+      .innerJoin(users, eq(candidateProfiles.userId, users.id))
+      .where(eq(candidateProfiles.id, id))
       .limit(1);
 
     if (!candidate || candidate.length === 0) {
@@ -74,7 +91,7 @@ export async function GET(
     const candidateData = candidate[0];
 
     // Feature #37: Check if user is viewing their own profile or is an admin
-    const isOwnProfile = user && user.id === id;
+    const isOwnProfile = user && user.id === profileUserId;
     const isAdmin = user && user.role === 'admin';
 
     // Show full data only to admins or when viewing own profile
