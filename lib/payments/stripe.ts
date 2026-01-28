@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import { getUser } from '@/lib/db/queries';
 import { db } from '@/lib/db/drizzle';
-import { enrollments } from '@/lib/db/schema';
+import { enrollments, courseEnrollments, courses, programs } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
@@ -176,6 +176,95 @@ export async function createConsultationCheckoutSession({
     },
     success_url: `${baseUrl}/consultations/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${baseUrl}/programs/cancel?type=consultation`,
+  });
+
+  return session.url;
+}
+
+/**
+ * Create a Stripe checkout session for individual course purchase
+ * @param courseId - The ID of the course being purchased
+ * @returns The checkout session URL
+ */
+export async function createCourseCheckoutSession({
+  courseId,
+}: {
+  courseId: string;
+}) {
+  const user = await getUser();
+
+  if (!user) {
+    throw new Error('User not authenticated');
+  }
+
+  // Get course details with program information
+  const courseData = await db
+    .select({
+      course: courses,
+      program: programs,
+    })
+    .from(courses)
+    .innerJoin(programs, eq(courses.programId, programs.id))
+    .where(eq(courses.id, courseId))
+    .limit(1);
+
+  if (courseData.length === 0) {
+    throw new Error('Course not found');
+  }
+
+  const { course, program } = courseData[0];
+
+  // Check if course has a price set
+  const coursePrice = parseFloat(course.price as any);
+  if (coursePrice <= 0) {
+    throw new Error('This course is not available for individual purchase');
+  }
+
+  // Check if user is already enrolled in this course
+  const existingCourseEnrollment = await db
+    .select()
+    .from(courseEnrollments)
+    .where(
+      and(
+        eq(courseEnrollments.userId, user.id),
+        eq(courseEnrollments.courseId, courseId)
+      )
+    )
+    .limit(1);
+
+  if (existingCourseEnrollment.length > 0) {
+    throw new Error('You are already enrolled in this course');
+  }
+
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  const priceInCents = Math.round(coursePrice * 100);
+
+  const session = await stripe.checkout.sessions.create({
+    customer_email: user.email,
+    client_reference_id: user.id,
+    mode: 'payment',
+    payment_method_types: ['card'],
+    line_items: [
+      {
+        price_data: {
+          currency: 'usd',
+          unit_amount: priceInCents,
+          product_data: {
+            name: course.title,
+            description: `Individual course from ${program.title}`,
+          },
+        },
+        quantity: 1,
+      },
+    ],
+    metadata: {
+      type: 'course',
+      courseId: courseId,
+      programId: program.id,
+      userId: user.id,
+    },
+    success_url: `${baseUrl}/courses/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${baseUrl}/programs/${program.id}?cancelled=course`,
   });
 
   return session.url;

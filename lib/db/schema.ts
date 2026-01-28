@@ -184,7 +184,7 @@ export const cohorts = pgTable('cohorts', {
   statusIdx: index('cohorts_status_idx').on(table.status),
 }));
 
-// Enrollments table
+// Enrollments table (program-level)
 export const enrollments = pgTable('enrollments', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
@@ -198,6 +198,20 @@ export const enrollments = pgTable('enrollments', {
   userIdIdx: index('enrollments_user_id_idx').on(table.userId),
   programIdIdx: index('enrollments_program_id_idx').on(table.programId),
   userProgramUnique: uniqueIndex('enrollments_user_program_unique').on(table.userId, table.programId),
+}));
+
+// Course Enrollments table (Feature #399)
+export const courseEnrollments = pgTable('course_enrollments', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+  enrolledAt: timestamp('enrolled_at').notNull().defaultNow(),
+  completedAt: timestamp('completed_at'),
+  progressPercentage: integer('progress_percentage').notNull().default(0),
+}, (table) => ({
+  userIdIdx: index('course_enrollments_user_id_idx').on(table.userId),
+  courseIdIdx: index('course_enrollments_course_id_idx').on(table.courseId),
+  userCourseUnique: uniqueIndex('course_enrollments_user_course_unique').on(table.userId, table.courseId),
 }));
 
 // Lesson Progress table
@@ -454,6 +468,7 @@ export const jobs = pgTable('jobs', {
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
+  courseEnrollments: many(courseEnrollments), // Feature #399
   lessonProgress: many(lessonProgress),
   candidateProfile: many(candidateProfiles),
   applications: many(applications),
@@ -485,6 +500,7 @@ export const coursesRelations = relations(courses, ({ one, many }) => ({
   lessons: many(lessons),
   reviews: many(courseReviews), // Feature #336
   savedCourses: many(savedCourses), // Feature #337
+  courseEnrollments: many(courseEnrollments), // Feature #399
 }));
 
 export const courseReviewsRelations = relations(courseReviews, ({ one }) => ({
@@ -542,6 +558,18 @@ export const enrollmentsRelations = relations(enrollments, ({ one, many }) => ({
     references: [cohorts.id],
   }),
   successTokens: many(successTokens),
+}));
+
+// Course Enrollments relations (Feature #399)
+export const courseEnrollmentsRelations = relations(courseEnrollments, ({ one }) => ({
+  user: one(users, {
+    fields: [courseEnrollments.userId],
+    references: [users.id],
+  }),
+  course: one(courses, {
+    fields: [courseEnrollments.courseId],
+    references: [courses.id],
+  }),
 }));
 
 export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
@@ -700,3 +728,5 @@ export type CourseReview = typeof courseReviews.$inferSelect;
 export type NewCourseReview = typeof courseReviews.$inferInsert;
 export type Job = typeof jobs.$inferSelect;
 export type NewJob = typeof jobs.$inferInsert;
+export type CourseEnrollment = typeof courseEnrollments.$inferSelect;
+export type NewCourseEnrollment = typeof courseEnrollments.$inferInsert;
