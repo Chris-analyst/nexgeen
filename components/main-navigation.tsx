@@ -1,22 +1,35 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+interface User {
+  id: string;
+  name: string | null;
+  email: string;
+  role: string;
+  avatar_url: string | null;
+}
 
 export default function MainNavigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingSubmenuOpen, setTrainingSubmenuOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const [dropdownClosedIntentionally, setDropdownClosedIntentionally] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
   const navRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const submenuRef = useRef<HTMLDivElement>(null);
   const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
+  const userDropdownRef = useRef<HTMLDivElement>(null);
   const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
   const submenuItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
 
@@ -28,6 +41,40 @@ export default function MainNavigation() {
     return pathname === href || pathname.startsWith(href + '/');
   };
 
+  // Fetch user data on mount and when route changes
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const response = await fetch('/api/user');
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error('Error fetching user:', error);
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUser();
+  }, [pathname]); // Refetch on route changes to get latest auth state
+
+  // Sign out function
+  const signOut = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      setUser(null);
+      router.push('/');
+      router.refresh();
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
+
   // Close menu when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -36,26 +83,29 @@ export default function MainNavigation() {
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
         setTrainingSubmenuOpen(false);
+        setUserDropdownOpen(false);
         setFocusedItemIndex(-1);
         // Reset the flag after a short delay
         setTimeout(() => setDropdownClosedIntentionally(false), 100);
       }
     }
 
-    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingSubmenuOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingSubmenuOpen || userDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingSubmenuOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingSubmenuOpen, userDropdownOpen]);
 
   // Handle Escape key to close dropdowns
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        if (trainingSubmenuOpen) {
+        if (userDropdownOpen) {
+          setUserDropdownOpen(false);
+        } else if (trainingSubmenuOpen) {
           setTrainingSubmenuOpen(false);
           setFocusedItemIndex(1); // Focus back on Training item
         } else if (jobSeekersDropdownOpen) {
@@ -70,7 +120,7 @@ export default function MainNavigation() {
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [trainingSubmenuOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
+  }, [userDropdownOpen, trainingSubmenuOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
 
   // Focus trap in dropdown
   const handleKeyDown = useCallback((event: React.KeyboardEvent, dropdownType: 'main' | 'submenu') => {
@@ -340,18 +390,95 @@ export default function MainNavigation() {
 
           {/* Auth Buttons - Right side */}
           <div className="hidden md:flex md:items-center md:space-x-4">
-            <Link
-              href="/sign-in"
-              className="text-gray-700 hover:text-[#0E7490] px-4 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center border border-transparent hover:border-gray-300 rounded-md"
-            >
-              Login
-            </Link>
-            <Link
-              href="/sign-up"
-              className="bg-[#0E7490] hover:bg-[#0C6490] text-white px-6 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center rounded-md shadow-sm hover:shadow"
-            >
-              Sign Up
-            </Link>
+            {loading ? (
+              // Loading state
+              <div className="w-8 h-8 rounded-full bg-gray-200 animate-pulse"></div>
+            ) : user ? (
+              // User is authenticated - show avatar dropdown
+              <div
+                className="relative"
+                ref={userDropdownRef}
+                onMouseEnter={() => !dropdownClosedIntentionally && setUserDropdownOpen(true)}
+                onMouseLeave={() => !dropdownClosedIntentionally && setUserDropdownOpen(false)}
+              >
+                <button
+                  className="flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#0E7490] rounded-full"
+                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                  aria-expanded={userDropdownOpen}
+                  aria-haspopup="true"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#001A33] flex items-center justify-center text-[#F8FF00] font-semibold text-sm">
+                    {user.name ? user.name.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
+                  </div>
+                  <ChevronDown className={`h-4 w-4 text-gray-600 transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {/* User Dropdown Menu */}
+                <AnimatePresence>
+                  {userDropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white border border-gray-200 py-1 z-50"
+                      role="menu"
+                      aria-orientation="vertical"
+                    >
+                      <div className="px-4 py-3 border-b border-gray-100">
+                        <p className="text-sm font-medium text-gray-900">
+                          {user.name || 'User'}
+                        </p>
+                        <p className="text-xs text-gray-500 truncate">
+                          {user.email}
+                        </p>
+                        <p className="text-xs text-[#0E7490] mt-1 capitalize">
+                          {user.role}
+                        </p>
+                      </div>
+                      <div className="py-1">
+                        <Link
+                          href="/dashboard"
+                          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150 min-h-[44px]"
+                          role="menuitem"
+                          onClick={() => setUserDropdownOpen(false)}
+                        >
+                          <User className="h-4 w-4" />
+                          Dashboard
+                        </Link>
+                        <button
+                          onClick={() => {
+                            signOut();
+                            setUserDropdownOpen(false);
+                          }}
+                          className="flex items-center gap-3 w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150 min-h-[44px]"
+                          role="menuitem"
+                        >
+                          <LogOut className="h-4 w-4" />
+                          Sign Out
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              // User is NOT authenticated - show Login/Sign Up buttons
+              <>
+                <Link
+                  href="/sign-in"
+                  className="text-gray-700 hover:text-[#0E7490] px-4 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center border border-transparent hover:border-gray-300 rounded-md"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/sign-up"
+                  className="bg-[#0E7490] hover:bg-[#0C6490] text-white px-6 py-2 text-base font-medium transition-colors duration-200 min-h-[44px] flex items-center rounded-md shadow-sm hover:shadow"
+                >
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -474,20 +601,64 @@ export default function MainNavigation() {
               )
             )}
             <div className="border-t border-gray-200 pt-4 pb-2 space-y-2">
-              <Link
-                href="/sign-in"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center border border-gray-300 rounded-md"
-              >
-                Login
-              </Link>
-              <Link
-                href="/sign-up"
-                onClick={() => setMobileMenuOpen(false)}
-                className="bg-[#0E7490] hover:bg-[#0C6490] text-white block px-3 py-2 text-base font-medium min-h-[44px] flex items-center justify-center rounded-md shadow-sm"
-              >
-                Sign Up
-              </Link>
+              {loading ? (
+                <div className="px-3 py-2">
+                  <div className="w-full h-10 rounded-md bg-gray-200 animate-pulse"></div>
+                </div>
+              ) : user ? (
+                // User is authenticated - show user info and sign out
+                <>
+                  <div className="px-3 py-2 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#001A33] flex items-center justify-center text-[#F8FF00] font-semibold text-sm">
+                      {user.name ? user.name.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-900 truncate">
+                        {user.name || 'User'}
+                      </p>
+                      <p className="text-xs text-gray-500 truncate">
+                        {user.email}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px]"
+                  >
+                    <User className="h-4 w-4" />
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={() => {
+                      signOut();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex items-center gap-3 w-full text-left text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px]"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                // User is NOT authenticated - show Login/Sign Up buttons
+                <>
+                  <Link
+                    href="/sign-in"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-gray-700 hover:text-[#0E7490] hover:bg-gray-50 block px-3 py-2 text-base font-medium min-h-[44px] flex items-center border border-gray-300 rounded-md"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/sign-up"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="bg-[#0E7490] hover:bg-[#0C6490] text-white block px-3 py-2 text-base font-medium min-h-[44px] flex items-center justify-center rounded-md shadow-sm"
+                  >
+                    Sign Up
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
