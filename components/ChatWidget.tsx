@@ -7,6 +7,7 @@ interface Message {
   role: 'user' | 'bot';
   content: string;
   timestamp: Date;
+  isTyping?: boolean;
 }
 
 export default function ChatWidget() {
@@ -66,16 +67,43 @@ export default function ChatWidget() {
       }
 
       const data = await response.json();
+      const botResponse = data.message || 'Sorry, I could not process that message.';
 
-      // Add bot message
+      // Add bot message with typing effect
       const botMessage: Message = {
         id: `${Date.now()}-bot`,
         role: 'bot',
-        content: data.message || 'Sorry, I could not process that message.',
+        content: '',
         timestamp: new Date(),
+        isTyping: true,
       };
 
       setMessages((prev) => [...prev, botMessage]);
+
+      // Typing effect
+      let currentText = '';
+      const typingSpeed = 25; // milliseconds per character
+
+      for (let i = 0; i < botResponse.length; i++) {
+        currentText += botResponse[i];
+        setMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === botMessage.id
+              ? { ...msg, content: currentText }
+              : msg
+          )
+        );
+        await new Promise((resolve) => setTimeout(resolve, typingSpeed));
+      }
+
+      // Mark typing as complete
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === botMessage.id
+            ? { ...msg, isTyping: false }
+            : msg
+        )
+      );
     } catch (error) {
       console.error('Error sending message:', error);
       const errorMessage: Message = {
@@ -99,16 +127,11 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Floating Button - Elongated Design */}
+      {/* Floating Button - Icon Only */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 bg-[#F8FF00] text-[#001A33] rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 font-semibold"
-          style={{
-            width: 'auto',
-            minWidth: '140px',
-            maxWidth: '180px',
-          }}
+          className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#F8FF00] text-[#001A33] rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
           aria-label="Open chat"
         >
           <svg
@@ -119,11 +142,10 @@ export default function ChatWidget() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="w-5 h-5"
+            className="w-6 h-6"
           >
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
-          <span className="text-sm">Chat with us</span>
         </button>
       )}
 
