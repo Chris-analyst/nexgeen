@@ -1,0 +1,23 @@
+[GET] http://localhost:3000/api/user => [200] OK
+[GET] http://localhost:3000/api/programs => [200] OK
+[GET] http://localhost:3000/favicon_nobg.png => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x200%2Ff59e0b%2F001A33%3Ftext%3DTEST_THUMB_12345.jpg&w=128&q=75 => [400] Bad Request
+[GET] http://localhost:3000/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x200%2Ff59e0b%2F001A33%3Ftext%3DFeature%252092%2520Test%2520Prog&w=128&q=75 => [400] Bad Request
+[GET] http://localhost:3000/admin/programs/6e04dd79-921c-4c14-a74f-1f4b677bee52/curriculum/builder?_rsc=vraup => [200] OK
+[GET] http://localhost:3000/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x300%2Ff59e0b%2F001A33%3Ftext%3DTEST_THUMB_12345&w=128&q=75 => [400] Bad Request
+[GET] http://localhost:3000/favicon_nobg.png => [200] OK
+[GET] http://localhost:3000/api/user => [200] OK
+[GET] http://localhost:3000/api/programs/6e04dd79-921c-4c14-a74f-1f4b677bee52 => [200] OK
+[GET] http://localhost:3000/api/programs/6e04dd79-921c-4c14-a74f-1f4b677bee52 => [200] OK
+[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
+[GET] http://localhost:3000/api/courses?programId=6e04dd79-921c-4c14-a74f-1f4b677bee52 => [200] OK
+[GET] http://localhost:3000/api/courses?programId=6e04dd79-921c-4c14-a74f-1f4b677bee52 => [200] OK
+[GET] http://localhost:3000/api/courses/bddf29c9-1d4d-46d0-b1c9-9bf8e6325891/lessons => [200] OK
+[GET] http://localhost:3000/api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/lessons => [200] OK
+[GET] http://localhost:3000/api/courses/20acafd2-62e4-4d37-abf5-503ca6430a2e/lessons => [200] OK
+[GET] http://localhost:3000/api/courses/bddf29c9-1d4d-46d0-b1c9-9bf8e6325891/lessons => [200] OK
+[GET] http://localhost:3000/api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/lessons => [200] OK
+[GET] http://localhost:3000/api/courses/20acafd2-62e4-4d37-abf5-503ca6430a2e/lessons => [200] OK
+[POST] http://localhost:3000/api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/duplicate => [500] Internal Server Error
+[POST] http://localhost:3000/api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/duplicate => [500] Internal Server Error

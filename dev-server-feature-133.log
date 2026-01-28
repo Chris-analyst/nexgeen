@@ -254,3 +254,88 @@ Error duplicating course: Error: UNDEFINED_VALUE: Undefined values are not allow
  GET /api/user 401 in 5ms
  GET /api/test/verify-jwt-expiration 200 in 105ms
  GET /api/test/verify-jwt-expiration 200 in 82ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 62ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 266ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /programs/9aff8030-2262-4334-ac35-2a4d627416d6 Has session: false
+ ✓ Compiled /programs/[id] in 258ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/9aff8030-2262-4334-ac35-2a4d627416d6?type=self_paced 200 in 630ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/9aff8030-2262-4334-ac35-2a4d627416d6 200 in 223ms
+ ✓ Compiled /api/auth/check in 31ms
+ GET /api/auth/check 401 in 45ms
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 202ms
+ GET /courses 200 in 1310ms
+[Middleware] Path: /courses Has session: false
+ GET /api/user 401 in 6ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /courses 200 in 669ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: / Has session: false
+ GET / 200 in 144ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+ ✓ Compiled /api/courses/[id] in 57ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T10:13:30.113Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T10:13:30.650Z
+[Feature #321] API called for course: a29484f0-9ea0-41c6-9b4e-28922f945826
+ GET /api/courses/a29484f0-9ea0-41c6-9b4e-28922f945826 200 in 904ms
+ ✓ Compiled /api/saved-courses in 101ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:13:31.088Z
+ GET /api/saved-courses?courseId=a29484f0-9ea0-41c6-9b4e-28922f945826 401 in 120ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:13:31.538Z
+[Feature #341] API called for related courses of: a29484f0-9ea0-41c6-9b4e-28922f945826
+[Feature #341] Found 4 related courses for course a29484f0-9ea0-41c6-9b4e-28922f945826
+ GET /api/courses/a29484f0-9ea0-41c6-9b4e-28922f945826/related 200 in 1148ms
+[Feature #321] API called for course: a29484f0-9ea0-41c6-9b4e-28922f945826
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/a29484f0-9ea0-41c6-9b4e-28922f945826 200 in 299ms
+ GET /api/saved-courses?courseId=a29484f0-9ea0-41c6-9b4e-28922f945826 401 in 5ms
+[Feature #341] API called for related courses of: a29484f0-9ea0-41c6-9b4e-28922f945826
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T10:13:46.937Z
+[Feature #341] Found 4 related courses for course a29484f0-9ea0-41c6-9b4e-28922f945826
+ GET /api/courses/a29484f0-9ea0-41c6-9b4e-28922f945826/related 200 in 229ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:13:47.247Z
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 375ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 9ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+Error: Route "/api/courses/[id]/duplicate" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at POST (app/api/courses/[id]/duplicate/route.ts:18:29)
+  16 | ) {
+  17 |   try {
+> 18 |     const courseId = params.id;
+     |                             ^
+  19 |
+  20 |     // Fetch the original course
+  21 |     const [originalCourse] = await db
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Error duplicating course: Error: UNDEFINED_VALUE: Undefined values are not allowed
+    at ignore-listed frames {
+  code: 'UNDEFINED_VALUE'
+}
+ POST /api/courses/1c22c4a3-56ff-4d97-8338-10a3cad0f405/duplicate 500 in 478ms
+[Feature #321] API called for course: ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe 200 in 304ms
+ GET /api/saved-courses?courseId=ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe 401 in 9ms
+[Feature #341] API called for related courses of: ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T10:14:55.316Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe
+ GET /api/courses/ffa3a0c6-b238-4ef0-a363-efc3c2d5bfbe/related 200 in 228ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T10:14:55.664Z

@@ -52,18 +52,18 @@ export async function POST(
       .values({
         programId: originalCourse.programId,
         title: `${originalCourse.title} (Copy)`,
-        description: originalCourse.description,
-        durationMinutes: originalCourse.durationMinutes,
+        description: originalCourse.description || '',
+        durationMinutes: originalCourse.durationMinutes || 0,
         orderIndex: newOrderIndex,
         level: originalCourse.level,
         category: originalCourse.category,
         language: originalCourse.language,
-        hasCertificate: originalCourse.hasCertificate,
+        hasCertificate: originalCourse.hasCertificate ?? true,
         learningOutcomes: originalCourse.learningOutcomes,
         prerequisites: originalCourse.prerequisites,
         averageRating: '0',
         reviewCount: 0,
-        price: originalCourse.price,
+        price: originalCourse.price || '0',
       })
       .returning();
 
@@ -76,10 +76,10 @@ export async function POST(
             courseId: duplicatedCourse.id,
             moduleId: lesson.moduleId,
             title: lesson.title,
-            content: lesson.content,
+            content: lesson.content || '',
             videoUrl: lesson.videoUrl,
-            durationMinutes: lesson.durationMinutes,
-            orderIndex: lesson.orderIndex,
+            durationMinutes: lesson.durationMinutes || 0,
+            orderIndex: lesson.orderIndex || 0,
             resources: lesson.resources,
           })
           .returning();
