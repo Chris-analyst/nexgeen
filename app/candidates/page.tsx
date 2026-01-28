@@ -848,15 +848,13 @@ function CandidatesPageContent() {
                       : 'Open to All'}
                   </span>
 
-                  {candidate.isStudent && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                      Student
-                    </span>
-                  )}
-
-                  {candidate.isGraduate && (
+                  {candidate.isGraduate ? (
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
                       Graduate
+                    </span>
+                  ) : candidate.isStudent && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                      Student
                     </span>
                   )}
                 </div>
@@ -1052,15 +1050,13 @@ function CandidatesPageContent() {
                             : 'Open to All'}
                         </span>
 
-                        {selectedCandidate.isStudent && (
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
-                            Student
-                          </span>
-                        )}
-
-                        {selectedCandidate.isGraduate && (
+                        {selectedCandidate.isGraduate ? (
                           <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
                             Graduate
+                          </span>
+                        ) : selectedCandidate.isStudent && (
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                            Student
                           </span>
                         )}
                       </div>

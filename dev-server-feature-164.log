@@ -67,3 +67,1659 @@
 [Middleware] Path: /favicon_nobg.png Has session: true
 [Middleware] Token verified successfully
  GET /api/user 200 in 155ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+ ✓ Compiled /admin in 214ms
+ GET /admin 200 in 952ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/user 200 in 151ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+ ✓ Compiled /admin/programs in 156ms
+ GET /admin/programs 200 in 420ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/programs in 78ms
+[Middleware] Token verified successfully
+ GET /api/user 200 in 143ms
+ GET /api/programs 200 in 509ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled /courses in 228ms
+ GET /courses 200 in 1282ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 753ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 72ms
+[Middleware] Token verified successfully
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ⨯ The requested resource "https://placehold.co/400x300/f59e0b/001A33?text=TEST_THUMB_12345" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ✓ Compiled /admin/programs/[id]/curriculum/builder in 266ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 661ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 138ms
+ GET /api/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 217ms
+ ✓ Compiled /api/courses in 49ms
+ GET /api/courses?programId=af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 137ms
+ GET /api/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 215ms
+ GET /api/courses?programId=af0d3bca-ffc0-400e-850b-5b2a23a47509 200 in 75ms
+ GET /api/programs/00000000-0000-0000-0000-000000000000 404 in 95ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/00000000-0000-0000-0000-000000000000 404 in 83ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 8ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /courses Has session: false
+ ✓ Compiled in 399ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /courses Has session: false
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /api/candidates/00000000-0000-0000-0000-000000000000 404 in 472ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 116ms
+ ✓ Compiled in 282ms
+ GET /courses 200 in 3091ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 3301ms
+[Middleware] Path: /courses Has session: false
+ GET /courses 200 in 3538ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3176ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /courses 200 in 3863ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /courses 200 in 4244ms
+[Middleware] Path: /courses Has session: false
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3988ms
+ GET /courses 200 in 4458ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /courses Has session: false
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3924ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3805ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3703ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 3593ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/not-a-valid-uuid 400 in 41ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /courses 200 in 2150ms
+[Middleware] Path: /courses Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+ GET /courses 200 in 2135ms
+[Middleware] Path: /courses Has session: false
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 9ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1807ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /courses 200 in 2575ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /courses 200 in 2957ms
+[Middleware] Path: /courses Has session: false
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2572ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2304ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2455ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2192ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1024ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2532ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /courses 200 in 1568ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 846ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /courses 200 in 4017ms
+[Middleware] Path: /courses Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /courses 200 in 1543ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 843ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 707ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1021ms
+[Middleware] Token verified successfully
+ GET /courses 200 in 4032ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /programs/00000000-0000-0000-0000-000000000000 Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /courses 200 in 688ms
+ GET /courses 200 in 825ms
+ GET /courses 200 in 1007ms
+ GET /courses 200 in 1535ms
+ GET /courses 200 in 3865ms
+ GET /courses 200 in 4212ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1442ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1331ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /programs/00000000-0000-0000-0000-000000000000 200 in 824ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 78ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/00000000-0000-0000-0000-000000000000 404 in 487ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2262ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1928ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2110ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2101ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 2089ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1823ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1223ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1131ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 943ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 351ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 177ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 277ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 316ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 246ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 198ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 189ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 186ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 241ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 221ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 184ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 184ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 225ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 239ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 186ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 232ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 227ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 337ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 254ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 335ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 232ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 226ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 226ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 257ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 290ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 290ms
+[Middleware] Token verified successfully
+[Middleware] Path: /candidates/00000000-0000-0000-0000-000000000000 Has session: false
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 327ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+ GET /api/candidates/00000000-0000-0000-0000-000000000000 404 in 200ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 380ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /candidates/00000000-0000-0000-0000-000000000000 404 in 404ms
+ GET /api/user 401 in 10ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 260ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 297ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 226ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 192ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 200ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 321ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 347ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 222ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 216ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 209ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 212ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 186ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 409ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 188ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 178ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 159ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 158ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 184ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 178ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 155ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 154ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 196ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 160ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 177ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 159ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 348ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 354ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 156ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 186ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 160ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 159ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 242ms
+[Middleware] Token verified successfully
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 418ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 584ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 189ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 183ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /courses Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 227ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 253ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 847ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 583ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 709ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 479ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 388ms
+ GET /courses 200 in 1068ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 319ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /api/user 401 in 17ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 230ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 445ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 639ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /courses 200 in 811ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 572ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 458ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 414ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 320ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 244ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 160ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 187ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 161ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 177ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 178ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 183ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 181ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 212ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 160ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 156ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 162ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 163ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 184ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 223ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 399ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 187ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 188ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 169ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 193ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 170ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /programs/00000000-0000-0000-0000-000000000000 Has session: false
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 657ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /programs/00000000-0000-0000-0000-000000000000 200 in 457ms
+[Middleware] Token verified successfully
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 13ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 505ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /api/programs/00000000-0000-0000-0000-000000000000 404 in 85ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 210ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 218ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 251ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 249ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 166ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 178ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 159ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 177ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 183ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 167ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 172ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 177ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 182ms
+ ✓ Compiled in 311ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 474ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 215ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 202ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 175ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 171ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 165ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 176ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 168ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 221ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 262ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 227ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 209ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 173ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 174ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 180ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 183ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 194ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 240ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 206ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 164ms
+[Middleware] Token verified successfully
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 216ms
+ ✓ Compiled in 311ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1017ms
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 509ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 517ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 183ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 520ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 520ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 185ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 196ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 201ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 244ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 181ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 179ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 214ms
+[Middleware] Token verified successfully
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 397ms
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 402ms
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 367ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 408ms
+[Middleware] Token verified successfully
+[Middleware] Path: /programs/not-a-valid-uuid Has session: false
+ ○ Compiling /programs ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /programs/00000000-0000-0000-0000-000000000000 Has session: false
+[Middleware] Token verified successfully
+ ⨯ ./app/api/notifications/route.ts:2:1
+Module not found: Can't resolve '@/lib/db'
+[0m [90m 1 |[39m [36mimport[39m { getUser } [36mfrom[39m [32m'@/lib/db/queries'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { db } [36mfrom[39m [32m'@/lib/db'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { notifications } [36mfrom[39m [32m'@/lib/db/schema'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { eq[33m,[39m desc[33m,[39m and } [36mfrom[39m [32m'drizzle-orm'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m[0m
+
+Import map: aliased to relative './lib/db' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[Middleware] Path: /courses Has session: false
+ GET /programs/not-a-valid-uuid 200 in 811ms
+[Middleware] Token verified successfully
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 427ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 665ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 1577ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⨯ ./app/api/notifications/route.ts:2:1
+Module not found: Can't resolve '@/lib/db'
+[0m [90m 1 |[39m [36mimport[39m { getUser } [36mfrom[39m [32m'@/lib/db/queries'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { db } [36mfrom[39m [32m'@/lib/db'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m [36mimport[39m { notifications } [36mfrom[39m [32m'@/lib/db/schema'[39m[33m;[39m
+ [90m 4 |[39m [36mimport[39m { eq[33m,[39m desc[33m,[39m and } [36mfrom[39m [32m'drizzle-orm'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m[0m
+
+Import map: aliased to relative './lib/db' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /courses 200 in 1366ms
+ GET /admin/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509/curriculum/builder 200 in 681ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /programs in 2.3s
+ GET /api/programs/af0d3bca-ffc0-400e-850b-5b2a23a47509 500 in 516ms
+ GET /api/user 500 in 531ms
+ GET /api/notifications?limit=20 500 in 531ms
+ GET /api/programs/not-a-valid-uuid 500 in 1240ms
+ GET /api/user 500 in 1252ms
+ GET /programs 200 in 2501ms
+[Middleware] Token verified successfully
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 500 in 14ms
+ GET /courses 200 in 1941ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/programs/not-a-valid-uuid 500 in 641ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/notifications?limit=20 200 in 747ms
+ GET /api/notifications?limit=20 200 in 292ms
+ GET /api/notifications?limit=20 200 in 285ms
+ GET /api/programs/not-a-valid-uuid 400 in 9ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Path: /programs/not-a-valid-uuid Has session: false
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/not-a-valid-uuid 200 in 435ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 17ms
+ GET /api/programs/not-a-valid-uuid 400 in 9ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /candidates/not-a-valid-uuid Has session: false
+ GET /api/candidates/not-a-valid-uuid 400 in 22ms
+ GET /api/candidates/not-a-valid-uuid 400 in 34ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/not-a-valid-uuid 404 in 556ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 401 in 10ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/notifications?limit=20 200 in 289ms
+ GET /api/notifications?limit=20 200 in 281ms
+[Middleware] Path: /login Has session: false
+ GET /login 404 in 604ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 10ms
+[Middleware] Path: /admin Has session: false
+[Middleware] No session on admin route, redirecting to login
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 322ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 13ms
+ GET /api/notifications?limit=20 200 in 325ms
+ GET /api/notifications?limit=20 200 in 282ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 162ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 200 in 422ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 13ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 174ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 280ms
+[Middleware] Path: /admin/cohorts Has session: true
+[Middleware] Token verified successfully
+ ○ Compiling /admin/cohorts ...
+ ✓ Compiled /admin/cohorts in 833ms
+ GET /admin/cohorts 200 in 2612ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/user 200 in 167ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /api/notifications?limit=20 200 in 280ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+ GET /dashboard 200 in 370ms
+ POST /sign-in 303 in 826ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/user 200 in 162ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+ GET /admin 200 in 1354ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/user 200 in 169ms
+ GET /api/notifications?limit=20 200 in 292ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+ ✓ Compiled /admin/programs in 18ms
+ GET /api/notifications?limit=20 200 in 887ms
+ GET /api/programs 200 in 160ms
+ GET /api/user 200 in 183ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 318ms
+ GET /admin/programs 200 in 844ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/notifications?limit=20 200 in 289ms
+ ✓ Compiled /api/notifications/[id]/read in 178ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ PATCH /api/notifications/2b32bb5e-bdbe-44d5-abea-693287ce109a/read 200 in 1248ms
+ ✓ Compiled /api/notifications/mark-all-read in 148ms
+ POST /api/notifications/mark-all-read 200 in 410ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 289ms
+ GET /api/notifications?limit=20 200 in 452ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/notifications?limit=20 200 in 317ms
+ GET /api/notifications?limit=20 200 in 284ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 285ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 329ms
+ GET /api/notifications?limit=20 200 in 283ms
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /candidates in 472ms
+ GET /candidates 200 in 844ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 18ms
+ ✓ Compiled /api/candidates in 113ms
+ GET /api/candidates?page=1&limit=9 200 in 293ms
+ GET /api/notifications?limit=20 200 in 309ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 283ms
+ GET /api/notifications?limit=20 200 in 286ms
+ ✓ Compiled /api/saved-candidates in 176ms
+ GET /api/saved-candidates?candidateId=11f6d473-fd8d-451a-ba3f-e1c40cf2d36b 401 in 217ms

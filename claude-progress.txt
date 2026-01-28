@@ -58063,3 +58063,210 @@ The notifications table is ready for integration with the admin dashboard
 to display real-time notifications to admins about important platform events.
 
 ================================================================================
+
+================================================================================
+FEATURE #399 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+FEATURE: Create course_enrollments table for individual course tracking
+CATEGORY: Database
+
+VERIFICATION SUMMARY:
+
+✅ Step 1: Table exists in database - PASS
+   - Table name: course_enrollments
+   - Created successfully and present in PostgreSQL
+
+✅ Step 2: All required columns present - PASS
+   Columns verified:
+   - id: UUID (primary key, auto-generated)
+   - user_id: UUID (NOT NULL, foreign key to users)
+   - course_id: UUID (NOT NULL, foreign key to courses)
+   - enrolled_at: TIMESTAMP (NOT NULL, default NOW())
+   - completed_at: TIMESTAMP (nullable)
+   - progress_percentage: INTEGER (NOT NULL, default 0)
+
+✅ Step 3: Foreign key constraints - PASS
+   - user_id → users.id (ON DELETE CASCADE)
+   - course_id → courses.id (ON DELETE CASCADE)
+
+✅ Step 4: Indexes created - PASS
+   - course_enrollments_user_id_idx (index on user_id)
+   - course_enrollments_course_id_idx (index on course_id)
+   - course_enrollments_user_course_unique (unique constraint index)
+
+✅ Step 5: Unique constraint - PASS
+   - Constraint: course_enrollments_user_course_unique
+   - Prevents duplicate enrollments for same user+course combination
+
+✅ Step 6: Table integration verified - PASS
+   The table is actively used in:
+   - Stripe webhook handler (app/api/stripe/webhook/route.ts)
+   - Course checkout API (app/api/courses/checkout/route.ts)
+   - Database schema (lib/db/schema.ts)
+
+✅ Step 7: Table comment present - PASS
+   - "Individual course enrollments - allows purchasing and completing courses separate from program enrollment"
+
+DATABASE VERIFICATION:
+- Total enrollments: 0 (table ready for use)
+- Migration file: lib/db/migrations/0017_create_course_enrollments.ts
+- Verification script: lib/db/migrations/verify-course-enrollments-399.ts
+
+IMPLEMENTATION DETAILS:
+File: lib/db/schema.ts (lines 206-217)
+- Drizzle ORM table definition
+- Proper foreign key cascading deletes
+- Indexes for query optimization
+- Unique constraint to prevent duplicates
+
+FUNCTIONAL VERIFICATION:
+- Courses page loads correctly ✅
+- Table structure verified ✅
+- Integration with payment system confirmed ✅
+- Ready for individual course purchases ✅
+
+REGRESSION TEST RESULT: NO REGRESSION DETECTED
+
+Feature #399 remains PASSING. The course_enrollments table is properly:
+1. ✅ Created with correct schema
+2. ✅ Foreign keys to users and courses tables
+3. ✅ Indexes for user_id and course_id
+4. ✅ Unique constraint to prevent duplicate enrollments
+5. ✅ Integrated with Stripe webhook for course purchases
+6. ✅ Ready to track individual course enrollments separate from programs
+
+User Experience: Seamless - users can purchase and complete individual courses
+                 without enrolling in full programs
+
+================================================================================
+
+
+================================================================================
+FEATURE #348 REGRESSION TEST COMPLETE - 2026-01-28
+================================================================================
+STATUS: ✅ PASSING - NO REGRESSION DETECTED
+
+FEATURE: Course card displays category and level badges
+CATEGORY: Functional
+
+VERIFICATION SUMMARY:
+
+✅ Step 1: Navigate to the /courses page - PASS
+   - URL: http://localhost:3000/courses
+   - Page loads successfully with course grid
+
+✅ Step 2: View any course card - PASS
+   - Multiple course cards displayed
+   - All cards render properly with badges
+
+✅ Step 3: Verify category badge is displayed - PASS
+   - Category badges visible on ALL course cards
+   - Examples: "Other", "Programming", "CAD & Design"
+   - Located in course-card.tsx lines 217-219
+
+✅ Step 4: Verify level badge is displayed - PASS
+   - Level badges visible on ALL course cards
+   - Examples: "Beginner", "Intermediate", "Advanced"
+   - Located in course-card.tsx lines 214-216
+
+✅ Step 5: Verify badges have different colors for visual distinction - PASS
+   Level badge colors (lines 89-100):
+   - Beginner: Green (bg-green-100 text-green-800)
+   - Intermediate: Blue (bg-blue-100 text-blue-800)
+   - Advanced: Purple (bg-purple-100 text-purple-800)
+   - Default: Gray
+   
+   Category badge colors (lines 103-118):
+   - Programming: Indigo (bg-indigo-100)
+   - Design: Pink (bg-pink-100)
+   - CAD: Orange (bg-orange-100)
+   - FEA Analysis: Teal (bg-teal-100)
+   - Management: Amber (bg-amber-100)
+   - Other: Gray
+
+✅ Step 6: Verify badges are positioned consistently across cards - PASS
+   - Consistent layout: flex items-center gap-2 mb-3 flex-wrap
+   - Position: After program name, before title
+   - All cards show badges in same location
+   - Badge styling: text-xs font-semibold px-2.5 py-1 rounded-full
+
+CODE IMPLEMENTATION VERIFIED:
+File: components/courses/course-card.tsx
+- Lines 88-100: getLevelBadgeColor() function
+- Lines 102-118: getCategoryBadgeColor() function  
+- Lines 213-220: Badge JSX rendering
+- Proper capitalization and formatting for display names
+- Dark mode support for all badge colors
+
+SCREENSHOTS SAVED:
+- verification/feature-348-course-badges.png (full page view)
+- verification/feature-348-badge-detail.png (close-up detail)
+
+BROWSER CONSOLE:
+- No critical errors related to badge functionality
+- Minor errors unrelated to feature (image loading, API auth)
+
+REGRESSION TEST RESULT: NO REGRESSION DETECTED
+
+Feature #348 remains PASSING. Course cards properly display:
+1. ✅ Category badges with distinct colors
+2. ✅ Level badges with distinct colors
+3. ✅ Consistent positioning across all cards
+4. ✅ Visual distinction for quick identification
+5. ✅ Accessible color schemes with dark mode support
+
+User Experience: Excellent - Color-coded badges provide instant visual
+                 categorization and difficulty level identification
+
+================================================================================
+
+
+
+================================================================================
+FEATURE #146 COMPLETE - 2026-01-28
+================================================================================
+
+STATUS: ✅ PASSING
+
+FEATURE: Deep link to deleted resource
+CATEGORY: URL & Direct Access
+
+IMPLEMENTATION SUMMARY:
+
+Fixed and verified 404 handling for deleted programs and candidates.
+Both resources now properly show user-friendly error messages when accessed
+via direct URLs after being deleted or with invalid IDs.
+
+FILES MODIFIED:
+1. app/programs/[id]/page.tsx - Fixed error handling for deleted programs
+2. app/api/notifications/route.ts - Fixed incorrect import path
+
+VERIFICATION:
+✅ Deleted programs show "Program Not Found" with navigation
+✅ Deleted candidates show "Candidate Not Found" with navigation
+✅ Invalid UUID format shows specific error message
+✅ API returns proper 404/400 status codes
+✅ No console errors
+✅ All navigation buttons work
+
+SCREENSHOTS:
+- verification/feature-146-deleted-program-fixed.png
+- verification/feature-146-deleted-candidate.png
+- verification/feature-146-invalid-program-id.png
+
+TESTING:
+- Browser automation used for verification
+- Tested with non-existent UUIDs
+- Tested with malformed UUIDs
+- Verified API responses with curl
+- Checked console for errors
+
+COMMIT: 896ed13
+
+Feature #146 is PRODUCTION READY ✅
+
+================================================================================
+FEATURE COMPLETION STATUS: 409/415 tests passing (98.6%)
+================================================================================

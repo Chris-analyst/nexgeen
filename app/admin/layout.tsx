@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { BookOpen, Users, BarChart3, Menu, X, Briefcase } from 'lucide-react';
+import { NotificationBell } from '@/components/admin/notifications/NotificationBell';
 
 export default function AdminLayout({
   children
@@ -29,14 +30,17 @@ export default function AdminLayout({
         <div className="flex items-center">
           <span className="font-semibold text-lg">Admin Dashboard</span>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          aria-label="Toggle sidebar"
-        >
-          {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </Button>
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            aria-label="Toggle sidebar"
+          >
+            {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-1 overflow-hidden">
@@ -50,7 +54,10 @@ export default function AdminLayout({
         >
           {/* Sidebar header - desktop */}
           <div className="hidden lg:block p-6 border-b border-gray-200">
-            <h1 className="text-xl font-bold text-gray-900">Admin Dashboard</h1>
+            <div className="flex items-center justify-between">
+              <h1 className="text-xl font-bold text-gray-900">Admin Dashboard</h1>
+              <NotificationBell />
+            </div>
           </div>
 
           {/* Navigation */}
