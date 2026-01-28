@@ -42,3 +42,18 @@
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/user 401 in 26ms
  GET /api/candidates 200 in 276ms
+[Middleware] Path: /programs/c0a328c2-c77e-478d-8962-154cee846d01 Has session: false
+ ✓ Compiled /programs/[id] in 481ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/c0a328c2-c77e-478d-8962-154cee846d01?type=self_paced 200 in 852ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 10ms
+ ✓ Compiled /api/programs/[id] in 103ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/c0a328c2-c77e-478d-8962-154cee846d01 200 in 895ms
+ ✓ Compiled /api/auth/check in 76ms
+ GET /api/auth/check 401 in 96ms
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 306ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 12ms
