@@ -100,6 +100,8 @@ export const courses = pgTable('courses', {
   // Feature #336: Course rating fields (calculated from reviews)
   averageRating: decimal('average_rating', { precision: 3, scale: 2 }).notNull().default('0'), // e.g., 4.50 out of 5
   reviewCount: integer('review_count').notNull().default(0), // Number of reviews
+  // Feature #396: Individual course pricing to allow selling courses separately
+  price: decimal('price', { precision: 10, scale: 2 }).notNull().default('0'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 }, (table) => ({
