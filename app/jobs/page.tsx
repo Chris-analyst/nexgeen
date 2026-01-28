@@ -125,7 +125,7 @@ export default function JobsPage() {
                   placeholder="Search jobs by title, company, or keyword..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#00E5FF] min-h-[44px]"
+                  className="w-full pl-10 pr-4 py-3 rounded-lg text-gray-900 bg-white/95 backdrop-blur-sm border-2 border-white/30 shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:border-white/50 min-h-[44px]"
                 />
               </div>
               <button
