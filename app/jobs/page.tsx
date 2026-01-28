@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, Building2, DollarSign, Briefcase, Filter } from 'lucide-react';
 import Link from 'next/link';
+import JobModal from '@/components/jobs/job-modal';
 
 interface Job {
   id: string;
@@ -39,6 +40,8 @@ export default function JobsPage() {
   const [employmentTypeFilter, setEmploymentTypeFilter] = useState('');
   const [stats, setStats] = useState({ activeJobs: 0, locations: 0, companies: 0 });
   const [showFilters, setShowFilters] = useState(false);
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch jobs with filters
   useEffect(() => {
@@ -101,6 +104,18 @@ export default function JobsPage() {
       );
       window.location.href = `mailto:${job.applicationEmail}?subject=${subject}&body=${body}`;
     }
+  };
+
+  // Open job modal
+  const handleOpenModal = (job: Job) => {
+    setSelectedJob(job);
+    setIsModalOpen(true);
+  };
+
+  // Close job modal
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setTimeout(() => setSelectedJob(null), 200); // Clear after animation
   };
 
   return (
@@ -311,13 +326,21 @@ export default function JobsPage() {
                     {job.description}
                   </p>
 
-                  {/* Apply Button */}
-                  <button
-                    onClick={() => handleApply(job)}
-                    className="w-full px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-[#0E7490] transition-colors duration-200 font-medium min-h-[44px]"
-                  >
-                    Apply Now
-                  </button>
+                  {/* Action Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button
+                      onClick={() => handleApply(job)}
+                      className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-[#0E7490] transition-colors duration-200 font-medium min-h-[44px]"
+                    >
+                      Apply
+                    </button>
+                    <button
+                      onClick={() => handleOpenModal(job)}
+                      className="flex-1 px-4 py-3 border-2 border-[#001A33] text-[#001A33] rounded-md hover:bg-[#001A33] hover:text-white transition-colors duration-200 font-medium min-h-[44px]"
+                    >
+                      More Details
+                    </button>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -350,6 +373,14 @@ export default function JobsPage() {
           </div>
         </div>
       </section>
+
+      {/* Job Modal */}
+      <JobModal
+        job={selectedJob}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onApply={handleApply}
+      />
     </div>
   );
 }

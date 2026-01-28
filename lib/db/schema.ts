@@ -35,6 +35,7 @@ export const inquiryStatusEnum = pgEnum('inquiry_status', ['new', 'contacted', '
 export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 'live', 'completed', 'cancelled']);
 export const refundStatusEnum = pgEnum('refund_status', ['pending', 'approved', 'rejected', 'processed']);
 export const jobStatusEnum = pgEnum('job_status', ['active', 'closed', 'expired']);
+export const jobApplicationStatusEnum = pgEnum('job_application_status', ['pending', 'reviewed', 'accepted', 'rejected']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {
@@ -465,6 +466,25 @@ export const jobs = pgTable('jobs', {
   companyIdx: index('jobs_company_idx').on(table.company),
 }));
 
+// Job Applications table (Feature #408)
+export const jobApplications = pgTable('job_applications', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  jobId: uuid('job_id').notNull().references(() => jobs.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+  applicantName: varchar('applicant_name', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  resumeUrl: varchar('resume_url', { length: 500 }),
+  coverLetter: text('cover_letter'),
+  status: jobApplicationStatusEnum('status').notNull().default('pending'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  statusIdx: index('job_applications_status_idx').on(table.status),
+  jobIdIdx: index('job_applications_job_id_idx').on(table.jobId),
+  userIdIdx: index('job_applications_user_id_idx').on(table.userId),
+  createdAtIdx: index('job_applications_created_at_idx').on(table.createdAt),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -481,6 +501,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   successTokens: many(successTokens),
   passwordResetTokens: many(passwordResetTokens),
   courseReviews: many(courseReviews), // Feature #336
+  jobApplications: many(jobApplications), // Feature #408
 }));
 
 export const programsRelations = relations(programs, ({ many }) => ({
@@ -678,8 +699,22 @@ export const liveSessionsRelations = relations(liveSessions, ({ one }) => ({
   }),
 }));
 
-// Jobs table doesn't have direct relations to other tables
-export const jobsRelations = relations(jobs, () => ({}));
+// Jobs relations
+export const jobsRelations = relations(jobs, ({ many }) => ({
+  applications: many(jobApplications),
+}));
+
+// Job Applications relations (Feature #408)
+export const jobApplicationsRelations = relations(jobApplications, ({ one }) => ({
+  job: one(jobs, {
+    fields: [jobApplications.jobId],
+    references: [jobs.id],
+  }),
+  user: one(users, {
+    fields: [jobApplications.userId],
+    references: [users.id],
+  }),
+}));
 
 // Types
 export type User = typeof users.$inferSelect;
@@ -728,5 +763,7 @@ export type CourseReview = typeof courseReviews.$inferSelect;
 export type NewCourseReview = typeof courseReviews.$inferInsert;
 export type Job = typeof jobs.$inferSelect;
 export type NewJob = typeof jobs.$inferInsert;
+export type JobApplication = typeof jobApplications.$inferSelect;
+export type NewJobApplication = typeof jobApplications.$inferInsert;
 export type CourseEnrollment = typeof courseEnrollments.$inferSelect;
 export type NewCourseEnrollment = typeof courseEnrollments.$inferInsert;
