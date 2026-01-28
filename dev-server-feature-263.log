@@ -465,3 +465,881 @@
  GET /programs 200 in 338ms
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/user 401 in 6ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 134ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+ GET /api/candidates?page=1&limit=9 200 in 130ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /api/notifications?limit=20 200 in 291ms
+[RateLimit] Cleaned up 1 expired entries
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578104, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /jobs 200 in 17ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578104, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578104, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /jobs 200 in 6ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578104, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/jobs? 200 in 382ms
+ GET /api/jobs? 200 in 39ms
+ GET /api/user 200 in 496ms
+ GET /api/user 200 in 146ms
+ GET /api/user 200 in 139ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578100, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /candidates 200 in 9ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578100, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 154ms
+ GET /api/candidates?page=1&limit=9 200 in 193ms
+[Middleware] Path: /placement Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578095, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /placement in 207ms
+ GET /placement 200 in 238ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578094, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 147ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578085, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /programs 200 in 626ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578085, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 140ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 71ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /placement Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578072, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /placement 200 in 15ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578072, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 138ms
+[Middleware] Path: /sign-up Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578070, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /sign-up in 160ms
+ GET /sign-up 200 in 184ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578070, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+[Middleware] Path: /employers Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578063, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /employers 200 in 13ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578063, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:57:54.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 142ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578045, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /programs 200 in 599ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578044, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 145ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 54ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Path: /employers Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578022, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /employers 200 in 13ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578021, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 144ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578020, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /candidates 200 in 209ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/candidates?page=1&limit=9 200 in 118ms
+ GET /api/user 200 in 137ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 578019, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T16:58:38.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /api/saved-candidates in 39ms
+ GET /api/saved-candidates?candidateId=9ccfed37-de62-4083-8ea5-072aa75e2cc1 401 in 56ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 180ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577890, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 328ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577889, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+ ✓ Compiled in 249ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 177ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /dashboard Has session: true
+ ✓ Compiled / in 12ms
+[Middleware] Token verified successfully
+ GET / 200 in 201ms
+ GET / 200 in 210ms
+[shouldRefreshSession] Starting check...
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+[shouldRefreshSession] secondsUntilExpiry: 577882, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577881, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 359ms
+ POST /dashboard 200 in 636ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577881, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ POST /dashboard 200 in 233ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:00:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /programs Has session: false
+ GET /programs 200 in 268ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled /_error in 478ms
+ GET / 404 in 572ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577866, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard/general in 504ms
+ GET /dashboard/general 200 in 567ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577866, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 183ms
+ GET /api/user 200 in 144ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577865, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:12.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Path: / Has session: false
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled in 214ms
+ GET / 200 in 72ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577863, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /dashboard Has session: true
+ GET /programs 200 in 225ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577863, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577863, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /dashboard 200 in 314ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /dashboard/general 200 in 546ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577863, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 160ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: false
+ ✓ Compiled in 297ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /programs Has session: false
+ GET / 200 in 80ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577861, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /programs 200 in 211ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /dashboard 200 in 317ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577861, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /employers in 147ms
+ GET /employers 404 in 167ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 16ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 20ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 11ms
+ GET /api/user 404 in 8ms
+ GET /api/user 404 in 14ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+ GET /api/user 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 6ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 10ms
+ GET /api/user 404 in 12ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 9ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 8ms
+ GET /api/candidates 404 in 17ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 20ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 11ms
+ ✓ Compiled /api/programs in 138ms
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: /employers Has session: false
+ GET / 200 in 290ms
+ GET /employers 404 in 17ms
+ GET / 200 in 256ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 404 in 11ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 17ms
+ GET /api/programs 200 in 769ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 10ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 15ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 6ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 5ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 8ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 8ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 8ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 8ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577849, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 8ms
+[Middleware] Path: /placement Has session: false
+[Middleware] Path: /dashboard/general Has session: true
+ GET /placement 404 in 55ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577849, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 5ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577849, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 5ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577847, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 6ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577846, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 10ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 7ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 15ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577845, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577844, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 7ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577844, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577844, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 8ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577843, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:34.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577842, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 20ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577841, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 6ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /employers Has session: false
+[Middleware] Path: /dashboard/general Has session: true
+ GET /employers 404 in 22ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577840, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard/general 404 in 8ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 6ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577839, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:38.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 5ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577838, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577837, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /candidates 200 in 231ms
+ GET /candidates 200 in 218ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/candidates?page=1&limit=9 200 in 104ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577837, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 153ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 120ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 7ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577833, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577832, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 5ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577832, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 9ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 5ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577831, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577830, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 8ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 8ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577829, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 19ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 14ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577828, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:49.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577827, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 2ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 6ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577826, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:51.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 8ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 6ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+ GET /api/user 401 in 7ms
+ GET /api/user 401 in 5ms
+ GET /api/user 401 in 4ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577825, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 7ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 6ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577824, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 10ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577822, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 5ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 30ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 6ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 8ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 8ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 6ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 4ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 6ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577820, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 5ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 12ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 2ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 6ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 11ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577818, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:01:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 4ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577817, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:02:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 5ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577816, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:02:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 2ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 3ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577815, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:02:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 2ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 142ms
+[Middleware] Path: /sign-in Has session: false
+ GET /sign-in 404 in 3ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577814, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:02:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 404 in 3ms
+[Middleware] Path: /employers Has session: false
+ GET /employers 404 in 3ms
+[Middleware] Path: /candidates Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 577813, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T17:02:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 17ms
+[Middleware] Path: /sign-in Has session: false

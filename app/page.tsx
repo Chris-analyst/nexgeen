@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Code, Users, Zap } from 'lucide-react';
 import type { Metadata } from 'next';
+import { EmployerHero } from '@/components/home/employer-hero';
 
 export const metadata: Metadata = {
   title: 'Home - NexGeen',
@@ -10,8 +11,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main>
-      {/* Hero Section */}
-      <section className="py-20 px-4">
+      {/* Employer Hero Section - NEW */}
+      <EmployerHero />
+
+      {/* Student Hero Section */}
+      <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight mb-6">

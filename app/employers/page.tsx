@@ -2,6 +2,7 @@ import { Calendar, Users, CheckCircle, Target, Briefcase } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ScrollToContactButton } from '@/components/scroll-to-contact-button';
 import { ContactForm } from '@/components/contact-form';
+import { EmployerBenefitsSection } from '@/components/employer-benefits-section';
 
 export const metadata: Metadata = {
   title: 'Employers - NexGeen',
@@ -47,6 +48,9 @@ export default function EmployersPage() {
           </div>
         </div>
       </section>
+
+      {/* Employer Benefits Section with Scroll Reveal Animation */}
+      <EmployerBenefitsSection />
 
       {/* Why Hire NexGeen Graduates Section */}
       <section className="py-24 bg-background relative overflow-hidden">
