@@ -1,0 +1,40 @@
+
+> dev
+> next dev --turbopack
+
+ ⚠ Port 3000 is in use by process 22756, using available port 3002 instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3002
+   - Network:      http://192.168.1.248:3002
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 286ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 983ms
+[Middleware] Path: / Has session: false
+ ○ Compiling / ...
+ ✓ Compiled / in 1417ms
+ GET / 200 in 1709ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/user in 262ms
+ GET /api/user 401 in 312ms
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+ ✓ Compiled /programs/[id] in 403ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /programs/nonexistent-program-12345 200 in 881ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 9ms
+ ✓ Compiled /api/programs/[id] in 123ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/nonexistent-program-12345 400 in 595ms
+[Middleware] Path: /candidates/999999 Has session: false
+ ✓ Compiled /candidates/[id] in 195ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /candidates/999999 404 in 1194ms
+ GET /api/user 401 in 6ms
+[Middleware] Path: /favicon_nobg.png Has session: false

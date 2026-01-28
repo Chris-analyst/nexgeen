@@ -72,3 +72,1938 @@
  GET /api/user 401 in 10ms
  GET /api/user 401 in 6ms
  GET /api/jobs? 200 in 82ms
+ GET /api/candidates?page=1&limit=9 200 in 129ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=python&page=1 200 in 24ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=python&page=1&limit=9 200 in 193ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates?skills=python&location=moon&page=1 200 in 25ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?skills=python&location=moon&page=1&limit=9 200 in 151ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 334ms
+ GET /sign-in?redirect=%2Fjobs 200 in 402ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 9ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 200 in 21ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/candidates?page=1&limit=9 200 in 146ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/jobs? 200 in 81ms
+[Middleware] Token verified successfully
+ GET /jobs 200 in 190ms
+ POST /sign-in?redirect=/jobs 303 in 1045ms
+ GET /api/user 200 in 163ms
+ GET /api/jobs? 200 in 84ms
+ GET /api/user 200 in 154ms
+ GET /api/user 200 in 159ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 122ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+ ✓ Compiled middleware in 15ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: / Has session: false
+ ✓ Compiled in 194ms
+ ✓ Compiled / in 5ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 147ms
+ GET / 200 in 41ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 22ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 23ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 21ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 25ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 25ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 6ms
+ GET /sign-in 200 in 282ms
+[Middleware] Token verified successfully
+ ✓ Compiled /jobs in 9ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /jobs Has session: true
+ GET /api/user 401 in 56ms
+[Middleware] Token verified successfully
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+ GET /jobs 200 in 606ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verified successfully
+ GET /jobs 200 in 536ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /jobs 200 in 481ms
+[Middleware] Token verified successfully
+ GET /jobs 200 in 166ms
+ GET /jobs 200 in 497ms
+ GET /jobs 200 in 525ms
+ GET /jobs 200 in 484ms
+ ✓ Compiled /api/jobs/[id]/apply in 71ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Job Application] New application from Feature 410 Test User (feature410@test.com) for job: Senior Full Stack Developer at TechCorp Inc.
+[Job Application] Application ID: 1d113713-7bf2-4c7b-bfd4-ba1077f8c917, User ID: aa80fb77-41ff-4bb4-bff4-cd261bc33a5e, Job ID: 41bcecd7-2bb7-412d-80f7-1a0100137f6f
+ POST /api/jobs/41bcecd7-2bb7-412d-80f7-1a0100137f6f/apply 201 in 1397ms
+[Middleware] Path: /sign-in Has session: false
+ POST /sign-in 200 in 408ms
+ ✓ Compiled middleware in 5ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ✓ Compiled in 158ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ○ Compiling /sign-in ...
+ ✓ Compiled /sign-in in 775ms
+ GET /jobs 500 in 881ms
+ GET /sign-in 500 in 885ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ GET /sign-in 500 in 508ms
+ GET /jobs 500 in 510ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ GET /sign-in 500 in 437ms
+ GET /jobs 500 in 438ms
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ✓ Compiled in 0ms
+ ✓ Compiled middleware in 13ms
+ GET /sign-in 500 in 454ms
+ GET /jobs 500 in 275ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 3ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 395ms
+ ✓ Compiled /jobs in 3ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 266ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 253ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 205ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 220ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 206ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 220ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 219ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 228ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 400ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 220ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 404ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 235ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 396ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 213ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 443ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 255ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ✓ Compiled in 0ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled middleware in 16ms
+ ✓ Compiled /sign-in in 8ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 533ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 360ms
+ ✓ Compiled /jobs in 4ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | }));
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 472ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 222ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 403ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 220ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 428ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 275ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ GET /jobs 500 in 547ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 228ms
+[Middleware] Path: /sign-in Has session: false
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ GET /jobs 500 in 248ms
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ GET /sign-in 500 in 412ms
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 196ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 212ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 201ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 214ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+[Middleware] Path: /sign-in Has session: false
+ GET /jobs 500 in 210ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__cf35e51e._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/sign-in'
+}
+[Middleware] Path: /jobs Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ GET /sign-in 500 in 257ms
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ ⨯ ReferenceError: sql is not defined
+    at PgTable.<anonymous> (lib/db/schema.ts:504:23)
+    at __TURBOPACK__module__evaluation__ (lib/db/drizzle.ts:13:26)
+    at __TURBOPACK__module__evaluation__ (lib/db/queries.ts:2:1)
+    at __TURBOPACK__module__evaluation__ (app/layout.tsx:4:1)
+    at __TURBOPACK__module__evaluation__ (.next/dev/server/chunks/ssr/[root-of-the-server]__56daae99._.js:14:47)
+  502 |   userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  503 |   isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+> 504 |   createdAtIdx: index('notifications_created_at_idx').on(sql`${table.createdAt} DESC`),
+      |                       ^
+  505 |   typeIdx: index('notifications_type_idx').on(table.type),
+  506 |   userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, sql`${table.createdAt} DESC`),
+  507 | })); {
+  page: '/jobs'
+}
+ GET /jobs 500 in 217ms
+ ✓ Compiled middleware in 66ms
+ ✓ Compiled in 654ms
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+ ✓ Compiled /programs/[id] in 388ms
+ ⨯ ./lib/db/schema.ts:1:1
+Export sql doesn't exist in target module
+[0m[31m[1m>[22m[39m[90m  1 |[39m [36mimport[39m {
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  2 |[39m   pgTable[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  3 |[39m   serial[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  4 |[39m   varchar[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  5 |[39m   text[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  6 |[39m   timestamp[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  7 |[39m   integer[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  8 |[39m   boolean[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m  9 |[39m   decimal[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 10 |[39m   pgEnum[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 11 |[39m   uuid[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 12 |[39m   date[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 13 |[39m   jsonb[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 14 |[39m   uniqueIndex[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 15 |[39m   index[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 16 |[39m   sql[33m,[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+[31m[1m>[22m[39m[90m 17 |[39m } [36mfrom[39m [32m'drizzle-orm/pg-core'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 18 |[39m [36mimport[39m { relations } [36mfrom[39m [32m'drizzle-orm'[39m[33m;[39m
+ [90m 19 |[39m
+ [90m 20 |[39m [90m// Enums[39m[0m
+
+The export sql was not found in module [project]/node_modules/.pnpm/drizzle-orm@0.43.1_gel@2.1.0_postgres@3.4.5/node_modules/drizzle-orm/pg-core/index.js [app-rsc] (ecmascript).
+Did you mean to import smallint?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./lib/db/schema.ts
+    ./lib/db/queries.ts
+    ./app/layout.tsx
+
+
+ GET /programs/nonexistent-program-12345 500 in 491ms
+ ✓ Compiled middleware in 45ms
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /jobs Has session: true
+ ✓ Compiled in 388ms
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /jobs Has session: true
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+[Middleware] Path: /jobs Has session: true
+ ✓ Compiled /programs/[id] in 26ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+ ✓ Compiled /jobs in 8ms
+ GET /programs/nonexistent-program-12345 200 in 1212ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/programs/[id] in 111ms
+ GET /api/user 401 in 144ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /jobs 200 in 977ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+ GET /api/jobs? 200 in 517ms
+ GET /api/user 200 in 624ms
+ GET /api/programs/nonexistent-program-12345 400 in 637ms
+ GET /api/user 200 in 145ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 16ms
+ GET / 200 in 356ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 25ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled /sign-in in 17ms
+ GET /sign-in 200 in 316ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 4ms
+[Middleware] Path: /programs/nonexistent-program-12345 Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/programs/[id]/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/programs/[id]/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/programs/[id]/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/programs/[id]/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+[Middleware] Path: / Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+[Middleware] Path: / Has session: false
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/app/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/chrisnjonjo/Documents/Auto Coder/revamp_nexgeen/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ✓ Compiled /api/candidates/[id] in 133ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/candidates/999999 400 in 620ms

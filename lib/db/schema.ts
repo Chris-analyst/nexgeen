@@ -36,6 +36,7 @@ export const liveSessionStatusEnum = pgEnum('live_session_status', ['upcoming', 
 export const refundStatusEnum = pgEnum('refund_status', ['pending', 'approved', 'rejected', 'processed']);
 export const jobStatusEnum = pgEnum('job_status', ['active', 'closed', 'expired']);
 export const jobApplicationStatusEnum = pgEnum('job_application_status', ['pending', 'reviewed', 'accepted', 'rejected']);
+export const notificationTypeEnum = pgEnum('notification_type', ['job_application', 'consultation_booking', 'new_user', 'new_enrollment', 'new_inquiry', 'refund_request', 'system_alert', 'other']);
 
 // Users table (extended from template)
 export const users = pgTable('users', {
@@ -485,6 +486,26 @@ export const jobApplications = pgTable('job_applications', {
   createdAtIdx: index('job_applications_created_at_idx').on(table.createdAt),
 }));
 
+// Notifications table (Feature #411)
+export const notifications = pgTable('notifications', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  type: notificationTypeEnum('type').notNull().default('other'),
+  title: varchar('title', { length: 255 }).notNull(),
+  message: text('message').notNull(),
+  relatedEntityType: varchar('related_entity_type', { length: 50 }),
+  relatedEntityId: uuid('related_entity_id'),
+  isRead: boolean('is_read').notNull().default(false),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => ({
+  userIdIdx: index('notifications_user_id_idx').on(table.userId),
+  isReadIdx: index('notifications_is_read_idx').on(table.isRead),
+  createdAtIdx: index('notifications_created_at_idx').on(table.createdAt),
+  typeIdx: index('notifications_type_idx').on(table.type),
+  userReadIdx: index('notifications_user_read_idx').on(table.userId, table.isRead, table.createdAt),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   enrollments: many(enrollments),
@@ -502,6 +523,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   passwordResetTokens: many(passwordResetTokens),
   courseReviews: many(courseReviews), // Feature #336
   jobApplications: many(jobApplications), // Feature #408
+  notifications: many(notifications), // Feature #411
 }));
 
 export const programsRelations = relations(programs, ({ many }) => ({
@@ -716,6 +738,14 @@ export const jobApplicationsRelations = relations(jobApplications, ({ one }) => 
   }),
 }));
 
+// Notifications relations (Feature #411)
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, {
+    fields: [notifications.userId],
+    references: [users.id],
+  }),
+}));
+
 // Types
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -767,3 +797,5 @@ export type JobApplication = typeof jobApplications.$inferSelect;
 export type NewJobApplication = typeof jobApplications.$inferInsert;
 export type CourseEnrollment = typeof courseEnrollments.$inferSelect;
 export type NewCourseEnrollment = typeof courseEnrollments.$inferInsert;
+export type Notification = typeof notifications.$inferSelect;
+export type NewNotification = typeof notifications.$inferInsert;

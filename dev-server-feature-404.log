@@ -7284,3 +7284,16 @@ Error: ENOENT: no such file or directory, open '/Users/chrisnjonjo/Documents/Aut
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled middleware in 19ms
+ ✓ Compiled in 177ms
+ ✓ Compiled middleware in 6ms
+ ✓ Compiled in 155ms
+ ✓ Compiled middleware in 5ms
+ ✓ Compiled in 0ms
+ ✓ Compiled in 137ms
+ ✓ Compiled middleware in 12ms
+ ✓ Compiled in 125ms
+ ✓ Compiled middleware in 32ms
+ ✓ Compiled in 689ms
+ ✓ Compiled middleware in 118ms
+ ✓ Compiled in 464ms
