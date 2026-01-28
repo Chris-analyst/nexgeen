@@ -375,3 +375,94 @@ If you need interactivity, consider converting part of this to a Client Componen
  GET / 200 in 157ms
 [Middleware] Path: /favicon_nobg.png Has session: false
  GET /api/user 401 in 4ms
+ GET /api/candidates 200 in 176ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /sign-in Has session: false
+[Middleware] Path: / Has session: true
+ ✓ Compiled in 214ms
+ GET /sign-in 200 in 37ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ✓ Compiled / in 5ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verification failed: Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async middleware (middleware.ts:132:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 |
+ ⨯ Error: Session invalidated: You have logged in from another device
+    at verifyToken (lib/auth/session.ts:64:13)
+    at async getUser (lib/db/queries.ts:13:23)
+  62 |     } catch (error) {
+  63 |       // Re-throw with clearer message
+> 64 |       throw new Error('Session invalidated: You have logged in from another device');
+     |             ^
+  65 |     }
+  66 |   }
+  67 | {
+  digest: '2789673448'
+}
+ GET / 200 in 566ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 122ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 211ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+[Middleware] Path: /jobs Has session: false
+ ✓ Compiled /jobs in 284ms
+ GET /jobs 200 in 310ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 16ms
+ GET /api/user 401 in 5ms
+ GET /api/user 401 in 4ms
+ ✓ Compiled /api/jobs in 65ms
+ GET /api/jobs? 200 in 235ms
+ GET /api/jobs? 200 in 151ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 194ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 5ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ GET /api/candidates 200 in 583ms
+ ✓ Compiled in 351ms
+[Middleware] Path: /sign-in Has session: false
+ ✓ Compiled in 222ms
+ GET /sign-in 200 in 128ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /candidates Has session: false
+ ✓ Compiled /_error in 361ms
+ GET /candidates 404 in 432ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 16ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 14ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 29ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 12ms
+ GET / 404 in 26ms
+[Middleware] Path: /candidates Has session: false
+ GET /candidates 404 in 15ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 24ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 16ms
+[Middleware] Path: /placement Has session: false
+ GET /placement 404 in 33ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[?25h

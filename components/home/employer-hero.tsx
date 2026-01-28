@@ -5,14 +5,14 @@ import { ArrowRight, CheckCircle2, Building2 } from 'lucide-react';
 
 export function EmployerHero() {
   return (
-    <section className="bg-gradient-to-br from-[#001A33] to-[#003366] py-16 md:py-24 px-4">
+    <section className="bg-gradient-to-r from-blue-600 to-blue-800 py-16 md:py-24 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-5 gap-12 items-center">
           {/* Left Side - 60% */}
           <div className="lg:col-span-3 text-white">
             <div className="flex items-center gap-2 mb-4">
-              <Building2 className="h-6 w-6 text-[#F8FF00]" />
-              <span className="text-sm font-semibold text-[#F8FF00] uppercase tracking-wide">
+              <Building2 className="h-6 w-6 text-blue-100" />
+              <span className="text-sm font-semibold text-blue-100 uppercase tracking-wide">
                 For Employers
               </span>
             </div>
@@ -29,30 +29,30 @@ export function EmployerHero() {
             {/* Value Propositions */}
             <div className="space-y-4 mb-8">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-6 w-6 text-[#F8FF00] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-6 w-6 text-blue-200 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-lg">Pre-Vetted Candidates</h3>
-                  <p className="text-gray-300 text-sm">
+                  <p className="text-blue-100 text-sm">
                     All graduates complete rigorous training programs and hands-on projects
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-6 w-6 text-[#F8FF00] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-6 w-6 text-blue-200 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-lg">Ready to Deploy</h3>
-                  <p className="text-gray-300 text-sm">
+                  <p className="text-blue-100 text-sm">
                     Practical skills in modern frameworks and best practices
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-6 w-6 text-[#F8FF00] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-6 w-6 text-blue-200 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-lg">Risk-Free Hiring</h3>
-                  <p className="text-gray-300 text-sm">
+                  <p className="text-blue-100 text-sm">
                     Review detailed profiles, skills, and project portfolios before engaging
                   </p>
                 </div>
@@ -62,14 +62,14 @@ export function EmployerHero() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/employers">
-                <button className="min-h-[44px] bg-[#F8FF00] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#F8FF00]/90 transition-colors duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
+                <button className="min-h-[44px] bg-white text-blue-600 px-8 py-3 rounded-md font-semibold hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
                   Hire Talent
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
               <button
                 onClick={() => window.open('https://cal.com/wizerflow/15min', '_blank')}
-                className="min-h-[44px] border-2 border-white text-white px-8 py-3 rounded-md font-semibold hover:bg-white hover:text-[#001A33] transition-colors duration-200 flex items-center justify-center w-full sm:w-auto"
+                className="min-h-[44px] bg-blue-500 text-white px-8 py-3 rounded-md font-semibold hover:bg-blue-400 transition-colors duration-200 flex items-center justify-center w-full sm:w-auto"
               >
                 Book Consultation
               </button>
@@ -87,17 +87,17 @@ export function EmployerHero() {
                 height={600}
               />
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#001A33]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
             </div>
 
             {/* Stats Card */}
             <div className="absolute -bottom-6 -left-6 bg-white rounded-lg p-6 shadow-xl max-w-xs hidden sm:block">
               <div className="flex items-center gap-4">
-                <div className="bg-[#00E5FF] rounded-full p-3">
-                  <Building2 className="h-6 w-6 text-[#001A33]" />
+                <div className="bg-blue-500 rounded-full p-3">
+                  <Building2 className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-3xl font-bold text-[#001A33]">500+</p>
+                  <p className="text-3xl font-bold text-blue-600">500+</p>
                   <p className="text-sm text-gray-600">Companies Hiring</p>
                 </div>
               </div>

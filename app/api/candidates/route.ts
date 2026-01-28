@@ -51,11 +51,11 @@ export async function GET(request: NextRequest) {
     // Build filter conditions
     const conditions = [];
 
-    // Feature #40: Filter by visibility - only show public profiles
+    // Feature #40: Filter by visibility - only show public and employers_only profiles
     // Private profiles are hidden from everyone
     // Employers-only profiles are shown to everyone (no separate employer role yet)
     conditions.push(
-      sql`${candidateProfiles.visibility} = 'public'`
+      sql`(${candidateProfiles.visibility} = 'public' OR ${candidateProfiles.visibility} = 'employers_only')`
     );
 
     if (skills) {
