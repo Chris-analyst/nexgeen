@@ -76,9 +76,9 @@ export default function HomePage() {
                 Get Started Free
               </button>
             </Link>
-            <Link href="/employers">
+            <Link href="/jobs">
               <button className="min-h-[44px] border-2 border-[#001A33] text-[#001A33] px-8 py-3 rounded-md font-semibold hover:bg-[#001A33] hover:text-[#F8FF00] transition-colors duration-200 ease-in-out duration-200 ease-in-out duration-200 ease-in-out">
-                Hire Talent
+                Browse Jobs
               </button>
             </Link>
           </div>
