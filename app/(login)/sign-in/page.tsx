@@ -183,7 +183,7 @@ export default function SignInPage() {
             <div className="mt-2 text-right">
               <Link
                 href="/auth/reset-password"
-                className="text-sm font-medium text-[#001A33] hover:text-[#00E5FF]"
+                className="inline-block text-sm font-medium text-[#001A33] hover:text-[#00E5FF] py-3 px-2 min-h-[44px] leading-tight"
               >
                 Forgot password?
               </Link>

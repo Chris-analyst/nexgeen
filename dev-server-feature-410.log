@@ -1,0 +1,74 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.248:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 129ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 509ms
+[Middleware] Path: /courses Has session: false
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /candidates Has session: false
+ ○ Compiling /courses ...
+ ✓ Compiled /courses in 1688ms
+ GET /candidates 200 in 2143ms
+ GET /candidates 200 in 2149ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/user in 426ms
+ GET /api/user 401 in 455ms
+ GET /api/user 401 in 460ms
+ GET /api/candidates?page=1&limit=9 200 in 899ms
+ GET /api/candidates?page=1&limit=9 200 in 918ms
+ GET /courses 200 in 3616ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /courses Has session: false
+ GET /api/user 401 in 6ms
+ GET /courses 200 in 774ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/saved-candidates in 55ms
+ GET /api/saved-candidates?candidateId=11bb2aef-0684-4935-ae13-e2c1ab69f679 401 in 73ms
+[Middleware] Path: /jobs Has session: false
+ ✓ Compiled /jobs in 269ms
+ GET /jobs 200 in 381ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 14ms
+ GET /api/user 401 in 6ms
+ ✓ Compiled /api/jobs in 79ms
+ GET /api/jobs? 200 in 170ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled / in 384ms
+ GET / 200 in 536ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 10ms
+[Middleware] Path: /placement Has session: false
+ ✓ Compiled /placement in 212ms
+ GET /placement 200 in 245ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+[Middleware] Path: /employers Has session: false
+ ✓ Compiled /employers in 458ms
+ GET /employers 200 in 503ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 8ms
+ GET /api/saved-candidates?candidateId=41533d02-563b-4d69-a3e7-550a2d57e228 401 in 7ms
+[Middleware] Path: /candidates Has session: false
+[Middleware] Path: /jobs Has session: false
+ GET /candidates 200 in 459ms
+ GET /jobs 200 in 314ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 13ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 10ms
+ GET /api/user 401 in 6ms
+ GET /api/jobs? 200 in 82ms

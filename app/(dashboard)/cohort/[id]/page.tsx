@@ -82,7 +82,7 @@ export default async function CohortDashboardPage({ params }: CohortDashboardPag
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="mb-4">
-            <Link href="/dashboard" className="text-sm text-[#00E5FF] hover:text-blue-700">
+            <Link href="/dashboard" className="inline-block text-sm text-[#00E5FF] hover:text-blue-700 py-3 px-2 min-h-[44px] leading-tight">
               ← Back to Dashboard
             </Link>
           </div>

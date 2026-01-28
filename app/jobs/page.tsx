@@ -2,9 +2,18 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Building2, DollarSign, Briefcase, Filter } from 'lucide-react';
+import { Search, MapPin, Building2, DollarSign, Briefcase, Filter, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import JobModal from '@/components/jobs/job-modal';
+import { useToast } from '@/components/ui/toast';
+
+interface User {
+  id: string;
+  name: string | null;
+  email: string;
+  role: string;
+}
 
 interface Job {
   id: string;
@@ -33,6 +42,9 @@ interface JobsResponse {
 }
 
 export default function JobsPage() {
+  const router = useRouter();
+  const { ToastContainer, showSuccess, showError } = useToast();
+
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -42,6 +54,10 @@ export default function JobsPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [userLoading, setUserLoading] = useState(true);
+  const [applyingJobs, setApplyingJobs] = useState<Set<string>>(new Set());
+  const [appliedJobs, setAppliedJobs] = useState<Set<string>>(new Set());
 
   // Fetch jobs with filters
   useEffect(() => {
@@ -69,6 +85,28 @@ export default function JobsPage() {
     fetchJobs();
   }, [searchTerm, locationFilter, employmentTypeFilter]);
 
+  // Fetch user authentication status
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const response = await fetch('/api/user');
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error('Error fetching user:', error);
+        setUser(null);
+      } finally {
+        setUserLoading(false);
+      }
+    };
+
+    fetchUser();
+  }, []);
+
   // Format salary range
   const formatSalary = (min: string | null, max: string | null) => {
     if (!min && !max) return 'Competitive';
@@ -94,15 +132,76 @@ export default function JobsPage() {
   };
 
   // Handle job application
-  const handleApply = (job: Job) => {
-    if (job.applicationUrl) {
-      window.open(job.applicationUrl, '_blank');
-    } else if (job.applicationEmail) {
-      const subject = encodeURIComponent(`Application for ${job.title}`);
-      const body = encodeURIComponent(
-        `Dear Hiring Manager,\n\nI am writing to express my interest in the ${job.title} position at ${job.company}.\n\n[Your cover letter and qualifications]\n\nBest regards`
-      );
-      window.location.href = `mailto:${job.applicationEmail}?subject=${subject}&body=${body}`;
+  const handleApply = async (job: Job) => {
+    // Check if user is authenticated
+    if (!user) {
+      showError('Please sign in to apply for jobs');
+      setTimeout(() => {
+        router.push('/sign-in?redirect=/jobs');
+      }, 1000);
+      return;
+    }
+
+    // Check if already applied
+    if (appliedJobs.has(job.id)) {
+      showError('You have already applied to this job');
+      return;
+    }
+
+    // Check if currently applying
+    if (applyingJobs.has(job.id)) {
+      return; // Prevent double submission
+    }
+
+    // Add to applying set
+    setApplyingJobs(prev => new Set(prev).add(job.id));
+
+    try {
+      // Call the job application API
+      const response = await fetch(`/api/jobs/${job.id}/apply`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          applicantName: user.name,
+          email: user.email,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.status === 409) {
+        // Already applied
+        setAppliedJobs(prev => new Set(prev).add(job.id));
+        showError('You have already applied to this job');
+      } else if (response.ok) {
+        // Success
+        setAppliedJobs(prev => new Set(prev).add(job.id));
+        showSuccess('Application submitted successfully!');
+
+        // Log application for admin visibility
+        console.log(`[Job Application] User ${user.email} applied to job: ${job.title} at ${job.company}`);
+      } else if (response.status === 401) {
+        // Not authenticated
+        showError('Please sign in to apply for jobs');
+        setTimeout(() => {
+          router.push(data.redirectTo || '/sign-in?redirect=/jobs');
+        }, 1000);
+      } else {
+        // Error
+        showError(data.error || 'Failed to submit application. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error applying for job:', error);
+      showError('Failed to submit application. Please try again.');
+    } finally {
+      // Remove from applying set
+      setApplyingJobs(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(job.id);
+        return newSet;
+      });
     }
   };
 
@@ -330,9 +429,25 @@ export default function JobsPage() {
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
                       onClick={() => handleApply(job)}
-                      className="flex-1 px-4 py-3 bg-[#001A33] text-white rounded-md hover:bg-[#0E7490] transition-colors duration-200 font-medium min-h-[44px]"
+                      disabled={applyingJobs.has(job.id) || appliedJobs.has(job.id)}
+                      className={`flex-1 px-4 py-3 rounded-md transition-colors duration-200 font-medium min-h-[44px] flex items-center justify-center gap-2 ${
+                        appliedJobs.has(job.id)
+                          ? 'bg-green-600 text-white cursor-not-allowed'
+                          : applyingJobs.has(job.id)
+                          ? 'bg-gray-400 text-white cursor-wait'
+                          : 'bg-[#001A33] text-white hover:bg-[#0E7490]'
+                      }`}
                     >
-                      Apply
+                      {applyingJobs.has(job.id) ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          Applying...
+                        </>
+                      ) : appliedJobs.has(job.id) ? (
+                        'Applied'
+                      ) : (
+                        'Apply'
+                      )}
                     </button>
                     <button
                       onClick={() => handleOpenModal(job)}
@@ -381,6 +496,9 @@ export default function JobsPage() {
         onClose={handleCloseModal}
         onApply={handleApply}
       />
+
+      {/* Toast Notifications */}
+      <ToastContainer />
     </div>
   );
 }
