@@ -277,7 +277,7 @@ export async function uploadJobsCSV(csvText: string): Promise<UploadResult> {
       const row = rows[i];
       const rowNumber = i + 2; // +2 because: header is row 1, and data starts at row 2
 
-      const validation = validateJob(row as ParsedJob, rowNumber);
+      const validation = validateJob(row as Record<string, string>, rowNumber);
 
       if (validation.valid) {
         successCount++;
@@ -317,14 +317,14 @@ export async function uploadJobsCSV(csvText: string): Promise<UploadResult> {
         title: job.title,
         company: job.company,
         location: job.location,
-        employmentType: job.employmentType,
+        employmentType: job.employmentType as any,
         description: job.description,
         requirements: job.requirements,
-        salaryMin: job.salaryMin ? parseFloat(job.salaryMin) : null,
-        salaryMax: job.salaryMax ? parseFloat(job.salaryMax) : null,
+        salaryMin: job.salaryMin || null,
+        salaryMax: job.salaryMax || null,
         applicationUrl: job.applicationUrl || null,
         applicationEmail: job.applicationEmail || null,
-        status: 'active'
+        status: 'active' as const
       }));
 
       await db.insert(jobs).values(jobsToInsert);

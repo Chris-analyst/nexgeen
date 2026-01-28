@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { FiltersBar } from '@/components/admin/filters-bar';
 import { useToast } from '@/hooks/use-toast';
 import {
   Briefcase,
@@ -47,6 +48,8 @@ export default function JobsPage() {
   const [isAllSelected, setIsAllSelected] = useState(false);
   const [bulkActionLoading, setBulkActionLoading] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   // Fetch jobs on component mount
   useEffect(() => {
@@ -222,6 +225,28 @@ export default function JobsPage() {
     return variants[status] || 'outline';
   };
 
+  // Filter jobs based on search and status
+  const filteredJobs = jobs.filter((job) => {
+    const matchesSearch =
+      searchQuery === '' ||
+      job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      job.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      job.location.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === 'all' || job.status.toLowerCase() === statusFilter.toLowerCase();
+
+    return matchesSearch && matchesStatus;
+  });
+
+  // Get counts for filters
+  const statusCounts = {
+    all: jobs.length,
+    active: jobs.filter((j) => j.status === 'active').length,
+    closed: jobs.filter((j) => j.status === 'closed').length,
+    expired: jobs.filter((j) => j.status === 'expired').length,
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -246,6 +271,22 @@ export default function JobsPage() {
           </Button>
         </div>
       </div>
+
+      {/* Search and Status Filter */}
+      <FiltersBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search jobs by title, company, or location..."
+        filters={[
+          { value: 'all', label: 'All', count: statusCounts.all },
+          { value: 'active', label: 'Published', count: statusCounts.active },
+          { value: 'closed', label: 'Closed', count: statusCounts.closed },
+          { value: 'expired', label: 'Expired', count: statusCounts.expired },
+        ]}
+        activeFilter={statusFilter}
+        onFilterChange={setStatusFilter}
+        filterLabel="Status:"
+      />
 
       {/* Bulk Action Bar */}
       {selectedJobs.size > 0 && (
@@ -317,12 +358,14 @@ export default function JobsPage() {
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
             </div>
-          ) : jobs.length === 0 ? (
+          ) : filteredJobs.length === 0 ? (
             <div className="text-center py-12">
               <Briefcase className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-gray-900 mb-2">No jobs found</h3>
               <p className="text-gray-600 mb-4">
-                Upload a CSV file to get started
+                {jobs.length === 0
+                  ? 'Upload a CSV file to get started'
+                  : 'Try adjusting your search or filter'}
               </p>
               <Button onClick={() => router.push('/admin/jobs/upload')}>
                 <Plus className="h-4 w-4 mr-2" />
@@ -350,7 +393,7 @@ export default function JobsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {jobs.map((job) => (
+                  {filteredJobs.map((job) => (
                     <TableRow key={job.id}>
                       <TableCell>
                         <Checkbox

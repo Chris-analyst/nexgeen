@@ -812,3 +812,17 @@ export type CourseEnrollment = typeof courseEnrollments.$inferSelect;
 export type NewCourseEnrollment = typeof courseEnrollments.$inferInsert;
 export type Notification = typeof notifications.$inferSelect;
 export type NewNotification = typeof notifications.$inferInsert;
+
+// System Settings table (for admin-configurable platform settings)
+export const systemSettings = pgTable('system_settings', {
+  id: serial('id').primaryKey(),
+  key: varchar('key', { length: 100 }).notNull().unique(),
+  value: text('value').notNull(),
+  category: varchar('category', { length: 50 }).notNull(),
+  description: text('description'),
+  updatedAt: timestamp('updated_at').defaultNow(),
+  updatedBy: uuid('updated_by').references(() => users.id),
+});
+
+export type SystemSetting = typeof systemSettings.$inferSelect;
+export type NewSystemSetting = typeof systemSettings.$inferInsert;

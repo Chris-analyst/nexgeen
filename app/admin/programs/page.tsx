@@ -8,8 +8,10 @@ import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ImportProgramsDialog } from '@/components/import-programs-dialog';
-import { Upload, FolderOpen } from 'lucide-react';
+import { Upload, FolderOpen, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
 import { AdminProgramsPageSkeleton } from '@/components/admin/admin-skeletons';
+import { FiltersBar } from '@/components/admin/filters-bar';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface Program {
   id: string;
@@ -37,6 +39,13 @@ export default function AdminProgramsPage() {
     programTitle: '',
   });
   const [importDialogOpen, setImportDialogOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [selectedPrograms, setSelectedPrograms] = useState<Set<string>>(new Set());
+  const [isAllSelected, setIsAllSelected] = useState(false);
+  const [bulkActionLoading, setBulkActionLoading] = useState(false);
+  const [bulkDeleteDialogOpen, setBulkDeleteDialogOpen] = useState(false);
 
   useEffect(() => {
     // Feature #240: AbortController to cancel stale requests
@@ -140,6 +149,88 @@ export default function AdminProgramsPage() {
     setDeletingProgramId(null);
   };
 
+  // Master checkbox handler
+  const handleMasterSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const checked = e.target.checked;
+    setIsAllSelected(checked);
+    if (checked) {
+      setSelectedPrograms(new Set(filteredPrograms.map(p => p.id)));
+    } else {
+      setSelectedPrograms(new Set());
+    }
+  };
+
+  // Individual checkbox handler
+  const handleProgramSelect = (programId: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const checked = e.target.checked;
+    const newSelection = new Set(selectedPrograms);
+    if (checked) {
+      newSelection.add(programId);
+    } else {
+      newSelection.delete(programId);
+    }
+    setSelectedPrograms(newSelection);
+    setIsAllSelected(newSelection.size === filteredPrograms.length && filteredPrograms.length > 0);
+  };
+
+  // Bulk delete handler
+  const handleBulkDelete = async () => {
+    setBulkDeleteDialogOpen(false);
+    setBulkActionLoading(true);
+
+    try {
+      const deletePromises = Array.from(selectedPrograms).map(programId =>
+        fetch(`/api/programs/${programId}`, { method: 'DELETE' })
+      );
+
+      await Promise.all(deletePromises);
+
+      // Remove deleted programs from state
+      setPrograms(programs.filter(p => !selectedPrograms.has(p.id)));
+      setSelectedPrograms(new Set());
+      setIsAllSelected(false);
+
+      alert(`Successfully deleted ${selectedPrograms.size} program(s)`);
+    } catch (error) {
+      console.error('Failed to delete programs:', error);
+      alert('Failed to delete some programs. Please try again.');
+    } finally {
+      setBulkActionLoading(false);
+    }
+  };
+
+  // Filter programs based on search and filters
+  const filteredPrograms = programs.filter((program) => {
+    const matchesSearch =
+      searchQuery === '' ||
+      program.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      program.description.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === 'all' ||
+      (statusFilter === 'published' && program.isPublished) ||
+      (statusFilter === 'draft' && !program.isPublished);
+
+    const matchesType =
+      typeFilter === 'all' ||
+      program.type.toLowerCase() === typeFilter.toLowerCase();
+
+    return matchesSearch && matchesStatus && matchesType;
+  });
+
+  // Get counts for filters
+  const statusCounts = {
+    all: programs.length,
+    published: programs.filter((p) => p.isPublished).length,
+    draft: programs.filter((p) => !p.isPublished).length,
+  };
+
+  const typeCounts = {
+    all: programs.length,
+    self_paced: programs.filter((p) => p.type.toLowerCase() === 'self_paced').length,
+    instructor_led: programs.filter((p) => p.type.toLowerCase() === 'instructor_led').length,
+  };
+
   if (loading) {
     return <AdminProgramsPageSkeleton />;
   }
@@ -152,30 +243,157 @@ export default function AdminProgramsPage() {
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Programs</h1>
             <p className="mt-2 text-sm text-gray-600">
-              Manage your training programs
+              Manage your training programs {selectedPrograms.size > 0 && `(${selectedPrograms.size} selected)`}
             </p>
           </div>
           <div className="flex gap-2">
             <Button
               onClick={() => setImportDialogOpen(true)}
               variant="outline"
-              disabled={deletingProgramId !== null}
+              disabled={deletingProgramId !== null || selectedPrograms.size > 0}
             >
               <Upload className="w-4 h-4 mr-2" />
               Import CSV
             </Button>
             <Button
               onClick={() => router.push('/admin/programs/new')}
-              disabled={deletingProgramId !== null}
+              disabled={deletingProgramId !== null || selectedPrograms.size > 0}
             >
               Create Program
             </Button>
           </div>
         </div>
 
+        {/* Bulk Action Bar */}
+        {selectedPrograms.size > 0 && (
+          <Card className="mb-6 border-blue-200 bg-blue-50 p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-blue-600" />
+                <span className="font-medium text-blue-900">
+                  {selectedPrograms.size} program{selectedPrograms.size !== 1 ? 's' : ''} selected
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSelectedPrograms(new Set());
+                    setIsAllSelected(false);
+                  }}
+                  disabled={bulkActionLoading}
+                >
+                  Clear Selection
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => setBulkDeleteDialogOpen(true)}
+                  disabled={bulkActionLoading}
+                >
+                  {bulkActionLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Delete Selected
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
+
+        {/* Search and Filters */}
+        <div className="mb-6 space-y-4">
+          {/* Search Bar */}
+          <div className="relative">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search programs by title or description..."
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#001A33] focus:border-transparent"
+            />
+            <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          {/* Filters */}
+          <div className="flex flex-wrap gap-4">
+            {/* Status Filter */}
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Status:</span>
+              {[
+                { value: 'all', label: 'All', count: statusCounts.all },
+                { value: 'published', label: 'Published', count: statusCounts.published },
+                { value: 'draft', label: 'Draft', count: statusCounts.draft },
+              ].map((filter) => (
+                <button
+                  key={filter.value}
+                  onClick={() => setStatusFilter(filter.value)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    statusFilter === filter.value
+                      ? 'bg-[#001A33] text-white shadow-md'
+                      : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 hover:border-gray-400'
+                  }`}
+                >
+                  {filter.label}
+                  {filter.count !== undefined && (
+                    <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
+                      statusFilter === filter.value
+                        ? 'bg-white/20'
+                        : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {filter.count}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Type Filter */}
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">Type:</span>
+              {[
+                { value: 'all', label: 'All Types', count: typeCounts.all },
+                { value: 'self_paced', label: 'Self-Paced', count: typeCounts.self_paced },
+                { value: 'instructor_led', label: 'Instructor-Led', count: typeCounts.instructor_led },
+              ].map((filter) => (
+                <button
+                  key={filter.value}
+                  onClick={() => setTypeFilter(filter.value)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    typeFilter === filter.value
+                      ? 'bg-[#001A33] text-white shadow-md'
+                      : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 hover:border-gray-400'
+                  }`}
+                >
+                  {filter.label}
+                  {filter.count !== undefined && (
+                    <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
+                      typeFilter === filter.value
+                        ? 'bg-white/20'
+                        : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {filter.count}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Programs List */}
         <div className="space-y-4">
-          {programs.length === 0 ? (
+          {filteredPrograms.length === 0 ? (
             <Card className="p-8">
               <EmptyState
                 icon={<FolderOpen className="w-16 h-16" strokeWidth={1.5} />}
@@ -188,39 +406,59 @@ export default function AdminProgramsPage() {
               />
             </Card>
           ) : (
-            programs.map((program) => (
-              <Card key={program.id} className="p-6">
-                <div className="flex items-center justify-between">
-                  {/* Thumbnail */}
-                  <div className="flex-shrink-0 mr-6">
-                    <div className="w-32 h-24 bg-gradient-to-br from-[#001A33] to-[#00E5FF] rounded-lg overflow-hidden flex items-center justify-center">
-                      {program.thumbnailUrl ? (
-                        <Image
-                          src={program.thumbnailUrl}
-                          alt={program.title}
-                          width={128}
-                          height={96}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                          sizes="128px"
-                        />
-                      ) : (
-                        <svg className="w-12 h-12 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                      )}
-                    </div>
-                  </div>
+            <>
+              {/* Master Checkbox Row */}
+              <div className="flex items-center gap-3 px-4 py-2 bg-gray-100 rounded-lg">
+                <Checkbox
+                  checked={isAllSelected}
+                  onChange={handleMasterSelect}
+                  aria-label="Select all programs"
+                />
+                <span className="text-sm text-gray-600">
+                  Select all {filteredPrograms.length} programs
+                </span>
+              </div>
 
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-900">
-                      {program.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-gray-600 line-clamp-2">
-                      {program.description}
-                    </p>
-                    <div className="mt-2 flex gap-2">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+              {filteredPrograms.map((program) => (
+                <Card key={program.id} className={`p-6 ${selectedPrograms.has(program.id) ? 'ring-2 ring-blue-500' : ''}`}>
+                  <div className="flex items-center gap-4">
+                    {/* Checkbox */}
+                    <Checkbox
+                      checked={selectedPrograms.has(program.id)}
+                      onChange={(e) => handleProgramSelect(program.id, e)}
+                      aria-label={`Select ${program.title}`}
+                    />
+
+                    {/* Thumbnail */}
+                    <div className="flex-shrink-0 mr-6">
+                      <div className="w-32 h-24 bg-gradient-to-br from-[#001A33] to-[#00E5FF] rounded-lg overflow-hidden flex items-center justify-center">
+                        {program.thumbnailUrl ? (
+                          <Image
+                            src={program.thumbnailUrl}
+                            alt={program.title}
+                            width={128}
+                            height={96}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                            sizes="128px"
+                          />
+                        ) : (
+                          <svg className="w-12 h-12 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900">
+                        {program.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-600 line-clamp-2">
+                        {program.description}
+                      </p>
+                      <div className="mt-2 flex gap-2">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                         {program.type}
                       </span>
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
@@ -257,7 +495,9 @@ export default function AdminProgramsPage() {
                   </div>
                 </div>
               </Card>
-            ))
+              ))
+              }
+            </>
           )}
         </div>
 
@@ -266,7 +506,7 @@ export default function AdminProgramsPage() {
           <Button
             variant="ghost"
             onClick={() => router.push('/dashboard')}
-            disabled={deletingProgramId !== null}
+            disabled={deletingProgramId !== null || bulkActionLoading}
           >
             ← Back to Dashboard
           </Button>
@@ -282,6 +522,18 @@ export default function AdminProgramsPage() {
         cancelText="Cancel"
         onConfirm={handleDeleteConfirm}
         onCancel={handleDeleteCancel}
+        variant="danger"
+      />
+
+      {/* Bulk Delete Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={bulkDeleteDialogOpen}
+        title="Delete Selected Programs"
+        message={`Are you sure you want to delete ${selectedPrograms.size} program(s)? This action cannot be undone.`}
+        confirmText="Delete"
+        cancelText="Cancel"
+        onConfirm={handleBulkDelete}
+        onCancel={() => setBulkDeleteDialogOpen(false)}
         variant="danger"
       />
 

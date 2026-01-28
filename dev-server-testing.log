@@ -1,0 +1,2443 @@
+
+> dev
+> next dev --turbopack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 15.6.0-canary.59 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.248:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     ✓ ppr
+     ✓ rdcForNavigations (enabled by `experimental.ppr`)
+
+ ✓ Starting...
+ ✓ Compiled middleware in 145ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Ready in 535ms
+[Middleware] Path: /programs Has session: false
+[Middleware] Path: / Has session: false
+[Middleware] Path: / Has session: false
+ ○ Compiling /programs ...
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568499, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:37:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /programs in 1778ms
+ GET / 200 in 2118ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ ✓ Compiled /api/user in 181ms
+ GET /api/user 401 in 231ms
+ GET /programs 200 in 2859ms
+ GET / 200 in 1300ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568498, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:37:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 866ms
+[Middleware] Path: /programs Has session: false
+ ✓ Compiled /_not-found/page in 266ms
+ GET /programs 404 in 470ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 7ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 194ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 14ms
+[Middleware] Path: /jobs Has session: false
+ ○ Compiling /jobs ...
+ ✓ Compiled /jobs in 594ms
+ GET /jobs 200 in 634ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 11ms
+ GET /api/user 401 in 4ms
+ GET /api/user 401 in 9ms
+ ✓ Compiled /api/jobs in 117ms
+ GET /api/jobs? 200 in 373ms
+ GET /api/jobs? 200 in 77ms
+[Middleware] Path: / Has session: false
+ ✓ Compiled /_error in 415ms
+ GET / 404 in 471ms
+[Middleware] Path: / Has session: false
+ GET / 404 in 43ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 98ms
+[Middleware] Path: / Has session: false
+ GET / 200 in 165ms
+[Middleware] Path: /favicon_nobg.png Has session: false
+ GET /api/user 401 in 6ms
+ ✓ Compiled in 128ms
+ ✓ Compiled in 127ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled /api/chat in 40ms
+[Chat API] Sending message to n8n: {
+  message: "hey what's your name",
+  sessionId: 'session-1769629038743-f3kldk4nu'
+}
+[Chat API] n8n response status: 200
+[Chat API] n8n response text (first 500 chars): {"output":"Hi! I'm Nelly, your helpful assistant at NexGen Engineering. How can I assist you today?"}
+[Chat API] Extracted message: Hi! I'm Nelly, your helpful assistant at NexGen Engineering. How can I assist you today?
+ POST /api/chat 200 in 1816ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568167, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:42:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard in 339ms
+ GET /dashboard 200 in 1352ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568165, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:42:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 291ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568155, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 301ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568154, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /dashboard/security Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568146, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard/security in 157ms
+ GET /dashboard/security 200 in 183ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568146, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+[Middleware] Path: /dashboard/activity Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568144, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard/activity in 122ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568143, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:14.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 285ms
+ GET /dashboard/activity 200 in 502ms
+[Middleware] Path: /dashboard/general Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568141, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard/general in 139ms
+ GET /dashboard/general 200 in 160ms
+[Middleware] Path: /default-avatar.svg Has session: true
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568141, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 168ms
+ GET /api/user 200 in 147ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568141, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:16.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568137, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 307ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 568136, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:43:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 268ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 116ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Path: /dashboard Has session: true
+ ✓ Compiled in 107ms
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567909, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 567909, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:08.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard in 4ms
+ GET /api/user 200 in 360ms
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567909, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 567909, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:08.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567908, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 567908, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 567908, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:09.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:09.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 1100ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567908, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 1069ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 200 in 146ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567907, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 277ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567861, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin in 125ms
+ GET /admin 200 in 989ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/notifications in 37ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567860, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:47:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 171ms
+ GET /api/notifications?limit=20 200 in 831ms
+ GET /api/notifications?limit=20 200 in 442ms
+ GET /api/notifications?limit=20 200 in 436ms
+ GET /api/notifications?limit=20 200 in 429ms
+[Middleware] Path: /admin/consultations Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567849, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:48:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/consultations in 148ms
+ GET /admin/consultations 200 in 575ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567848, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:48:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 153ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567838, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:48:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/jobs in 115ms
+ GET /admin/jobs 200 in 133ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/admin/jobs in 36ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567838, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:48:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/jobs 200 in 319ms
+ GET /api/user 200 in 328ms
+ GET /api/admin/jobs 200 in 158ms
+ GET /api/notifications?limit=20 200 in 450ms
+ GET /api/notifications?limit=20 200 in 441ms
+ GET /api/notifications?limit=20 200 in 441ms
+ GET /api/notifications?limit=20 200 in 444ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567789, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:49:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/students in 133ms
+ GET /admin/students 200 in 151ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/admin/students in 38ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567788, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:49:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 295ms
+ GET /api/admin/students?page=1&limit=20 200 in 1033ms
+ GET /api/notifications?limit=20 200 in 425ms
+ GET /api/notifications?limit=20 200 in 428ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567762, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:49:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs in 121ms
+ GET /admin/programs 200 in 139ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/programs in 51ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567762, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:49:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 288ms
+ GET /api/programs 200 in 323ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 438ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567737, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:50:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin 200 in 248ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567736, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:50:01.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 305ms
+ GET /api/notifications?limit=20 200 in 437ms
+ GET /api/notifications?limit=20 200 in 416ms
+ GET /api/notifications?limit=20 200 in 445ms
+ GET /api/notifications?limit=20 200 in 449ms
+[Middleware] Path: /admin/enrollments Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567654, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/enrollments in 127ms
+ GET /admin/enrollments 200 in 147ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/admin/enrollments in 35ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567653, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 161ms
+ GET /api/admin/enrollments?page=1&limit=20 200 in 327ms
+ GET /api/notifications?limit=20 200 in 460ms
+ GET /api/notifications?limit=20 200 in 440ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567648, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin 200 in 949ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567647, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 151ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567644, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 53ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567644, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:51:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/user 200 in 308ms
+ GET /api/notifications?limit=20 200 in 403ms
+ GET /api/notifications?limit=20 200 in 422ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567617, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/students 200 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567617, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 154ms
+ GET /api/admin/students?page=1&limit=20 200 in 565ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567611, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/jobs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567610, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:07.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/jobs 200 in 147ms
+ GET /api/user 200 in 151ms
+ GET /api/admin/jobs 200 in 270ms
+ GET /api/notifications?limit=20 200 in 431ms
+ GET /api/notifications?limit=20 200 in 325ms
+ GET /api/notifications?limit=20 200 in 444ms
+ GET /api/notifications?limit=20 200 in 446ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567559, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 10ms
+ GET /api/programs 200 in 6ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567559, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:52:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 200 in 110ms
+ GET /api/user 200 in 154ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 428ms
+ GET /api/notifications?limit=20 200 in 460ms
+ GET /api/notifications?limit=20 200 in 376ms
+ GET /api/notifications?limit=20 200 in 447ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 470ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567446, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:51.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/students 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567445, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 291ms
+ GET /api/admin/students?page=1&limit=20 200 in 863ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567441, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 11ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 58ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567441, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/user 200 in 154ms
+ GET /api/notifications?limit=20 200 in 424ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567439, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/students 200 in 7ms
+ GET /api/admin/students?page=1&limit=20 200 in 5ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/notifications?limit=20 200 in 300ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567439, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:58.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 286ms
+ GET /api/admin/students?page=1&limit=20 200 in 837ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567438, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/jobs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567438, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:54:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/jobs 200 in 154ms
+ GET /api/user 200 in 158ms
+ GET /api/admin/jobs 200 in 300ms
+ GET /api/notifications?limit=20 200 in 457ms
+ GET /api/notifications?limit=20 200 in 422ms
+ GET /api/notifications?limit=20 200 in 458ms
+ GET /api/notifications?limit=20 200 in 428ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567373, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:56:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/students 200 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567373, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:56:04.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 294ms
+ GET /api/admin/students?page=1&limit=20 200 in 755ms
+ GET /api/notifications?limit=20 200 in 365ms
+ GET /api/notifications?limit=20 200 in 418ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /api/notifications?limit=20 200 in 429ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567308, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:57:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin 200 in 252ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 567307, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T19:57:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 288ms
+ GET /api/notifications?limit=20 200 in 437ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 441ms
+ GET /api/notifications?limit=20 200 in 435ms
+ GET /api/notifications?limit=20 200 in 337ms
+ GET /api/notifications?limit=20 200 in 458ms
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 455ms
+ GET /api/notifications?limit=20 200 in 448ms
+ GET /api/notifications?limit=20 200 in 451ms
+ GET /api/notifications?limit=20 200 in 368ms
+ GET /api/notifications?limit=20 200 in 413ms
+ GET /api/notifications?limit=20 200 in 455ms
+ GET /api/notifications?limit=20 200 in 283ms
+ ✓ Compiled in 186ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 104ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 105ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 100ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 98ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 98ms
+ GET /api/notifications?limit=20 200 in 435ms
+ GET /api/notifications?limit=20 200 in 438ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 104ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 97ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 102ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 103ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 100ms
+ GET /api/notifications?limit=20 500 in 118ms
+ GET /api/notifications?limit=20 500 in 7ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 97ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 109ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 95ms
+ GET /api/notifications?limit=20 500 in 10ms
+ GET /api/notifications?limit=20 500 in 7ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 99ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 97ms
+ GET /api/notifications?limit=20 500 in 11ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 6ms
+[RateLimit] Cleaned up 1 expired entries
+ GET /api/notifications?limit=20 500 in 8ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 8ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 8ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 10ms
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/admin/students?page=1&limit=20 500 in 15ms
+ GET /api/user 500 in 25ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/admin/students?page=1&limit=20 500 in 8ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566618, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 14ms
+ GET /api/admin/jobs 500 in 14ms
+ GET /api/admin/jobs 500 in 6ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566617, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 16ms
+ GET /api/admin/students?page=1&limit=20 500 in 12ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566617, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 500 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 19ms
+ GET /api/programs 500 in 12ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566616, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/admin/students?page=1&limit=20 500 in 7ms
+ GET /api/user 500 in 14ms
+ GET /api/admin/students?page=1&limit=20 500 in 10ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566615, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566615, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 500 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 17ms
+ GET /api/programs 500 in 13ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566615, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 9ms
+ GET /api/admin/jobs 500 in 14ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /api/admin/jobs 500 in 11ms
+[shouldRefreshSession] secondsUntilExpiry: 566615, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566615, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/students?page=1&limit=20 500 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 21ms
+ GET /api/admin/students?page=1&limit=20 500 in 15ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566614, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 13ms
+ GET /api/programs 500 in 9ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566614, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566614, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 9ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566614, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/enrollments?page=1&limit=20 500 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 18ms
+ GET /api/admin/enrollments?page=1&limit=20 500 in 12ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566613, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 7ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566613, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 500 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 17ms
+ GET /api/programs 500 in 13ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566613, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/admin/students?page=1&limit=20 500 in 8ms
+ GET /api/user 500 in 15ms
+ GET /api/admin/students?page=1&limit=20 500 in 8ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566612, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/user 500 in 17ms
+ GET /api/admin/jobs 500 in 17ms
+ GET /api/admin/jobs 500 in 6ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566612, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:08:45.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/notifications?limit=20 500 in 6ms
+ GET /api/notifications?limit=20 500 in 5ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566595, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:09:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 500 in 19ms
+ GET /api/notifications?limit=20 500 in 18ms
+ GET /api/admin/jobs 500 in 19ms
+ GET /api/notifications?limit=20 500 in 7ms
+ GET /admin/jobs 200 in 1049ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566594, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:09:03.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/notifications?limit=20 500 in 16ms
+ GET /api/notifications?limit=20 500 in 9ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566557, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:09:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 500 in 8ms
+ GET / 200 in 799ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566556, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:09:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566513, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 500 in 12ms
+ GET / 200 in 364ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566513, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: / Has session: true
+ ✓ Compiled in 125ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566506, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566505, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET / 200 in 300ms
+[Middleware] Path: /programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566490, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /programs 200 in 855ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566489, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:48.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 274ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566485, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /dashboard 200 in 452ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566484, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:53.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+ GET /api/user 200 in 152ms
+ GET /api/user 200 in 298ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566482, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:55.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin 200 in 243ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566481, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:56.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 291ms
+ GET /api/notifications?limit=20 200 in 435ms
+ GET /api/notifications?limit=20 200 in 425ms
+ GET /api/notifications?limit=20 200 in 408ms
+ GET /api/notifications?limit=20 200 in 297ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566478, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 66ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566478, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:10:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 200 in 237ms
+ GET /api/user 200 in 268ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 361ms
+ GET /api/notifications?limit=20 200 in 424ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566450, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/students in 12ms
+ GET /admin/students 200 in 71ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566450, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 310ms
+ GET /api/admin/students?page=1&limit=20 200 in 571ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566442, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/jobs 200 in 11ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566442, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/admin/jobs 200 in 151ms
+ GET /api/user 200 in 152ms
+ GET /api/admin/jobs 200 in 270ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566434, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 55ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566433, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:11:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/user 200 in 157ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 423ms
+ GET /api/notifications?limit=20 200 in 433ms
+ GET /api/notifications?limit=20 200 in 295ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 108ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 432ms
+ GET /api/notifications?limit=20 200 in 410ms
+ GET /api/notifications?limit=20 200 in 417ms
+ GET /api/notifications?limit=20 200 in 420ms
+[Middleware] Path: /admin/students Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566324, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/students 200 in 9ms
+ GET /api/admin/students?page=1&limit=20 200 in 4ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566324, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 151ms
+ GET /api/admin/students?page=1&limit=20 200 in 561ms
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566320, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/jobs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566320, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:37.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+ GET /api/admin/jobs 200 in 149ms
+ GET /api/admin/jobs 200 in 292ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566318, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 76ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566318, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:39.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 200 in 121ms
+ GET /api/user 200 in 171ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /admin/jobs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566316, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/jobs 200 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566316, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 149ms
+ GET /api/admin/jobs 200 in 158ms
+ GET /api/admin/jobs 200 in 270ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566310, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ GET /api/programs 200 in 73ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566310, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/user 200 in 166ms
+ GET /api/notifications?limit=20 200 in 312ms
+ GET /api/notifications?limit=20 200 in 436ms
+[Middleware] Path: /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566298, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:13:59.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs/[id]/edit in 142ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/edit 200 in 488ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/programs/[id] in 36ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566297, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:14:00.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 173ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 828ms
+[Middleware] Path: /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566288, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:14:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs/[id]/curriculum/builder in 133ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum/builder 200 in 432ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566287, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:14:10.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 186ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 354ms
+ ✓ Compiled /api/courses in 28ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 339ms
+ ✓ Compiled /api/courses/[id]/lessons in 23ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 456ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 302ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 521ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 77ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/courses/unassigned in 25ms
+ GET /api/courses/unassigned?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 311ms
+ GET /api/notifications?limit=20 200 in 453ms
+ GET /api/notifications?limit=20 200 in 321ms
+[Middleware] Path: /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566253, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:14:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs/[id]/curriculum in 105ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum 200 in 329ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566253, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:14:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 242ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 389ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 303ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 82ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 449ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 151ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 217ms
+ GET /api/notifications?limit=20 200 in 451ms
+ GET /api/notifications?limit=20 200 in 441ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566235, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:15:02.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 246ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 398ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 296ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 79ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 437ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 308ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 80ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/unassigned?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 263ms
+ ✓ Compiled /api/programs/[id]/assign-courses in 25ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ POST /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/assign-courses 201 in 842ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 282ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 73ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 82ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/notifications?limit=20 200 in 442ms
+ GET /api/notifications?limit=20 200 in 457ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566206, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:15:31.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 153ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 495ms
+ GET /api/notifications?limit=20 200 in 372ms
+ GET /api/notifications?limit=20 200 in 436ms
+[Middleware] Path: /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum/builder Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566180, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:15:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum/builder 200 in 9ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566180, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:15:57.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 150ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 501ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 144ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 227ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 228ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 518ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 159ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 212ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 212ms
+[Middleware] Path: /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566164, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:16:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100/curriculum 200 in 10ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566164, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:16:13.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 290ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 657ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 155ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 81ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 84ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 522ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 151ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 96ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 96ms
+ ✓ Compiled /api/courses/reorder in 30ms
+ PUT /api/courses/reorder 200 in 466ms
+ ✓ Compiled /api/lessons/reorder in 28ms
+ GET /api/notifications?limit=20 200 in 315ms
+ PUT /api/lessons/reorder 200 in 397ms
+ GET /api/notifications?limit=20 200 in 424ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 566147, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:16:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 283ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 501ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 295ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 75ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 82ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 519ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 299ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 72ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 83ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled /api/lessons/unassigned in 30ms
+ GET /api/lessons/unassigned?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 395ms
+ ✓ Compiled /api/courses/[id]/assign-lessons in 25ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ POST /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/assign-lessons 201 in 955ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 154ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 211ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 212ms
+ GET /api/notifications?limit=20 200 in 442ms
+ GET /api/notifications?limit=20 200 in 439ms
+ GET /api/notifications?limit=20 200 in 439ms
+ GET /api/notifications?limit=20 200 in 432ms
+ GET /api/notifications?limit=20 200 in 423ms
+ GET /api/notifications?limit=20 200 in 447ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 436ms
+ GET /api/notifications?limit=20 200 in 391ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 1006ms
+ GET /api/notifications?limit=20 200 in 979ms
+ GET /api/notifications?limit=20 200 in 441ms
+ GET /api/notifications?limit=20 200 in 380ms
+ GET /api/notifications?limit=20 200 in 314ms
+ GET /api/notifications?limit=20 200 in 353ms
+ GET /api/notifications?limit=20 200 in 330ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 289ms
+ GET /api/notifications?limit=20 200 in 314ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 324ms
+ GET /api/notifications?limit=20 200 in 288ms
+ GET /api/notifications?limit=20 200 in 309ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 292ms
+ GET /api/notifications?limit=20 200 in 314ms
+ GET /api/notifications?limit=20 200 in 285ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 309ms
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 318ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 309ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 298ms
+[RateLimit] Cleaned up 1 expired entries
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 307ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 318ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 308ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 300ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 319ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 292ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 307ms
+ GET /api/notifications?limit=20 200 in 317ms
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 289ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 307ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 308ms
+ GET /api/notifications?limit=20 200 in 300ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 311ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 318ms
+[Middleware] Path: /admin/lessons/a924cdbd-30ec-4a0c-b8f9-743211326cac/edit Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564691, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:40:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/lessons/[id]/edit in 215ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /admin/lessons/a924cdbd-30ec-4a0c-b8f9-743211326cac/edit 200 in 574ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+ ✓ Compiled /api/lessons/[id] in 27ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564691, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:40:46.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 158ms
+ GET /api/lessons/a924cdbd-30ec-4a0c-b8f9-743211326cac 200 in 536ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/lessons/a924cdbd-30ec-4a0c-b8f9-743211326cac 200 in 89ms
+ GET /api/notifications?limit=20 200 in 310ms
+ GET /api/notifications?limit=20 200 in 303ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564666, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:11.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 161ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 390ms
+(node:81576) TimeoutNegativeWarning: -884294.1272100327 is a negative number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 379ms
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 650ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 78ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 79ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses?programId=97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 159ms
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/lessons 200 in 80ms
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/lessons 200 in 81ms
+ GET /api/notifications?limit=20 200 in 308ms
+ GET /api/notifications?limit=20 200 in 314ms
+[Middleware] Path: / Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564642, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:35.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 155ms
+ GET / 200 in 558ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564641, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:36.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564636, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /courses in 130ms
+ GET /courses 200 in 1468ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564634, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564634, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /courses Has session: true
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564634, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:43.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 179ms
+ GET /courses 200 in 1032ms
+ GET /courses 200 in 1264ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564633, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:41:44.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /api/courses/[id] in 28ms
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:41:44.887Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:41:45.363Z
+[Feature #321] API called for course: 2936633f-73b2-4b6a-b233-962dd994342b
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b 200 in 856ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:41:45.778Z
+ ✓ Compiled /api/saved-courses in 41ms
+ GET /api/saved-courses?courseId=2936633f-73b2-4b6a-b233-962dd994342b 401 in 59ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:41:46.180Z
+[Feature #341] API called for related courses of: 2936633f-73b2-4b6a-b233-962dd994342b
+[Feature #341] Found 4 related courses for course 2936633f-73b2-4b6a-b233-962dd994342b
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/related 200 in 676ms
+ GET /api/notifications?limit=20 200 in 348ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 308ms
+ GET /api/notifications?limit=20 200 in 323ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564570, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:42:47.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/user 200 in 164ms
+ GET /api/programs/97f29ba9-cbc4-47ae-aae9-5c32e0449100 200 in 381ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564567, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:42:50.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 9ms
+ GET /api/programs 200 in 7ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564566, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:42:51.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/programs 200 in 114ms
+ GET /api/user 200 in 155ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 307ms
+ GET /api/notifications?limit=20 200 in 309ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 123ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 103ms
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /api/programs 200 in 278ms
+ GET /test-thumbnail.jpg 404 in 241ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+ ⨯ The requested resource "https://placehold.co/400x300/f59e0b/001A33?text=TEST_THUMB_12345" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 103ms
+[Feature #321] API called for course: 2936633f-73b2-4b6a-b233-962dd994342b
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b 200 in 300ms
+ GET /api/saved-courses?courseId=2936633f-73b2-4b6a-b233-962dd994342b 401 in 3ms
+[Feature #341] API called for related courses of: 2936633f-73b2-4b6a-b233-962dd994342b
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:44:56.467Z
+[Feature #341] Found 4 related courses for course 2936633f-73b2-4b6a-b233-962dd994342b
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/related 200 in 228ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:44:56.678Z
+[Feature #321] API called for course: 2936633f-73b2-4b6a-b233-962dd994342b
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b 200 in 304ms
+ GET /api/saved-courses?courseId=2936633f-73b2-4b6a-b233-962dd994342b 401 in 13ms
+[Feature #341] API called for related courses of: 2936633f-73b2-4b6a-b233-962dd994342b
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:45:02.550Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled in 126ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ GET /test-thumbnail.jpg 404 in 61ms
+ ⨯ The requested resource "https://placehold.co/400x300/f59e0b/001A33?text=TEST_THUMB_12345" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:45:02.910Z
+[Feature #341] Found 4 related courses for course 2936633f-73b2-4b6a-b233-962dd994342b
+ GET /api/courses/2936633f-73b2-4b6a-b233-962dd994342b/related 200 in 667ms
+ GET /api/notifications?limit=20 200 in 310ms
+ GET /api/notifications?limit=20 200 in 297ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 137ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Path: /courses Has session: true
+ ✓ Compiled in 104ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /test-thumbnail.jpg Has session: false
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x300/f59e0b/001A33?text=TEST_THUMB_12345" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /test-thumbnail.jpg 404 in 66ms
+ ⨯ The requested resource isn't a valid image for /test-thumbnail.jpg received null
+[Middleware] Token verified successfully
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564409, threshold: 86400
+[shouldRefreshSession] secondsUntilExpiry: 564409, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:45:28.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:45:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs in 5ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564409, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:45:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 635ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /courses 200 in 877ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564408, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:45:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/notifications?limit=20 200 in 309ms
+[Feature #321] API called for course: a1c2b267-f150-4ae1-a894-72acc4d43c51
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/a1c2b267-f150-4ae1-a894-72acc4d43c51 200 in 309ms
+ GET /api/saved-courses?courseId=a1c2b267-f150-4ae1-a894-72acc4d43c51 401 in 7ms
+[Feature #341] API called for related courses of: a1c2b267-f150-4ae1-a894-72acc4d43c51
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:45:56.720Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:45:56.959Z
+[Feature #341] Found 4 related courses for course a1c2b267-f150-4ae1-a894-72acc4d43c51
+ GET /api/courses/a1c2b267-f150-4ae1-a894-72acc4d43c51/related 200 in 581ms
+ GET /api/notifications?limit=20 200 in 316ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 327ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564326, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:46:51.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 308ms
+ GET /api/programs 200 in 120ms
+ GET /api/user 200 in 169ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 564325, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:46:52.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 330ms
+ GET /api/notifications?limit=20 200 in 300ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 295ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 125ms
+ GET /api/notifications?limit=20 200 in 312ms
+ GET /api/notifications?limit=20 200 in 307ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 98ms
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+ ✓ Compiled in 100ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 308ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 300ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 314ms
+ GET /api/notifications?limit=20 200 in 297ms
+ GET /api/notifications?limit=20 200 in 316ms
+ GET /api/notifications?limit=20 200 in 307ms
+ GET /api/notifications?limit=20 200 in 324ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 312ms
+ GET /api/notifications?limit=20 200 in 311ms
+ GET /api/notifications?limit=20 200 in 301ms
+ GET /api/notifications?limit=20 200 in 301ms
+ ✓ Compiled in 122ms
+ ✓ Compiled in 107ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ✓ Compiled in 98ms
+ GET /api/notifications?limit=20 200 in 312ms
+ GET /api/notifications?limit=20 200 in 311ms
+ ✓ Compiled in 141ms
+ ✓ Compiled middleware in 31ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Path: /admin/programs Has session: true
+ ✓ Compiled in 374ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /courses in 5ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin/programs in 4ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /courses Has session: true
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563880, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 599ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563879, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 537ms
+[Middleware] Path: /admin/programs Has session: true
+ GET /admin/programs 200 in 490ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563879, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563879, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 163ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563879, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 185ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563879, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:18.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 2163ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563878, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 187ms
+[Middleware] Path: /courses Has session: true
+ GET /courses 200 in 2184ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563878, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563878, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:19.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 159ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563877, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 2703ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563877, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 160ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563877, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:20.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3298ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563876, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 158ms
+[Middleware] Path: /courses Has session: true
+ GET /courses 200 in 3390ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563876, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563876, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 166ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563876, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:21.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3601ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563875, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 158ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563875, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3500ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563874, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 156ms
+ GET /courses 200 in 3557ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563874, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/notifications?limit=20 200 in 726ms
+[Middleware] Path: /admin/programs Has session: true
+ GET /courses 200 in 3555ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563873, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563873, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 161ms
+ GET /api/notifications?limit=20 200 in 297ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563873, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 165ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563872, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3242ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563872, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 164ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+ GET /courses 200 in 3866ms
+[shouldRefreshSession] secondsUntilExpiry: 563872, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563872, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 162ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563872, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:25.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3562ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563871, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 152ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563871, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3208ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563871, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:26.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 156ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563870, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3525ms
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563870, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:27.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 162ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563869, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 3421ms
+ GET /courses 200 in 3258ms
+ GET /courses 200 in 3539ms
+ GET /courses 200 in 3542ms
+ GET /courses 200 in 3148ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563867, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:54:30.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:54:33.619Z
+[Feature #321] API called for course: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T20:54:34.126Z
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 1053ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:54:34.745Z
+[Feature #341] API called for related courses of: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/saved-courses?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 401 in 97ms
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T20:54:35.148Z
+[Feature #341] Found 4 related courses for course 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/related 200 in 990ms
+ GET /api/notifications?limit=20 200 in 320ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 327ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 322ms
+ GET /api/notifications?limit=20 200 in 298ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 315ms
+ GET /api/notifications?limit=20 200 in 310ms
+ GET /api/notifications?limit=20 200 in 320ms
+[Middleware] Path: /dashboard Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563569, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:28.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /dashboard in 23ms
+ GET /dashboard 200 in 837ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563568, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:29.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 566ms
+ GET /api/user 200 in 150ms
+ GET /api/user 200 in 146ms
+[Middleware] Path: /admin Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563565, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:32.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ✓ Compiled /admin in 6ms
+ GET /admin 200 in 985ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563564, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:33.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 294ms
+ GET /api/notifications?limit=20 200 in 291ms
+[RateLimit] Cleaned up 1 expired entries
+[Middleware] Path: /admin/programs Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563555, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /admin/programs 200 in 8ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563555, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T20:59:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 173ms
+ GET /api/programs 200 in 471ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=TEST_THUMB_12345.jpg" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 315ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 299ms
+ ✓ Compiled in 159ms
+ ✓ Compiled in 99ms
+ ✓ Compiled in 102ms
+ GET /api/notifications?limit=20 200 in 313ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 321ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 295ms
+ GET /api/notifications?limit=20 200 in 311ms
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 305ms
+ GET /api/notifications?limit=20 200 in 296ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563351, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:06.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 1587ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563349, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563349, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /courses Has session: true
+ GET /api/user 200 in 148ms
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563349, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:08.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 735ms
+ GET /courses 200 in 1252ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563348, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:09.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Feature #321] API called for course: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 316ms
+ GET /api/saved-courses?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 401 in 13ms
+[Feature #341] API called for related courses of: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T21:03:13.478Z
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T21:03:13.708Z
+[Feature #341] Found 4 related courses for course 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/related 200 in 553ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563335, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:22.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 923ms
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[Middleware] Token verified successfully
+[shouldRefreshSession] secondsUntilExpiry: 563334, threshold: 86400
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] secondsUntilExpiry: 563334, threshold: 86400
+[shouldRefreshSession] Current time: 2026-01-28T21:03:23.000Z
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[shouldRefreshSession] Current time: 2026-01-28T21:03:23.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 150ms
+ GET /courses 200 in 736ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563333, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563333, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563333, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:03:24.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Feature #321] API called for course: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 307ms
+ GET /api/saved-courses?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 401 in 4ms
+[Feature #341] API called for related courses of: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T21:03:25.891Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/related 200 in 217ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T21:03:26.225Z
+ GET /api/notifications?limit=20 200 in 293ms
+ GET /api/notifications?limit=20 200 in 299ms
+ GET /api/notifications?limit=20 200 in 309ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 300ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 303ms
+ GET /api/notifications?limit=20 200 in 289ms
+ GET /api/notifications?limit=20 200 in 310ms
+ GET /api/notifications?limit=20 200 in 296ms
+ GET /api/notifications?limit=20 200 in 334ms
+ GET /api/notifications?limit=20 200 in 295ms
+[Middleware] Path: /courses Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563077, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:40.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /courses 200 in 880ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Path: /courses Has session: true
+ ⨯ The requested resource "https://placehold.co/400x200/f59e0b/001A33?text=Feature%2092%20Test%20Prog" has type "image/svg+xml" but dangerouslyAllowSVG is disabled. Consider adding the "unoptimized" property to the <Image>.
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563076, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563076, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:41.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+ GET /api/user 200 in 152ms
+ GET /courses 200 in 737ms
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563075, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563075, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Middleware] Path: /favicon_nobg.png Has session: true
+[Middleware] Token verified successfully
+[shouldRefreshSession] Starting check...
+[shouldRefreshSession] secondsUntilExpiry: 563075, threshold: 86400
+[shouldRefreshSession] Token expires at: 2026-02-04T09:32:17.000Z
+[shouldRefreshSession] Current time: 2026-01-28T21:07:42.000Z
+[shouldRefreshSession] Returning shouldRefresh=false (not within threshold)
+[Feature #321] API called for course: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 308ms
+ GET /api/saved-courses?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 401 in 4ms
+[Feature #341] API called for related courses of: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T21:07:43.679Z
+[Feature #341] Found 4 related courses for course 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/related 200 in 221ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T21:07:43.892Z
+[Feature #321] API called for course: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4 200 in 297ms
+ GET /api/saved-courses?courseId=36f2d8bc-22eb-4c83-9dc9-972a74052cb4 401 in 4ms
+[Feature #341] API called for related courses of: 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+[Feature #321] courses/[id]/route.ts loaded - 2026-01-28T21:07:51.084Z
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[Feature #341] Found 4 related courses for course 36f2d8bc-22eb-4c83-9dc9-972a74052cb4
+ GET /api/courses/36f2d8bc-22eb-4c83-9dc9-972a74052cb4/related 200 in 228ms
+[Feature #341] courses/[id]/related/route.ts loaded - 2026-01-28T21:07:51.421Z
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 290ms
+ GET /api/notifications?limit=20 200 in 304ms
+ GET /api/notifications?limit=20 200 in 291ms
+ GET /api/notifications?limit=20 200 in 302ms
+ GET /api/notifications?limit=20 200 in 306ms
+ GET /api/notifications?limit=20 200 in 319ms
+ GET /api/notifications?limit=20 200 in 307ms

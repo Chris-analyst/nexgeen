@@ -24,6 +24,7 @@ interface RefundWithDetails extends Refund {
     amount: string;
     currency: string;
     status: string;
+    stripePaymentIntentId?: string | null;
     program: {
       id: string;
       title: string;

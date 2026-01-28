@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { Clock, BookOpen, Users, Star } from 'lucide-react';
+import { Clock, BookOpen, Users, Star, Heart, ShoppingCart, GraduationCap } from 'lucide-react';
+import { useState } from 'react';
 
 interface CourseCardProps {
   id: string;
@@ -49,6 +50,7 @@ export default function CourseCard({
   onViewCourse,
   index = 0,
 }: CourseCardProps) {
+  const [isWishlisted, setIsWishlisted] = useState(false);
   const price = parseFloat(programSelfPacedPrice);
 
   // Calculate discounted price if discount is valid
@@ -232,7 +234,7 @@ export default function CourseCard({
         {/* Star Rating */}
         {renderStarRating()}
 
-        {/* Stats */}
+        {/* Stats - Student count hidden for now */}
         <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
           <div className="flex items-center gap-1">
             <BookOpen className="w-4 h-4" />
@@ -241,10 +243,6 @@ export default function CourseCard({
           <div className="flex items-center gap-1">
             <Clock className="w-4 h-4" />
             <span>{formatDuration(durationMinutes)}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Users className="w-4 h-4" />
-            <span>{formatStudentCount(studentCount)}</span>
           </div>
         </div>
 
@@ -269,17 +267,37 @@ export default function CourseCard({
           )}
         </div>
 
-        {/* View Course Button */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onViewCourse(id);
-          }}
-          className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
-          aria-label={`View details for ${title}`}
-        >
-          View Course
-        </button>
+        {/* Action Buttons */}
+        <div className="flex gap-2">
+          {/* More Details Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onViewCourse(id);
+            }}
+            className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-semibold py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 text-sm"
+          >
+            More Details
+          </button>
+
+          {/* Wishlist Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsWishlisted(!isWishlisted);
+              // TODO: Implement wishlist functionality
+              console.log('Toggle wishlist:', id, !isWishlisted);
+            }}
+            className={`px-4 py-2.5 rounded-lg transition-colors duration-200 flex items-center justify-center font-semibold ${
+              isWishlisted
+                ? 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-800'
+                : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+            }`}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+          </button>
+        </div>
       </div>
     </div>
   );

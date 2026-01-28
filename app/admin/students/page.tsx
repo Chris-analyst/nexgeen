@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { AdminStudentsPageSkeleton, AdminStudentsTableSkeleton } from '@/components/admin/admin-skeletons';
+import { FiltersBar } from '@/components/admin/filters-bar';
 import { Users } from 'lucide-react';
 
 interface Enrollment {
@@ -42,6 +43,7 @@ function AdminStudentsPageContent() {
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [showEnrollmentsModal, setShowEnrollmentsModal] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   // Update URL when search or page changes
   const updateSearch = (value: string) => {
@@ -143,6 +145,30 @@ function AdminStudentsPageContent() {
     setShowEnrollmentsModal(true);
   };
 
+  // Filter students by status
+  const filteredStudents = students.filter((student) => {
+    if (statusFilter === 'all') return true;
+
+    const hasActiveEnrollment = student.activeEnrollments > 0;
+    const hasCompletedEnrollment = student.completedEnrollments > 0;
+
+    switch (statusFilter) {
+      case 'enrolled':
+        return hasActiveEnrollment;
+      case 'graduate':
+        return hasCompletedEnrollment && !hasActiveEnrollment;
+      default:
+        return true;
+    }
+  });
+
+  // Get counts for filters
+  const statusCounts = {
+    all: students.length,
+    enrolled: students.filter((s) => s.activeEnrollments > 0).length,
+    graduate: students.filter((s) => s.completedEnrollments > 0 && s.activeEnrollments === 0).length,
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -182,34 +208,32 @@ function AdminStudentsPageContent() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Search */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
-          <div className="max-w-md">
-            <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">
-              Search Students
-            </label>
-            <input
-              id="search"
-              type="text"
-              value={search}
-              onChange={(e) => updateSearch(e.target.value)}
-              placeholder="Search by name or email"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
-            />
-          </div>
+        {/* Search and Status Filter */}
+        <FiltersBar
+          searchValue={search}
+          onSearchChange={updateSearch}
+          searchPlaceholder="Search by name or email..."
+          filters={[
+            { value: 'all', label: 'All Students', count: statusCounts.all },
+            { value: 'enrolled', label: 'Enrolled', count: statusCounts.enrolled },
+            { value: 'graduate', label: 'Graduate', count: statusCounts.graduate },
+          ]}
+          activeFilter={statusFilter}
+          onFilterChange={setStatusFilter}
+          filterLabel="Status:"
+        />
 
-          {/* Clear Search Button */}
-          {search && (
-            <div className="mt-4">
-              <button
-                onClick={() => updateSearch('')}
-                className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
-              >
-                Clear search
-              </button>
-            </div>
-          )}
-        </div>
+        {/* Clear Search Button */}
+        {search && (
+          <div className="mt-4">
+            <button
+              onClick={() => updateSearch('')}
+              className="text-sm text-[#00E5FF] hover:text-blue-800 min-h-[44px] inline-flex items-center px-2 py-2"
+            >
+              Clear search
+            </button>
+          </div>
+        )}
 
         {/* Results Count */}
         <div className="mb-4">
@@ -218,7 +242,7 @@ function AdminStudentsPageContent() {
               'Loading students...'
             ) : (
               <>
-                Showing <strong>{students.length}</strong> of <strong>{totalCount}</strong> student{totalCount !== 1 ? 's' : ''}
+                Showing <strong>{filteredStudents.length}</strong> of <strong>{totalCount}</strong> student{totalCount !== 1 ? 's' : ''}
               </>
             )}
           </p>
@@ -227,7 +251,7 @@ function AdminStudentsPageContent() {
         {/* Students Table */}
         {loading ? (
           <AdminStudentsTableSkeleton />
-        ) : students.length === 0 ? (
+        ) : filteredStudents.length === 0 ? (
           <div className="bg-white rounded-lg shadow-sm p-8">
             <EmptyState
               icon={<Users className="w-16 h-16" strokeWidth={1.5} />}

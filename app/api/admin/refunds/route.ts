@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     // Build where condition
     let whereCondition = undefined;
     if (status && ['pending', 'approved', 'rejected', 'processed'].includes(status)) {
-      whereCondition = eq(refunds.status, status);
+      whereCondition = eq(refunds.status, status as 'pending' | 'approved' | 'rejected' | 'processed');
     }
 
     // Fetch all refund requests

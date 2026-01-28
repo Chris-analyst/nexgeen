@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart, Calendar } from 'lucide-react';
+import { X, Clock, BookOpen, PlayCircle, Award, Globe, ChevronDown, ChevronRight, FileText, Video, HelpCircle, Users, Star, AlertCircle, Heart, Calendar, ShoppingCart } from 'lucide-react';
 
 interface Lesson {
   id: string;
@@ -1065,18 +1065,32 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
                 <button
                   onClick={toggleWishlist}
                   disabled={isLoadingWishlist}
-                  className={`flex-1 flex items-center justify-center gap-2 font-semibold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 ${
+                  className={`flex-1 flex items-center justify-center gap-2 font-semibold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 border-2 ${
                     isSaved
-                      ? 'bg-red-50 text-red-600 hover:bg-red-100 border-2 border-red-200'
-                      : 'bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-300'
+                      ? 'bg-red-50 text-red-600 hover:bg-red-100 border-red-200'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'
                   } ${isLoadingWishlist ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                   <Heart
                     className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`}
                   />
-                  {isSaved ? 'Saved' : 'Add to Wishlist'}
+                  {isSaved ? 'Saved' : 'Wishlist'}
                 </button>
               </div>
+
+              {/* Buy Course Button */}
+              {hasCoursePrice && (
+                <button
+                  onClick={() => {
+                    // TODO: Implement buy course functionality
+                    console.log('Buy course:', course.id);
+                  }}
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                  Buy This Course - ${coursePrice}
+                </button>
+              )}
             </div>
           </div>
         </div>

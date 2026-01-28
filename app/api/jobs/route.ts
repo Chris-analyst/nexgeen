@@ -21,41 +21,36 @@ export async function GET(request: NextRequest) {
     const location = searchParams.get('location') || '';
     const employmentType = searchParams.get('employmentType') || '';
 
-    // Build query with filters
-    let query = db.select().from(jobs).where(sql`${jobs.status} = 'active'`);
+    // Build the where conditions
+    const conditions: string[] = [`${jobs.status} = 'active'`];
 
     // Apply search filter (title, company, description)
     if (search && search.trim() !== '') {
       const searchPattern = `%${search.trim()}%`;
-      query = query.where(
-        sql`${jobs.status} = 'active' AND (
-          ${jobs.title} ILIKE ${searchPattern} OR
-          ${jobs.company} ILIKE ${searchPattern} OR
-          ${jobs.description} ILIKE ${searchPattern}
-        )`
-      );
+      conditions.push(`(
+        ${jobs.title} ILIKE ${searchPattern} OR
+        ${jobs.company} ILIKE ${searchPattern} OR
+        ${jobs.description} ILIKE ${searchPattern}
+      )`);
     }
 
     // Apply location filter
     if (location && location.trim() !== '') {
       const locationPattern = `%${location.trim()}%`;
-      query = query.where(
-        sql`${jobs.location} ILIKE ${locationPattern}`
-      );
+      conditions.push(`${jobs.location} ILIKE ${locationPattern}`);
     }
 
     // Apply employment type filter
     if (employmentType && employmentType.trim() !== '') {
-      query = query.where(
-        sql`${jobs.employmentType} = ${employmentType}`
-      );
+      conditions.push(`${jobs.employmentType} = ${employmentType}`);
     }
 
-    // Order by most recent first
-    query = query.orderBy(jobs.createdAt);
-
-    // Execute query
-    const allJobs = await query;
+    // Build final query with all conditions
+    const allJobs = await db
+      .select()
+      .from(jobs)
+      .where(sql.raw(conditions.join(' AND ')))
+      .orderBy(jobs.createdAt);
 
     // Return statistics along with jobs
     const activeJobsCount = allJobs.length;
