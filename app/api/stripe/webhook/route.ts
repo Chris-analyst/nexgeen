@@ -3,7 +3,7 @@ import { stripe } from '@/lib/payments/stripe';
 import { NextRequest, NextResponse } from 'next/server';
 import { eq, and } from 'drizzle-orm';
 import { db } from '@/lib/db/drizzle';
-import { users, orders, enrollments, programs, activityLogs, successTokens, consultations } from '@/lib/db/schema';
+import { users, orders, enrollments, programs, activityLogs, successTokens, consultations, courseEnrollments, courses } from '@/lib/db/schema';
 import { randomBytes } from 'crypto';
 import { requireWebhookAuth } from '@/lib/api/webhook-auth';
 
@@ -29,11 +29,13 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   const userId = session.client_reference_id;
   const metadata = session.metadata;
 
-  // Check if this is a consultation payment or program purchase
-  const isConsultation = metadata?.type === 'consultation';
+  // Check if this is a consultation payment, course purchase, or program purchase
+  const purchaseType = metadata?.type;
 
-  if (isConsultation) {
+  if (purchaseType === 'consultation') {
     await handleConsultationPayment(session, userId, metadata);
+  } else if (purchaseType === 'course') {
+    await handleCoursePurchase(session, userId, metadata?.courseId);
   } else {
     await handleProgramPurchase(session, userId, metadata?.programId);
   }
@@ -250,6 +252,130 @@ async function handleProgramPurchase(session: Stripe.Checkout.Session, userId: s
     console.log('✅ Success token created:', successToken.substring(0, 16) + '...' + successToken.substring(successToken.length - 8));
   } catch (error) {
     console.error('Error processing checkout session:', error);
+    throw error;
+  }
+}
+
+/**
+ * Handle course purchase - Feature #398
+ */
+async function handleCoursePurchase(session: Stripe.Checkout.Session, userId: string | null, courseId: string | undefined) {
+  console.log('Processing course purchase:', session.id);
+
+  if (!userId || !courseId) {
+    console.error('Missing userId or courseId in session metadata');
+    return;
+  }
+
+  try {
+    // 1. Verify user exists
+    const user = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (user.length === 0) {
+      console.error('User not found:', userId);
+      return;
+    }
+
+    // 2. Verify course exists and get program info
+    const courseData = await db
+      .select({
+        course: courses,
+        program: programs,
+      })
+      .from(courses)
+      .innerJoin(programs, eq(courses.programId, programs.id))
+      .where(eq(courses.id, courseId))
+      .limit(1);
+
+    if (courseData.length === 0) {
+      console.error('Course not found:', courseId);
+      return;
+    }
+
+    const { course, program } = courseData[0];
+
+    // 3. Try to create course enrollment record (with unique constraint protection)
+    let courseEnrollment;
+    try {
+      [courseEnrollment] = await db
+        .insert(courseEnrollments)
+        .values({
+          userId: userId,
+          courseId: courseId,
+          progressPercentage: 0,
+          enrolledAt: new Date(),
+        })
+        .returning();
+
+      console.log('✅ Course enrollment created:', courseEnrollment.id);
+    } catch (error: any) {
+      // Handle race condition: unique constraint violation means enrollment was already created
+      if (error.code === '23505' || error.message?.includes('unique constraint')) {
+        console.log('ℹ️ Course enrollment already exists (concurrent request handled gracefully)');
+
+        // Fetch the existing enrollment
+        const existingEnrollments = await db
+          .select()
+          .from(courseEnrollments)
+          .where(and(
+            eq(courseEnrollments.userId, userId),
+            eq(courseEnrollments.courseId, courseId)
+          ))
+          .limit(1);
+
+        if (existingEnrollments.length > 0) {
+          courseEnrollment = existingEnrollments[0];
+        } else {
+          console.error('❌ Failed to fetch existing enrollment after unique constraint error');
+          return;
+        }
+      } else {
+        // Some other error occurred
+        console.error('❌ Error creating course enrollment:', error);
+        throw error;
+      }
+    }
+
+    // 4. Log activity
+    await db.insert(activityLogs).values({
+      userId: userId,
+      action: 'COURSE_ENROLLMENT_CREATED',
+      entityType: 'course_enrollment',
+      entityId: courseEnrollment.id,
+      metadata: {
+        courseId: courseId,
+        courseTitle: course.title,
+        programId: program.id,
+        programTitle: program.title,
+        paymentAmount: session.amount_total ? (session.amount_total / 100).toString() : '0',
+        stripeSessionId: session.id,
+      },
+    });
+
+    console.log('✅ Activity logged for course enrollment');
+
+    // 5. Create one-time success token (prevents form resubmission)
+    // Token expires in 24 hours
+    const tokenExpiry = new Date();
+    tokenExpiry.setHours(tokenExpiry.getHours() + 24);
+
+    const successToken = randomBytes(32).toString('hex');
+    await db.insert(successTokens).values({
+      token: successToken,
+      userId: userId,
+      enrollmentId: courseEnrollment.id,
+      stripeSessionId: session.id,
+      consumed: false,
+      expiresAt: tokenExpiry,
+    });
+
+    console.log('✅ Success token created for course:', successToken.substring(0, 16) + '...' + successToken.substring(successToken.length - 8));
+  } catch (error) {
+    console.error('Error processing course purchase:', error);
     throw error;
   }
 }

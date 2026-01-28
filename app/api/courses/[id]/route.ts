@@ -59,6 +59,8 @@ export async function GET(
         // Feature #336: Rating fields
         averageRating: courses.averageRating,
         reviewCount: courses.reviewCount,
+        // Feature #400: Individual course price
+        price: courses.price,
         // Feature #339: Last updated date
         updatedAt: courses.updatedAt,
       })
@@ -170,6 +172,8 @@ export async function GET(
       // Feature #336: Rating information
       averageRating: Number(course.averageRating || 0),
       reviewCount: Number(course.reviewCount || 0),
+      // Feature #400: Individual course price
+      price: String(course.price || '0'),
       lessonCount: allLessons.length,
       // Feature #339: Last updated date
       updatedAt: course.updatedAt ? String(course.updatedAt) : null,

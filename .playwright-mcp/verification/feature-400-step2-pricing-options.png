@@ -1,0 +1,664 @@
+- generic [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - link "N NexGeen" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]: "N"
+        - generic [ref=e10]: NexGeen
+      - generic [ref=e11]:
+        - link "Home" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - button "Job Seekers" [ref=e14] [cursor=pointer]:
+          - text: Job Seekers
+          - img [ref=e15]
+        - link "For Employers" [ref=e17] [cursor=pointer]:
+          - /url: /employers
+        - link "Programs" [ref=e18] [cursor=pointer]:
+          - /url: /programs
+      - generic [ref=e19]:
+        - link "Login" [ref=e20] [cursor=pointer]:
+          - /url: /sign-in
+        - link "Sign Up" [ref=e21] [cursor=pointer]:
+          - /url: /sign-up
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "Explore Our Courses" [level=1] [ref=e27]
+      - paragraph [ref=e28]: Dive deep into specific topics with our comprehensive courses. Each course is part of a larger program designed to help you master in-demand skills.
+      - generic [ref=e29]:
+        - generic [ref=e31]:
+          - img [ref=e32]
+          - textbox "Search courses" [ref=e35]:
+            - /placeholder: Search courses by title, description, or program...
+        - generic [ref=e37]:
+          - img [ref=e38]
+          - combobox "Filter by category" [ref=e40] [cursor=pointer]:
+            - option "All Categories" [selected]
+            - option "CAD & Design"
+            - option "FEA & Analysis"
+            - option "Design"
+            - option "Programming"
+            - option "Management"
+            - option "Other"
+          - generic:
+            - img
+        - generic [ref=e42]:
+          - img [ref=e43]
+          - combobox "Filter by level" [ref=e45] [cursor=pointer]:
+            - option "All Levels" [selected]
+            - option "Beginner"
+            - option "Intermediate"
+            - option "Advanced"
+          - generic:
+            - img
+    - generic [ref=e46]:
+      - 'button "View course: Feature 236 Test Course" [ref=e813] [cursor=pointer]':
+        - generic [ref=e815]:
+          - paragraph [ref=e816]: Feature 236 Test Program
+          - generic [ref=e817]:
+            - generic [ref=e818]: Advanced
+            - generic [ref=e819]: Fea Analysis
+          - heading "Feature 236 Test Course" [level=3] [ref=e820]
+          - paragraph [ref=e821]: Course for testing concurrent lesson completion
+          - generic [ref=e822]:
+            - generic [ref=e823]:
+              - img [ref=e824]
+              - generic [ref=e826]: 3 lessons
+            - generic [ref=e827]:
+              - img [ref=e828]
+              - generic [ref=e831]: 1h
+            - generic [ref=e832]:
+              - img [ref=e833]
+              - generic [ref=e838]: 1 student
+          - generic [ref=e840]: $99.00
+          - button "View details for Feature 236 Test Course" [ref=e841]: View Course
+      - 'button "View course: Test Course" [ref=e842] [cursor=pointer]':
+        - img "FEATURE_231_VERIFIED - Certificate Date 1769403888519" [ref=e844]
+        - generic [ref=e845]:
+          - paragraph [ref=e846]: FEATURE_231_VERIFIED - Certificate Date 1769403888519
+          - generic [ref=e847]:
+            - generic [ref=e848]: Intermediate
+            - generic [ref=e849]: Cad
+          - heading "Test Course" [level=3] [ref=e850]
+          - paragraph [ref=e851]: Test course
+          - generic [ref=e852]:
+            - generic [ref=e853]:
+              - img [ref=e854]
+              - generic [ref=e856]: 3 lessons
+            - generic [ref=e857]:
+              - img [ref=e858]
+              - generic [ref=e861]: 1h
+            - generic [ref=e862]:
+              - img [ref=e863]
+              - generic [ref=e868]: 1 student
+          - generic [ref=e870]: $99.99
+          - button "View details for Test Course" [ref=e871]: View Course
+      - 'button "View course: Feature 154 Test Course" [ref=e872] [cursor=pointer]':
+        - generic [ref=e874]:
+          - paragraph [ref=e875]: Feature 154 Test Program
+          - generic [ref=e876]:
+            - generic [ref=e877]: Beginner
+            - generic [ref=e878]: Management
+          - heading "Feature 154 Test Course" [level=3] [ref=e879]
+          - paragraph [ref=e880]: Test course for idempotent lesson complete feature
+          - generic [ref=e881]:
+            - generic [ref=e882]:
+              - img [ref=e883]
+              - generic [ref=e885]: 1 lessons
+            - generic [ref=e886]:
+              - img [ref=e887]
+              - generic [ref=e890]: 1h
+            - generic [ref=e891]:
+              - img [ref=e892]
+              - generic [ref=e897]: 1 student
+          - generic [ref=e899]: $0.00
+          - button "View details for Feature 154 Test Course" [ref=e900]: View Course
+      - 'button "View course: Introduction to React" [ref=e901] [cursor=pointer]':
+        - generic [ref=e903]:
+          - paragraph [ref=e904]: Full-Stack Web Development - FEATURE_154_TEST
+          - generic [ref=e905]:
+            - generic [ref=e906]: Advanced
+            - generic [ref=e907]: Programming
+          - heading "Introduction to React" [level=3] [ref=e908]
+          - paragraph [ref=e909]: Learn React fundamentals including components, hooks, and state management.
+          - generic [ref=e910]:
+            - img [ref=e911]
+            - img [ref=e913]
+            - img [ref=e915]
+            - generic [ref=e917]:
+              - img [ref=e918]
+              - img [ref=e921]
+            - img [ref=e923]
+            - generic [ref=e925]: "3.5"
+            - generic [ref=e926]: (23 reviews)
+          - generic [ref=e927]:
+            - generic [ref=e928]:
+              - img [ref=e929]
+              - generic [ref=e931]: 1 lessons
+            - generic [ref=e932]:
+              - img [ref=e933]
+              - generic [ref=e936]: 2h
+            - generic [ref=e937]:
+              - img [ref=e938]
+              - generic [ref=e943]: 1 student
+          - generic [ref=e945]: $199.99
+          - button "View details for Introduction to React" [ref=e946]: View Course
+      - 'button "View course: Introduction to React" [ref=e947] [cursor=pointer]':
+        - generic [ref=e949]:
+          - paragraph [ref=e950]: Full-Stack Web Development - FEATURE_154_TEST
+          - generic [ref=e951]:
+            - generic [ref=e952]: Intermediate
+            - generic [ref=e953]: Design
+          - heading "Introduction to React" [level=3] [ref=e954]
+          - paragraph [ref=e955]: Learn React fundamentals including components, hooks, and state management.
+          - generic [ref=e956]:
+            - img [ref=e957]
+            - img [ref=e959]
+            - img [ref=e961]
+            - img [ref=e963]
+            - img [ref=e965]
+            - generic [ref=e967]: "4.0"
+            - generic [ref=e968]: (56 reviews)
+          - generic [ref=e969]:
+            - generic [ref=e970]:
+              - img [ref=e971]
+              - generic [ref=e973]: 1 lessons
+            - generic [ref=e974]:
+              - img [ref=e975]
+              - generic [ref=e978]: 2h
+            - generic [ref=e979]:
+              - img [ref=e980]
+              - generic [ref=e985]: 0 students
+          - generic [ref=e987]: $199.99
+          - button "View details for Introduction to React" [ref=e988]: View Course
+      - 'button "View course: Introduction to React" [ref=e989] [cursor=pointer]':
+        - generic [ref=e991]:
+          - paragraph [ref=e992]: Full-Stack Web Development - FEATURE_142_TEST
+          - generic [ref=e993]:
+            - generic [ref=e994]: Beginner
+            - generic [ref=e995]: Fea Analysis
+          - heading "Introduction to React" [level=3] [ref=e996]
+          - paragraph [ref=e997]: Learn React fundamentals including components, hooks, and state management.
+          - generic [ref=e998]:
+            - img [ref=e999]
+            - img [ref=e1001]
+            - img [ref=e1003]
+            - img [ref=e1005]
+            - generic [ref=e1007]:
+              - img [ref=e1008]
+              - img [ref=e1011]
+            - generic [ref=e1013]: "4.8"
+            - generic [ref=e1014]: (95 reviews)
+          - generic [ref=e1015]:
+            - generic [ref=e1016]:
+              - img [ref=e1017]
+              - generic [ref=e1019]: 1 lessons
+            - generic [ref=e1020]:
+              - img [ref=e1021]
+              - generic [ref=e1024]: 2h
+            - generic [ref=e1025]:
+              - img [ref=e1026]
+              - generic [ref=e1031]: 2 students
+          - generic [ref=e1033]:
+            - generic [ref=e1034]: $199.99
+            - generic [ref=e1035]: $149.99
+            - generic [ref=e1036]: Save 25%
+          - button "View details for Introduction to React" [ref=e1037]: View Course
+      - 'button "View course: Introduction to React" [ref=e1038] [cursor=pointer]':
+        - generic [ref=e1040]:
+          - paragraph [ref=e1041]: Full-Stack Web Development - FEATURE_142_TEST
+          - generic [ref=e1042]:
+            - generic [ref=e1043]: Advanced
+            - generic [ref=e1044]: Cad
+          - heading "Introduction to React" [level=3] [ref=e1045]
+          - paragraph [ref=e1046]: Learn React fundamentals including components, hooks, and state management.
+          - generic [ref=e1047]:
+            - img [ref=e1048]
+            - img [ref=e1050]
+            - img [ref=e1052]
+            - generic [ref=e1054]:
+              - img [ref=e1055]
+              - img [ref=e1058]
+            - img [ref=e1060]
+            - generic [ref=e1062]: "3.8"
+            - generic [ref=e1063]: (34 reviews)
+          - generic [ref=e1064]:
+            - generic [ref=e1065]:
+              - img [ref=e1066]
+              - generic [ref=e1068]: 1 lessons
+            - generic [ref=e1069]:
+              - img [ref=e1070]
+              - generic [ref=e1073]: 2h
+            - generic [ref=e1074]:
+              - img [ref=e1075]
+              - generic [ref=e1080]: 7 students
+          - generic [ref=e1082]:
+            - generic [ref=e1083]: $199.99
+            - generic [ref=e1084]: $100.00
+            - generic [ref=e1085]: Save 50%
+          - button "View details for Introduction to React" [ref=e1086]: View Course
+      - 'button "View course: Course 5: Authentication & Security" [ref=e1087] [cursor=pointer]':
+        - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e1089]
+        - generic [ref=e1090]:
+          - paragraph [ref=e1091]: Full-Stack Web Development - FEATURE_138_TEST
+          - generic [ref=e1092]:
+            - generic [ref=e1093]: Intermediate
+            - generic [ref=e1094]: Management
+          - 'heading "Course 5: Authentication & Security" [level=3] [ref=e1095]'
+          - paragraph [ref=e1096]: Implement secure authentication and authorization in your applications.
+          - generic [ref=e1097]:
+            - img [ref=e1098]
+            - img [ref=e1100]
+            - img [ref=e1102]
+            - img [ref=e1104]
+            - generic [ref=e1106]:
+              - img [ref=e1107]
+              - img [ref=e1110]
+            - generic [ref=e1112]: "4.7"
+            - generic [ref=e1113]: (89 reviews)
+          - generic [ref=e1114]:
+            - generic [ref=e1115]:
+              - img [ref=e1116]
+              - generic [ref=e1118]: 3 lessons
+            - generic [ref=e1119]:
+              - img [ref=e1120]
+              - generic [ref=e1123]: 2h 10m
+            - generic [ref=e1124]:
+              - img [ref=e1125]
+              - generic [ref=e1130]: 3 students
+          - generic [ref=e1132]:
+            - generic [ref=e1133]: $299.00
+            - generic [ref=e1134]: $149.50
+            - generic [ref=e1135]: Save 50%
+          - 'button "View details for Course 5: Authentication & Security" [ref=e1136]': View Course
+      - 'button "View course: Course 4: Database Integration" [ref=e1137] [cursor=pointer]':
+        - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e1139]
+        - generic [ref=e1140]:
+          - paragraph [ref=e1141]: Full-Stack Web Development - FEATURE_138_TEST
+          - generic [ref=e1142]:
+            - generic [ref=e1143]: Beginner
+            - generic [ref=e1144]: Programming
+          - 'heading "Course 4: Database Integration" [level=3] [ref=e1145]'
+          - paragraph [ref=e1146]: Learn to integrate PostgreSQL with your Next.js application using Drizzle ORM.
+          - generic [ref=e1147]:
+            - img [ref=e1148]
+            - img [ref=e1150]
+            - img [ref=e1152]
+            - img [ref=e1154]
+            - img [ref=e1156]
+            - generic [ref=e1158]: "4.2"
+            - generic [ref=e1159]: (45 reviews)
+          - generic [ref=e1160]:
+            - generic [ref=e1161]:
+              - img [ref=e1162]
+              - generic [ref=e1164]: 3 lessons
+            - generic [ref=e1165]:
+              - img [ref=e1166]
+              - generic [ref=e1169]: 2h 20m
+            - generic [ref=e1170]:
+              - img [ref=e1171]
+              - generic [ref=e1176]: 3 students
+          - generic [ref=e1178]:
+            - generic [ref=e1179]: $299.00
+            - generic [ref=e1180]: $149.50
+            - generic [ref=e1181]: Save 50%
+          - 'button "View details for Course 4: Database Integration" [ref=e1182]': View Course
+      - 'button "View course: Course 3: Next.js Fundamentals" [ref=e1183] [cursor=pointer]':
+        - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e1185]
+        - generic [ref=e1186]:
+          - paragraph [ref=e1187]: Full-Stack Web Development - FEATURE_138_TEST
+          - generic [ref=e1188]:
+            - generic [ref=e1189]: Advanced
+            - generic [ref=e1190]: Design
+          - 'heading "Course 3: Next.js Fundamentals" [level=3] [ref=e1191]'
+          - paragraph [ref=e1192]: Master Next.js for building full-stack React applications with server-side rendering.
+          - generic [ref=e1193]:
+            - img [ref=e1194]
+            - img [ref=e1196]
+            - img [ref=e1198]
+            - img [ref=e1200]
+            - generic [ref=e1202]:
+              - img [ref=e1203]
+              - img [ref=e1206]
+            - generic [ref=e1208]: "4.5"
+            - generic [ref=e1209]: (67 reviews)
+          - generic [ref=e1210]:
+            - generic [ref=e1211]:
+              - img [ref=e1212]
+              - generic [ref=e1214]: 3 lessons
+            - generic [ref=e1215]:
+              - img [ref=e1216]
+              - generic [ref=e1219]: 2h 30m
+            - generic [ref=e1220]:
+              - img [ref=e1221]
+              - generic [ref=e1226]: 3 students
+          - generic [ref=e1228]:
+            - generic [ref=e1229]: $299.00
+            - generic [ref=e1230]: $149.50
+            - generic [ref=e1231]: Save 50%
+          - 'button "View details for Course 3: Next.js Fundamentals" [ref=e1232]': View Course
+      - 'button "View course: Course 2: Advanced React Patterns" [ref=e1233] [cursor=pointer]':
+        - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e1235]
+        - generic [ref=e1236]:
+          - paragraph [ref=e1237]: Full-Stack Web Development - FEATURE_138_TEST
+          - generic [ref=e1238]:
+            - generic [ref=e1239]: Intermediate
+            - generic [ref=e1240]: Fea Analysis
+          - 'heading "Course 2: Advanced React Patterns" [level=3] [ref=e1241]'
+          - paragraph [ref=e1242]: Deep dive into advanced React patterns like hooks, context, and performance optimization.
+          - generic [ref=e1243]:
+            - img [ref=e1244]
+            - img [ref=e1246]
+            - img [ref=e1248]
+            - img [ref=e1250]
+            - generic [ref=e1252]:
+              - img [ref=e1253]
+              - img [ref=e1256]
+            - generic [ref=e1258]: "4.6"
+            - generic [ref=e1259]: (5 reviews)
+          - generic [ref=e1260]:
+            - generic [ref=e1261]:
+              - img [ref=e1262]
+              - generic [ref=e1264]: 3 lessons
+            - generic [ref=e1265]:
+              - img [ref=e1266]
+              - generic [ref=e1269]: 3h
+            - generic [ref=e1270]:
+              - img [ref=e1271]
+              - generic [ref=e1276]: 3 students
+          - generic [ref=e1278]:
+            - generic [ref=e1279]: $299.00
+            - generic [ref=e1280]: $149.50
+            - generic [ref=e1281]: Save 50%
+          - 'button "View details for Course 2: Advanced React Patterns" [ref=e1282]': View Course
+      - 'button "View course: Course 1: Introduction to React" [ref=e1283] [cursor=pointer]':
+        - img "Full-Stack Web Development - FEATURE_138_TEST" [ref=e1285]
+        - generic [ref=e1286]:
+          - paragraph [ref=e1287]: Full-Stack Web Development - FEATURE_138_TEST
+          - generic [ref=e1288]:
+            - generic [ref=e1289]: Beginner
+            - generic [ref=e1290]: Cad
+          - 'heading "Course 1: Introduction to React" [level=3] [ref=e1291]'
+          - paragraph [ref=e1292]: Learn the fundamentals of React, including components, state, and props.
+          - generic [ref=e1293]:
+            - img [ref=e1294]
+            - img [ref=e1296]
+            - img [ref=e1298]
+            - img [ref=e1300]
+            - generic [ref=e1302]:
+              - img [ref=e1303]
+              - img [ref=e1306]
+            - generic [ref=e1308]: "4.9"
+            - generic [ref=e1309]: (203 reviews)
+          - generic [ref=e1310]:
+            - generic [ref=e1311]:
+              - img [ref=e1312]
+              - generic [ref=e1314]: 3 lessons
+            - generic [ref=e1315]:
+              - img [ref=e1316]
+              - generic [ref=e1319]: 2h
+            - generic [ref=e1320]:
+              - img [ref=e1321]
+              - generic [ref=e1326]: 3 students
+          - generic [ref=e1328]:
+            - generic [ref=e1329]: $299.00
+            - generic [ref=e1330]: $149.50
+            - generic [ref=e1331]: Save 50%
+          - 'button "View details for Course 1: Introduction to React" [ref=e1332]': View Course
+    - generic [ref=e399]:
+      - generic [ref=e400]: Showing 25 to 36 of 36 courses
+      - generic [ref=e401]:
+        - button "Previous page" [ref=e402]:
+          - img [ref=e403]
+          - generic [ref=e405]: Previous
+        - generic [ref=e406]:
+          - button "Go to page 1" [ref=e407]: "1"
+          - button "Go to page 2" [ref=e408]: "2"
+          - button "Go to page 3" [ref=e409]: "3"
+        - button "Next page" [disabled] [ref=e410]:
+          - generic [ref=e411]: Next
+          - img [ref=e412]
+      - generic [ref=e414]: Page 3 of 3
+    - 'dialog "Course 2: Advanced React Patterns" [ref=e1334]':
+      - generic [ref=e1335]:
+        - generic [ref=e1336]:
+          - 'heading "Course 2: Advanced React Patterns" [level=2] [ref=e1337]'
+          - generic [ref=e1338]:
+            - generic [ref=e1339]: Intermediate
+            - generic [ref=e1340]: Fea Analysis
+            - generic [ref=e1341]: 3h
+            - generic [ref=e1342]: English
+            - generic [ref=e1343]: "Certificate: Yes"
+          - paragraph [ref=e1344]: "Part of: Full-Stack Web Development - FEATURE_138_TEST"
+        - button "Close modal" [active] [ref=e1345]:
+          - img [ref=e1346]
+      - generic [ref=e1349]:
+        - 'img "Course 2: Advanced React Patterns - Course preview image" [ref=e1351]'
+        - img "Instructor" [ref=e1353]
+        - paragraph [ref=e1354]: Deep dive into advanced React patterns like hooks, context, and performance optimization.
+        - generic [ref=e1355]:
+          - generic [ref=e1356]:
+            - img [ref=e1357]
+            - heading "Prerequisites" [level=3] [ref=e1359]
+          - list [ref=e1360]:
+            - listitem [ref=e1361]: Intermediate JavaScript knowledge
+            - listitem [ref=e1362]: Understanding of React basics
+            - listitem [ref=e1363]: Familiarity with TypeScript
+        - generic [ref=e1364]:
+          - heading "What You Will Learn" [level=3] [ref=e1365]
+          - list [ref=e1366]:
+            - listitem [ref=e1367]:
+              - img [ref=e1368]
+              - generic [ref=e1370]: Understand finite element analysis fundamentals
+            - listitem [ref=e1371]:
+              - img [ref=e1372]
+              - generic [ref=e1374]: Set up boundary conditions and loads correctly
+            - listitem [ref=e1375]:
+              - img [ref=e1376]
+              - generic [ref=e1378]: Interpret stress, strain, and deformation results
+            - listitem [ref=e1379]:
+              - img [ref=e1380]
+              - generic [ref=e1382]: Validate simulation results with analytical solutions
+            - listitem [ref=e1383]:
+              - img [ref=e1384]
+              - generic [ref=e1386]: Optimize designs based on FEA insights
+        - generic [ref=e1387]:
+          - generic [ref=e1388]:
+            - img [ref=e1389]
+            - generic [ref=e1391]: 3 lessons
+          - generic [ref=e1392]:
+            - img [ref=e1393]
+            - generic [ref=e1398]: 3 students enrolled
+          - generic [ref=e1399]:
+            - generic [ref=e1400]:
+              - img [ref=e1401]
+              - img [ref=e1403]
+              - img [ref=e1405]
+              - img [ref=e1407]
+              - img [ref=e1409]
+            - generic [ref=e1411]: "4.6"
+            - generic [ref=e1412]: (5 reviews)
+          - generic [ref=e1413]:
+            - img [ref=e1414]
+            - generic [ref=e1416]: "Last updated: Jan 25, 2026"
+        - generic [ref=e1417]:
+          - heading "Course Content" [level=3] [ref=e1418]
+          - 'button "Module 1: FEA Basics 3 lessons" [ref=e1421]':
+            - generic [ref=e1422]:
+              - img [ref=e1424]
+              - generic [ref=e1426]:
+                - 'heading "Module 1: FEA Basics" [level=4] [ref=e1427]'
+                - paragraph [ref=e1428]: 3 lessons
+        - generic [ref=e1487]:
+          - heading "Related Courses" [level=3] [ref=e1488]
+          - generic [ref=e1489]:
+            - button "Introduction to React Learn React fundamentals including components, hooks, and state management. Beginner 2h • 1 lessons" [ref=e1490]:
+              - generic [ref=e1491]:
+                - generic [ref=e1492]:
+                  - heading "Introduction to React" [level=4] [ref=e1493]
+                  - paragraph [ref=e1494]: Learn React fundamentals including components, hooks, and state management.
+                  - generic [ref=e1495]:
+                    - generic [ref=e1496]: Beginner
+                    - generic [ref=e1497]: 2h
+                    - generic [ref=e1498]: • 1 lessons
+                - img [ref=e1500]
+            - button "Feature 236 Test Course Course for testing concurrent lesson completion Advanced 1h • 3 lessons" [ref=e1502]:
+              - generic [ref=e1503]:
+                - generic [ref=e1504]:
+                  - heading "Feature 236 Test Course" [level=4] [ref=e1505]
+                  - paragraph [ref=e1506]: Course for testing concurrent lesson completion
+                  - generic [ref=e1507]:
+                    - generic [ref=e1508]: Advanced
+                    - generic [ref=e1509]: 1h
+                    - generic [ref=e1510]: • 3 lessons
+                - img [ref=e1512]
+            - 'button "Course 5: Authentication & Security Course 5: Authentication & Security Implement secure authentication and authorization in your applications. Intermediate 2h 10m • 3 lessons" [ref=e1514]':
+              - generic [ref=e1515]:
+                - 'img "Course 5: Authentication & Security" [ref=e1517]'
+                - generic [ref=e1518]:
+                  - 'heading "Course 5: Authentication & Security" [level=4] [ref=e1519]'
+                  - paragraph [ref=e1520]: Implement secure authentication and authorization in your applications.
+                  - generic [ref=e1521]:
+                    - generic [ref=e1522]: Intermediate
+                    - generic [ref=e1523]: 2h 10m
+                    - generic [ref=e1524]: • 3 lessons
+                - img [ref=e1526]
+            - button "Introduction to React Learn React fundamentals including components, hooks, and state management. Intermediate 2h • 1 lessons" [ref=e1528]:
+              - generic [ref=e1529]:
+                - generic [ref=e1530]:
+                  - heading "Introduction to React" [level=4] [ref=e1531]
+                  - paragraph [ref=e1532]: Learn React fundamentals including components, hooks, and state management.
+                  - generic [ref=e1533]:
+                    - generic [ref=e1534]: Intermediate
+                    - generic [ref=e1535]: 2h
+                    - generic [ref=e1536]: • 1 lessons
+                - img [ref=e1538]
+        - generic [ref=e1429]:
+          - heading "About This Program" [level=3] [ref=e1430]
+          - paragraph [ref=e1431]: A comprehensive program to test accordion state persistence. Learn modern web development with Next.js, React, TypeScript, and PostgreSQL.
+          - generic [ref=e1432]:
+            - heading "What's Included" [level=4] [ref=e1433]
+            - list [ref=e1434]:
+              - listitem [ref=e1435]:
+                - img [ref=e1436]
+                - text: 50+ hours of video content
+              - listitem [ref=e1438]:
+                - img [ref=e1439]
+                - text: Hands-on projects
+              - listitem [ref=e1441]:
+                - img [ref=e1442]
+                - text: Source code access
+              - listitem [ref=e1444]:
+                - img [ref=e1445]
+                - text: Certificate of completion
+          - generic [ref=e1540]:
+            - heading "With the full program, you'll also get access to:" [level=4] [ref=e1541]:
+              - img [ref=e1542]
+              - text: "With the full program, you'll also get access to:"
+            - generic [ref=e1545]:
+              - generic [ref=e1546]:
+                - img [ref=e1547]
+                - generic [ref=e1549]: Introduction to React
+              - generic [ref=e1550]:
+                - img [ref=e1551]
+                - generic [ref=e1553]: Feature 236 Test Course
+              - generic [ref=e1554]:
+                - img [ref=e1555]
+                - generic [ref=e1557]: "Course 5: Authentication & Security"
+              - generic [ref=e1558]: +1 more courses
+          - generic [ref=e1447]:
+            - generic [ref=e1448]:
+              - generic [ref=e1449]: BEST VALUE
+              - generic [ref=e1450]:
+                - generic [ref=e1451]:
+                  - heading "Buy This Course Only" [level=4] [ref=e1452]
+                  - generic [ref=e1454]: $49.99
+                - generic [ref=e1455]:
+                  - generic [ref=e1456]: 3 lessons
+                  - generic [ref=e1457]: 3h 0m
+              - generic [ref=e1458]:
+                - text: • Lifetime access to this course
+                - text: • Certificate upon completion
+                - text: • Course resources & materials
+            - generic [ref=e1459]:
+              - generic [ref=e1460]: Save 40%
+              - generic [ref=e1461]:
+                - generic [ref=e1462]:
+                  - heading "Get Full Program" [level=4] [ref=e1463]
+                  - generic [ref=e1464]:
+                    - generic [ref=e1465]: $149.50
+                    - generic [ref=e1466]: $299.00
+                    - generic [ref=e1467]: 50% OFF
+                - generic [ref=e1468]:
+                  - generic [ref=e1469]: Full program
+                  - generic [ref=e1470]: All courses included
+              - generic [ref=e1471]:
+                - text: • All 5 courses (value $249.95)
+                - text: •
+                - generic [ref=e1472]: You save $100.44999999999999
+                - text: • Program certificate
+                - text: • Priority support
+      - generic [ref=e1559]:
+        - button "Buy This Course - $49.99" [ref=e1560]:
+          - img [ref=e1561]
+          - text: Buy This Course - $49.99
+        - button "Get Full Program - $149.50 Save 40%" [ref=e1563]:
+          - img [ref=e1564]
+          - text: Get Full Program - $149.50
+          - generic [ref=e1567]: Save 40%
+        - button "Add to Wishlist" [ref=e1569]:
+          - img [ref=e1570]
+          - text: Add to Wishlist
+  - contentinfo [ref=e415]:
+    - generic [ref=e416]:
+      - generic [ref=e417]:
+        - generic [ref=e418]:
+          - generic [ref=e419]:
+            - generic [ref=e421]: "N"
+            - generic [ref=e422]: NexGeen
+          - paragraph [ref=e423]: Transforming tech careers through expert-led training and direct connections to top employers.
+          - link "Book Consultation" [ref=e425] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+        - generic [ref=e426]:
+          - heading "Quick Links" [level=3] [ref=e427]
+          - list [ref=e428]:
+            - listitem [ref=e429]:
+              - link "Home" [ref=e430] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e431]:
+              - link "Programs" [ref=e432] [cursor=pointer]:
+                - /url: /programs
+            - listitem [ref=e433]:
+              - link "Courses" [ref=e434] [cursor=pointer]:
+                - /url: /courses
+            - listitem [ref=e435]:
+              - link "For Candidates" [ref=e436] [cursor=pointer]:
+                - /url: /placement
+            - listitem [ref=e437]:
+              - link "For Employers" [ref=e438] [cursor=pointer]:
+                - /url: /employers
+        - generic [ref=e439]:
+          - heading "Company" [level=3] [ref=e440]
+          - list [ref=e441]:
+            - listitem [ref=e442]:
+              - link "About Us" [ref=e443] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e444]:
+              - link "Contact" [ref=e445] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e446]:
+              - link "Consultation" [ref=e447] [cursor=pointer]:
+                - /url: https://cal.com/wizerflow/15min
+      - generic [ref=e448]:
+        - paragraph [ref=e449]: © 2026 NexGeen. All rights reserved.
+        - generic [ref=e450]:
+          - link "About" [ref=e451] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=e452] [cursor=pointer]:
+            - /url: /contact
+          - link "Consultation" [ref=e453] [cursor=pointer]:
+            - /url: https://cal.com/wizerflow/15min
+  - button "Open Next.js Dev Tools" [ref=e459] [cursor=pointer]:
+    - img [ref=e460]
+  - alert [ref=e463]

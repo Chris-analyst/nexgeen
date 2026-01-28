@@ -63,6 +63,8 @@ interface Course {
   averageRating: number;
   reviewCount: number;
   lessonCount: number;
+  // Feature #400: Individual course price
+  price: string;
   // Feature #319: Modules and unassigned lessons
   modules: Module[];
   lessons: Lesson[]; // Unassigned lessons not in any module
@@ -103,6 +105,9 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
   // Feature #341: State for related courses
   const [relatedCourses, setRelatedCourses] = useState<RelatedCourse[]>([]);
   const [isLoadingRelated, setIsLoadingRelated] = useState(false);
+  // Feature #398: State for course purchase
+  const [isPurchasingCourse, setIsPurchasingCourse] = useState(false);
+  const [purchaseError, setPurchaseError] = useState<string | null>(null);
 
   // Feature #340: Refs for focus management
   const modalRef = useRef<HTMLDivElement>(null);
@@ -370,6 +375,43 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
     }
   };
 
+  // Feature #398: Handle course purchase
+  const handleBuyCourse = async () => {
+    if (!course?.id) return;
+
+    setIsPurchasingCourse(true);
+    setPurchaseError(null);
+
+    try {
+      const response = await fetch(`/api/courses/${course.id}/purchase`, {
+        method: 'POST',
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.checkoutUrl) {
+        // Redirect to Stripe checkout
+        window.location.href = data.checkoutUrl;
+      } else {
+        // Handle error
+        if (response.status === 401) {
+          setPurchaseError('You must be logged in to purchase a course');
+        } else if (response.status === 400 && data.error === 'You are already enrolled in this course') {
+          setPurchaseError('You are already enrolled in this course');
+        } else if (response.status === 400 && data.error === 'This course is not available for individual purchase') {
+          setPurchaseError('This course is not available for individual purchase');
+        } else {
+          setPurchaseError(data.error || 'Failed to initiate checkout. Please try again.');
+        }
+      }
+    } catch (error) {
+      console.error('Error purchasing course:', error);
+      setPurchaseError('Failed to connect to payment server. Please try again.');
+    } finally {
+      setIsPurchasingCourse(false);
+    }
+  };
+
   if (!isOpen || !course) return null;
 
   // Feature #332: Don't render if closing (animation handled in component)
@@ -385,6 +427,18 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
   const discountedPrice = hasDiscount && isDiscountValid
     ? originalPrice * (1 - discountPercentage / 100)
     : originalPrice;
+
+  // Feature #400: Individual course pricing
+  const coursePrice = parseFloat(course.price || '0');
+  const hasCoursePrice = coursePrice > 0;
+
+  // Feature #400: Calculate savings when buying full program vs individual course
+  // Assume program has average 5 courses for savings calculation
+  const avgCoursesPerProgram = 5;
+  const estimatedProgramCoursePrice = hasCoursePrice ? coursePrice * avgCoursesPerProgram : 0;
+  const savingsPercentage = hasCoursePrice && discountedPrice > 0
+    ? Math.round((1 - discountedPrice / estimatedProgramCoursePrice) * 100)
+    : 0;
 
   return (
     <>
@@ -832,63 +886,197 @@ export default function CourseModal({ course, isOpen, onClose, onCourseClick }: 
                 </div>
               )}
 
-              {/* Pricing */}
-              <div className="bg-gray-50 rounded-lg p-3 sm:p-4">
-                <div className="flex items-baseline gap-2 sm:gap-3 mb-1 flex-wrap">
-                  {/* Current Price */}
-                  <div className="text-2xl sm:text-[32px] font-bold text-gray-900 leading-none">
-                    ${discountedPrice.toFixed(2)}
+              {/* Feature #400: Related Courses - "You'll also get access to..." */}
+              {!isLoadingRelated && relatedCourses.length > 0 && (
+                <div className="mb-3 sm:mb-4 p-3 sm:p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <h4 className="text-sm font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                    <Award className="w-4 h-4 text-green-600" />
+                    With the full program, you'll also get access to:
+                  </h4>
+                  <div className="space-y-2">
+                    {relatedCourses.slice(0, 3).map((relatedCourse) => (
+                      <div
+                        key={relatedCourse.id}
+                        className="flex items-center gap-2 text-xs text-gray-700"
+                      >
+                        <svg className="w-3.5 h-3.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span className="line-clamp-1">{relatedCourse.title}</span>
+                      </div>
+                    ))}
+                    {relatedCourses.length > 3 && (
+                      <div className="text-xs text-gray-500 italic">
+                        +{relatedCourses.length - 3} more courses
+                      </div>
+                    )}
                   </div>
-
-                  {/* Feature #315: Original Price with Strikethrough */}
-                  {hasDiscount && isDiscountValid && (
-                    <div className="text-base sm:text-[18px] font-normal text-gray-500 line-through">
-                      ${originalPrice.toFixed(2)}
-                    </div>
-                  )}
-
-                  {/* Feature #315: Discount Badge */}
-                  {hasDiscount && isDiscountValid && (
-                    <div className="text-xs font-bold px-2 py-1 rounded-full bg-red-100 text-red-700">
-                      {discountPercentage}% OFF
-                    </div>
-                  )}
                 </div>
-                <div className="text-sm text-gray-500">
-                  Full program access
+              )}
+
+              {/* Feature #400: Pricing Options - Two Cards */}
+              <div className="space-y-3">
+                {/* Option 1: Buy This Course (Individual) */}
+                {hasCoursePrice && (
+                  <div className="border-2 border-blue-200 bg-blue-50 rounded-lg p-3 sm:p-4 relative">
+                    {/* "Most Popular" badge - could be added dynamically */}
+                    {savingsPercentage > 20 && (
+                      <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                        BEST VALUE
+                      </div>
+                    )}
+
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                          Buy This Course Only
+                        </h4>
+                        <div className="flex items-baseline gap-2">
+                          <div className="text-2xl font-bold text-gray-900">
+                            ${coursePrice.toFixed(2)}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-600 text-right">
+                        <div>{course.lessonCount} lessons</div>
+                        <div>{Math.floor(course.durationMinutes / 60)}h {course.durationMinutes % 60}m</div>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600">
+                      • Lifetime access to this course<br />
+                      • Certificate upon completion<br />
+                      • Course resources & materials
+                    </div>
+                  </div>
+                )}
+
+                {/* Option 2: Get Full Program (Bundle) */}
+                <div className={`border-2 ${hasCoursePrice && savingsPercentage > 20 ? 'border-green-300 bg-green-50' : 'border-gray-200 bg-gray-50'} rounded-lg p-3 sm:p-4 relative`}>
+                  {/* Savings badge */}
+                  {hasCoursePrice && savingsPercentage > 0 && (
+                    <div className="absolute -top-2 -right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full">
+                      Save {savingsPercentage}%
+                    </div>
+                  )}
+
+                  <div className="flex items-start justify-between mb-2">
+                    <div>
+                      <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                        Get Full Program
+                      </h4>
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <div className="text-2xl font-bold text-gray-900">
+                          ${discountedPrice.toFixed(2)}
+                        </div>
+                        {hasDiscount && isDiscountValid && (
+                          <div className="text-base font-normal text-gray-500 line-through">
+                            ${originalPrice.toFixed(2)}
+                          </div>
+                        )}
+                        {hasDiscount && isDiscountValid && (
+                          <div className="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+                            {discountPercentage}% OFF
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600 text-right">
+                      <div>Full program</div>
+                      <div>All courses included</div>
+                    </div>
+                  </div>
+                  <div className="text-xs text-gray-600">
+                    {hasCoursePrice && savingsPercentage > 0 ? (
+                      <>
+                        • All {avgCoursesPerProgram} courses (value ${estimatedProgramCoursePrice.toFixed(2)})<br />
+                        • <span className="font-semibold text-green-700">You save ${estimatedProgramCoursePrice.toFixed(2) - discountedPrice.toFixed(2)}</span><br />
+                        • Program certificate<br />
+                        • Priority support
+                      </>
+                    ) : (
+                      <>
+                        • All courses in this program<br />
+                        • Program certificate<br />
+                        • Priority support
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Footer - Enroll button and Wishlist button */}
+          {/* Footer - Action buttons */}
           <div className="border-t border-gray-200 p-4 sm:p-6">
-            <div className="flex flex-col sm:flex-row gap-3">
-              {/* Enroll Now button (primary) */}
-              <button
-                onClick={() => {
-                  window.location.href = `/programs/${course.programId}`;
-                }}
-                className="flex-1 bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200"
-              >
-                Enroll Now
-              </button>
+            {/* Feature #398: Purchase error message */}
+            {purchaseError && (
+              <div className="mb-3 bg-red-50 border border-red-200 rounded-lg p-3">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-red-700">{purchaseError}</p>
+                </div>
+              </div>
+            )}
 
-              {/* Feature #337: Add to Wishlist button (secondary) */}
-              <button
-                onClick={toggleWishlist}
-                disabled={isLoadingWishlist}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 font-semibold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 ${
-                  isSaved
-                    ? 'bg-red-50 text-red-600 hover:bg-red-100 border-2 border-red-200'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-300'
-                } ${isLoadingWishlist ? 'opacity-50 cursor-not-allowed' : ''}`}
-              >
-                <Heart
-                  className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`}
-                />
-                {isSaved ? 'Saved' : 'Add to Wishlist'}
-              </button>
+            <div className="flex flex-col gap-3">
+              {/* Primary action - Get Full Program (or Buy Course if course has price) */}
+              {hasCoursePrice ? (
+                <>
+                  <button
+                    onClick={handleBuyCourse}
+                    disabled={isPurchasingCourse}
+                    className={`w-full bg-blue-600 text-white hover:bg-blue-700 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 ${
+                      isPurchasingCourse ? 'opacity-50 cursor-not-allowed' : ''
+                    }`}
+                  >
+                    <BookOpen className="w-5 h-5" />
+                    {isPurchasingCourse ? 'Processing...' : `Buy This Course - $${coursePrice.toFixed(2)}`}
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      window.location.href = `/programs/${course.programId}`;
+                    }}
+                    className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                  >
+                    <Award className="w-5 h-5" />
+                    Get Full Program - ${discountedPrice.toFixed(2)}
+                    {hasCoursePrice && savingsPercentage > 0 && (
+                      <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full">
+                        Save {savingsPercentage}%
+                      </span>
+                    )}
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => {
+                    window.location.href = `/programs/${course.programId}`;
+                  }}
+                  className="w-full bg-[#001A33] text-[#F8FF00] hover:bg-[#001A33]/90 font-bold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors duration-200"
+                >
+                  Enroll in Program - ${discountedPrice.toFixed(2)}
+                </button>
+              )}
+
+              {/* Secondary actions row */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                {/* Feature #337: Add to Wishlist button */}
+                <button
+                  onClick={toggleWishlist}
+                  disabled={isLoadingWishlist}
+                  className={`flex-1 flex items-center justify-center gap-2 font-semibold text-base sm:text-lg py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg transition-all duration-200 ${
+                    isSaved
+                      ? 'bg-red-50 text-red-600 hover:bg-red-100 border-2 border-red-200'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-300'
+                  } ${isLoadingWishlist ? 'opacity-50 cursor-not-allowed' : ''}`}
+                >
+                  <Heart
+                    className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`}
+                  />
+                  {isSaved ? 'Saved' : 'Add to Wishlist'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
