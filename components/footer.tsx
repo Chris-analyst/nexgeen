@@ -30,7 +30,7 @@ export default function Footer() {
                 href="https://cal.com/wizerflow/15min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#F8FF00] hover:text-[#00E5FF] transition-colors"
+                className="text-[#F8FF00] hover:text-[#00E5FF] transition-colors py-3 block"
               >
                 Book Consultation
               </a>
@@ -44,7 +44,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   Home
                 </Link>
@@ -52,7 +52,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/programs"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   Programs
                 </Link>
@@ -60,7 +60,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/courses"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   Courses
                 </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/placement"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   For Candidates
                 </Link>
@@ -76,7 +76,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/employers"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   For Employers
                 </Link>
@@ -91,7 +91,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   About Us
                 </Link>
@@ -100,14 +100,14 @@ export default function Footer() {
                 {isHomepage ? (
                   <a
                     href="#contact"
-                    className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer"
+                    className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer py-3 block"
                   >
                     Contact
                   </a>
                 ) : (
                   <Link
                     href="/contact"
-                    className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                    className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                   >
                     Contact
                   </Link>
@@ -118,7 +118,7 @@ export default function Footer() {
                   href="https://cal.com/wizerflow/15min"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                  className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
                 >
                   Consultation
                 </a>
@@ -135,21 +135,21 @@ export default function Footer() {
           <div className="flex gap-6 text-sm">
             <Link
               href="/about"
-              className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+              className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
             >
               About
             </Link>
             {isHomepage ? (
               <a
                 href="#contact"
-                className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer"
+                className="text-gray-400 hover:text-[#F8FF00] transition-colors cursor-pointer py-3 block"
               >
                 Contact
               </a>
             ) : (
               <Link
                 href="/contact"
-                className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+                className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
               >
                 Contact
               </Link>
@@ -158,7 +158,7 @@ export default function Footer() {
               href="https://cal.com/wizerflow/15min"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#F8FF00] transition-colors"
+              className="text-gray-400 hover:text-[#F8FF00] transition-colors py-3 block"
             >
               Consultation
             </a>

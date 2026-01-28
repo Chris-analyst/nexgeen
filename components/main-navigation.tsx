@@ -225,7 +225,7 @@ export default function MainNavigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo - Left side */}
           <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 py-2">
               <div className="flex items-center justify-center w-10 h-10 bg-[#001A33] rounded-md">
                 <span className="text-[#F8FF00] font-bold text-xl">N</span>
               </div>
