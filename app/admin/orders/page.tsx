@@ -132,12 +132,14 @@ export default async function AdminOrdersPage({ searchParams }: SearchParams) {
       lte(orders.createdAt, today)
     );
   } else if (startDate && endDate) {
-    // Custom date range - parse as dates at midnight for start and end of day for end
-    const start = new Date(startDate);
-    start.setHours(0, 0, 0, 0);
+    // Custom date range - parse as dates at midnight in local timezone
+    // Split the date string to avoid UTC conversion issues
+    const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
+    const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
 
-    const end = new Date(endDate);
-    end.setHours(23, 59, 59, 999);
+    // Create dates at midnight local time
+    const start = new Date(startYear, startMonth - 1, startDay, 0, 0, 0, 0);
+    const end = new Date(endYear, endMonth - 1, endDay, 23, 59, 59, 999);
 
     dateFilter = and(
       gte(orders.createdAt, start),

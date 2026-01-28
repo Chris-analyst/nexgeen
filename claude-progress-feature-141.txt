@@ -1,0 +1,172 @@
+================================================================================
+FEATURE #141 REGRESSION TEST SUMMARY
+================================================================================
+
+TEST DATE: 2026-01-28
+FEATURE: Direct URL access to candidate profile
+CATEGORY: URL & Direct Access
+TESTING AGENT: Regression Tester
+
+================================================================================
+REGRESSION DETECTED: YES ✅
+================================================================================
+
+The direct URL access feature was completely broken due to a database query
+bug that caused all candidate profile URLs to return 404 errors.
+
+================================================================================
+ROOT CAUSE ANALYSIS
+================================================================================
+
+FILE: app/api/candidates/[id]/route.ts
+
+ISSUE: The API endpoint was using the wrong ID field in the WHERE clause
+
+The URL pattern is: /candidates/{profile_id}
+  - This ID is from candidate_profiles table
+
+But the query was:
+  SELECT ... FROM users INNER JOIN candidateProfiles
+  WHERE users.id = {profile_id}  ❌ WRONG!
+
+Problem: user_id != profile_id (they're different UUIDs)
+
+================================================================================
+FIX IMPLEMENTED
+================================================================================
+
+Changed the query structure:
+
+BEFORE (Broken):
+  FROM users INNER JOIN candidateProfiles
+  WHERE users.id = {id}
+
+AFTER (Fixed):
+  FROM candidate_profiles INNER JOIN users
+  WHERE candidate_profiles.id = {id}
+
+Also updated:
+1. Added profileId to selected fields
+2. Fixed authorization check to fetch userId from profile first
+3. Updated isOwnProfile logic to use correct userId
+
+================================================================================
+VERIFICATION RESULTS
+================================================================================
+
+✅ Step 1: Get candidate ID from database
+   - Profile ID: a9cf5f79-b85b-4493-8e9f-f5e1cbbe8005
+   - User ID: 58b8a45b-2103-4f13-bd72-8294a14e532f
+
+✅ Step 2: Construct URL: /candidates/{id}
+   - URL: http://localhost:3000/candidates/a9cf5f79-b85b-4493-8e9f-f5e1cbbe8005
+
+✅ Step 3: Open URL as public user
+   - Status: 200 OK
+   - Page Title: "Stephanie T***** - Candidate Profile"
+
+✅ Step 4: Verify candidate profile loads
+   - Avatar displays correctly
+   - Name shows: "Stephanie T*****"
+   - Location: "Houston, TX"
+
+✅ Step 5: Verify data is anonymized
+   - Name: "Stephanie T***" (last name masked)
+   - Email: "f***@test.com" (local part masked)
+   - Phone: Not displayed (null value)
+
+✅ Step 6: Verify badges and details
+   - Availability: "Employed" badge
+   - Employment: "Open to All" badge
+   - Skills: PyTorch, Agile, Node.js, NestJS, TypeScript
+   - About section: Displays full text
+
+ADDITIONAL TESTS:
+
+✅ Second candidate tested:
+   - URL: /candidates/988fad88-9b48-4775-a5dc-e6e949ce4048
+   - Name: "Melissa R******"
+   - Badges: "Not Available", "Freelance", "Student"
+   - Location: Chicago, IL
+   - Skills: Node.js, React, Android, Tailwind, Vue.js
+
+✅ Console check:
+   - No JavaScript errors related to profile loading
+   - Only expected 401 for /api/user (unauthenticated)
+
+✅ Security check:
+   - Data anonymization working correctly
+   - Authorization logic preserved
+   - No sensitive data exposed
+
+================================================================================
+BEFORE vs AFTER
+================================================================================
+
+BEFORE (Broken):
+- Direct URL: http://localhost:3000/candidates/{profile_id}
+- Result: 404 Not Found
+- Page title: "Candidate Not Found"
+- Error: "The candidate profile you're looking for doesn't exist"
+- User Impact: Employers cannot share candidate profile links
+- SEO Impact: Candidate profiles not indexable
+
+AFTER (Fixed):
+- Direct URL: http://localhost:3000/candidates/{profile_id}
+- Result: 200 OK
+- Page title: "{Name} - Candidate Profile"
+- Display: Full profile with anonymized data
+- User Impact: Employers can share direct links to candidates
+- SEO Impact: Candidate profiles can be indexed by search engines
+
+================================================================================
+CODE CHANGES
+================================================================================
+
+File: app/api/candidates/[id]/route.ts
+
+Lines 23-38: Added authorization pre-check to fetch userId
+Lines 41-63: Changed query structure and WHERE clause
+Line 77: Fixed isOwnProfile check to use profileUserId
+
+Total changes: 23 insertions, 6 deletions
+
+Commit: 99c2671
+
+================================================================================
+IMPACT ASSESSMENT
+================================================================================
+
+Severity: HIGH
+  - Core feature completely non-functional
+  - Affected all candidate profile URLs
+  - Broke employer workflow (sharing candidate links)
+
+Scope: ISOLATED
+  - Only affected direct URL access
+  - Candidates list page still worked
+  - No other features impacted
+
+Security: NO IMPACT
+  - Authorization logic preserved
+  - Data anonymization still works
+  - No new vulnerabilities introduced
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Feature #141 regression has been SUCCESSFULLY FIXED and VERIFIED.
+
+The direct URL access to candidate profiles now works correctly:
+✅ Public users can access /candidates/{profile_id}
+✅ Data is properly anonymized
+✅ Authorization rules are enforced
+✅ All badges and details display correctly
+✅ Multiple candidates tested successfully
+
+Status: PASSING ✅
+User Experience: RESTORED
+Production Ready: YES
+
+================================================================================

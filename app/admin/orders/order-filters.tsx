@@ -124,7 +124,7 @@ export function OrderFilters({ currentStartDate, currentEndDate, currentPreset }
           )}
           {currentStartDate && currentEndDate && !currentPreset && (
             <span className="font-medium">
-              {new Date(currentStartDate).toLocaleDateString()} - {new Date(currentEndDate).toLocaleDateString()}
+              {new Date(currentStartDate + 'T00:00:00').toLocaleDateString()} - {new Date(currentEndDate + 'T00:00:00').toLocaleDateString()}
             </span>
           )}
         </div>

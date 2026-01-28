@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken } from '@/lib/auth/session';
+import { verifyToken, shouldRefreshSession, createNewSessionToken } from '@/lib/auth/session';
 
 const protectedRoutes = '/dashboard';
 const adminRoutes = '/admin';
@@ -145,7 +145,30 @@ export async function middleware(request: NextRequest) {
       }
 
       // Session is valid, continue normally
-      // Feature #43: NO AUTO-REFRESH - sessions expire after 7 days
+      // Feature #233: Activity-based session timeout (sliding window)
+      // Check if we should refresh the session token based on user activity
+      const refreshCheck = await shouldRefreshSession(sessionCookie.value);
+
+      if (refreshCheck.shouldRefresh && refreshCheck.userId) {
+        // Token is within 24 hours of expiry - refresh it to extend session
+        console.log('[Middleware] Refreshing session token (within 24h of expiry)');
+        const newToken = await createNewSessionToken(refreshCheck.userId);
+
+        if (newToken) {
+          // Create response and set new cookie with refreshed token
+          const response = NextResponse.next();
+          const expiresInSevenDays = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+          response.cookies.set('session', newToken, {
+            expires: expiresInSevenDays,
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax',
+          });
+          return applySecurityHeaders(response, nonce, isProduction);
+        }
+      }
+
+      // No refresh needed or refresh failed - continue normally
       const response = NextResponse.next();
       return applySecurityHeaders(response, nonce, isProduction);
     } catch (error) {
