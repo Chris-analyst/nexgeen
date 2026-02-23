@@ -18,7 +18,7 @@ interface CourseCardProps {
   programSelfPacedPrice: string;
   programDiscountPercentage?: number | null;
   programDiscountValidUntil?: string | null;
-  averageRating: string;
+  averageRating: number;
   reviewCount: number;
   onViewCourse: (id: string) => void;
   // Feature #361: Lazy loading for images
@@ -121,7 +121,7 @@ export default function CourseCard({
 
   // Render star rating display
   const renderStarRating = () => {
-    const rating = parseFloat(averageRating);
+    const rating = averageRating;
     const hasRating = rating > 0 && reviewCount > 0;
 
     if (!hasRating) {

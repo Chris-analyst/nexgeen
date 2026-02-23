@@ -20,7 +20,6 @@ export default function MainNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [jobSeekersDropdownOpen, setJobSeekersDropdownOpen] = useState(false);
   const [trainingDropdownOpen, setTrainingDropdownOpen] = useState(false);
-  const [trainingProgramsOpen, setTrainingProgramsOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const [dropdownClosedIntentionally, setDropdownClosedIntentionally] = useState(false);
@@ -29,11 +28,9 @@ export default function MainNavigation() {
   const navRef = useRef<HTMLDivElement>(null);
   const jobSeekersDropdownRef = useRef<HTMLDivElement>(null);
   const trainingDropdownRef = useRef<HTMLDivElement>(null);
-  const trainingProgramsRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const jobSeekersButtonRef = useRef<HTMLButtonElement>(null);
   const trainingButtonRef = useRef<HTMLButtonElement>(null);
-  const trainingProgramsButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownItemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement)[]>([]);
 
   // Helper function to check if a route is active
@@ -86,7 +83,6 @@ export default function MainNavigation() {
         setMobileMenuOpen(false);
         setJobSeekersDropdownOpen(false);
         setTrainingDropdownOpen(false);
-        setTrainingProgramsOpen(false);
         setUserDropdownOpen(false);
         setFocusedItemIndex(-1);
         // Reset the flag after a short delay
@@ -94,14 +90,14 @@ export default function MainNavigation() {
       }
     }
 
-    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingDropdownOpen || trainingProgramsOpen || userDropdownOpen) {
+    if (mobileMenuOpen || jobSeekersDropdownOpen || trainingDropdownOpen || userDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingDropdownOpen, trainingProgramsOpen, userDropdownOpen]);
+  }, [mobileMenuOpen, jobSeekersDropdownOpen, trainingDropdownOpen, userDropdownOpen]);
 
   // Handle Escape key to close dropdowns
   useEffect(() => {
@@ -109,12 +105,10 @@ export default function MainNavigation() {
       if (event.key === 'Escape') {
         if (userDropdownOpen) {
           setUserDropdownOpen(false);
-        } else if (trainingProgramsOpen) {
-          setTrainingProgramsOpen(false);
-          trainingProgramsButtonRef.current?.focus();
         } else if (trainingDropdownOpen) {
           setTrainingDropdownOpen(false);
-          setFocusedItemIndex(1); // Focus back on Training item
+          setFocusedItemIndex(-1);
+          trainingButtonRef.current?.focus();
         } else if (jobSeekersDropdownOpen) {
           setJobSeekersDropdownOpen(false);
           setFocusedItemIndex(-1);
@@ -127,7 +121,7 @@ export default function MainNavigation() {
 
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
-  }, [userDropdownOpen, trainingDropdownOpen, trainingProgramsOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
+  }, [userDropdownOpen, trainingDropdownOpen, jobSeekersDropdownOpen, mobileMenuOpen]);
 
   // Focus trap in dropdown
   const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
@@ -159,7 +153,19 @@ export default function MainNavigation() {
   const toggleJobSeekersDropdown = () => {
     const newState = !jobSeekersDropdownOpen;
     setJobSeekersDropdownOpen(newState);
-    setTrainingDropdownOpen(false);
+    if (newState) {
+      setFocusedItemIndex(0);
+      // Focus first item after dropdown opens
+      setTimeout(() => {
+        dropdownItemRefs.current[0]?.focus();
+      }, 100);
+    }
+  };
+
+  // Toggle Training dropdown
+  const toggleTrainingDropdown = () => {
+    const newState = !trainingDropdownOpen;
+    setTrainingDropdownOpen(newState);
     if (newState) {
       setFocusedItemIndex(0);
       // Focus first item after dropdown opens
@@ -174,20 +180,6 @@ export default function MainNavigation() {
     if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
       event.preventDefault();
       toggleJobSeekersDropdown();
-    }
-  };
-
-  // Toggle Training dropdown
-  const toggleTrainingDropdown = () => {
-    const newState = !trainingDropdownOpen;
-    setTrainingDropdownOpen(newState);
-    setJobSeekersDropdownOpen(false);
-    if (newState) {
-      setFocusedItemIndex(0);
-      // Focus first item after dropdown opens
-      setTimeout(() => {
-        dropdownItemRefs.current[0]?.focus();
-      }, 100);
     }
   };
 
@@ -206,6 +198,7 @@ export default function MainNavigation() {
       href: '/placement',
       hasDropdown: true,
       dropdownItems: [
+        { name: 'Training', href: '/programs' },
         { name: 'Job Board', href: '/jobs' },
         { name: 'Browse Candidates', href: '/candidates' },
         { name: 'Become a Candidate', href: '/placement' },
@@ -217,15 +210,7 @@ export default function MainNavigation() {
       href: '/programs',
       hasDropdown: true,
       dropdownItems: [
-        {
-          name: 'Programs',
-          href: '/programs',
-          hasNestedDropdown: true,
-          nestedItems: [
-            { name: 'Self-Paced', href: '/programs?type=self-paced' },
-            { name: 'Instructor-Led', href: '/programs?type=instructor-led' },
-          ],
-        },
+        { name: 'Programs', href: '/programs' },
         { name: 'Courses', href: '/courses' },
       ],
     },
@@ -264,8 +249,8 @@ export default function MainNavigation() {
                   key={item.name}
                   className="relative"
                   ref={dropdownRef}
-                  onMouseEnter={() => !dropdownClosedIntentionally && (isJobSeekers ? setJobSeekersDropdownOpen(true) : setTrainingDropdownOpen(true))}
-                  onMouseLeave={() => !dropdownClosedIntentionally && (isJobSeekers ? setJobSeekersDropdownOpen(false) : setTrainingDropdownOpen(false))}
+                  onMouseEnter={() => !dropdownClosedIntentionally && (isJobSeekers || isTraining) && (isJobSeekers ? setJobSeekersDropdownOpen(true) : setTrainingDropdownOpen(true))}
+                  onMouseLeave={() => !dropdownClosedIntentionally && (isJobSeekers || isTraining) && (isJobSeekers ? setJobSeekersDropdownOpen(false) : setTrainingDropdownOpen(false))}
                 >
                   <button
                     ref={buttonRef}
@@ -291,9 +276,10 @@ export default function MainNavigation() {
                         role="menu"
                         aria-orientation="vertical"
                         aria-labelledby={`${item.name.toLowerCase()}-menu`}
-                        onKeyDown={(e) => handleKeyDown(e)}
+                        onKeyDown={handleKeyDown ? (e) => handleKeyDown(e) : undefined}
                       >
                         {item.dropdownItems?.map((dropdownItem, index) => (
+                          // Regular link
                           <Link
                             key={dropdownItem.name}
                             href={dropdownItem.href}
@@ -304,10 +290,18 @@ export default function MainNavigation() {
                               isActive(dropdownItem.href)
                                 ? 'bg-[#0E7490] text-white'
                                 : 'text-gray-700 hover:bg-gray-50 hover:text-[#0E7490]'
-                              }`}
+                            }`}
                             role="menuitem"
                             tabIndex={dropdownOpen ? 0 : -1}
                             aria-current={isActive(dropdownItem.href) ? 'page' : undefined}
+                            onClick={() => {
+                              if (isJobSeekers) {
+                                setJobSeekersDropdownOpen(false);
+                              } else if (isTraining) {
+                                setTrainingDropdownOpen(false);
+                              }
+                              setMobileMenuOpen(false);
+                            }}
                           >
                             {dropdownItem.name}
                           </Link>

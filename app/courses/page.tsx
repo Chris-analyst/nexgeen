@@ -23,7 +23,7 @@ interface Course {
   programSelfPacedPrice: string;
   programDiscountPercentage: number | null;
   programDiscountValidUntil: string | null;
-  averageRating: string;
+  averageRating: number;
   reviewCount: number;
   language: string;
   hasCertificate: boolean;
@@ -56,6 +56,7 @@ export default async function CoursesPage() {
       programDiscountValidUntil: programs.discountValidUntil,
       averageRating: courses.averageRating,
       reviewCount: courses.reviewCount,
+      price: courses.price,
     })
     .from(courses)
     .innerJoin(programs, eq(courses.programId, programs.id))
@@ -94,8 +95,9 @@ export default async function CoursesPage() {
         programSelfPacedPrice: String(course.programSelfPacedPrice),
         programDiscountPercentage: course.programDiscountPercentage,
         programDiscountValidUntil: course.programDiscountValidUntil ? String(course.programDiscountValidUntil) : null,
-        averageRating: String(course.averageRating),
+        averageRating: Number(course.averageRating),
         reviewCount: Number(course.reviewCount),
+        price: String(course.price),
       };
     })
   );

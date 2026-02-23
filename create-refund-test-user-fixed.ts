@@ -51,7 +51,7 @@ async function createTestUser() {
     userId: user.id,
     programId: program.id,
     status: 'active',
-    progress: 25,
+    progressPercentage: 25,
   }).returning();
 
   console.log('✅ Created enrollment:', enrollment.id);

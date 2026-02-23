@@ -35,6 +35,8 @@ async function createFeature40TestUser() {
     isStudent: true,
     isGraduate: false,
     visibility: 'public', // Start with public
+    experience: [], // Empty array for test
+    education: [], // Empty array for test
   }).returning();
 
   console.log(`\n✅ Created candidate profile: ${profile.id}`);

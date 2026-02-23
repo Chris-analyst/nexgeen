@@ -25,7 +25,7 @@ async function createTestPrograms() {
       description: `Test program ${programNum} for Feature #255 performance testing with 100 programs`,
       selfPacedPrice: (99 + (programNum % 100)).toString(),
       instructorLedPrice: (199 + (programNum % 100)).toString(),
-      type: programNum % 2 === 0 ? 'self_paced' : 'instructor_led',
+      type: (programNum % 2 === 0 ? 'self_paced' : 'instructor_led') as 'self_paced' | 'instructor_led' | 'both',
       isPublished: true,
       isFeatured: programNum <= 5, // First 5 are featured
       whatsIncluded: [
