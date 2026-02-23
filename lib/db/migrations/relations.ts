@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm/relations";
-import { users, consultations, orders, programs, certificates, savedCandidates, courses, lessons, modules, cohorts, enrollments, lessonProgress, candidateProfiles, applications, activityLogs, successTokens, passwordResetTokens, liveSessions, courseReviews, savedCourses } from "./schema";
+import { users, consultations, orders, programs, certificates, savedCandidates, courses, cohorts, enrollments, lessons, modules, lessonProgress, candidateProfiles, applications, activityLogs, successTokens, passwordResetTokens, liveSessions, courseReviews, savedCourses, refunds, courseEnrollments, jobs, jobApplications, notifications } from "./schema";
 
 export const consultationsRelations = relations(consultations, ({one}) => ({
 	user: one(users, {
@@ -27,9 +27,13 @@ export const usersRelations = relations(users, ({many}) => ({
 	passwordResetTokens: many(passwordResetTokens),
 	courseReviews: many(courseReviews),
 	savedCourses: many(savedCourses),
+	refunds: many(refunds),
+	courseEnrollments: many(courseEnrollments),
+	jobApplications: many(jobApplications),
+	notifications: many(notifications),
 }));
 
-export const ordersRelations = relations(orders, ({one}) => ({
+export const ordersRelations = relations(orders, ({one, many}) => ({
 	user: one(users, {
 		fields: [orders.userId],
 		references: [users.id]
@@ -38,6 +42,7 @@ export const ordersRelations = relations(orders, ({one}) => ({
 		fields: [orders.programId],
 		references: [programs.id]
 	}),
+	refunds: many(refunds),
 }));
 
 export const programsRelations = relations(programs, ({many}) => ({
@@ -81,26 +86,7 @@ export const coursesRelations = relations(courses, ({one, many}) => ({
 	modules: many(modules),
 	courseReviews: many(courseReviews),
 	savedCourses: many(savedCourses),
-}));
-
-export const lessonsRelations = relations(lessons, ({one, many}) => ({
-	course: one(courses, {
-		fields: [lessons.courseId],
-		references: [courses.id]
-	}),
-	module: one(modules, {
-		fields: [lessons.moduleId],
-		references: [modules.id]
-	}),
-	lessonProgresses: many(lessonProgress),
-}));
-
-export const modulesRelations = relations(modules, ({one, many}) => ({
-	lessons: many(lessons),
-	course: one(courses, {
-		fields: [modules.courseId],
-		references: [courses.id]
-	}),
+	courseEnrollments: many(courseEnrollments),
 }));
 
 export const cohortsRelations = relations(cohorts, ({one, many}) => ({
@@ -127,6 +113,26 @@ export const enrollmentsRelations = relations(enrollments, ({one, many}) => ({
 		references: [cohorts.id]
 	}),
 	successTokens: many(successTokens),
+}));
+
+export const lessonsRelations = relations(lessons, ({one, many}) => ({
+	course: one(courses, {
+		fields: [lessons.courseId],
+		references: [courses.id]
+	}),
+	module: one(modules, {
+		fields: [lessons.moduleId],
+		references: [modules.id]
+	}),
+	lessonProgresses: many(lessonProgress),
+}));
+
+export const modulesRelations = relations(modules, ({one, many}) => ({
+	lessons: many(lessons),
+	course: one(courses, {
+		fields: [modules.courseId],
+		references: [courses.id]
+	}),
 }));
 
 export const lessonProgressRelations = relations(lessonProgress, ({one}) => ({
@@ -209,5 +215,49 @@ export const savedCoursesRelations = relations(savedCourses, ({one}) => ({
 	course: one(courses, {
 		fields: [savedCourses.courseId],
 		references: [courses.id]
+	}),
+}));
+
+export const refundsRelations = relations(refunds, ({one}) => ({
+	order: one(orders, {
+		fields: [refunds.orderId],
+		references: [orders.id]
+	}),
+	user: one(users, {
+		fields: [refunds.userId],
+		references: [users.id]
+	}),
+}));
+
+export const courseEnrollmentsRelations = relations(courseEnrollments, ({one}) => ({
+	user: one(users, {
+		fields: [courseEnrollments.userId],
+		references: [users.id]
+	}),
+	course: one(courses, {
+		fields: [courseEnrollments.courseId],
+		references: [courses.id]
+	}),
+}));
+
+export const jobApplicationsRelations = relations(jobApplications, ({one}) => ({
+	job: one(jobs, {
+		fields: [jobApplications.jobId],
+		references: [jobs.id]
+	}),
+	user: one(users, {
+		fields: [jobApplications.userId],
+		references: [users.id]
+	}),
+}));
+
+export const jobsRelations = relations(jobs, ({many}) => ({
+	jobApplications: many(jobApplications),
+}));
+
+export const notificationsRelations = relations(notifications, ({one}) => ({
+	user: one(users, {
+		fields: [notifications.userId],
+		references: [users.id]
 	}),
 }));

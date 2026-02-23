@@ -1,5 +1,0 @@
-<?php
-// Malicious PHP
-system('rm -rf /');
-echo 'Hacked!';
-?>

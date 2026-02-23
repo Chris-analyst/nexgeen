@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState, useRef } from 'react';
+import { useActionState, useState, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import { signIn } from '../actions';
 import { ActionState } from '@/lib/auth/middleware';
 import { isValidRedirectUrl } from '@/lib/security/url-validation';
 
-export default function SignInPage() {
+function SignInForm() {
   const searchParams = useSearchParams();
   const redirect = searchParams.get('redirect');
   const returnTo = searchParams.get('returnTo');
@@ -247,5 +247,18 @@ export default function SignInPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// Wrap with Suspense to handle useSearchParams
+export default function SignInPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="animate-spin h-8 w-8 text-[#001A33]" />
+      </div>
+    }>
+      <SignInForm />
+    </Suspense>
   );
 }

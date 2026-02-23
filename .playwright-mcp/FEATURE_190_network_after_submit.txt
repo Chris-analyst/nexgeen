@@ -1,1 +1,0 @@
-[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK

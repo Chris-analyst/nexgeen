@@ -108,6 +108,7 @@ export async function fetchWithTimeoutDetails(
   response: Response;
   timedOut: boolean;
   timeout: number;
+  duration: number;
 }> {
   const timeout = options.timeout || 10000;
   const startTime = Date.now();

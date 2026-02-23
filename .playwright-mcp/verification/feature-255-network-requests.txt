@@ -1,3 +1,0 @@
-[GET] http://localhost:3000/favicon_nobg.png => [200] OK
-[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
-[GET] http://localhost:3000/_next/image?url=%2Ftest-thumbnail.jpg&w=480&q=75 => [400] Bad Request

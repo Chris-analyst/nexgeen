@@ -1,4 +1,0 @@
-[GET] http://localhost:3000/_next/image?url=%2Ftest-thumbnail.jpg&w=480&q=75 => [400] Bad Request
-[GET] http://localhost:3000/favicon.ico?favicon.0b3bf435.ico => [200] OK
-[GET] http://localhost:3000/api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 => [200] OK
-[GET] http://localhost:3000/api/courses/b0a39a8d-2bf3-411d-96c1-3fc315e50701 => [200] OK

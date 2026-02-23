@@ -1,2 +1,0 @@
-[    2512ms] [WARNING] [JavaScript Warning: "Content-Security-Policy: Ignoring ‘block-all-mixed-content’ because mixed content display upgrading makes block-all-mixed-content obsolete." {file: "http://localhost:3000/courses" line: 0}] @ http://localhost:3000/courses:0
-[    2513ms] [WARNING] [JavaScript Warning: "Preload of http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__87b0edd2._.css was ignored due to unknown “as” or “type” values, or non-matching “media” attribute." {file: "http://localhost:3000/courses" line: 0}] @ http://localhost:3000/courses:0

@@ -3,6 +3,8 @@ import { courses, lessons, programs, enrollments } from '@/lib/db/schema';
 import { desc, eq, count } from 'drizzle-orm';
 import CoursesPageClient from '@/components/courses/courses-page-client';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { Loader2 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Courses - NexGeen',
@@ -105,7 +107,13 @@ export default async function CoursesPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       <div className="container mx-auto px-4 py-16">
-        <CoursesPageClient initialCourses={coursesWithLessonCount} />
+        <Suspense fallback={
+          <div className="flex justify-center items-center py-32">
+            <Loader2 className="animate-spin h-8 w-8 text-[#001A33]" />
+          </div>
+        }>
+          <CoursesPageClient initialCourses={coursesWithLessonCount} />
+        </Suspense>
       </div>
     </div>
   );

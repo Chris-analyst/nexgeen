@@ -1,8 +1,0 @@
-[GET] http://localhost:3000/api/user => [401] Unauthorized
-[GET] http://localhost:3000/api/user => [401] Unauthorized
-[POST] http://localhost:3000/sign-in => [303] See Other
-[POST] http://localhost:3000/__nextjs_original-stack-frames => [200] OK
-[GET] http://localhost:3000/api/user => [200] OK
-[GET] http://localhost:3000/api/user => [200] OK
-[GET] http://localhost:3000/api/user => [200] OK
-[POST] http://localhost:3000/__nextjs_original-stack-frames => [200] OK
