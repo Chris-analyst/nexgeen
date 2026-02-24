@@ -1,7 +1,0 @@
-{
-  "feature_id": 194,
-  "tested_ok": true,
-  "test_summary": "All 5 verification steps passed. Server-side validation correctly blocks invalid data (invalid emails, short passwords, empty fields) with 400 Bad Request responses and detailed error messages. Database integrity verified - no invalid records created.",
-  "test_date": "2026-01-27",
-  "regression_found": false
-}

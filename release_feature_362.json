@@ -1,5 +1,0 @@
-{
-  "feature_id": 362,
-  "tested_ok": true,
-  "notes": "Feature #362 regression test PASSED. All verification steps completed successfully. Toggle switch works perfectly with smooth animations, proper filtering, and zero console errors. No regression found."
-}
